@@ -273,7 +273,7 @@ jobs:
       # Leave `upgrade-pip: false` here: the pip test below creates a venv with
       # `--without-pip` and installs hash-pinned pip directly into the venv.
       - name: Setup Python ${{ matrix.python-version }} and uv
-        uses: ./.github/actions/setup-python-and-uv
+        uses: $/.github/actions/setup-python-and-uv
         with:
           python-version: "${{ matrix.python-version }}"
           allow-prereleases: true
@@ -434,7 +434,7 @@ jobs:
           path: dist
 
       - name: Setup Python ${{ matrix.python-version }} and uv
-        uses: ./.github/actions/setup-python-and-uv
+        uses: $/.github/actions/setup-python-and-uv
         with:
           python-version: "${{ matrix.python-version }}"
 
@@ -475,7 +475,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: ./.github/actions/setup-uv
+        uses: $/.github/actions/setup-uv
 
       - name: Verify release snapshot (non-dev versions)
         run: |

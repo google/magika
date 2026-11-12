@@ -39,12 +39,12 @@ jobs:
           persist-credentials: false
 
       - name: Setup Python and uv
-        uses: ./.github/actions/setup-python-and-uv
+        uses: $/.github/actions/setup-python-and-uv
         with:
           python-version: "${{ env.PYTHON_VERSION }}"
 
       - name: Cache Rust build
-        uses: ./.github/actions/rust-cache
+        uses: $/.github/actions/rust-cache
 
       - name: Build and stage magika CLI binary
         run: ./python/scripts/build_and_stage_cli.sh --profile release-fast

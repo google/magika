@@ -28,12 +28,12 @@ jobs:
           persist-credentials: false
 
       - name: Setup Python and uv
-        uses: ./.github/actions/setup-python-and-uv
+        uses: $/.github/actions/setup-python-and-uv
         with:
           python-version: "3.12"
 
       - name: Cache Rust build
-        uses: ./.github/actions/rust-cache
+        uses: $/.github/actions/rust-cache
 
       - name: Install all projects dependencies (with the requested python version)
         working-directory: python

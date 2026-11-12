@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: ./.github/actions/setup-uv
+        uses: $/.github/actions/setup-uv
 
       - name: Run sync_kb.py self-tests
         run: uv run --locked scripts/sync_kb.py --self-test

@@ -41,7 +41,7 @@ jobs:
       # A new nightly ships every day, so its cache would rarely be hit and would
       # only take quota away from the stable entries.
       - if: matrix.toolchain == 'stable'
-        uses: ./.github/actions/rust-cache
+        uses: $/.github/actions/rust-cache
       - run: ./test.sh
         working-directory: rust
   tract:
@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
       - run: rustup default stable
       - run: rustup component add rustfmt clippy
-      - uses: ./.github/actions/rust-cache
+      - uses: $/.github/actions/rust-cache
       - run: ./test.sh
         working-directory: rust/tract-runtime
       - run: cargo check --manifest-path rust/tract-runtime/Cargo.toml --features cuda
@@ -74,7 +74,7 @@ jobs:
           persist-credentials: false
       - run: rustup default stable
       - run: rustup component add rustfmt clippy
-      - uses: ./.github/actions/rust-cache
+      - uses: $/.github/actions/rust-cache
       - run: cargo test --manifest-path rust/tract-bench/Cargo.toml --all-features
       - run: cargo clippy --manifest-path rust/tract-bench/Cargo.toml --all-features --all-targets -- --deny=warnings
       # Require `--backend gpu` explicitly so Metal lowering and the GPU score probe fail closed
@@ -101,7 +101,7 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup default stable
-      - uses: ./.github/actions/rust-cache
+      - uses: $/.github/actions/rust-cache
       - run: cargo build --profile=release-fast
         working-directory: rust/cli
       - run: rust/target/release-fast/magika -r tests_data/basic

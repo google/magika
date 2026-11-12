@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: ./.github/actions/setup-uv
+        uses: $/.github/actions/setup-uv
 
       # Release gate: js/package.json must match `expected_version` and (for
       # stable versions) reproduce its frozen supported-content-types snapshot

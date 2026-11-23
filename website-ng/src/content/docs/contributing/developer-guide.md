@@ -25,6 +25,10 @@ Practical notes for the contributions we accept; see [How to Contribute](/magika
 
 By default, Cargo builds into `rust/target/` inside each checkout ([`.cargo/config.toml`](https://github.com/google/magika/blob/main/.cargo/config.toml)). When working across multiple `git worktree`s on Python bindings, set `CARGO_TARGET_DIR` to a shared **absolute** path (for example, `export CARGO_TARGET_DIR="$HOME/.cache/cargo-target/magika"`) so external Rust crates compile once instead of rebuilding from scratch on every new worktree's `uv sync` or `just python sync-dev`.
 
+## Benchmarking
+
+Run `uv run --project python python scripts/benchmark_perf.py` (or `python3 scripts/benchmark_perf.py` in any environment with Magika installed) to collect end-to-end Python library and CLI timings on `tests_data/basic` via [`scripts/benchmark_perf.py`](https://github.com/google/magika/blob/main/scripts/benchmark_perf.py). For Rust runtime compute-only microbenchmarks, see [`rust/tract-bench`](https://github.com/google/magika/tree/main/rust/tract-bench).
+
 ## Updating the content types knowledge base
 
 Magika maintains a content types knowledge base (KB) with metadata (`mime_type`, `group`, `description`, `extensions`, and `is_text`) for all known content types. The KB is a superset of the content types detected by any given model or resolver set: adding or editing an entry updates its metadata, whereas detecting a new content type requires a format resolver and/or model training.

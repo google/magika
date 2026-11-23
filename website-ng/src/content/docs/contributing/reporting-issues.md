@@ -32,7 +32,7 @@ Once we accept a request, the content type enters the [knowledge base](https://g
 
 ## Other bugs
 
-Crashes, wrong API behavior, CLI or bindings problems: open a regular issue with a minimal reproducer, the Magika version, the binding, and the platform. We often fix these ourselves; the reproducer is what we need from you.
+Crashes, wrong API behavior, CLI or bindings problems: open a regular issue with a minimal reproducer, the Magika version, the binding, and the platform. For Python library or CLI performance issues, download and run [`scripts/benchmark_perf.py`](https://github.com/google/magika/blob/main/scripts/benchmark_perf.py) (standalone; pass `--corpus <dir>` outside a repository checkout) and attach the output. We often fix these ourselves; the reproducer is what we need from you.
 
 ## Feature requests
 

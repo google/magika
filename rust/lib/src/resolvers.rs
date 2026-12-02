@@ -1765,17 +1765,35 @@ mod tests {
     #[test]
     fn high_cardinality_overlap_and_disambiguation_tests() {
         // 1. 00 00 02 00 4-way overlap: Lotus 1-2-3 vs Quattro Pro vs TGA vs invalid
-        let mut wk1 = vec![0u8; 32];
-        wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]);
+        let mut wk1 = vec![0u8; 22];
+        wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]); // BOF
+        wk1[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // RANGE (len 8)
+        wk1[18..22].copy_from_slice(&[0x01, 0x00, 0x00, 0x00]); // EOF
         assert_eq!(resolve_slice(&wk1), vec![ContentType::_123]);
 
-        let mut wk4 = vec![0u8; 40];
-        wk4[..8].copy_from_slice(&[0x00, 0x00, 0x1A, 0x00, 0x02, 0x10, 0x04, 0x00]);
+        let mut wk4 = vec![0u8; 34];
+        wk4[..8].copy_from_slice(&[0x00, 0x00, 0x1A, 0x00, 0x02, 0x10, 0x04, 0x00]); // 3D BOF
+        wk4[30..34].copy_from_slice(&[0x01, 0x00, 0x00, 0x00]); // EOF
         assert_eq!(resolve_slice(&wk4), vec![ContentType::_123]);
 
-        let mut wq1 = vec![0u8; 32];
-        wq1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x20, 0x51]);
+        let mut wq1 = vec![0u8; 22];
+        wq1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x20, 0x51]); // BOF
+        wq1[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // RANGE (len 8)
+        wq1[18..22].copy_from_slice(&[0x01, 0x00, 0x00, 0x00]); // EOF
         assert_eq!(resolve_slice(&wq1), vec![ContentType::Wb3]);
+
+        // Zero-padded 6-byte prefixes (including `(0u16, 2u16, 4096u16)` LE) must be rejected.
+        let mut bare_wk1 = vec![0u8; 32];
+        bare_wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]);
+        assert!(resolve_slice(&bare_wk1).is_empty());
+
+        let mut bare_wq1 = vec![0u8; 32];
+        bare_wq1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x00, 0x10]);
+        assert!(resolve_slice(&bare_wq1).is_empty());
+
+        let mut bare_wk4 = vec![0u8; 40];
+        bare_wk4[..8].copy_from_slice(&[0x00, 0x00, 0x1A, 0x00, 0x02, 0x10, 0x04, 0x00]);
+        assert!(resolve_slice(&bare_wk4).is_empty());
 
         let mut tga_truecolor = vec![0u8; 18 + 4 * 4 * 3];
         tga_truecolor[2] = 2; // uncompressed true-color -> 00 00 02 00
@@ -1824,7 +1842,7 @@ mod tests {
         let make_dxbc = |tag: &[u8; 4]| {
             let mut buf = vec![0u8; 64];
             buf[0..4].copy_from_slice(b"DXBC");
-            buf[20..24].copy_from_slice(&1u32.to_le_bytes()); // version = 1
+            buf[20..24].copy_from_slice(&1u32.to_le_bytes()); // version = 1.0
             buf[24..28].copy_from_slice(&64u32.to_le_bytes()); // total_size = 64
             buf[28..32].copy_from_slice(&1u32.to_le_bytes()); // chunk_count = 1
             buf[32..36].copy_from_slice(&36u32.to_le_bytes()); // chunk[0] offset = 36
@@ -1832,9 +1850,39 @@ mod tests {
             buf
         };
         assert_eq!(resolve_slice(&make_dxbc(b"SHEX")), vec![ContentType::Dxbc]);
+        assert_eq!(resolve_slice(&make_dxbc(b"RDEF")), vec![ContentType::Dxbc]);
         assert_eq!(resolve_slice(&make_dxbc(b"DXIL")), vec![ContentType::Dxil]);
         assert_eq!(resolve_slice(&make_dxbc(b"ILDB")), vec![ContentType::Dxil]);
         assert!(resolve_slice(&make_dxbc(b"XXXX")).is_empty());
+
+        // Non-zero minor version is rejected.
+        let mut bad_dxbc_ver = make_dxbc(b"SHEX");
+        bad_dxbc_ver[22..24].copy_from_slice(&1u16.to_le_bytes());
+        assert!(resolve_slice(&bad_dxbc_ver).is_empty());
+
+        // An early DXIL chunk must not bypass bounds checks on later parts.
+        let mut bad_dxil_part = vec![0u8; 64];
+        bad_dxil_part[0..4].copy_from_slice(b"DXBC");
+        bad_dxil_part[20..24].copy_from_slice(&1u32.to_le_bytes());
+        bad_dxil_part[24..28].copy_from_slice(&64u32.to_le_bytes());
+        bad_dxil_part[28..32].copy_from_slice(&2u32.to_le_bytes());
+        bad_dxil_part[32..36].copy_from_slice(&40u32.to_le_bytes()); // part 0: DXIL
+        bad_dxil_part[36..40].copy_from_slice(&999u32.to_le_bytes()); // part 1: out of bounds
+        bad_dxil_part[40..44].copy_from_slice(b"DXIL");
+        assert!(resolve_slice(&bad_dxil_part).is_empty());
+
+        // Large DXIL shader whose DXIL chunk lies past PREFIX_LIMIT must not be mislabeled DXBC.
+        let mut large_dxil = vec![0u8; 6000];
+        large_dxil[0..4].copy_from_slice(b"DXBC");
+        large_dxil[20..24].copy_from_slice(&1u32.to_le_bytes());
+        large_dxil[24..28].copy_from_slice(&6000u32.to_le_bytes());
+        large_dxil[28..32].copy_from_slice(&2u32.to_le_bytes());
+        large_dxil[32..36].copy_from_slice(&40u32.to_le_bytes()); // part 0: shared RDEF
+        large_dxil[36..40].copy_from_slice(&4148u32.to_le_bytes()); // part 1: DXIL (> 4096 B)
+        large_dxil[40..44].copy_from_slice(b"RDEF");
+        large_dxil[44..48].copy_from_slice(&4100u32.to_le_bytes());
+        large_dxil[4148..4152].copy_from_slice(b"DXIL");
+        assert!(resolve_slice(&large_dxil).is_empty());
 
         // 4. "MIME" overlap: freedesktop_mime_magic vs MHTML/EML
         let mime_magic = b"MIME-Magic\x00\n[50:application/pdf]\n>0=\x00\x04%PDF\n";
@@ -1925,6 +1973,19 @@ mod tests {
         ebp.truncate(14 + trailer.len());
         assert_eq!(resolve_slice(&ebp), vec![ContentType::IpsPatch]);
 
+        // Unclosed EBP JSON trailer (missing '}') must be rejected.
+        let unclosed_ebp = &ebp[..ebp.len() - 1];
+        assert!(resolve_slice(unclosed_ebp).is_empty());
+
+        // EBP whose "EOF" lands right at PREFIX_LIMIT (4093..4096) with '{' at 4096.
+        let mut boundary_ebp = vec![0u8; PREFIX_LIMIT + 16];
+        boundary_ebp[0..5].copy_from_slice(b"PATCH");
+        boundary_ebp[5..8].copy_from_slice(&[0x00, 0x00, 0x01]);
+        boundary_ebp[8..10].copy_from_slice(&(4083u16).to_be_bytes()); // 10 + 4083 = 4093
+        boundary_ebp[4093..4096].copy_from_slice(b"EOF");
+        boundary_ebp[4096..4112].copy_from_slice(br#"{"title":"demo"}"#);
+        assert_eq!(resolve_slice(&boundary_ebp), vec![ContentType::IpsPatch]);
+
         // 9. Java Pack200 UNSIGNED5 versions
         let mut p200 = vec![0u8; 32];
         p200[0..6].copy_from_slice(&[0xCA, 0xFE, 0xD0, 0x0D, 0x07, 0x96]);
@@ -1938,13 +1999,50 @@ mod tests {
         pf_mam[4..8].copy_from_slice(&4096u32.to_le_bytes());
         assert_eq!(resolve_slice(&pf_mam), vec![ContentType::Prefetch]);
 
-        let mut pf_scca = vec![0u8; 32];
+        let mut pf_scca = vec![0u8; 84];
         pf_scca[0..4].copy_from_slice(&26u32.to_le_bytes());
         pf_scca[4..8].copy_from_slice(b"SCCA");
-        pf_scca[12..16].copy_from_slice(&4096u32.to_le_bytes());
+        pf_scca[12..16].copy_from_slice(&84u32.to_le_bytes());
         assert_eq!(resolve_slice(&pf_scca), vec![ContentType::Prefetch]);
 
-        // 11. Registry metadata (PRONOM PUID / LoC FDD)
+        // Uncompressed SCCA with mismatched file size or < 84 bytes is rejected.
+        let mut pf_bad_sz = pf_scca.clone();
+        pf_bad_sz[12..16].copy_from_slice(&4096u32.to_le_bytes());
+        assert!(resolve_slice(&pf_bad_sz).is_empty());
+        assert!(resolve_slice(&pf_scca[..48]).is_empty());
+
+        // 11. MPEG-PS pack headers (MPEG-1, MPEG-2), sequence header, and PSMF
+        let mut mpeg1 = vec![0u8; 32];
+        mpeg1[0..12].copy_from_slice(&[
+            0x00, 0x00, 0x01, 0xBA, 0x21, 0x00, 0x01, 0x00, 0x01, 0x80, 0x00, 0x01,
+        ]);
+        mpeg1[12..16].copy_from_slice(&[0x00, 0x00, 0x01, 0xBB]);
+        assert_eq!(resolve_slice(&mpeg1), vec![ContentType::MpegPs]);
+
+        // Zeroed marker bits after 00 00 01 BA must be rejected.
+        let mut bad_mpeg = vec![0u8; 32];
+        bad_mpeg[0..4].copy_from_slice(&[0x00, 0x00, 0x01, 0xBA]);
+        bad_mpeg[16..20].copy_from_slice(&[0x00, 0x00, 0x01, 0xBB]);
+        assert!(resolve_slice(&bad_mpeg).is_empty());
+
+        let mut mpeg_seq = vec![0u8; 32];
+        mpeg_seq[0..12].copy_from_slice(&[
+            0x00, 0x00, 0x01, 0xB3, 0x2D, 0x01, 0xE0, 0x24, 0x00, 0x10, 0x20, 0x00,
+        ]); // 720x480, aspect=2, fps=4, marker_bit=1
+        mpeg_seq[12..16].copy_from_slice(&[0x00, 0x00, 0x01, 0xB8]); // GOP start code
+        assert_eq!(resolve_slice(&mpeg_seq), vec![ContentType::MpegPs]);
+        mpeg_seq[10] = 0x00; // missing bitrate marker bit
+        assert!(resolve_slice(&mpeg_seq).is_empty());
+
+        let mut psmf = vec![0u8; 256];
+        psmf[0..8].copy_from_slice(b"PSMF0015");
+        psmf[8..12].copy_from_slice(&0x80u32.to_be_bytes());
+        psmf[12..16].copy_from_slice(&0x80u32.to_be_bytes());
+        assert_eq!(resolve_slice(&psmf), vec![ContentType::MpegPs]);
+        psmf[8..12].copy_from_slice(&0x1000u32.to_be_bytes()); // stream_off > size
+        assert!(resolve_slice(&psmf).is_empty());
+
+        // 12. Registry metadata (PRONOM PUID / LoC FDD)
         let dds = std::fs::File::open("../../tests_data/resolvers/fixtures/image/dds.dds").unwrap();
         let mut input = Input::from_file(dds).unwrap();
         let (cts, meta) = identify_with_metadata(&mut input).unwrap();

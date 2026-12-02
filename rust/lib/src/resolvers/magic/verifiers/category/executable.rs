@@ -740,53 +740,69 @@ pub(crate) fn pe_or_dos_mz(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
 }
 
 /// DirectX Shader Bytecode (`dxbc`, SM4/SM5) and DirectX Intermediate Language (`dxil`, SM6+)
-/// container: `"DXBC"` magic, version `1`, container size, part offset table at `@32..`, and at
-/// least one recognized shader chunk FourCC (`DXIL`/`ILDB` for DXIL; `SHEX`/`SHDR`/`RDEF`/etc.
-/// for DXBC).
+/// container: `"DXBC"` magic, version `1.0`, container size, validated part offset table at
+/// `@32..`, and shader chunk FourCC disambiguation (`DXIL`/`ILDB` for DXIL; `SHEX`/`SHDR`/etc.
+/// for DXBC; shared container chunks like `RDEF`/`ISGN`/`OSGN` only classify as DXBC once every
+/// part in the table has been inspected within `prefix`).
 pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
     const MAGIC: &[u8; 4] = b"DXBC"; // @0..4: DirectX container signature
-    const VERSION_OFF: usize = 20; // @20..24: u32 LE version (major=1, minor=0)
+    const VERSION_OFF: usize = 20; // @20..24: u16 LE major (1) + u16 LE minor (0)
     const TOTAL_SIZE_OFF: usize = 24; // @24..28: u32 LE declared container byte size
     const PART_COUNT_OFF: usize = 28; // @28..32: u32 LE chunk count
     const TABLE_OFF: usize = 32; // @32..: array of u32 LE chunk offsets
     const MIN_LEN: usize = 36;
-    const DXBC_TAGS: &[&[u8; 4]] = &[
-        b"RDEF", b"ISGN", b"OSGN", b"SHEX", b"SHDR", b"STAT", b"Aon9", b"SPDB", b"SDBG", b"SFI0",
-        b"PSV0", b"RDAT", b"HASH", b"RTS0", b"ISG1", b"OSG1", b"OSG5", b"PCSG", b"PSG1", b"IFCE",
-        b"PRIV", b"VERS", b"FX10", b"FXLC", b"LIBF", b"LIBH",
+    const DXBC_EXCLUSIVE_TAGS: &[&[u8; 4]] =
+        &[b"SHEX", b"SHDR", b"Aon9", b"FX10", b"FXLC", b"LIBF", b"LIBH"];
+    const SHARED_TAGS: &[&[u8; 4]] = &[
+        b"RDEF", b"ISGN", b"OSGN", b"STAT", b"SPDB", b"SDBG", b"SFI0", b"PSV0", b"RDAT", b"HASH",
+        b"RTS0", b"ISG1", b"OSG1", b"OSG5", b"PCSG", b"PSG1", b"IFCE", b"PRIV", b"VERS",
     ];
 
     require!(
         size >= MIN_LEN as u64,
         prefix.len() >= MIN_LEN,
         starts(prefix, MAGIC),
-        le16(prefix, VERSION_OFF) == Some(1),
+        le32(prefix, VERSION_OFF) == Some(1),
     );
-    let total_size = le32(prefix, TOTAL_SIZE_OFF)? as u64;
+    let total_size = u64::from(le32(prefix, TOTAL_SIZE_OFF)?);
     let part_count = le32(prefix, PART_COUNT_OFF)? as usize;
-    let min_part_off = TABLE_OFF + part_count.saturating_mul(4);
-    require!(total_size >= MIN_LEN as u64, total_size <= size, (1..=64).contains(&part_count),);
-    let mut seen_dxbc_tag = false;
+    require!(total_size >= MIN_LEN as u64, total_size <= size, (1..=64).contains(&part_count));
+    let min_part_off = TABLE_OFF + part_count * 4;
+    let mut seen_dxil = false;
+    let mut seen_dxbc_exclusive = false;
+    let mut seen_shared = false;
+    let mut all_parts_inspected = true;
     for i in 0..part_count {
         let entry_off = TABLE_OFF + i * 4;
         if entry_off + 4 > prefix.len() {
+            all_parts_inspected = false;
             break;
         }
-        let part_off = le32(prefix, entry_off)? as usize;
-        require!(part_off >= min_part_off, (part_off as u64) + 8 <= total_size);
-        if part_off + 8 <= prefix.len()
-            && let Some(tag) = get_slice(prefix, part_off, part_off + 4)
-        {
+        let part_off_u64 = u64::from(le32(prefix, entry_off)?);
+        require!(part_off_u64 >= min_part_off as u64, part_off_u64 + 8 <= total_size);
+        let part_off = part_off_u64 as usize;
+        if part_off + 8 <= prefix.len() {
+            let part_size = u64::from(le32(prefix, part_off + 4)?);
+            require!(part_off_u64 + 8 + part_size <= total_size);
+            let tag = get_slice(prefix, part_off, part_off + 4)?;
             if tag == b"DXIL" || tag == b"ILDB" {
-                return Some(Label::Dxil);
+                seen_dxil = true;
+            } else if DXBC_EXCLUSIVE_TAGS.iter().any(|t| *t == tag) {
+                seen_dxbc_exclusive = true;
+            } else if SHARED_TAGS.iter().any(|t| *t == tag) {
+                seen_shared = true;
             }
-            if DXBC_TAGS.iter().any(|t| *t == tag) {
-                seen_dxbc_tag = true;
-            }
+        } else {
+            all_parts_inspected = false;
         }
     }
-    require!(seen_dxbc_tag);
-    Some(Label::Dxbc)
+    if seen_dxil {
+        return Some(Label::Dxil);
+    }
+    if seen_dxbc_exclusive || (seen_shared && all_parts_inspected) {
+        return Some(Label::Dxbc);
+    }
+    None
 }
 
 /// AmigaOS Hunk load-file executable: `HUNK_HEADER` (`00 00 03 F3`), zero-length resident library

@@ -344,10 +344,7 @@ fn has_valid_ips_tail(tail: &[u8], is_ips32: bool) -> bool {
     }
     if !is_ips32 && tail.last() == Some(&b'}') {
         let win_start = tail.len().saturating_sub(2048);
-        if let Some(rel) = tail[win_start..].windows(4).rposition(|w| w == b"EOF{") {
-            return eq_at(tail, win_start + rel, b"EOF{")
-                && u8_at(tail, tail.len() - 1) == Some(b'}');
-        }
+        return tail[win_start..].windows(4).rposition(|w| w == b"EOF{").is_some();
     }
     false
 }
@@ -384,12 +381,21 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
         if eq_at(prefix, pos, eof_tag) {
             let after_eof = pos + off_len;
             let rem = ctx.size.saturating_sub(after_eof as u64);
-            if rem == 0
-                || rem == off_len as u64
-                || (!is_ips32 && after_eof < prefix.len() && u8_at(prefix, after_eof) == Some(b'{'))
-            {
+            if rem == 0 || rem == off_len as u64 {
                 reached_eof = true;
                 break;
+            }
+            if !is_ips32 {
+                let starts_json = if after_eof < prefix.len() {
+                    u8_at(prefix, after_eof) == Some(b'{')
+                } else {
+                    ctx.tail.is_some_and(|t| has_valid_ips_tail(t, false))
+                };
+                let ends_json = ctx.tail.is_some_and(|t| t.last() == Some(&b'}'));
+                if starts_json && ends_json {
+                    reached_eof = true;
+                    break;
+                }
             }
             return None;
         }
@@ -440,12 +446,13 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
 
 /// Microsoft Windows Prefetch (`prefetch`, 2001): Windows 10/11 MAM-compressed header
 /// (`"MAM\x04"` or `"MAM\x84"` with bounded uncompressed size `84..=64 MiB` at `@4..8`),
-/// or uncompressed XP–Windows 8.1 header (version `17 | 23 | 26 | 30` LE at `@0..4`,
-/// `"SCCA"` signature at `@4..8`, and file size `>= 84` at `@12..16`).
+/// or uncompressed XP–Windows 10 header (version `17 | 23 | 26 | 30` LE at `@0..4`,
+/// `"SCCA"` signature at `@4..8`, `size >= 84`, and exact file size at `@12..16`).
 pub(crate) fn prefetch(prefix: &[u8], size: u64) -> Option<Label> {
     const MAM_MAGIC: &[u8; 3] = b"MAM"; // @0..3: Windows 10+ XPRESS Huffman container
     const SCCA_MAGIC: &[u8; 4] = b"SCCA"; // @4..8: uncompressed Prefetch signature
     const MIN_LEN: usize = 16;
+    const MIN_SCCA_LEN: u64 = 84; // uncompressed SCCA header length
 
     require!(size >= MIN_LEN as u64, prefix.len() >= MIN_LEN);
     if starts(prefix, MAM_MAGIC) {
@@ -456,9 +463,10 @@ pub(crate) fn prefetch(prefix: &[u8], size: u64) -> Option<Label> {
         return Some(Label::Prefetch);
     }
     require!(
+        size >= MIN_SCCA_LEN,
         matches!(le32(prefix, 0)?, 17 | 23 | 26 | 30),
         eq_at(prefix, 4, SCCA_MAGIC),
-        le32(prefix, 12)? >= 84,
+        u64::from(le32(prefix, 12)?) == size,
     );
     Some(Label::Prefetch)
 }

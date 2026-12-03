@@ -3790,6 +3790,19 @@ mod tests {
             ],
             &[("cookies", "CREATE TABLE cookies(id INT, name TEXT)")],
             &[("messages", "CREATE TABLE messages(id INT, body TEXT)")],
+            // Tier-3 `(config, results, unmatched)` with unrelated columns must not fall through
+            // to Diaphora.
+            &[
+                ("config", "CREATE TABLE config(k TEXT)"),
+                ("results", "CREATE TABLE results(id INT)"),
+                ("unmatched", "CREATE TABLE unmatched(id INT)"),
+            ],
+            // Multi-table Tier-3 where one table lacks a column list must not match Sketch via
+            // the remaining table's deduplicated `(name, value)` tuple.
+            &[
+                ("metadata", "CREATE TABLE metadata(name TEXT, value BLOB)"),
+                ("payload", "CREATE VIRTUAL TABLE payload USING fts5"),
+            ],
             // Embedded newline in a single table name cannot spoof multi-table S1 ("cookies\nmeta").
             &[("cookies\nmeta", "CREATE TABLE \"cookies\nmeta\"(x INT)")],
             // Embedded pipe in a single quoted column name cannot spoof 5-column sqlar S4.
@@ -4037,6 +4050,51 @@ mod tests {
         assert_eq!(cts, vec![ContentType::Sqlite]);
         assert_eq!(meta.get("subformat"), None);
 
+        // Adversarial: huge 9-byte 0xFF serial types in columns 2 and 3 of a valid `"table"` cell
+        // must not overflow when computing `sql_off_in_rec`.
+        let mut overflow_cols = vec![0u8; 512];
+        init_sqlite_header(&mut overflow_cols, 512, 1);
+        overflow_cols[100] = 0x0D;
+        overflow_cols[103..105].copy_from_slice(&1u16.to_be_bytes());
+        let mut bad_cell = Vec::new();
+        bad_cell.push(40); // payload_size
+        bad_cell.push(1); // rowid
+        bad_cell.push(22); // hdr_size = 1 + 1 + 1 + 9 + 9 + 1
+        bad_cell.push(23); // col 0: text len 5 ("table")
+        bad_cell.push(15); // col 1: text len 1 ("a")
+        bad_cell.extend_from_slice(&[0xFF; 9]); // col 2: serial type u64::MAX
+        bad_cell.extend_from_slice(&[0xFF; 9]); // col 3: serial type u64::MAX
+        bad_cell.push(1); // col 4: len 1
+        bad_cell.extend_from_slice(b"tablea");
+        overflow_cols[200..200 + bad_cell.len()].copy_from_slice(&bad_cell);
+        overflow_cols[108..110].copy_from_slice(&200u16.to_be_bytes());
+        let (cts, meta) = resolve_slice_with_metadata(&overflow_cols);
+        assert_eq!(cts, vec![ContentType::Sqlite]);
+        assert_eq!(meta.get("subformat"), None);
+
+        // Adversarial: corrupt record header (varint straddling `hdr_end`) clears
+        // `schema_complete` so exact-only S1 does not fire.
+        let mut straddling_hdr = build_sqlite_leaf_db(
+            4096,
+            1,
+            &[
+                ("opm_data", "CREATE TABLE opm_data(k)"),
+                ("opm_data_v2", "CREATE TABLE opm_data_v2(k)"),
+                ("opm_meta", "CREATE TABLE opm_meta(k)"),
+            ],
+        );
+        // Append a 4th cell whose record header ends mid-varint (`0x80` continuation byte at
+        // `hdr_end - 1`).
+        let corrupt_cell_off = 300usize;
+        let corrupt_cell = [10u8, 4, 2, 0x80, 0x00, 0, 0, 0, 0, 0, 0, 0];
+        straddling_hdr[corrupt_cell_off..corrupt_cell_off + corrupt_cell.len()]
+            .copy_from_slice(&corrupt_cell);
+        straddling_hdr[103..105].copy_from_slice(&4u16.to_be_bytes());
+        straddling_hdr[108 + 6..108 + 8].copy_from_slice(&(corrupt_cell_off as u16).to_be_bytes());
+        let (cts, meta) = resolve_slice_with_metadata(&straddling_hdr);
+        assert_eq!(cts, vec![ContentType::Sqlite]);
+        assert_eq!(meta.get("subformat"), None);
+
         // Incomplete walk (`schema_complete == false`): exact-only S1 does not fire when a
         // sibling page is missing, whereas an anchor-table match still resolves gracefully.
         let mut s1_only = build_sqlite_interior_db(
@@ -4080,6 +4138,61 @@ mod tests {
             meta_anchor.get("subformat").map(String::as_str),
             Some("Mozilla Firefox Places database (places.sqlite)")
         );
+
+        // Deterministic truncation & mutation sweep over SQLite leaf, UTF-16, interior, and
+        // overflow Tier-3 seeds: guarantees zero panics and ContentType parity with/without
+        // metadata.
+        let sqlite_seeds: Vec<Vec<u8>> = vec![
+            overflow_db,
+            build_sqlite_leaf_db(
+                512,
+                2,
+                &[("ItemTable", "CREATE TABLE ItemTable (key TEXT, value BLOB)")],
+            ),
+            build_sqlite_interior_db(
+                512,
+                3,
+                2,
+                1,
+                &[
+                    ("cookies", "CREATE TABLE cookies(k TEXT)"),
+                    ("meta", "CREATE TABLE meta(k TEXT, v TEXT)"),
+                ],
+            ),
+            overflow_cols,
+        ];
+        for seed in &sqlite_seeds {
+            for trunc in (0..=seed.len()).step_by(7) {
+                let slice = &seed[..trunc];
+                let plain = resolve_slice(slice);
+                let (with_meta, meta) = resolve_slice_with_metadata(slice);
+                assert_eq!(plain, with_meta);
+                if plain.is_empty() {
+                    assert!(meta.is_empty());
+                }
+            }
+        }
+        let mut rng = 0xD1B5_4A32_D192_ED03u64;
+        for (i, seed) in sqlite_seeds.iter().cycle().take(5_000).enumerate() {
+            let mut buf = seed.clone();
+            for _ in 0..=(i % 5) {
+                rng = rng.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+                // Mutate inside the B-tree pages (keeping the 100-byte SQLite header intact most
+                // of the time so the mutation actually exercises `sqlite_schema_subformat`).
+                let idx = if (rng & 7) == 0 {
+                    (rng as usize) % buf.len()
+                } else {
+                    100 + ((rng as usize) % (buf.len() - 100))
+                };
+                buf[idx] ^= (rng >> 32) as u8;
+            }
+            let plain = resolve_slice(&buf);
+            let (with_meta, meta) = resolve_slice_with_metadata(&buf);
+            assert_eq!(plain, with_meta);
+            if plain.is_empty() {
+                assert!(meta.is_empty());
+            }
+        }
     }
 
     #[test]

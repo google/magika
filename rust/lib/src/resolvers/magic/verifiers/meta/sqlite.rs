@@ -51,13 +51,13 @@ pub(crate) fn geopackage(prefix: &[u8]) -> Option<Label> {
 }
 
 /// SQLite 3 database container: header `"SQLite format 3\0"` at `@0..16`, power-of-two page size
-/// at `@16`, format write/read versions `1|2` at `@18..20`, payload fractions `64, 32, 32` at
-/// `@21..24`, schema format `0..=4` at `@44`, and text encoding `0..=3` at `@56`; dispatches on
-/// `application_id` at `@68` between `geopackage`, `qgis`, `mbtiles`, and `sqlite`.
+/// (or AutoCAD Map 3D FDO's `51200`) at `@16`, format write/read versions `1|2` at `@18..20`,
+/// payload fractions `64, 32, 32` at `@21..24`, schema format `0..=4` at `@44`, and text encoding
+/// `0..=3` at `@56`; dispatches on `application_id` at `@68` between `geopackage`, `qgis`,
+/// `mbtiles`, and `sqlite`.
 pub(crate) fn sqlite_family(prefix: &[u8], size: u64) -> Option<Label> {
     static QGIS_SQLITE: Subformat = Subformat::new("QGIS SQLite database");
     static MBTILES_HEADER: Subformat = Subformat::new("MBTiles (MPBX header)");
-    static MBTILES_SCHEMA: Subformat = Subformat::new("MBTiles (schema)");
     const APP_ID: usize = 68;
     const QGIS: u32 = tag_u32(b"QGIS");
     const MPBX: u32 = tag_u32(b"MPBX");
@@ -80,7 +80,7 @@ pub(crate) fn sqlite_family(prefix: &[u8], size: u64) -> Option<Label> {
     if (contains(prefix, MBTILES_TABLE_TILES) || contains(prefix, MBTILES_VIEW_TILES))
         && contains(prefix, MBTILES_TABLE_METADATA)
     {
-        return with_subformat(Label::Mbtiles, &MBTILES_SCHEMA);
+        return with_subformat(Label::Mbtiles, &SUB_MBTILES_SCHEMA);
     }
     let page_raw = be16(prefix, 16)?;
     let page_size: u32 = if page_raw == 1 { 65536 } else { page_raw as u32 };
@@ -437,7 +437,9 @@ fn is_bookkeeping_table(name_lower: &[u8]) -> bool {
 
 /// Identifies a SQLite 3 database's application subformat by walking its `sqlite_schema` B-tree
 /// (rooted at page 1) with strict page/row/byte caps and matching normalized table-set and
-/// column-list FNV-1a64 hashes.
+/// column-list FNV-1a64 hashes. Kept out-of-line so its stack buffers stay off the hot path for
+/// non-SQLite inputs.
+#[inline(never)]
 pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static Subformat> {
     let mut reader = PageReader::new(file);
     let mut hdr = [0u8; DB_HEADER_LEN];
@@ -528,6 +530,8 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                     } else {
                         schema_complete = false;
                     }
+                } else {
+                    schema_complete = false;
                 }
                 let ptr_array_off = hdr_off + BTREE_INTERIOR_HDR_LEN as u64;
                 let ptr_bytes_want = bounded_cells * 2;
@@ -556,6 +560,8 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         } else {
                             schema_complete = false;
                         }
+                    } else {
+                        schema_complete = false;
                     }
                 }
             }
@@ -622,14 +628,17 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         continue;
                     }
                     let hdr_end = rec_start + hdr_size;
+                    let hdr_slice = &cell[..hdr_end];
                     let mut col_lens = [0usize; 5];
                     let mut col_count = 0usize;
                     while hpos < hdr_end && col_count < 5 {
-                        let Some((st, next)) = parse_varint(cell, hpos) else {
+                        let Some((st, next)) = parse_varint(hdr_slice, hpos) else {
+                            schema_complete = false;
                             col_count = 0;
                             break;
                         };
                         let Some(clen) = serial_type_len(st) else {
+                            schema_complete = false;
                             col_count = 0;
                             break;
                         };
@@ -638,6 +647,7 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         hpos = next;
                     }
                     if col_count < 2 {
+                        schema_complete = false;
                         continue;
                     }
                     let type_start = hdr_end;
@@ -679,9 +689,17 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                     t_count += 1;
 
                     if b_count < MAX_BOOKMARKS && col_count == 5 && col_lens[4] > 0 {
-                        let sql_off_in_rec =
-                            hdr_size + col_lens[0] + col_lens[1] + col_lens[2] + col_lens[3];
-                        if let Ok(psize) = usize::try_from(payload_size) {
+                        let sql_off_in_rec = hdr_size
+                            .checked_add(col_lens[0])
+                            .and_then(|v| v.checked_add(col_lens[1]))
+                            .and_then(|v| v.checked_add(col_lens[2]))
+                            .and_then(|v| v.checked_add(col_lens[3]));
+                        if let (Some(sql_off_in_rec), Ok(psize)) =
+                            (sql_off_in_rec, usize::try_from(payload_size))
+                            && sql_off_in_rec
+                                .checked_add(col_lens[4])
+                                .is_some_and(|end| end <= psize)
+                        {
                             bookmarks[b_count] = TableSqlBookmark {
                                 page_file_offset,
                                 cell_off,
@@ -692,6 +710,8 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                                 local_payload,
                             };
                             b_count += 1;
+                        } else {
+                            schema_complete = false;
                         }
                     }
                 }
@@ -1622,13 +1642,13 @@ fn resolve_tier3(
         }
     }
 
-    let c_slice = &mut c_spans[..c_count];
-    c_slice.sort_unstable_by(|&(as_, ae), &(bs, be)| {
-        col_arena[as_ as usize..ae as usize].cmp(&col_arena[bs as usize..be as usize])
-    });
-
     let mut s4_hash = 0u64;
-    if c_count > 0 {
+    if c_count == bookmarks.len() {
+        let c_slice = &mut c_spans[..c_count];
+        c_slice.sort_unstable_by(|&(as_, ae), &(bs, be)| {
+            col_arena[as_ as usize..ae as usize].cmp(&col_arena[bs as usize..be as usize])
+        });
+
         let mut h = FNV1A64_OFFSET_BASIS;
         let mut prev: Option<&[u8]> = None;
         let mut first = true;
@@ -2318,11 +2338,10 @@ fn match_anchor_tables(
     {
         return Some(&SUB_BINDIFF_DB);
     }
-    if (has(b"functions")
+    if has(b"functions")
         && has(b"basic_blocks")
         && has(b"bb_instructions")
-        && has(b"function_bblocks"))
-        || (has(b"config") && has(b"results") && has(b"unmatched"))
+        && has(b"function_bblocks")
     {
         return Some(&SUB_DIAPHORA_DB);
     }

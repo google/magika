@@ -285,6 +285,45 @@ fn resolvers_sqlite_schema_subformats_edge_cases() {
         ],
         &[("cookies", "CREATE TABLE cookies(id INT, name TEXT)")],
         &[("messages", "CREATE TABLE messages(id INT, body TEXT)")],
+        &[("messages", "CREATE TABLE messages(type INT, entry BLOB)")],
+        &[("global_config", "CREATE TABLE global_config(name VARCHAR(64), value BLOB)")],
+        // Generic multi-table databases sharing 2-table Chromium/Android/Apple/media names must
+        // not false-positive on anchor rules.
+        &[
+            ("cookies", "CREATE TABLE cookies(k TEXT)"),
+            ("meta", "CREATE TABLE meta(k TEXT)"),
+            ("sessions", "CREATE TABLE sessions(id INT)"),
+        ],
+        &[
+            ("thumbnails", "CREATE TABLE thumbnails(id INT)"),
+            ("meta", "CREATE TABLE meta(k TEXT)"),
+            ("photos", "CREATE TABLE photos(id INT)"),
+        ],
+        &[
+            ("bounces", "CREATE TABLE bounces(addr TEXT)"),
+            ("meta", "CREATE TABLE meta(k TEXT)"),
+            ("campaigns", "CREATE TABLE campaigns(id INT)"),
+        ],
+        &[
+            ("autofill", "CREATE TABLE autofill(k TEXT)"),
+            ("meta", "CREATE TABLE meta(k TEXT)"),
+            ("other", "CREATE TABLE other(id INT)"),
+        ],
+        &[
+            ("downloads", "CREATE TABLE downloads(id INT)"),
+            ("request_headers", "CREATE TABLE request_headers(id INT)"),
+            ("crawl_queue", "CREATE TABLE crawl_queue(id INT)"),
+        ],
+        &[
+            ("app", "CREATE TABLE app(id INT)"),
+            ("notifications", "CREATE TABLE notifications(id INT)"),
+            ("record", "CREATE TABLE record(id INT)"),
+        ],
+        &[
+            ("album_artwork", "CREATE TABLE album_artwork(id INT)"),
+            ("genre", "CREATE TABLE genre(id INT)"),
+            ("audio", "CREATE TABLE audio(id INT)"),
+        ],
         // Tier-3 `(config, results, unmatched)` with unrelated columns must not fall through
         // to Diaphora.
         &[
@@ -401,6 +440,22 @@ fn resolvers_sqlite_schema_subformats_edge_cases() {
         ),
         (
             1,
+            &[(
+                "cache",
+                "CREATE TABLE cache(_id INT, url TEXT, filepath TEXT, lastmodify TEXT, etag TEXT, expires INT, expiresstring TEXT, mimetype TEXT, encoding TEXT, httpstatus INT, location TEXT, contentlength INT, contentdisposition TEXT)",
+            )],
+            "Android WebView HTTP Cache (webviewCache.db)",
+        ),
+        (
+            1,
+            &[(
+                "global_config",
+                "CREATE TABLE global_config(\n  name TEXT PRIMARY KEY,\n  value TEXT\n)",
+            )],
+            "Fossil SCM global configuration",
+        ),
+        (
+            1,
             &[
                 ("metadata", "CREATE TABLE metadata(name TEXT, value BLOB)"),
                 ("payload", "CREATE TABLE payload(name TEXT, value BLOB)"),
@@ -450,6 +505,33 @@ fn resolvers_sqlite_schema_subformats_edge_cases() {
     );
     let (_, meta) = resolve_slice_with_metadata(&monotone_schema);
     assert_eq!(meta.get("subformat").map(String::as_str), Some("Monotone SCM repository (.mtn)"));
+
+    let xklb_schema = build_sqlite_leaf_db(
+        4096,
+        1,
+        &[
+            ("captions", "CREATE TABLE captions(media_id INT)"),
+            ("media", "CREATE TABLE media(id INT)"),
+            ("playlists", "CREATE TABLE playlists(id INT)"),
+        ],
+    );
+    let (_, meta) = resolve_slice_with_metadata(&xklb_schema);
+    assert_eq!(meta.get("subformat").map(String::as_str), Some("xklb media library database"));
+
+    let dips_3tbl = build_sqlite_leaf_db(
+        4096,
+        1,
+        &[
+            ("bounces", "CREATE TABLE bounces(site TEXT)"),
+            ("meta", "CREATE TABLE meta(key TEXT, value TEXT)"),
+            ("popups", "CREATE TABLE popups(opener_site TEXT)"),
+        ],
+    );
+    let (_, meta) = resolve_slice_with_metadata(&dips_3tbl);
+    assert_eq!(
+        meta.get("subformat").map(String::as_str),
+        Some("Chromium Bounce Tracking Mitigations database (DIPS)")
+    );
 
     // Specific Android / Apple apps with `room_master_table` or CoreData metadata tables must not
     // be shadowed by generic Room / CoreData catch-alls.
@@ -925,5 +1007,41 @@ fn resolvers_sqlite_btree_boundary_regressions() {
     assert_eq!(
         meta.get("subformat").map(String::as_str),
         Some("Adobe Creative Cloud OOBE policy database")
+    );
+
+    // 6. Tier-3 DDL near MAX_SQL_LEN spanning >= 7 overflow pages on a 512-byte page still
+    //    resolves (verifying MAX_OVERFLOW_HOPS covers MAX_SQL_LEN even on 512-byte pages).
+    let multi_ovf_sql = format!(
+        "CREATE TABLE sqlar /* {} */ (name TEXT, mode INT, mtime INT, sz INT, data BLOB)",
+        " ".repeat(3500)
+    );
+    let multi_ovf_rec = build_sqlite_schema_record("sqlar", &multi_ovf_sql, 1);
+    let multi_ovf_db = build_512b_db_with_records(1, &[multi_ovf_rec]);
+    assert!(multi_ovf_db.len() >= 512 * 8, "expected >= 7 overflow pages");
+    let (cts, meta) = resolve_slice_with_metadata(&multi_ovf_db);
+    assert_eq!(cts, vec![ContentType::Sqlite]);
+    assert_eq!(meta.get("subformat").map(String::as_str), Some("SQLite Archive (.sqlar)"));
+
+    // 7. Large schema whose normalized table names exceed 4 KiB still fits in the 16 KiB arena
+    //    and resolves anchor tables at the end of the B-tree.
+    let long_tables: Vec<(String, String)> = (0..120)
+        .map(|i| {
+            let name = format!("pl_verbose_telemetry_metric_bucket_table_{i:04}");
+            let sql = format!("CREATE TABLE {name}(id INT)");
+            (name, sql)
+        })
+        .chain([
+            ("moz_places".to_string(), "CREATE TABLE moz_places(id INT)".to_string()),
+            ("moz_historyvisits".to_string(), "CREATE TABLE moz_historyvisits(id INT)".to_string()),
+        ])
+        .collect();
+    let long_refs: Vec<(&str, &str)> =
+        long_tables.iter().map(|(n, s)| (n.as_str(), s.as_str())).collect();
+    let big_arena_db = build_sqlite_leaf_db(32768, 1, &long_refs);
+    let (cts, meta) = resolve_slice_with_metadata(&big_arena_db);
+    assert_eq!(cts, vec![ContentType::Sqlite]);
+    assert_eq!(
+        meta.get("subformat").map(String::as_str),
+        Some("Mozilla Firefox Places database (places.sqlite)")
     );
 }

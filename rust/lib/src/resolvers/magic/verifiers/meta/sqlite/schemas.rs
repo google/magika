@@ -529,13 +529,10 @@ const S1_METADATA_PAYLOAD: u64 = fnv1a64(b"metadata\npayload");
 const S1_THUMB: u64 = fnv1a64(b"thumb");
 const S1_SETTINGS: u64 = fnv1a64(b"settings");
 const S1_STORAGE: u64 = fnv1a64(b"storage");
-const S1_MESSAGES: u64 = fnv1a64(b"messages");
 const S1_SYNC_HISTORY: u64 = fnv1a64(b"sync_history");
 const S1_APPLICATION_USAGE: u64 = fnv1a64(b"application_usage");
 const S1_DATA_SNAPSHOTS: u64 = fnv1a64(b"data\nsnapshots");
-const S1_ITEMS_TEXTS: u64 = fnv1a64(b"items\ntexts");
 const S1_GLOBAL_CONFIG: u64 = fnv1a64(b"global_config");
-const S1_CAT_CATALOGS: u64 = fnv1a64(b"cat\ncatalogs");
 const S1_CONFIG_RESULTS_UNMATCHED: u64 = fnv1a64(b"config\nresults\nunmatched");
 const S1_KINE: u64 = fnv1a64(b"kine");
 const S1_REP_CACHE: u64 = fnv1a64(b"rep_cache");
@@ -562,13 +559,10 @@ pub(super) fn is_tier3_candidate(s1_hash: u64) -> bool {
             | S1_THUMB
             | S1_SETTINGS
             | S1_STORAGE
-            | S1_MESSAGES
             | S1_SYNC_HISTORY
             | S1_APPLICATION_USAGE
             | S1_DATA_SNAPSHOTS
-            | S1_ITEMS_TEXTS
             | S1_GLOBAL_CONFIG
-            | S1_CAT_CATALOGS
             | S1_CONFIG_RESULTS_UNMATCHED
             | S1_KINE
             | S1_REP_CACHE
@@ -599,8 +593,6 @@ pub(super) fn match_tier3(
                         b"CREATE TABLE Files(Filename TEXT PRIMARY KEY,Data BLOB,LastModified INTEGER)",
                     )
                 }
-                || s4_hash == 0xD25449ADD81A89B5
-            // corpus variant
             {
                 return Some(&SUB_CEWE_PHOTOBOOK);
             }
@@ -616,7 +608,12 @@ pub(super) fn match_tier3(
             None
         }
         S1_CACHE => {
-            if s4_hash == 0xEEC3A6306C02C86C // corpus variant
+            if s4_hash
+                == const {
+                    fnv1a64(
+                        b"_id|url|filepath|lastmodify|etag|expires|expiresstring|mimetype|encoding|httpstatus|location|contentlength|contentdisposition",
+                    )
+                }
                 || s4_hash
                     == const {
                         fnv1a64(
@@ -697,9 +694,8 @@ pub(super) fn match_tier3(
             if s4_hash == const { fnv1a64(b"sequencenumber|sessionid|attributes|timestamp") } {
                 return Some(&SUB_ADOBE_CC_DATATABLE);
             }
-            if s4_hash == 0xCC32B7894B55E504 // corpus variant
-                || s4_hash
-                    == const { fnv1a64(b"sessionid|product|updatetimestamp|status|schemaversion") }
+            if s4_hash
+                == const { fnv1a64(b"sessionid|product|updatetimestamp|status|schemaversion") }
             {
                 return Some(&SUB_ADOBE_CRCOMMON);
             }
@@ -738,11 +734,8 @@ pub(super) fn match_tier3(
                         b"id|handle|dimblkname|pt1x|pt1y|pt2x|pt2y|pt3x|pt3y|pt4x|pt4y|pt5x|pt5y|textrot|dimscale|dimstyle|leaderlen|oblique\ntable_name|table_version",
                     )
                 }
-                || s4_hash == 0x864E4F984E7033E6 // corpus variant
                 || s4_hash
-                    == const {
-                        fnv1a64(b"id|handle|dimtype|ptx|pty|ptz\ntable_name|table_version")
-                    }
+                    == const { fnv1a64(b"id|handle|dimtype|ptx|pty|ptz\ntable_name|table_version") }
             {
                 return Some(&SUB_AUTOCAD_DIMPTS);
             }
@@ -778,21 +771,13 @@ pub(super) fn match_tier3(
             }
             None
         }
-        S1_MESSAGES => {
-            if s4_hash == 0x153092B036325D5D {
-                // corpus variant
-                return Some(&SUB_FIREBASE_APP_MEASUREMENT);
-            }
-            None
-        }
         S1_SYNC_HISTORY => {
-            if s4_hash == 0x91E616D5CD0E5D35 // corpus variant
-                || s4_hash
-                    == const {
-                        fnv1a64(
-                            b"event_type|file_event_type|direction|file_id|local_path|timestamp|other_user",
-                        )
-                    }
+            if s4_hash
+                == const {
+                    fnv1a64(
+                        b"event_type|file_event_type|direction|file_id|local_path|timestamp|other_user",
+                    )
+                }
                 || s4_hash
                     == const {
                         fnv1a64(
@@ -820,25 +805,17 @@ pub(super) fn match_tier3(
             }
             None
         }
-        S1_ITEMS_TEXTS => {
-            if s4_hash == 0x1A8AB686B74B00DE {
-                // corpus variant
-                return Some(&SUB_QUICK_MACROS_2);
-            }
-            None
-        }
         S1_GLOBAL_CONFIG => {
-            if s4_hash == const { fnv1a64(b"name|value") } {
+            if single_sql_hash
+                == const {
+                    fnv1a64(
+                        b"CREATE TABLE global_config(\n  name TEXT PRIMARY KEY,\n  value TEXT\n)",
+                    )
+                }
+                || single_sql_hash
+                    == const { fnv1a64(b"CREATE TABLE global_config(name TEXT PRIMARY KEY, value TEXT)") }
+            {
                 return Some(&SUB_FOSSIL_GLOBAL_CFG);
-            }
-            None
-        }
-        S1_CAT_CATALOGS => {
-            if matches!(
-                s4_hash,
-                0xBDCB06F068450A32 | 0xBDB36E6D143200E2 // corpus variants
-            ) {
-                return Some(&SUB_KDE_KSTARS);
             }
             None
         }
@@ -932,12 +909,13 @@ const fn sort_s1_table<const N: usize>(
     arr
 }
 
-const S1_EXACT: [(u64, &Subformat); 74] = sort_s1_table([
+const S1_EXACT: [(u64, &Subformat); 65] = sort_s1_table([
     (fnv1a64(b"cookies\nmeta"), &SUB_CHROMIUM_COOKIES),
     (fnv1a64(b"logins\nmeta"), &SUB_CHROMIUM_LOGIN_DATA),
     (fnv1a64(b"autofill\nmeta"), &SUB_CHROMIUM_WEB_DATA),
     (fnv1a64(b"meta\nthumbnails"), &SUB_CHROMIUM_TOP_SITES),
     (fnv1a64(b"meta\ntop_sites"), &SUB_CHROMIUM_TOP_SITES),
+    (fnv1a64(b"bounces\nmeta"), &SUB_CHROMIUM_DIPS),
     (fnv1a64(b"buckets\nmeta\nquota"), &SUB_CHROMIUM_QUOTA_MANAGER),
     (fnv1a64(b"caches\ndeletableresponseids\nentries\ngroups\nmeta\nnamespaces\nonlinewhitelists"), &SUB_CHROMIUM_APP_CACHE),
     (fnv1a64(b"metrics\numa_metrics\nurls"), &SUB_CHROMIUM_UKM),
@@ -955,7 +933,6 @@ const S1_EXACT: [(u64, &Subformat); 74] = sort_s1_table([
     (fnv1a64(b"moz_deleted_formhistory\nmoz_formhistory"), &SUB_FIREFOX_FORM_HISTORY),
     (fnv1a64(b"moz_hosts"), &SUB_FIREFOX_PERMISSIONS),
     (fnv1a64(b"moz_hosts\nmoz_perms"), &SUB_FIREFOX_PERMISSIONS),
-    (0xFD945D07B0AF2EEC, &SUB_FIREFOX_PERMISSIONS), // corpus variant
     (fnv1a64(b"webappsstore2"), &SUB_FIREFOX_WEBAPPSSTORE),
     (fnv1a64(b"webappsstore"), &SUB_FIREFOX_WEBAPPSSTORE),
     (fnv1a64(b"collection_data\ncollection_metadata"), &SUB_FIREFOX_REMOTE_SETTINGS),
@@ -966,11 +943,8 @@ const S1_EXACT: [(u64, &Subformat); 74] = sort_s1_table([
     (fnv1a64(b"image_attributes\nlayer_attributes\nlayers"), &SUB_ACORN_IMAGE),
     (fnv1a64(b"autosave\nproject\nsampleblocks"), &SUB_AUDACITY_3),
     (fnv1a64(b"project\nsampleblocks"), &SUB_AUDACITY_3),
-    (0xE31003883F914C8E, &SUB_BEEREF_SCENE), // corpus variant
     (fnv1a64(b"bblob\nbconfig"), &SUB_FOSSIL_BUNDLE),
-    (0x955AC41C0E74D8D2, &SUB_TEXNICARD_DB), // corpus variant
     (fnv1a64(b"branches\ninfo\nresources\nthumbnails"), &SUB_BALSAMIQ_BMPR),
-    (0xCA4D0746D3F20FFD, &SUB_BALSAMIQ_BMPR), // corpus variant
     (fnv1a64(b"pref_events\nversion_table"), &SUB_ADOBE_SHARED_DATA_EVENTS),
     (fnv1a64(b"domain_data\npcd_meta"), &SUB_ADOBE_PCD_CACHE),
     (fnv1a64(b"opm_data\nopm_data_v2\nopm_meta"), &SUB_ADOBE_OPM_DB),
@@ -978,31 +952,25 @@ const S1_EXACT: [(u64, &Subformat); 74] = sort_s1_table([
     (fnv1a64(b"bookmark\nchildren\ncodebox\ngrid\nimage\nnode"), &SUB_CHERRYTREE_NOTE),
     (fnv1a64(b"assetversion\nchangeset\nconfiguration\nparentfolders\nrow_counts"), &SUB_UNITY_ASSET_VERSIONING),
     (fnv1a64(b"shadererrors"), &SUB_UNITY_SHADER_CACHE),
-    (0x3B05E3163085E11D, &SUB_AMD_DXCACHE), // corpus variant
-    (0x533D5568338E97D6, &SUB_AMD_DXCACHE), // corpus variant
     (fnv1a64(b"documentdata1\nprojectdata1\nsolutiondata1\nstringinfo1"), &SUB_VISUAL_STUDIO_STORAGE_IDE),
     (fnv1a64(b"documentdata2\nprojectdata2\nsolutiondata2\nstringinfo2"), &SUB_VISUAL_STUDIO_STORAGE_IDE),
-    (0xD553EE3807E09851, &SUB_VISUAL_STUDIO_STORAGE_IDE), // corpus variant
     (fnv1a64(b"conflicts\ndb_info\nfiles\nobsoletes\npackages\nprovides\nrequires"), &SUB_RPM_REPO_METADATA),
     (fnv1a64(b"db_info\nfilelist\npackages"), &SUB_RPM_REPO_METADATA),
     (fnv1a64(b"_sqlitedatabaseproperties\nincoming_message\noutgoing_message"), &SUB_APPLE_APS_DB),
     (fnv1a64(b"rootpixels\nstoreinfo"), &SUB_APPLE_IPHOTO_ROOTPIXELS),
     (fnv1a64(b"cddb\nuits"), &SUB_APPLE_ITUNES_EXTRAS),
-    (0xAD7E3D19EBFD1E4D, &SUB_SUPERANTISPYWARE_DB), // corpus variant
+    (fnv1a64(b"downloads\nrequest_headers"), &SUB_ANDROID_DOWNLOADS),
     (fnv1a64(b"hits2\nproperties"), &SUB_GOOGLE_ANALYTICS_V4),
     (fnv1a64(b"filterattributetable\nfilternametable\nfiltertable\nfoldertable\nnamespacetable\nsettingstable"), &SUB_QT_HELP_COLLECTION),
     (fnv1a64(b"profiles\nprofiletable"), &SUB_TANGO_ANDROID),
-    (0xA4EC888AE5601A47, &SUB_PAESSLER_PRTG), // corpus variant
-    (0xD81254624B772135, &SUB_XKLB_MEDIA), // corpus variant
+    (fnv1a64(b"captions\nmedia\nplaylists"), &SUB_XKLB_MEDIA),
     (fnv1a64(b"diagram_info\ndiagrams\ninfo\nitems\nstate\ntree_nodes"), &SUB_DRAKON_DIAGRAM),
     (fnv1a64(b"_checkpoints\n_initialconditions\n_messages\n_simulations\n_units\nreport"), &SUB_APSIM_DB),
     (fnv1a64(b"design\nprojects\nresources\nslides"), &SUB_ACTIVEPRESENTER),
     (fnv1a64(b"metadata\ntiles"), &SUB_MBTILES_SCHEMA),
     (fnv1a64(b"metadata\ntiles_data\ntiles_shallow"), &SUB_MBTILES_SCHEMA),
-    (0x76C7FB40D68CF75B, &SUB_MBTILES_SCHEMA), // corpus variant
     (fnv1a64(b"table_keys\ntable_values"), &SUB_FAR_MANAGER_CONFIG),
     (fnv1a64(b"ga_events\nga_progression\nga_session\nga_state"), &SUB_GAMEANALYTICS_CACHE),
-    (0xCF52ABFE92AD4559, &SUB_SKYPE_CONFIG_DB), // corpus variant
     (fnv1a64(b"appschemaversion\nbupdate\ndbmeta\ninstall\nitemkeys"), &SUB_SKYPE_CONFIG_DB),
     (fnv1a64(b"plotmeallowed\nplotmedenied\nplotmemetadata\nplotmeplots"), &SUB_MINECRAFT_PLOTME),
     (fnv1a64(b"lwc_history\nlwc_internal\nlwc_protections"), &SUB_MINECRAFT_LWC),
@@ -1111,17 +1079,19 @@ pub(super) fn match_anchor_tables(
     {
         return Some(&SUB_CHROMIUM_LOGIN_DATA);
     }
-    if has(b"autofill") && has(b"meta") {
+    if has(b"autofill")
+        && has(b"meta")
+        && (has(b"credit_cards")
+            || has(b"autofill_profiles")
+            || has(b"keywords")
+            || has(b"token_service")
+            || has(b"autofill_sync_metadata")
+            || has(b"local_addresses"))
+    {
         return Some(&SUB_CHROMIUM_WEB_DATA);
-    }
-    if has(b"cookies") && has(b"meta") {
-        return Some(&SUB_CHROMIUM_COOKIES);
     }
     if has(b"favicons") && has(b"icon_mapping") && (has(b"favicon_bitmaps") || has(b"meta")) {
         return Some(&SUB_CHROMIUM_FAVICONS);
-    }
-    if has(b"thumbnails") && has(b"meta") {
-        return Some(&SUB_CHROMIUM_TOP_SITES);
     }
     if has(b"evictioninfotable") && has(b"origininfotable") {
         return Some(&SUB_CHROMIUM_QUOTA_MANAGER);
@@ -1141,7 +1111,7 @@ pub(super) fn match_anchor_tables(
     if has(b"origin_bound_certs") {
         return Some(&SUB_CHROMIUM_ORIGIN_CERTS);
     }
-    if has(b"bounces") && has(b"meta") {
+    if has(b"bounces") && has(b"meta") && has(b"popups") {
         return Some(&SUB_CHROMIUM_DIPS);
     }
     if has(b"browser_context_sets_version") && has(b"browser_context_sites_to_clear") {
@@ -1221,13 +1191,14 @@ pub(super) fn match_anchor_tables(
     if has(b"lsquarantineevent") {
         return Some(&SUB_APPLE_QUARANTINE);
     }
-    if (has(b"dbinfo") && has(b"delivered") && has(b"displayed") && has(b"snoozed"))
-        || ((has(b"app_info") || has(b"app"))
-            && (has(b"notifications")
-                || has(b"presented_alerts")
-                || has(b"delivered")
-                || has(b"displayed"))
-            && has(b"record"))
+    if has(b"dbinfo")
+        && ((has(b"delivered") && has(b"displayed") && has(b"snoozed"))
+            || ((has(b"app_info") || has(b"app"))
+                && (has(b"notifications")
+                    || has(b"presented_alerts")
+                    || has(b"delivered")
+                    || has(b"displayed"))
+                && has(b"record")))
     {
         return Some(&SUB_APPLE_NOTIF_CENTER);
     }
@@ -1344,9 +1315,6 @@ pub(super) fn match_anchor_tables(
     }
     if has(b"carriers") && has(b"siminfo") {
         return Some(&SUB_ANDROID_TELEPHONY);
-    }
-    if has(b"downloads") && has(b"request_headers") {
-        return Some(&SUB_ANDROID_DOWNLOADS);
     }
     if has(b"attendees") && has(b"calendaralerts") && has(b"calendars") {
         return Some(&SUB_ANDROID_CALENDAR);
@@ -1789,7 +1757,11 @@ pub(super) fn match_anchor_tables(
     if has(b"audio_manuals") && has(b"editions_manuals") {
         return Some(&SUB_DENON_MARANTZ_DMU);
     }
-    if has(b"album_artwork") && has(b"genre") && has(b"audio") {
+    if has(b"album_artwork")
+        && has(b"genre")
+        && has(b"audio")
+        && (matches!(enc, TextEncoding::Utf16Be) || has(b"meta_slim") || has(b"playing_info"))
+    {
         return Some(&SUB_EMBEDDED_MEDIA_LIB);
     }
     if matches!(enc, TextEncoding::Utf16Le | TextEncoding::Utf16Be) && has(b"cachedplugins") {

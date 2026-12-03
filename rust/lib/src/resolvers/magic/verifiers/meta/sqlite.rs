@@ -133,11 +133,11 @@ const MAX_STACK: usize = 128;
 const MAX_CELLS_PER_PAGE: usize = 256;
 const MAX_SCHEMA_ROWS: usize = 512;
 const MAX_TABLES: usize = 256;
-const ARENA_SIZE: usize = 4096;
+const ARENA_SIZE: usize = 16_384;
 const CELL_PREFIX_BUF_LEN: usize = 256;
 const MAX_BOOKMARKS: usize = 3;
 const MAX_SQL_LEN: usize = 4096;
-const MAX_OVERFLOW_HOPS: usize = 4;
+const MAX_OVERFLOW_HOPS: usize = 9;
 
 const FNV1A64_OFFSET_BASIS: u64 = 0xCBF2_9CE4_8422_2325;
 const FNV1A64_PRIME: u64 = 0x0000_0100_0000_01B3;
@@ -179,24 +179,19 @@ const PAGE_READER_WINDOW: usize = 4096;
 /// Hard ceiling on 4 KiB window refills per file (`128 * 4 KiB = 512 KiB` max I/O).
 const MAX_WINDOW_READS: usize = 128;
 
-/// Rolling 4 KiB heap-cached reader over [`Input`] for positioned B-tree page reads.
-struct PageReader<'a, 'b> {
+/// Rolling 4 KiB cached reader over [`Input`] for positioned B-tree page reads.
+struct PageReader<'a, 'b, 'c> {
     input: &'a mut Input<'b>,
     win_start: u64,
     win_len: usize,
     window_reads: usize,
-    buf: Box<[u8]>,
+    buf: &'c mut [u8],
 }
 
-impl<'a, 'b> PageReader<'a, 'b> {
-    fn new(input: &'a mut Input<'b>) -> Self {
-        Self {
-            input,
-            win_start: u64::MAX,
-            win_len: 0,
-            window_reads: 0,
-            buf: vec![0u8; PAGE_READER_WINDOW].into_boxed_slice(),
-        }
+impl<'a, 'b, 'c> PageReader<'a, 'b, 'c> {
+    fn new(input: &'a mut Input<'b>, buf: &'c mut [u8]) -> Self {
+        debug_assert_eq!(buf.len(), PAGE_READER_WINDOW);
+        Self { input, win_start: u64::MAX, win_len: 0, window_reads: 0, buf }
     }
 
     fn read_up_to(&mut self, mut offset: u64, mut dst: &mut [u8]) -> usize {
@@ -208,7 +203,7 @@ impl<'a, 'b> PageReader<'a, 'b> {
                     break;
                 }
                 let aligned = offset & !((PAGE_READER_WINDOW - 1) as u64);
-                let n = self.input.read_chunk_at(aligned, &mut self.buf);
+                let n = self.input.read_chunk_at(aligned, self.buf);
                 self.window_reads += 1;
                 self.win_start = aligned;
                 self.win_len = n;
@@ -237,6 +232,20 @@ impl<'a, 'b> PageReader<'a, 'b> {
         let mut b = [0u8; 4];
         self.read_exact(offset, &mut b).then(|| u32::from_be_bytes(b))
     }
+}
+
+/// Consolidated heap-allocated index scratch for `sqlite_schema` B-tree walks.
+struct WalkIndex {
+    visited: [u32; MAX_VISITED_PAGES],
+    stack: [(u32, u8); MAX_STACK],
+    t_spans: [(u16, u16); MAX_TABLES],
+    cell_offs: [u16; MAX_CELLS_PER_PAGE],
+}
+
+/// Lazily allocated scratch used only when walking interior `sqlite_schema` B-tree pages.
+struct InteriorScratch {
+    order: [(u16, u16); MAX_CELLS_PER_PAGE],
+    children: [u32; MAX_CELLS_PER_PAGE],
 }
 
 pub(super) const fn fnv1a64_step(mut h: u64, bytes: &[u8]) -> u64 {
@@ -300,7 +309,7 @@ fn table_leaf_local_payload(payload_size: u64, usable_size: usize) -> usize {
 /// Reads `slice_len` bytes starting at `slice_off_in_rec` within a table B-tree leaf cell's
 /// record payload, chasing up to [`MAX_OVERFLOW_HOPS`] overflow pages when needed.
 fn read_record_slice(
-    reader: &mut PageReader<'_, '_>, page_size: usize, usable_size: usize, loc: CellRecordLoc,
+    reader: &mut PageReader<'_, '_, '_>, page_size: usize, usable_size: usize, loc: CellRecordLoc,
     slice_off_in_rec: usize, slice_len: usize, out: &mut [u8],
 ) -> Option<usize> {
     if slice_len == 0 || slice_len > out.len() {
@@ -512,9 +521,8 @@ fn is_bookkeeping_table(name_lower: &[u8]) -> bool {
 /// stay off the hot path and off small caller stacks.
 #[inline(never)]
 pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static Subformat> {
-    let mut reader = PageReader::new(file);
     let mut hdr = [0u8; DB_HEADER_LEN];
-    require!(reader.read_exact(0, &mut hdr), starts(&hdr, SQLITE3_MAGIC));
+    require!(file.read_chunk_at(0, &mut hdr) == DB_HEADER_LEN, starts(&hdr, SQLITE3_MAGIC));
 
     let page_raw = be16(&hdr, PAGE_SIZE_OFF)?;
     let page_size: usize = if page_raw == 1 { 65536 } else { page_raw as usize };
@@ -534,32 +542,50 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
         _ => return None,
     };
 
-    let mut visited = [0u32; MAX_VISITED_PAGES];
+    // Inspect page 1's B-tree header before allocating walk buffers so empty, truncated, or
+    // malformed roots exit with zero heap allocations.
+    let mut p1_hdr = [0u8; BTREE_LEAF_HDR_LEN];
+    require!(file.read_chunk_at(DB_HEADER_LEN as u64, &mut p1_hdr) == BTREE_LEAF_HDR_LEN);
+    match p1_hdr[0] {
+        BTREE_LEAF_TABLE => {
+            if u16::from_be_bytes([p1_hdr[3], p1_hdr[4]]) == 0 {
+                return None;
+            }
+        }
+        BTREE_INTERIOR_TABLE => {}
+        _ => return None,
+    }
+
+    let mut byte_scratch = vec![0u8; PAGE_READER_WINDOW + MAX_CELLS_PER_PAGE * 2 + ARENA_SIZE];
+    let (window_buf, rest) = byte_scratch.split_at_mut(PAGE_READER_WINDOW);
+    let (ptr_buf, arena) = rest.split_at_mut(MAX_CELLS_PER_PAGE * 2);
+    let mut reader = PageReader::new(file, window_buf);
+
+    let mut idx = Box::new(WalkIndex {
+        visited: [0u32; MAX_VISITED_PAGES],
+        stack: [(0u32, 0u8); MAX_STACK],
+        t_spans: [(0u16, 0u16); MAX_TABLES],
+        cell_offs: [0u16; MAX_CELLS_PER_PAGE],
+    });
     let mut visited_count = 0usize;
-    let mut stack = vec![(0u32, 0u8); MAX_STACK];
-    stack[0] = (1, 0);
+    idx.stack[0] = (1, 0);
     let mut stack_len = 1usize;
 
-    let mut arena = vec![0u8; ARENA_SIZE];
     let mut arena_pos = 0usize;
-    let mut t_spans = vec![(0u16, 0u16); MAX_TABLES];
     let mut t_count = 0usize;
     let mut bookmarks = [TableSqlBookmark::EMPTY; MAX_BOOKMARKS];
     let mut b_count = 0usize;
 
     let mut rows_inspected = 0usize;
     let mut schema_complete = true;
-    let mut ptr_buf = vec![0u8; MAX_CELLS_PER_PAGE * 2];
-    let mut cell_offs = vec![0u16; MAX_CELLS_PER_PAGE];
-    let mut interior_order = vec![(0u16, 0u16); MAX_CELLS_PER_PAGE];
-    let mut interior_children = vec![0u32; MAX_CELLS_PER_PAGE];
+    let mut interior: Option<Box<InteriorScratch>> = None;
     let mut cell_buf = [0u8; CELL_PREFIX_BUF_LEN];
     let mut name_utf8 = [0u8; CELL_PREFIX_BUF_LEN];
 
     'walk: while stack_len > 0 {
         stack_len -= 1;
-        let (pgno, depth) = stack[stack_len];
-        if pgno == 0 || visited[..visited_count].contains(&pgno) {
+        let (pgno, depth) = idx.stack[stack_len];
+        if pgno == 0 || idx.visited[..visited_count].contains(&pgno) {
             schema_complete = false;
             continue;
         }
@@ -571,7 +597,7 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
             schema_complete = false;
             break;
         }
-        visited[visited_count] = pgno;
+        idx.visited[visited_count] = pgno;
         visited_count += 1;
 
         let Some(page_file_offset) = u64::from(pgno - 1).checked_mul(page_size as u64) else {
@@ -604,7 +630,7 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                 };
                 if right_child != 0 {
                     if stack_len < MAX_STACK {
-                        stack[stack_len] = (right_child, depth + 1);
+                        idx.stack[stack_len] = (right_child, depth + 1);
                         stack_len += 1;
                     } else {
                         schema_complete = false;
@@ -620,6 +646,15 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                     schema_complete = false;
                 }
                 let ptr_count = ptr_bytes_got / 2;
+                if ptr_count == 0 {
+                    continue;
+                }
+                let scratch = interior.get_or_insert_with(|| {
+                    Box::new(InteriorScratch {
+                        order: [(0u16, 0u16); MAX_CELLS_PER_PAGE],
+                        children: [0u32; MAX_CELLS_PER_PAGE],
+                    })
+                });
                 let mut valid_cells = 0usize;
                 for i in 0..ptr_count {
                     let cell_off =
@@ -628,15 +663,15 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         schema_complete = false;
                         continue;
                     }
-                    interior_order[valid_cells] = (cell_off as u16, i as u16);
+                    scratch.order[valid_cells] = (cell_off as u16, i as u16);
                     valid_cells += 1;
                 }
                 // Read interior cells in ascending file-offset order so PageReader's 4 KiB
                 // window touches each 4 KiB slice of a large (8–64 KiB) page at most once, then
                 // push children in reverse pointer order to preserve left-to-right B-tree DFS.
-                interior_order[..valid_cells].sort_unstable_by_key(|&(off, _)| off);
-                interior_children[..ptr_count].fill(0);
-                for &(cell_off, idx) in &interior_order[..valid_cells] {
+                scratch.order[..valid_cells].sort_unstable_by_key(|&(off, _)| off);
+                scratch.children[..ptr_count].fill(0);
+                for &(cell_off, pos) in &scratch.order[..valid_cells] {
                     let Some(child_pg) = reader.read_be32(page_file_offset + u64::from(cell_off))
                     else {
                         schema_complete = false;
@@ -645,14 +680,14 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                     if child_pg == 0 {
                         schema_complete = false;
                     } else {
-                        interior_children[idx as usize] = child_pg;
+                        scratch.children[pos as usize] = child_pg;
                     }
                 }
                 for i in (0..ptr_count).rev() {
-                    let child_pg = interior_children[i];
+                    let child_pg = scratch.children[i];
                     if child_pg != 0 {
                         if stack_len < MAX_STACK {
-                            stack[stack_len] = (child_pg, depth + 1);
+                            idx.stack[stack_len] = (child_pg, depth + 1);
                             stack_len += 1;
                         } else {
                             schema_complete = false;
@@ -683,14 +718,14 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         schema_complete = false;
                         continue;
                     }
-                    cell_offs[valid_cells] = ptr;
+                    idx.cell_offs[valid_cells] = ptr;
                     valid_cells += 1;
                 }
                 // Visit cells in ascending file-offset order so PageReader's 4 KiB rolling
                 // window touches each 4 KiB slice of a large (8–64 KiB) page at most once.
-                cell_offs[..valid_cells].sort_unstable();
+                idx.cell_offs[..valid_cells].sort_unstable();
 
-                for &cell_ptr in &cell_offs[..valid_cells] {
+                for &cell_ptr in &idx.cell_offs[..valid_cells] {
                     if rows_inspected >= MAX_SCHEMA_ROWS || t_count >= MAX_TABLES {
                         schema_complete = false;
                         break 'walk;
@@ -813,7 +848,7 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                     };
                     let saved_pos = arena_pos;
                     let Some((s, e)) =
-                        push_normalized_ident(&name_utf8[..nlen], &mut arena, &mut arena_pos)
+                        push_normalized_ident(&name_utf8[..nlen], arena, &mut arena_pos)
                     else {
                         schema_complete = false;
                         break 'walk;
@@ -823,14 +858,14 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
                         arena_pos = saved_pos;
                         continue;
                     }
-                    let already_seen = t_spans[..t_count]
+                    let already_seen = idx.t_spans[..t_count]
                         .iter()
                         .any(|&(ps, pe)| &arena[ps as usize..pe as usize] == norm_name);
                     if already_seen {
                         arena_pos = saved_pos;
                         continue;
                     }
-                    t_spans[t_count] = (s, e);
+                    idx.t_spans[t_count] = (s, e);
                     t_count += 1;
 
                     if b_count < MAX_BOOKMARKS && col_count == 5 && col_lens[4] > 0 {
@@ -873,14 +908,14 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
         return None;
     }
 
-    let spans = &mut t_spans[..t_count];
+    let spans = &mut idx.t_spans[..t_count];
     spans.sort_unstable_by(|&(as_, ae), &(bs, be)| {
         arena[as_ as usize..ae as usize].cmp(&arena[bs as usize..be as usize])
     });
 
     let mut s1_hash = FNV1A64_OFFSET_BASIS;
-    for (idx, &(s, e)) in spans.iter().enumerate() {
-        if idx > 0 {
+    for (i, &(s, e)) in spans.iter().enumerate() {
+        if i > 0 {
             s1_hash = fnv1a64_step(s1_hash, b"\n");
         }
         s1_hash = fnv1a64_step(s1_hash, &arena[s as usize..e as usize]);
@@ -906,7 +941,7 @@ pub(crate) fn sqlite_schema_subformat(file: &mut Input<'_>) -> Option<&'static S
         }
     }
 
-    schemas::match_anchor_tables(&arena, spans, enc)
+    schemas::match_anchor_tables(arena, spans, enc)
 }
 
 // ============================================================================
@@ -1258,7 +1293,7 @@ fn extract_ordered_columns(
 /// ordered column-tuple (`S4`) hashes. Kept out-of-line with heap-backed buffers.
 #[inline(never)]
 fn resolve_tier3(
-    reader: &mut PageReader<'_, '_>, page_size: usize, usable_size: usize, enc: TextEncoding,
+    reader: &mut PageReader<'_, '_, '_>, page_size: usize, usable_size: usize, enc: TextEncoding,
     s1_hash: u64, bookmarks: &[TableSqlBookmark],
 ) -> Option<&'static Subformat> {
     if bookmarks.is_empty() {
@@ -1338,7 +1373,8 @@ mod tests {
     fn page_reader_does_not_double_read_on_short_eof_window() {
         let data = vec![0xABu8; 512];
         let mut input = Input::from_slice(&data);
-        let mut reader = PageReader::new(&mut input);
+        let mut win = vec![0u8; PAGE_READER_WINDOW];
+        let mut reader = PageReader::new(&mut input, &mut win);
         let mut out = [0u8; 256];
         let n = reader.read_up_to(400, &mut out);
         assert_eq!(n, 112);

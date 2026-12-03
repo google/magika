@@ -1963,6 +1963,18 @@ mod tests {
 
         let sitx = b"StuffIt!\x01\x00\x00\x00\x00\x00\x00\x00";
         assert_eq!(resolve_slice(sitx), vec![ContentType::Sitx]);
+        let sitx_alt = b"StuffIt?\x00\x00\x05\x00\x00\x00\x00\x00";
+        assert_eq!(resolve_slice(sitx_alt), vec![ContentType::Sitx]);
+
+        // Plain ASCII / UTF-8 / Latin-1 text starting with "StuffIt!" or "StuffIt?", and bare
+        // "SIT5\x05" headers must be rejected.
+        assert!(resolve_slice("StuffIt? — What is it?".as_bytes()).is_empty());
+        assert!(resolve_slice("StuffIt! — What is it?".as_bytes()).is_empty());
+        assert!(resolve_slice("StuffIt? 123456—foo".as_bytes()).is_empty());
+        assert!(resolve_slice(b"StuffIt!\nPlain ASCII text.").is_empty());
+        assert!(resolve_slice(b"StuffIt?\tPlain ASCII text.").is_empty());
+        assert!(resolve_slice(b"StuffIt? caf\xe9 au lait and prose").is_empty());
+        assert!(resolve_slice(b"SIT5\x05\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00").is_empty());
 
         // 8. IPS & IPS32 large-file tail validation (> PREFIX_LIMIT) and EBP JSON trailer
         let mut big_ips = vec![0u8; 12_000];

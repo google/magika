@@ -186,7 +186,6 @@ pub(crate) fn probe(key: &[u8; 4], prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label
         b"PSMF" => mpeg_ps(prefix, size), // PlayStation Portable PSMF MPEG Program Stream (2004) Sony
         b"SIT!" // StuffIt Classic Archive v1.5–v4.5 (.sit) (1987) Raymond Lau / Aladdin Systems
         | b"SITD" // StuffIt Deluxe Classic Archive (.sit) (1990) Aladdin Systems
-        | b"SIT5" // StuffIt v5 Short Header Archive (.sit) (1998) Aladdin Systems
         | b"ST46" // StuffIt v4.6 Archive (.sit) (1996) Aladdin Systems
         | b"ST50" // StuffIt v5.0 Archive (.sit) (1998) Aladdin Systems
         | b"ST60" // StuffIt v6.0 Archive (.sit) (2000) Aladdin Systems

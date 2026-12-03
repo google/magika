@@ -623,7 +623,6 @@ pub(crate) fn java_pack200(prefix: &[u8], size: u64) -> Option<Label> {
 pub(crate) fn stuffit(prefix: &[u8], size: u64) -> Option<Label> {
     const RLAU_OFF: usize = 10; // @10..14: "rLau" secondary signature
     const RLAU_MAGIC: &[u8; 4] = b"rLau";
-    const SIT5_MAGIC: &[u8; 4] = b"SIT5";
     const V5_BANNER: &[u8; 16] = b"StuffIt (c)1997-"; // @0..16: StuffIt v5 banner prefix
     const SITX_MAGIC: &[u8; 8] = b"StuffIt!"; // @0..8: StuffIt X signature
     const SITX_ALT_MAGIC: &[u8; 8] = b"StuffIt?"; // @0..8: StuffIt X alternate signature
@@ -638,14 +637,11 @@ pub(crate) fn stuffit(prefix: &[u8], size: u64) -> Option<Label> {
     {
         return Some(Label::Sit);
     }
-    if starts(prefix, SIT5_MAGIC) && prefix.len() >= 16 && u8_at(prefix, 4)? == 5 {
-        return Some(Label::Sit);
-    }
-    if (starts(prefix, SITX_MAGIC) || starts(prefix, SITX_ALT_MAGIC)) && prefix.len() >= 10 {
-        let major = u8_at(prefix, 8)?;
-        if (1..=10).contains(&major)
-            || major == 0xA1
-            || (prefix.len() >= 16 && has_non_ascii_text_byte(&prefix[8..16]))
+    if starts(prefix, SITX_MAGIC) || starts(prefix, SITX_ALT_MAGIC) {
+        let size_usize = usize::try_from(size).unwrap_or(usize::MAX);
+        let hdr_end = prefix.len().min(16);
+        if !is_mostly_printable_header(prefix, size_usize)
+            && raw_utf8_text_first_bad_offset(&prefix[..hdr_end], size_usize, 0).is_some()
         {
             return Some(Label::Sitx);
         }

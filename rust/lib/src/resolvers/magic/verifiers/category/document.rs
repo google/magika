@@ -438,7 +438,8 @@ fn has_valid_biff_records(prefix: &[u8], size: u64, start: usize) -> bool {
         pos = next;
         records += 1;
     }
-    records >= 2 && (records == MAX_RECORDS || pos + 4 > prefix.len())
+    records >= 2
+        && (records == MAX_RECORDS || (size > prefix.len() as u64 && pos + 4 > prefix.len()))
 }
 
 /// Lotus 1-2-3 / Symphony binary worksheet (`.wks`, `.wrk`, `.wk1`, `.wk3`, `.wk4`, `.123`):

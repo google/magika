@@ -741,9 +741,9 @@ pub(crate) fn pe_or_dos_mz(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
 
 /// DirectX Shader Bytecode (`dxbc`, SM4/SM5) and DirectX Intermediate Language (`dxil`, SM6+)
 /// container: `"DXBC"` magic, version `1.0`, container size, validated part offset table at
-/// `@32..`, and shader chunk FourCC disambiguation (`DXIL`/`ILDB` for DXIL; `SHEX`/`SHDR`/etc.
-/// for DXBC; shared container chunks like `RDEF`/`ISGN`/`OSGN` only classify as DXBC once every
-/// part in the table has been inspected within `prefix`).
+/// `@32..`, and shader chunk FourCC disambiguation (`DXIL`/`ILDB`/`ILDN`/`PSV0`/`RDAT`/`HASH`
+/// for DXIL; `SHEX`/`SHDR`/etc. for DXBC; shared container chunks like `RDEF`/`ISGN`/`OSGN`
+/// only classify as DXBC once every part in the table has been inspected within `prefix`).
 pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
     const MAGIC: &[u8; 4] = b"DXBC"; // @0..4: DirectX container signature
     const VERSION_OFF: usize = 20; // @20..24: u16 LE major (1) + u16 LE minor (0)
@@ -751,11 +751,13 @@ pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
     const PART_COUNT_OFF: usize = 28; // @28..32: u32 LE chunk count
     const TABLE_OFF: usize = 32; // @32..: array of u32 LE chunk offsets
     const MIN_LEN: usize = 36;
+    const DXIL_EXCLUSIVE_TAGS: &[&[u8; 4]] =
+        &[b"DXIL", b"ILDB", b"ILDN", b"PSV0", b"RDAT", b"HASH"];
     const DXBC_EXCLUSIVE_TAGS: &[&[u8; 4]] =
         &[b"SHEX", b"SHDR", b"Aon9", b"FX10", b"FXLC", b"LIBF", b"LIBH"];
     const SHARED_TAGS: &[&[u8; 4]] = &[
-        b"RDEF", b"ISGN", b"OSGN", b"STAT", b"SPDB", b"SDBG", b"SFI0", b"PSV0", b"RDAT", b"HASH",
-        b"RTS0", b"ISG1", b"OSG1", b"OSG5", b"PCSG", b"PSG1", b"IFCE", b"PRIV", b"VERS",
+        b"RDEF", b"ISGN", b"OSGN", b"STAT", b"SPDB", b"SDBG", b"SFI0", b"RTS0", b"ISG1", b"OSG1",
+        b"OSG5", b"PCSG", b"PSG1", b"IFCE", b"PRIV", b"VERS",
     ];
 
     require!(
@@ -785,7 +787,7 @@ pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
             let part_size = u64::from(le32(prefix, part_off + 4)?);
             require!(part_off_u64 + 8 + part_size <= total_size);
             let tag = get_slice(prefix, part_off, part_off + 4)?;
-            if tag == b"DXIL" || tag == b"ILDB" {
+            if DXIL_EXCLUSIVE_TAGS.iter().any(|t| *t == tag) {
                 seen_dxil = true;
             } else if DXBC_EXCLUSIVE_TAGS.iter().any(|t| *t == tag) {
                 seen_dxbc_exclusive = true;
@@ -855,6 +857,7 @@ pub(crate) fn atari_tos(prefix: &[u8], size: u64) -> Option<Label> {
     let payload = 28u64.saturating_add(tlen).saturating_add(dlen).saturating_add(slen);
     require!(
         tlen > 0,
+        tlen.is_multiple_of(2),
         payload <= size,
         blen <= 0x0400_0000,
         res1 == 0 || eq_at(prefix, RES1_OFF, b"MiNT"),

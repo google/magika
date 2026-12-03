@@ -389,7 +389,13 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
                 let starts_json = if after_eof < prefix.len() {
                     u8_at(prefix, after_eof) == Some(b'{')
                 } else {
-                    ctx.tail.is_some_and(|t| has_valid_ips_tail(t, false))
+                    ctx.tail.is_some_and(|t| {
+                        ctx.size
+                            .checked_sub(t.len() as u64)
+                            .and_then(|tail_base| (after_eof as u64).checked_sub(tail_base))
+                            .and_then(|rel| usize::try_from(rel).ok())
+                            .is_some_and(|idx| u8_at(t, idx) == Some(b'{'))
+                    })
                 };
                 let ends_json = ctx.tail.is_some_and(|t| t.last() == Some(&b'}'));
                 if starts_json && ends_json {
@@ -420,9 +426,12 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
                 seen_non_ascii_hdr = true;
             }
             pos += 3;
+            if (pos as u64).saturating_add(off_len as u64) > ctx.size {
+                return None;
+            }
         } else {
             let next = pos.checked_add(hunk_size)?;
-            if (next as u64) > ctx.size {
+            if (next as u64).saturating_add(off_len as u64) > ctx.size {
                 return None;
             }
             pos = next;

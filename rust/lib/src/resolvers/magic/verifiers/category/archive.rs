@@ -603,21 +603,19 @@ pub(crate) fn vcdiff(prefix: &[u8], size: u64) -> Option<Label> {
     Some(Label::Vcdiff)
 }
 
-/// JSR-200 Java Pack200 compressed JAR archive: `CA FE D0 0D` magic at `@0..4`, `UNSIGNED5`
-/// minor version `7` at `@4`, and major version `150..=171` at `@5`.
+/// JSR-200 Java Pack200 compressed JAR archive: `CA FE D0 0D` magic at `@0..4`, and `UNSIGNED5`
+/// `(major, minor)` archive version (`150.7` Java 5, `160.1` Java 6, `170.0/170.1` Java 7, or
+/// `171.0` Java 8) at `@4..6`.
 pub(crate) fn java_pack200(prefix: &[u8], size: u64) -> Option<Label> {
     const MAGIC: &[u8; 4] = hex2bin!("CA FE D0 0D"); // @0..4: Pack200 archive magic
-    const MINOR_OFF: usize = 4; // @4: u8 UNSIGNED5 archive_minor_version (7)
-    const MAJOR_OFF: usize = 5; // @5: u8 UNSIGNED5 archive_major_version (150..=171)
+    const MINOR_OFF: usize = 4; // @4: u8 UNSIGNED5 archive_minor_version
+    const MAJOR_OFF: usize = 5; // @5: u8 UNSIGNED5 archive_major_version
     const MIN_LEN: usize = 16;
 
-    require!(
-        size >= MIN_LEN as u64,
-        prefix.len() >= 8,
-        starts(prefix, MAGIC),
-        u8_at(prefix, MINOR_OFF)? == 7,
-        (150..=171).contains(&u8_at(prefix, MAJOR_OFF)?),
-    );
+    require!(size >= MIN_LEN as u64, prefix.len() >= 8, starts(prefix, MAGIC));
+    let minor = u8_at(prefix, MINOR_OFF)?;
+    let major = u8_at(prefix, MAJOR_OFF)?;
+    require!(matches!((major, minor), (150, 7) | (160, 1) | (170, 0 | 1) | (171, 0)));
     Some(Label::JavaPack200)
 }
 

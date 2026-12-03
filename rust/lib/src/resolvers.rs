@@ -1795,6 +1795,20 @@ mod tests {
         bare_wk4[..8].copy_from_slice(&[0x00, 0x00, 0x1A, 0x00, 0x02, 0x10, 0x04, 0x00]);
         assert!(resolve_slice(&bare_wk4).is_empty());
 
+        // Small (<= PREFIX_LIMIT) BIFF files with valid records but no EOF record must be rejected.
+        let mut unterminated_wk1 = vec![0u8; 30];
+        unterminated_wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]); // BOF
+        unterminated_wk1[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // RANGE (len 8 -> 18)
+        unterminated_wk1[18..22].copy_from_slice(&[0x02, 0x00, 0x08, 0x00]); // rec 2 (len 8 -> 30)
+        assert!(resolve_slice(&unterminated_wk1).is_empty());
+
+        // Large (> PREFIX_LIMIT) BIFF file whose records extend past PREFIX_LIMIT is accepted.
+        let mut large_wk1 = vec![0u8; PREFIX_LIMIT + 64];
+        large_wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]); // BOF
+        large_wk1[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // RANGE (len 8 -> 18)
+        large_wk1[18..22].copy_from_slice(&[0x02, 0x00, 0x00, 0x10]); // rec 2 (len 4096 -> 4118)
+        assert_eq!(resolve_slice(&large_wk1), vec![ContentType::_123]);
+
         let mut tga_truecolor = vec![0u8; 18 + 4 * 4 * 3];
         tga_truecolor[2] = 2; // uncompressed true-color -> 00 00 02 00
         tga_truecolor[12..14].copy_from_slice(&4u16.to_le_bytes());
@@ -1853,6 +1867,10 @@ mod tests {
         assert_eq!(resolve_slice(&make_dxbc(b"RDEF")), vec![ContentType::Dxbc]);
         assert_eq!(resolve_slice(&make_dxbc(b"DXIL")), vec![ContentType::Dxil]);
         assert_eq!(resolve_slice(&make_dxbc(b"ILDB")), vec![ContentType::Dxil]);
+        assert_eq!(resolve_slice(&make_dxbc(b"ILDN")), vec![ContentType::Dxil]);
+        assert_eq!(resolve_slice(&make_dxbc(b"PSV0")), vec![ContentType::Dxil]);
+        assert_eq!(resolve_slice(&make_dxbc(b"RDAT")), vec![ContentType::Dxil]);
+        assert_eq!(resolve_slice(&make_dxbc(b"HASH")), vec![ContentType::Dxil]);
         assert!(resolve_slice(&make_dxbc(b"XXXX")).is_empty());
 
         // Non-zero minor version is rejected.
@@ -1957,6 +1975,14 @@ mod tests {
         big_ips[len - 3..].copy_from_slice(b"BAD");
         assert!(resolve_slice(&big_ips).is_empty());
 
+        // A hunk that swallows the final 3 bytes leaves no room for an EOF sentinel.
+        let mut swallowed_eof_ips = vec![0u8; 12_000];
+        swallowed_eof_ips[0..5].copy_from_slice(b"PATCH");
+        swallowed_eof_ips[5..8].copy_from_slice(&[0x00, 0x00, 0x10]);
+        swallowed_eof_ips[8..10].copy_from_slice(&11_990u16.to_be_bytes()); // 10 + 11_990 == 12_000
+        swallowed_eof_ips[11_997..].copy_from_slice(b"EOF");
+        assert!(resolve_slice(&swallowed_eof_ips).is_empty());
+
         let mut ips32 = vec![0u8; 20];
         ips32[0..5].copy_from_slice(b"IPS32");
         ips32[5..9].copy_from_slice(&0x0000_0100u32.to_be_bytes());
@@ -1986,12 +2012,35 @@ mod tests {
         boundary_ebp[4096..4112].copy_from_slice(br#"{"title":"demo"}"#);
         assert_eq!(resolve_slice(&boundary_ebp), vec![ContentType::IpsPatch]);
 
-        // 9. Java Pack200 UNSIGNED5 versions
-        let mut p200 = vec![0u8; 32];
-        p200[0..6].copy_from_slice(&[0xCA, 0xFE, 0xD0, 0x0D, 0x07, 0x96]);
-        assert_eq!(resolve_slice(&p200), vec![ContentType::JavaPack200]);
-        p200[5] = 100; // out of 150..=171
-        assert!(resolve_slice(&p200).is_empty());
+        // Non-'{' at 4096 with a later "EOF12}" in tail must not satisfy the boundary EBP check.
+        let mut bad_boundary_ebp = boundary_ebp.clone();
+        bad_boundary_ebp[4096..4112].copy_from_slice(b"XXXXXXXXXXEOF12}");
+        assert!(resolve_slice(&bad_boundary_ebp).is_empty());
+
+        // 9. Java Pack200 UNSIGNED5 versions (150.7, 160.1, 170.0/170.1, 171.0)
+        for (major, minor) in [(150u8, 7u8), (160, 1), (170, 0), (170, 1), (171, 0)] {
+            let mut p200 = vec![0u8; 32];
+            p200[0..6].copy_from_slice(&[0xCA, 0xFE, 0xD0, 0x0D, minor, major]);
+            assert_eq!(resolve_slice(&p200), vec![ContentType::JavaPack200]);
+        }
+        for (major, minor) in [(100u8, 7u8), (170, 7), (150, 1)] {
+            let mut p200 = vec![0u8; 32];
+            p200[0..6].copy_from_slice(&[0xCA, 0xFE, 0xD0, 0x0D, minor, major]);
+            assert!(resolve_slice(&p200).is_empty());
+        }
+
+        // 9b. Atari TOS odd TEXT length rejection and AMR multi-channel frame window
+        let mut odd_tos = vec![0u8; 32];
+        odd_tos[0..2].copy_from_slice(&[0x60, 0x1A]);
+        odd_tos[2..6].copy_from_slice(&1u32.to_be_bytes());
+        assert!(resolve_slice(&odd_tos).is_empty());
+
+        let amr_wb_mc_hdr_only = b"#!AMR-WB_MC1.0\n";
+        assert!(resolve_slice(amr_wb_mc_hdr_only).is_empty());
+        let mut amr_wb_mc = b"#!AMR-WB_MC1.0\n".to_vec();
+        amr_wb_mc.extend_from_slice(&[b'|'; 25]); // ASCII bytes in @15..40
+        amr_wb_mc.push(0x00); // binary frame byte at @40 (within hdr_len + 32)
+        assert_eq!(resolve_slice(&amr_wb_mc), vec![ContentType::Amr]);
 
         // 10. Windows Prefetch (MAM compressed & SCCA uncompressed)
         let mut pf_mam = vec![0u8; 32];

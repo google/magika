@@ -321,14 +321,19 @@ pub(crate) fn amr(prefix: &[u8], size: u64) -> Option<Label> {
     const AMR_WB_MC: &[u8] = b"#!AMR-WB_MC1.0\n"; // @0..15: AMR-WB multi-channel header
     const MIN_LEN: usize = 12;
 
-    require!(
-        size >= MIN_LEN as u64,
-        prefix.len() >= MIN_LEN,
-        starts(prefix, AMR_NB)
-            || starts(prefix, AMR_WB)
-            || starts(prefix, AMR_MC)
-            || starts(prefix, AMR_WB_MC),
-        has_non_ascii_text_byte(&prefix[6..prefix.len().min(32)]),
-    );
+    require!(size >= MIN_LEN as u64, prefix.len() >= MIN_LEN);
+    let hdr_len = if starts(prefix, AMR_NB) {
+        AMR_NB.len()
+    } else if starts(prefix, AMR_WB) {
+        AMR_WB.len()
+    } else if starts(prefix, AMR_MC) {
+        AMR_MC.len()
+    } else if starts(prefix, AMR_WB_MC) {
+        AMR_WB_MC.len()
+    } else {
+        return None;
+    };
+    let end = prefix.len().min(hdr_len + 32);
+    require!(end > hdr_len, has_non_ascii_text_byte(&prefix[hdr_len..end]));
     Some(Label::Amr)
 }

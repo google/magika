@@ -56,6 +56,8 @@ pub(crate) fn geopackage(prefix: &[u8]) -> Option<Label> {
 /// `application_id` at `@68` between `geopackage`, `qgis`, `mbtiles`, and `sqlite`.
 pub(crate) fn sqlite_family(prefix: &[u8], size: u64) -> Option<Label> {
     static QGIS_SQLITE: Subformat = Subformat::new("QGIS SQLite database");
+    static MBTILES_HEADER: Subformat = Subformat::new("MBTiles (MPBX header)");
+    static MBTILES_SCHEMA: Subformat = Subformat::new("MBTiles (schema)");
     const APP_ID: usize = 68;
     const QGIS: u32 = tag_u32(b"QGIS");
     const MPBX: u32 = tag_u32(b"MPBX");
@@ -72,11 +74,13 @@ pub(crate) fn sqlite_family(prefix: &[u8], size: u64) -> Option<Label> {
     if app_id == QGIS {
         return with_subformat(Label::Qgis, &QGIS_SQLITE);
     }
-    if app_id == MPBX
-        || ((contains(prefix, MBTILES_TABLE_TILES) || contains(prefix, MBTILES_VIEW_TILES))
-            && contains(prefix, MBTILES_TABLE_METADATA))
+    if app_id == MPBX {
+        return with_subformat(Label::Mbtiles, &MBTILES_HEADER);
+    }
+    if (contains(prefix, MBTILES_TABLE_TILES) || contains(prefix, MBTILES_VIEW_TILES))
+        && contains(prefix, MBTILES_TABLE_METADATA)
     {
-        return Some(Label::Mbtiles);
+        return with_subformat(Label::Mbtiles, &MBTILES_SCHEMA);
     }
     let page_raw = be16(prefix, 16)?;
     let page_size: u32 = if page_raw == 1 { 65536 } else { page_raw as u32 };
@@ -860,6 +864,7 @@ static SUB_AUTOCAD_FDO: Subformat = Subformat::new("AutoCAD Map 3D FDO spatial d
 static SUB_AUTOPSY_TSK: Subformat = Subformat::new("The Sleuth Kit / Autopsy forensic database");
 static SUB_BALSAMIQ_BMPR: Subformat = Subformat::new("Balsamiq Mockups project (.bmpr)");
 static SUB_BEEREF_SCENE: Subformat = Subformat::new("BeeRef scene (.bee)");
+static SUB_BENTLEY_BELN: Subformat = Subformat::new("Bentley localization database");
 static SUB_BENTLEY_BESQLITE: Subformat = Subformat::new("Bentley BeSQLite database");
 static SUB_BINARY_NINJA: Subformat = Subformat::new("Binary Ninja analysis database (.bndb)");
 static SUB_BINDIFF_DB: Subformat = Subformat::new("BinDiff binary comparison database (.BinDiff)");
@@ -1149,7 +1154,8 @@ fn sqlite_app_subformat(app_id: u32) -> Option<&'static Subformat> {
         0xD3D12CDB => Some(&SUB_AMD_DXCACHE),
         0x41554459 => Some(&SUB_AUDACITY_3),
         0x7ACCCCCE => Some(&SUB_BEEREF_SCENE),
-        0x42654462 | 0x42654C6E | 0xBE7DEC1A => Some(&SUB_BENTLEY_BESQLITE),
+        0x42654C6E => Some(&SUB_BENTLEY_BELN),
+        0x42654462 | 0xBE7DEC1A => Some(&SUB_BENTLEY_BESQLITE),
         0x424E4442 | 0x56333500 => Some(&SUB_BINARY_NINJA),
         0x0B110907 | 0xF9BEB4D9 | 0xFABFB5DA => Some(&SUB_BITCOIN_WALLET),
         0x63616C69 => Some(&SUB_CALIBRE_LIBRARY),

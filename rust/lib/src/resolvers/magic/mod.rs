@@ -334,15 +334,17 @@ pub(crate) struct Ctx<'a> {
     pub(crate) prefix: &'a [u8],
     pub(crate) size: u64,
     pub(crate) tail: Option<&'a [u8]>,
+    pub(crate) path: Option<&'a std::path::Path>,
 }
 
 /// A finer-grained variant of a content type identified by the resolvers.
 ///
-/// Most subformats name branches that a verifier already takes (signature, container stream,
-/// version byte, or byte order); container-specific schema loading (such as SQLite `sqlite_schema`
-/// B-tree inspection) can also populate a subformat once the base content type is confirmed.
-/// When the subformat has a more specific PRONOM PUID or Library of Congress FDD than its
-/// content type, it overrides it.
+/// Subformats name branches that a verifier already takes (signature, container stream,
+/// version byte, or byte order), inspect O(1) fixed-offset header fields within an
+/// already-matched container, or perform bounded container-specific schema loading (such as
+/// SQLite `sqlite_schema` B-tree inspection) once the base content type is confirmed without
+/// altering its `ContentType`. When the subformat has a more specific PRONOM PUID or Library
+/// of Congress FDD than its content type, it overrides it.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) struct Subformat {
     pub(crate) name: &'static str,

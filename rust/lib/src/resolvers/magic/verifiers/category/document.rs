@@ -405,10 +405,12 @@ pub(crate) fn wordpro(prefix: &[u8], size: u64) -> Option<Label> {
 
 /// Walks Lotus 1-2-3 / Quattro Pro `(opcode: u16 LE, length: u16 LE)` records starting right
 /// after the BOF record, requiring either a valid `EOF` (`0x0001`, length `0`) aligned to file
-/// end or at least two valid bounded records extending to the prefix limit.
+/// end or at least four valid bounded records (leaving room for a trailing 4-byte `EOF` record)
+/// extending to the prefix limit.
 fn has_valid_biff_records(prefix: &[u8], size: u64, start: usize) -> bool {
     const EOF_OPCODE: u16 = 0x0001;
     const MAX_OPCODE: u16 = 0x0FFF;
+    const MIN_PREFIX_RECORDS: usize = 4;
     const MAX_RECORDS: usize = 64;
 
     let mut pos = start;
@@ -432,13 +434,13 @@ fn has_valid_biff_records(prefix: &[u8], size: u64, start: usize) -> bool {
         let Some(next) = pos.checked_add(4).and_then(|p| p.checked_add(rec_len)) else {
             return false;
         };
-        if (next as u64) > size {
+        if (next as u64).saturating_add(4) > size {
             return false;
         }
         pos = next;
         records += 1;
     }
-    records >= 2
+    records >= MIN_PREFIX_RECORDS
         && (records == MAX_RECORDS || (size > prefix.len() as u64 && pos + 4 > prefix.len()))
 }
 

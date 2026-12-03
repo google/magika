@@ -1802,12 +1802,26 @@ mod tests {
         unterminated_wk1[18..22].copy_from_slice(&[0x02, 0x00, 0x08, 0x00]); // rec 2 (len 8 -> 30)
         assert!(resolve_slice(&unterminated_wk1).is_empty());
 
-        // Large (> PREFIX_LIMIT) BIFF file whose records extend past PREFIX_LIMIT is accepted.
+        // Large (> PREFIX_LIMIT) BIFF file with only 2 records before jumping past PREFIX_LIMIT
+        // is rejected (guards against binary headers starting with `(0u16, 2u16, 4096u16)`).
+        let mut two_rec_large = vec![0u8; PREFIX_LIMIT + 64];
+        two_rec_large[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x00, 0x10]); // Quattro BOF
+        two_rec_large[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // rec 1 (len 8 -> 18)
+        two_rec_large[18..22].copy_from_slice(&[0x02, 0x00, 0x00, 0x10]); // rec 2 (len 4096 -> 4118)
+        assert!(resolve_slice(&two_rec_large).is_empty());
+
+        // Large (> PREFIX_LIMIT) BIFF file with >= 4 records extending past PREFIX_LIMIT (and
+        // leaving room for the trailing 4-byte EOF record) is accepted.
         let mut large_wk1 = vec![0u8; PREFIX_LIMIT + 64];
         large_wk1[..6].copy_from_slice(&[0x00, 0x00, 0x02, 0x00, 0x06, 0x04]); // BOF
         large_wk1[6..10].copy_from_slice(&[0x06, 0x00, 0x08, 0x00]); // RANGE (len 8 -> 18)
-        large_wk1[18..22].copy_from_slice(&[0x02, 0x00, 0x00, 0x10]); // rec 2 (len 4096 -> 4118)
+        large_wk1[18..22].copy_from_slice(&[0x02, 0x00, 0x01, 0x00]); // CALCMODE (len 1 -> 23)
+        large_wk1[23..27].copy_from_slice(&[0x03, 0x00, 0x01, 0x00]); // CALCORDER (len 1 -> 28)
+        large_wk1[28..32].copy_from_slice(&[0x04, 0x00, 0x00, 0x10]); // rec 4 (len 4096 -> 4128)
         assert_eq!(resolve_slice(&large_wk1), vec![ContentType::_123]);
+
+        // If the record chain leaves fewer than 4 bytes for the trailing EOF record, reject.
+        assert!(resolve_slice(&large_wk1[..4131]).is_empty());
 
         let mut tga_truecolor = vec![0u8; 18 + 4 * 4 * 3];
         tga_truecolor[2] = 2; // uncompressed true-color -> 00 00 02 00
@@ -2091,7 +2105,28 @@ mod tests {
         psmf[8..12].copy_from_slice(&0x1000u32.to_be_bytes()); // stream_off > size
         assert!(resolve_slice(&psmf).is_empty());
 
-        // 12. Registry metadata (PRONOM PUID / LoC FDD)
+        // 12. Android binary XML (axml) exact child headerSize and chunk_size bounds
+        let mut axml_ok = vec![0u8; 64];
+        axml_ok[0..4].copy_from_slice(&[0x03, 0x00, 0x08, 0x00]); // RES_XML_TYPE, hdr=8
+        axml_ok[4..8].copy_from_slice(&64u32.to_le_bytes()); // chunk_size == size
+        axml_ok[8..10].copy_from_slice(&0x0001u16.to_le_bytes()); // RES_STRING_POOL_TYPE
+        axml_ok[10..12].copy_from_slice(&28u16.to_le_bytes()); // sizeof(ResStringPool_header)
+        axml_ok[12..16].copy_from_slice(&36u32.to_le_bytes()); // child size
+        assert_eq!(resolve_slice(&axml_ok), vec![ContentType::Axml]);
+
+        // Up to 3 bytes of trailing alignment padding is tolerated; more slack is rejected.
+        let mut axml_pad = axml_ok.clone();
+        axml_pad.extend_from_slice(&[0, 0, 0]);
+        assert_eq!(resolve_slice(&axml_pad), vec![ContentType::Axml]);
+        axml_pad.push(0);
+        assert!(resolve_slice(&axml_pad).is_empty());
+
+        // Wrong child headerSize (e.g. 16 instead of 28 for RES_STRING_POOL_TYPE) is rejected.
+        let mut axml_bad_hdr = axml_ok.clone();
+        axml_bad_hdr[10..12].copy_from_slice(&16u16.to_le_bytes());
+        assert!(resolve_slice(&axml_bad_hdr).is_empty());
+
+        // 13. Registry metadata (PRONOM PUID / LoC FDD)
         let dds = std::fs::File::open("../../tests_data/resolvers/fixtures/image/dds.dds").unwrap();
         let mut input = Input::from_file(dds).unwrap();
         let (cts, meta) = identify_with_metadata(&mut input).unwrap();

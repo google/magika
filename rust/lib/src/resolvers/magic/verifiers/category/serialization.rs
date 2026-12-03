@@ -631,14 +631,15 @@ pub(crate) fn osm_pbf(prefix: &[u8]) -> Option<Label> {
 }
 
 /// Android Compiled Binary XML (`axml`, 2008): `RES_XML_TYPE` (`0x0003`) with 8-byte header
-/// (`0x0008`), bounded total chunk size at `@4..8`, and a valid first child chunk
-/// (`RES_STRING_POOL_TYPE` `0x0001`, `RES_XML_RESOURCE_MAP_TYPE` `0x0180`,
-/// `RES_XML_START_NAMESPACE_TYPE` `0x0100`, or `RES_XML_START_ELEMENT_TYPE` `0x0102`) at `@8..16`.
+/// (`0x0008`), total chunk size matching `size` (allowing up to 3 bytes of 4-byte alignment
+/// padding), and a valid first child chunk with its fixed `ResChunk_header.headerSize`
+/// (`RES_STRING_POOL_TYPE` `0x0001` / 28, `RES_XML_RESOURCE_MAP_TYPE` `0x0180` / 8,
+/// `RES_XML_START_NAMESPACE_TYPE` `0x0100` / 16, or `RES_XML_START_ELEMENT_TYPE` `0x0102` / 16).
 pub(crate) fn axml(prefix: &[u8], size: u64) -> Option<Label> {
     const HEADER: &[u8] = hex2bin!("03 00 08 00"); // @0..4: RES_XML_TYPE (0x0003) + headerSize (8)
     const CHUNK_SIZE: usize = 4; // @4: u32 LE — total ResXMLTree byte size
     const NEXT_TYPE: usize = 8; // @8: u16 LE — first child ResChunk_header.type
-    const NEXT_HDR_SIZE: usize = 10; // @10: u16 LE — first child headerSize (>= 8)
+    const NEXT_HDR_SIZE: usize = 10; // @10: u16 LE — first child headerSize
     const NEXT_SIZE: usize = 12; // @12: u32 LE — first child chunk size
     const MIN_LEN: usize = 16;
 
@@ -648,9 +649,8 @@ pub(crate) fn axml(prefix: &[u8], size: u64) -> Option<Label> {
     let next_hdr = u64::from(le16(prefix, NEXT_HDR_SIZE)?);
     let next_size = u64::from(le32(prefix, NEXT_SIZE)?);
     require!(
-        chunk_size >= MIN_LEN as u64 && chunk_size <= size,
-        matches!(next_type, 0x0001 | 0x0180 | 0x0100 | 0x0102),
-        next_hdr >= 8,
+        chunk_size >= MIN_LEN as u64 && chunk_size <= size && size - chunk_size <= 3,
+        matches!((next_type, next_hdr), (0x0001, 28) | (0x0180, 8) | (0x0100 | 0x0102, 16)),
         next_size >= next_hdr,
         8 + next_size <= chunk_size,
     );

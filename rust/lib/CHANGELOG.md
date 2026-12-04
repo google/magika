@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0-rc.1-dev
+
+### Patch
+
+- Harden SEG-Y format verifier
+- Update dependencies
+
 ## 2.0.0-rc.0
 
 ### Major

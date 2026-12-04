@@ -202,6 +202,7 @@ impl Op {
                 axes: axes.clone().into(),
                 reducer: match reducer.as_str() {
                     "Max" => Reducer::Max,
+                    "Mean" => Reducer::Mean,
                     "Sum" => Reducer::Sum,
                     "MeanOfSquares" => Reducer::MeanOfSquares,
                     _ => bail!("unsupported reducer {reducer}"),

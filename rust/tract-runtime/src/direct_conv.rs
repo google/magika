@@ -534,8 +534,8 @@ impl EvalOp for DirectFusedConvMax1D {
                     )
                 };
                 {
-                    let tile_view = tile.view();
-                    let store = unsafe { output_spec.wrap(&tile_view) };
+                    let mut tile_view = tile.view_mut();
+                    let store = unsafe { output_spec.wrap(&mut tile_view) };
                     let specs = [
                         FusedSpec::AddMatMul {
                             a: AsInputValue::Borrowed(&*self.packed_kernel),

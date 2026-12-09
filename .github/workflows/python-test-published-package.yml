@@ -11,16 +11,20 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - ".github/actions/setup-python-and-uv/**"
+      - ".github/actions/setup-uv/**"
       - ".github/workflows/python-test-published-package.yml"
 
+# IMPORTANT: Keep permissions strictly read-only (no write scopes, no secrets,
+# no caches, no publishing). While uv and pip are hash-pinned, this workflow
+# intentionally installs unpinned `magika` (and any of its published
+# dependencies) directly from live PyPI.
 permissions:
   contents: read
 
-env:
-  UV_VERSION: "0.13.4"
-
 jobs:
   unit-testing:
+    timeout-minutes: 20
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
@@ -30,20 +34,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Setup Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Setup Python, uv, and pip
+        uses: ./.github/actions/setup-python-and-uv
         with:
           python-version: "${{ matrix.python-version }}"
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
+          upgrade-pip: true
       - name: Check that `uv add magika` works
         shell: bash
-        run: mkdir /tmp/test-uv && cd /tmp/test-uv && uv init && uv add magika && cd - && rm -rf /tmp/test-uv
-      # Upgrade pip via uv because the default pre-installed pip may be
-      # vulnerable and cannot be trusted to securely upgrade itself.
-      - name: Upgrade pip
-        shell: bash
-        run: uv pip install --system --upgrade "pip>=26.2.2"
+        run: |
+          TEST_DIR="${RUNNER_TEMP}/test-uv"
+          rm -rf "${TEST_DIR}" && mkdir -p "${TEST_DIR}"
+          (cd "${TEST_DIR}" && uv init && uv add magika)
+          rm -rf "${TEST_DIR}"
       - name: Install magika with pip
         run: python3 -m pip install magika
       - run: python3 -c 'import magika; m = magika.Magika(); print(m)'

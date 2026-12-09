@@ -46,10 +46,17 @@ Changelog = "https://github.com/google/magika/blob/main/python/CHANGELOG.md"
 
 
 [dependency-groups]
+ci-pip = [
+    "pip>=26.2.2 ; python_version >= '3.10'",
+]
+ci-wheel-test = [
+    "click>=8.1.7",
+    "pytest>=8.3.2",
+]
 dev = [
+    {include-group = "ci-wheel-test"},
     "ty>=0.0.87",
     "ipython>=8.12.3",
-    "pytest>=8.3.2",
     "ruff>=0.14.3",
     "tomli-w>=1.0.0",
     "tomli>=2.0.1",
@@ -69,7 +76,6 @@ default = true
 
 [tool.uv]
 exclude-newer = "2 weeks"
-exclude-newer-package = { certifi = false, pip = false }
 required-version = ">=0.13.4"
 constraint-dependencies = [
     "certifi>=2026.10.19",

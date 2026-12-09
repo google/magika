@@ -1,42 +1,51 @@
 # Pipeline (all in one run, so a green run means everything passed):
-#   gate -> source-checks -> build-wheels -> test-wheels -> publish-to-[test]pypi
-name: Python - build, test, and release package
+#   gate -> source-checks -> build-wheels -> test-wheels & verify-release-snapshot
+#
+# Publishing to PyPI / TestPyPI lives in a separate manual workflow
+# (`.github/workflows/python-publish.yml`) that consumes attested wheel
+# artifacts from a successful `push` run of this workflow on `main`.
+name: Python - build and test package
 
 on:
   workflow_dispatch:
   push:
-    tags:
-      # Note: These need to match what specified in env.[TEST_]RELEASE_TAG_PREFIX below.
-      - "python-v*"
-      - "python-test-v*"
+    branches:
+      - "main"
+    paths:
+      - "assets/content_types.yaml"
+      - "assets/content_types_snapshots.sha256"
+      - "assets/exposed_content_types.txt"
+      - "python/**"
+      - "rust/**"
+      - "tests_data/**"
+      - ".github/actions/setup-python-and-uv/**"
+      - ".github/actions/setup-uv/**"
+      - ".github/workflows/python-*"
   pull_request:
     paths:
-      - ".github/workflows/python-build-test-and-release-package.yml"
+      - ".github/actions/setup-python-and-uv/**"
+      - ".github/actions/setup-uv/**"
+      - ".github/workflows/python-build-and-test.yml"
   schedule:
     # Note: These need to match the schedules checked in the gate job below.
     - cron: "12 0 * * *" # Daily: always run.
     - cron: "12 6,12,18 * * *" # Every 6 hours: only run if there were relevant changes.
-  release:
-    types: [created]
 
 permissions:
   contents: read
 
 env:
-  # Trigger for publishing to pypi and testpypi (and for pre-release checks
-  # enforcement).
-  RELEASE_TAG_PREFIX: "python-v"
-  TEST_RELEASE_TAG_PREFIX: "python-test-v"
-  UV_VERSION: "0.13.4"
+  MATURIN_VERSION: "v1.16.0"
 
 jobs:
   # Decides whether the rest of the pipeline should run. Non-scheduled triggers
-  # (tags, manual runs, PRs touching this workflow) always run. The daily
-  # schedule always runs; the other schedules only run if there were relevant
-  # commits in the last 6 hours.
+  # (pushes to main, manual runs, PRs touching this workflow) always run. The
+  # daily schedule always runs; the other schedules only run if there were
+  # relevant commits in the last 6 hours.
   gate:
     name: Check whether the pipeline should run
     runs-on: ubuntu-26.04
+    timeout-minutes: 5
     outputs:
       should-run: ${{ steps.check-should-run.outputs.should-run }}
     steps:
@@ -65,7 +74,7 @@ jobs:
             exit 0
           fi
 
-          RECENT_COMMITS=$(git --no-pager log --since="6 hours ago" --oneline -- assets/exposed_content_types.txt python/ rust/ tests_data/ ".github/workflows/python-*")
+          RECENT_COMMITS=$(git --no-pager log --since="6 hours ago" --oneline -- assets/content_types.yaml assets/content_types_snapshots.sha256 assets/exposed_content_types.txt python/ rust/ tests_data/ ".github/actions/setup-python-and-uv/" ".github/actions/setup-uv/" ".github/workflows/python-*")
           if [[ -n "${RECENT_COMMITS}" ]]; then
             echo "Found relevant commits in the last 6 hours; running the pipeline:"
             echo "${RECENT_COMMITS}"
@@ -88,8 +97,25 @@ jobs:
     name: Build wheel on ${{ matrix.platform.os }} (${{ matrix.platform.target }})
     needs: [source-checks]
     runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 60
+    # Permissions needed for `actions/attest-build-provenance` below:
+    # - `id-token: write` mints a short-lived Sigstore OIDC JWT to sign wheel
+    #   provenance. This does NOT grant PyPI/TestPyPI upload rights: PyPI
+    #   Trusted Publishing only trusts `.github/workflows/python-publish.yml`
+    #   running inside the `pypi` (or `testpypi`) Environment.
+    # - `attestations: write` stores the signed provenance bundle in GitHub's
+    #   Attestations API so `python-publish.yml` (and users) can verify it.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
+      # IMPORTANT: Keep the list of `target` values below in sync with
+      # `EXPECTED_TARGETS` and `EXPECTED_WHEEL_COUNT` in
+      # `.github/workflows/python-publish.yml`. Adding or removing a target
+      # here without updating `python-publish.yml` will cause publishing to
+      # fail its artifact allowlist check.
       matrix:
         platform:
           - os: Linux
@@ -147,9 +173,16 @@ jobs:
         with:
           persist-credentials: false
 
+      # Only needed for cross-arch Linux targets (x86_64 builds run natively on
+      # the runner). `docker.io/tonistiigi/binfmt` is setup-qemu-action's own
+      # default image, pinned by digest instead of `:latest`; `cache-image: false`
+      # keeps build-wheels independent of GitHub Actions cache.
       - name: Set up QEMU
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && !startsWith(matrix.platform.target, 'x86_64-')
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          image: docker.io/tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+          cache-image: false
 
       - name: Setup Rust
         if: matrix.platform.os != 'Linux'
@@ -171,6 +204,7 @@ jobs:
         name: Build wheel via Maturin (Linux)
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
           target: ${{ matrix.platform.target }}
           args: --release --out dist
           manylinux: ${{ matrix.platform.manylinux }}
@@ -182,9 +216,19 @@ jobs:
         name: Build wheel via Maturin (macOS/Windows)
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
+          maturin-version: ${{ env.MATURIN_VERSION }}
           target: ${{ matrix.platform.target }}
           args: --release --out dist
           working-directory: python
+
+      # Attest only on `push` to `main`: fork PRs lack id-token/attestations
+      # write permissions, scheduled runs would add non-release noise, and
+      # `python-publish.yml` only accepts `push` runs from `refs/heads/main`.
+      - name: Attest wheel provenance
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: python/dist/*.whl
 
       - name: Upload wheel artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -225,6 +269,7 @@ jobs:
     name: Test on ${{ matrix.platform.os }} (${{ matrix.platform.target }}) with Python ${{ matrix.python-version }}
     needs: [build-wheels]
     runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 30
     strategy:
       # We want to know in which exact situation the tests fail
       fail-fast: false
@@ -251,14 +296,19 @@ jobs:
               target: aarch64-pc-windows-msvc
 
     steps:
-      # Only check out the test data, test scripts, and KB allowlist: the magika
-      # package under test must come from the wheel, not from python/src/.
+      # Only check out the test data, test scripts, KB allowlist, lockfiles, and
+      # local setup actions (not python/src/): the magika package under test
+      # must come from the wheel, not from python/src/.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
+            /.github/actions/setup-python-and-uv/
+            /.github/actions/setup-uv/
             /assets/exposed_content_types.txt
             /tests_data/
+            /python/pyproject.toml
+            /python/uv.lock
             /python/pytest.ini
             /python/tests/
             /python/scripts/
@@ -270,29 +320,31 @@ jobs:
           name: wheel-${{ matrix.platform.target }}
           path: dist
 
-      - name: Setup Python ${{ matrix.python-version }}
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      # Leave `upgrade-pip: false` here: the pip test below creates a venv with
+      # `--without-pip` and installs hash-pinned pip directly into the venv.
+      - name: Setup Python ${{ matrix.python-version }} and uv
+        uses: ./.github/actions/setup-python-and-uv
         with:
           python-version: "${{ matrix.python-version }}"
           allow-prereleases: true
 
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
-
       - name: Test wheel installation and execution with pip (venv)
         shell: bash
         run: |
-          python -m venv test-pip-venv
+          python -m venv --without-pip test-pip-venv
           if [[ "${{ matrix.platform.os }}" == "Windows" ]]; then
             source test-pip-venv/Scripts/activate
           else
             source test-pip-venv/bin/activate
           fi
-          # Upgrade pip via uv because the default pre-installed pip may be
-          # vulnerable and cannot be trusted to securely upgrade itself.
-          uv pip install --upgrade "pip>=26.2.2"
+          # Install pip into the venv via uv from the hash-pinned python/uv.lock
+          # instead of unpacking Python's bundled ensurepip wheel (which may be
+          # vulnerable and cannot be trusted to securely upgrade itself).
+          uv export --locked --no-emit-project --only-group ci-pip --directory python --output-file "${RUNNER_TEMP}/ci-pip-requirements.txt"
+          uv pip install --require-hashes -r "${RUNNER_TEMP}/ci-pip-requirements.txt"
           WHEEL_PATH=$(python -c "import glob; print(glob.glob('dist/*.whl')[0])")
-          pip install "$WHEEL_PATH"
+          # `magika` has zero runtime dependencies, so install strictly offline.
+          pip install --no-index --no-deps "$WHEEL_PATH"
 
           # Verify CLI execution
           magika --version
@@ -313,7 +365,7 @@ jobs:
             source test-uv-venv/bin/activate
           fi
           WHEEL_PATH=$(python -c "import glob; print(glob.glob('dist/*.whl')[0])")
-          uv pip install "$WHEEL_PATH"
+          uv pip install --offline --no-deps "$WHEEL_PATH"
 
           # Verify CLI execution
           magika --version
@@ -332,7 +384,7 @@ jobs:
           mkdir test-uv-add
           cd test-uv-add
           uv init --python "${{ matrix.python-version }}"
-          uv add "../$WHEEL_PATH"
+          uv add --offline "../$WHEEL_PATH"
 
           # Verify CLI execution
           uv run magika --version
@@ -352,7 +404,8 @@ jobs:
           else
             source test-pip-venv/bin/activate
           fi
-          pip install pytest click
+          uv export --locked --no-emit-project --only-group ci-wheel-test --directory python --output-file "${RUNNER_TEMP}/ci-wheel-test-requirements.txt"
+          pip install --require-hashes -r "${RUNNER_TEMP}/ci-wheel-test-requirements.txt"
           python ./python/scripts/run_quick_test_magika_cli.py
           python ./python/scripts/run_quick_test_magika_module.py
           cd python
@@ -370,44 +423,36 @@ jobs:
           python -m pytest tests -m "not slow"
 
       - name: Check package for release readiness
-        env:
-          IS_RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_type == 'tag' && (startsWith(github.ref_name, env.RELEASE_TAG_PREFIX) || startsWith(github.ref_name, env.TEST_RELEASE_TAG_PREFIX)) }}
         shell: bash
+        working-directory: python
         run: |
+          set -euo pipefail
           if [[ "${{ matrix.platform.os }}" == "Windows" ]]; then
             source ../test-pip-venv/Scripts/activate
           else
             source ../test-pip-venv/bin/activate
           fi
-          if [[ "${IS_RELEASE_TAG}" == 'true' ]]; then
-            FULL_TAG_REF="${GITHUB_REF}"
-            TAG_NAME="${GITHUB_REF_NAME}"
-            if [[ "${TAG_NAME}" == "${{ env.RELEASE_TAG_PREFIX }}"* ]]; then
-              PREFIX_TO_REMOVE="refs/tags/${{ env.RELEASE_TAG_PREFIX }}"
-            else
-              PREFIX_TO_REMOVE="refs/tags/${{ env.TEST_RELEASE_TAG_PREFIX }}"
-            fi
-            TAG_VERSION="${FULL_TAG_REF#${PREFIX_TO_REMOVE}}"
-            CHECKER_OPTIONS="--expected-version ${TAG_VERSION}"
+          DECLARED_VERSION=$(python -c "import sys; tomllib = __import__('tomllib' if sys.version_info >= (3, 11) else 'tomli'); print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          # Enforce strict pre-release checks whenever pyproject.toml declares a
+          # publishable (non-dev) version, so a green `push` run on `main` is
+          # guaranteed ready for `python-publish.yml`.
+          if [[ "${DECLARED_VERSION}" =~ (\.dev[0-9]*|-dev)$ ]]; then
+            CHECKER_OPTIONS=(--report-only)
           else
-            CHECKER_OPTIONS="--report-only"
+            CHECKER_OPTIONS=(--expected-version "${DECLARED_VERSION}")
           fi
-          # Note: this uses the magika python package that was just built and installed via pip.
-          # IMPORTANT: This pre-release check is critical — on release tags, publishing to
-          # PyPI/TestPyPI is gated on its exit status (any non-zero exit aborts the release).
-          python ./scripts/pre_release_check.py $CHECKER_OPTIONS
-        working-directory: python
+          python ./scripts/pre_release_check.py "${CHECKER_OPTIONS[@]}"
 
   # Python 3.8 and 3.9 reached EOL and are not supported by pip >= 26.2.2, so we
   # test the built abi3 wheel on 3.8 and 3.9 using uv only. Windows ARM64 is not
   # covered: python.org has no Windows ARM64 builds of 3.8 and 3.9.
-  # Note: Linux is pinned to ubuntu-24.04 (and macOS to macos-14) because
-  # actions/setup-python does not provide prebuilt Python 3.8 or 3.9 binaries
-  # for Ubuntu 26.04.
+  # Note: Linux is pinned to ubuntu-24.04 because actions/setup-python does not
+  # provide prebuilt Python 3.8 or 3.9 binaries for Ubuntu 26.04.
   test-wheels-legacy-python:
     name: Test on ${{ matrix.platform.os }} (${{ matrix.platform.target }}) with legacy Python ${{ matrix.python-version }}
     needs: [build-wheels]
     runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -428,6 +473,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .github/actions/setup-python-and-uv
+            .github/actions/setup-uv
             tests_data
 
       - name: Download wheel artifact
@@ -436,13 +483,10 @@ jobs:
           name: wheel-${{ matrix.platform.target }}
           path: dist
 
-      - name: Setup Python ${{ matrix.python-version }}
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Setup Python ${{ matrix.python-version }} and uv
+        uses: ./.github/actions/setup-python-and-uv
         with:
           python-version: "${{ matrix.python-version }}"
-
-      - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
 
       - name: Test wheel installation and execution with uv (venv)
         shell: bash
@@ -454,7 +498,7 @@ jobs:
             source test-uv-venv/bin/activate
           fi
           WHEEL_PATH=$(python -c "import glob; print(glob.glob('dist/*.whl')[0])")
-          uv pip install "$WHEEL_PATH"
+          uv pip install --offline --no-deps "$WHEEL_PATH"
 
           # Verify CLI execution
           magika --version
@@ -466,107 +510,30 @@ jobs:
           deactivate
           rm -rf test-uv-venv
 
-
-  # Release gate: the tagged tree must declare the tag's version and reproduce
-  # its frozen supported-content-types snapshot (created by `just sync-kb` in
-  # the release PR). Runs under the same condition as publish-to-pypi so that
-  # it is never skipped when that job runs.
+  # Release gate: whenever python/pyproject.toml declares a publishable (non-dev)
+  # version, verify that the tree reproduces its frozen supported-content-types
+  # snapshot (created by `just sync-kb` in the release PR) so a green `push` run
+  # on `main` is guaranteed ready for `python-publish.yml`.
   verify-release-snapshot:
     name: Verify release snapshot of supported content types
-    if: github.event_name == 'push' && github.ref_type == 'tag' && contains(github.ref_name, 'python')
+    needs: [build-wheels]
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
+        uses: ./.github/actions/setup-uv
 
-      - name: Verify release snapshot
-        if: startsWith(github.ref_name, env.RELEASE_TAG_PREFIX)
-        env:
-          TAG_NAME: ${{ github.ref_name }}
-        run: uv run scripts/sync_kb.py --verify-release python --expected-version "${TAG_NAME#"${RELEASE_TAG_PREFIX}"}"
-
-  # Adapted from https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/
-  # Note: The publishing is only done with pushes of release tags.
-  publish-to-pypi:
-    name: Publish to PyPI
-    if: github.event_name == 'push' && github.ref_type == 'tag' && contains(github.ref_name, 'python')
-    needs: [test-wheels, test-wheels-legacy-python, verify-release-snapshot]
-    runs-on: ubuntu-26.04
-
-    environment:
-      name: pypi
-      url: https://pypi.org/p/magika
-
-    permissions:
-      id-token: write  # IMPORTANT: mandatory for trusted publishing
-
-    steps:
-      - name: Download all wheel artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          path: artifacts/
-
-      - name: Flatten artifacts structure
+      - name: Verify release snapshot (non-dev versions)
         run: |
-          # List all files for debugging
-          ls -alR artifacts/
-
-          # Find all files inside the subdirectories and move them up
-          find artifacts/ -mindepth 2 -type f -exec mv -t artifacts/ {} +
-
-          # Remove the now-empty subdirectories
-          find artifacts/ -mindepth 1 -type d -empty -delete
-
-          # Check structure after flattening
-          ls -alR artifacts/
-
-      - name: Publish distribution to PyPI
-        if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, env.RELEASE_TAG_PREFIX)
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          packages-dir: artifacts/
-
-  # Note: The publishing is only done with pushes of test release tags.
-  publish-to-testpypi:
-    name: Publish to TestPyPI
-    if: github.event_name == 'push' && github.ref_type == 'tag' && contains(github.ref_name, 'python')
-    needs: [test-wheels, test-wheels-legacy-python]
-    runs-on: ubuntu-26.04
-
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/p/magika
-
-    permissions:
-      id-token: write  # IMPORTANT: mandatory for trusted publishing
-
-    steps:
-      - name: Download all wheel artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          path: artifacts/
-
-      - name: Flatten artifacts structure
-        run: |
-          # List all files for debugging
-          ls -alR artifacts/
-
-          # Find all files inside the subdirectories and move them up
-          find artifacts/ -mindepth 2 -type f -exec mv -t artifacts/ {} +
-
-          # Remove the now-empty subdirectories
-          find artifacts/ -mindepth 1 -type d -empty -delete
-
-          # Check structure after flattening
-          ls -alR artifacts/
-
-      - name: Publish distribution to TestPyPI
-        if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref_name, env.TEST_RELEASE_TAG_PREFIX)
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          packages-dir: artifacts/
-          repository-url: https://test.pypi.org/legacy/
+          set -euo pipefail
+          DECLARED_VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('python/pyproject.toml', 'rb'))['project']['version'])")
+          if [[ "${DECLARED_VERSION}" =~ (\.dev[0-9]*|-dev)$ ]]; then
+            echo "Dev version (${DECLARED_VERSION}); skipping release snapshot verification."
+            exit 0
+          fi
+          echo "Publishable version (${DECLARED_VERSION}); verifying release snapshot..."
+          uv run --locked scripts/sync_kb.py --verify-release python --expected-version "${DECLARED_VERSION}"

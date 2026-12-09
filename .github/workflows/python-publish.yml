@@ -292,7 +292,7 @@ jobs:
           # Refuse to create a duplicate release (draft or published) or attach
           # to an existing raw git tag (which would ignore `--target BUILD_SHA`).
           EXISTING=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases" \
-            --jq "[.[][] | select(.tag_name == \"${TAG}\")] | length")
+            | jq --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag)] | length')
           if [[ "${EXISTING}" -gt 0 ]]; then
             echo "Error: A GitHub Release (draft or published) already exists for '${TAG}'." >&2
             exit 1

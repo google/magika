@@ -170,8 +170,10 @@ impl FusionPattern {
         if input_fact.datum_type != DatumType::F32
             || axis >= input_shape.len()
             || input_shape[axis] == 0
-            || scalar_f32(&reciprocal)
-                .is_none_or(|value| (value - 1.0 / input_shape[axis] as f32).abs() > 1.0e-7)
+            || reciprocal.as_deref().is_some_and(|reciprocal| {
+                scalar_f32(reciprocal)
+                    .is_none_or(|value| (value - 1.0 / input_shape[axis] as f32).abs() > 1.0e-7)
+            })
             || scalar_f32(&epsilon).is_none_or(|value| !value.is_finite() || value < 0.0)
             || !is_axis_parameter(&scale, input_shape, axis)
             || !is_axis_parameter(&bias, input_shape, axis)
@@ -227,6 +229,15 @@ impl FusionPattern {
         let axis = mean_squares_op.axes[0];
 
         let mean = model.node(mean.node);
+        if let Some(mean_op) = mean.op_as::<Reduce>() {
+            if mean_op.reducer != Reducer::Mean
+                || mean_op.axes.as_slice() != [axis]
+                || mean.inputs.as_slice() != [input]
+            {
+                return Ok(None);
+            }
+            return Ok(Some(StatisticsPattern { axis, reciprocal: None }));
+        }
         if !is_mul(mean) {
             return Ok(None);
         }
@@ -244,7 +255,7 @@ impl FusionPattern {
             return Ok(None);
         }
 
-        Ok(Some(StatisticsPattern { axis, reciprocal }))
+        Ok(Some(StatisticsPattern { axis, reciprocal: Some(reciprocal) }))
     }
 
     fn match_squeezed_statistics(
@@ -309,13 +320,13 @@ impl FusionPattern {
             return Ok(None);
         }
 
-        Ok(Some(StatisticsPattern { axis, reciprocal }))
+        Ok(Some(StatisticsPattern { axis, reciprocal: Some(reciprocal) }))
     }
 }
 
 struct StatisticsPattern {
     axis: usize,
-    reciprocal: Arc<Tensor>,
+    reciprocal: Option<Arc<Tensor>>,
 }
 
 #[derive(Clone, Copy)]

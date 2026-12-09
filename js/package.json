@@ -18,7 +18,11 @@
             "default": "./dist/cjs/magika.js"
         }
     },
-    "repository": "https://github.com/google/magika",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/google/magika.git",
+        "directory": "js"
+    },
     "author": "Luca Invernizzi <invernizzi@google.com>, Yanick Fratantonio <yanickf@google.com>",
     "license": "Apache-2.0",
     "engines": {

@@ -7,6 +7,7 @@ on:
       - "main"
   pull_request:
     paths:
+      - ".github/actions/setup-uv/**"
       - ".github/workflows/kb-check.yml"
       - "assets/active_model.txt"
       - "assets/content_types.yaml"
@@ -27,14 +28,12 @@ on:
       - "rust/lib/src/resolvers/**"
       - "rust/lib/src/resolvers.rs"
       - "scripts/sync_kb.py"
+      - "scripts/sync_kb.py.lock"
       - "website-ng/src/content/docs/content-types/**"
       - "website-ng/src/content/docs/models/**"
 
 permissions:
   contents: read
-
-env:
-  UV_VERSION: "0.13.4"
 
 jobs:
   check-kb:
@@ -45,10 +44,10 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
+        uses: ./.github/actions/setup-uv
 
       - name: Run sync_kb.py self-tests
-        run: uv run scripts/sync_kb.py --self-test
+        run: uv run --locked scripts/sync_kb.py --self-test
 
       - name: Check all KB artifacts are in sync
-        run: uv run scripts/sync_kb.py --check
+        run: uv run --locked scripts/sync_kb.py --check

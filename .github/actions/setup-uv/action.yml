@@ -1,0 +1,88 @@
+name: Set up uv
+description: >-
+  Downloads the pinned uv release archive directly from GitHub Releases,
+  verifies its SHA-256 checksum against hardcoded digests, and adds uv to PATH.
+
+runs:
+  using: composite
+  steps:
+    - name: Download, verify, and install uv
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        UV_VERSION="0.13.4"
+
+        case "${RUNNER_OS}:${RUNNER_ARCH}" in
+          Linux:X64)
+            ARCHIVE="uv-x86_64-unknown-linux-gnu.tar.gz"
+            EXPECTED_SHA256="2b428396f12572d4429cf210ca234dd599a33b3af0958a4d5ed569d63e3f344f"
+            ;;
+          Linux:ARM64)
+            ARCHIVE="uv-aarch64-unknown-linux-gnu.tar.gz"
+            EXPECTED_SHA256="1ae72b4718729e2ccc4f1ae2c6d1e531ca8467800e0546e9130b3886023a60ab"
+            ;;
+          macOS:ARM64)
+            ARCHIVE="uv-aarch64-apple-darwin.tar.gz"
+            EXPECTED_SHA256="e0b1d4743ce64c55d9f0f4a444afa6b81125680070ee04e853fcd0f6c1ebf8f1"
+            ;;
+          macOS:X64)
+            ARCHIVE="uv-x86_64-apple-darwin.tar.gz"
+            EXPECTED_SHA256="7be2dcd316122f4b3e5a0a7889f6248266c14425374e105ff7dc9779184603a6"
+            ;;
+          Windows:X64)
+            ARCHIVE="uv-x86_64-pc-windows-msvc.zip"
+            EXPECTED_SHA256="ccec7508a07d9933d7cb1261880633efcf1f30d6e6eddab21823f1dae6f23225"
+            ;;
+          Windows:ARM64)
+            ARCHIVE="uv-aarch64-pc-windows-msvc.zip"
+            EXPECTED_SHA256="c4bc5a9534b2bb6a12fe29ea748445e1a6f9cb7bb275211c4fb74c52ecf317a5"
+            ;;
+          *)
+            echo "Error: Unsupported runner platform ${RUNNER_OS}:${RUNNER_ARCH}" >&2
+            exit 1
+            ;;
+        esac
+
+        URL="https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/${ARCHIVE}"
+        TMP_DIR="${RUNNER_TEMP}/setup-uv-${UV_VERSION}"
+        INSTALL_DIR="${RUNNER_TEMP}/uv-bin-${UV_VERSION}"
+        rm -rf "${TMP_DIR}" "${INSTALL_DIR}"
+        mkdir -p "${TMP_DIR}" "${INSTALL_DIR}"
+
+        echo "Downloading ${URL}..."
+        curl --proto '=https' --tlsv1.2 -LsSf --retry 3 --retry-delay 2 -o "${TMP_DIR}/${ARCHIVE}" "${URL}"
+
+        # Hash via stdin so GNU coreutils `sha256sum` on Windows Git Bash does
+        # not see backslashes in `RUNNER_TEMP` and prepend a `\` escape to the
+        # digest output.
+        if command -v sha256sum >/dev/null 2>&1; then
+          ACTUAL_SHA256=$(sha256sum < "${TMP_DIR}/${ARCHIVE}" | awk '{print $1}')
+        else
+          ACTUAL_SHA256=$(shasum -a 256 < "${TMP_DIR}/${ARCHIVE}" | awk '{print $1}')
+        fi
+
+        if [[ "${ACTUAL_SHA256}" != "${EXPECTED_SHA256}" ]]; then
+          echo "Error: SHA-256 mismatch for ${ARCHIVE}!" >&2
+          echo "  Expected: ${EXPECTED_SHA256}" >&2
+          echo "  Actual:   ${ACTUAL_SHA256}" >&2
+          exit 1
+        fi
+        echo "Verified SHA-256: ${ACTUAL_SHA256}"
+
+        if [[ "${ARCHIVE}" == *.tar.gz ]]; then
+          tar -xzf "${TMP_DIR}/${ARCHIVE}" --strip-components=1 -C "${INSTALL_DIR}"
+          test -x "${INSTALL_DIR}/uv"
+        else
+          unzip -qoj "${TMP_DIR}/${ARCHIVE}" -d "${INSTALL_DIR}"
+          test -f "${INSTALL_DIR}/uv.exe"
+        fi
+
+        rm -rf "${TMP_DIR}"
+
+        if [[ "${RUNNER_OS}" == "Windows" ]]; then
+          cygpath -w "${INSTALL_DIR}" >> "${GITHUB_PATH}"
+        else
+          echo "${INSTALL_DIR}" >> "${GITHUB_PATH}"
+        fi
+        "${INSTALL_DIR}/uv" --version

@@ -1,0 +1,43 @@
+name: Set up Python and uv
+description: >-
+  Installs the requested Python version, installs SHA-256-verified uv, and
+  optionally upgrades system pip from the hash-pinned python/uv.lock (ci-pip).
+
+inputs:
+  python-version:
+    description: Python version to install via actions/setup-python.
+    required: true
+  allow-prereleases:
+    description: Whether actions/setup-python may install prerelease Python versions.
+    required: false
+    default: "false"
+  upgrade-pip:
+    description: >-
+      If "true", upgrade system pip via uv from python/uv.lock's ci-pip group
+      using --require-hashes. Requires python/pyproject.toml and python/uv.lock
+      to be checked out and Python >= 3.10.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python ${{ inputs.python-version }}
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+        allow-prereleases: ${{ inputs.allow-prereleases }}
+
+    - name: Install uv
+      uses: ./.github/actions/setup-uv
+
+    # Upgrade pip via uv from the hash-pinned python/uv.lock because the
+    # default pre-installed pip may be vulnerable and cannot be trusted to
+    # securely upgrade itself.
+    - name: Upgrade pip
+      if: inputs.upgrade-pip == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        uv export --locked --no-emit-project --only-group ci-pip --directory python --output-file "${RUNNER_TEMP}/ci-pip-requirements.txt"
+        uv pip install --system --require-hashes -r "${RUNNER_TEMP}/ci-pip-requirements.txt"

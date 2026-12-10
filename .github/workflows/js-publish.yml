@@ -1,13 +1,87 @@
-name: JS - publish
+# Builds, tests, packs, and publishes the JavaScript/TypeScript `magika`
+# package to npm via Trusted Publishing (OIDC + `--provenance`), and (on real
+# publishes) creates a draft GitHub Release.
+#
+# Triggered strictly via manual `workflow_dispatch` on `main` (zero tag
+# triggers, zero static `NPM_TOKEN` secrets, zero Corepack).
+#
+# Three isolated jobs keep privileges strictly separated:
+#   1. `build-and-test` (`contents: read` only, no `id-token: write`, no
+#      Environment): validates `refs/heads/main` and `expected_version`,
+#      verifies the frozen KB release snapshot, installs/builds/tests on
+#      Node 22, packs and checks `magika-<version>.tgz`, and uploads the
+#      tarball with its SHA-256 digest before pinging any Environment reviewer.
+#   2. `publish` (`id-token: write` only, `environment: npm`): the ONLY job
+#      with npm publishing access. Runs with zero `actions/checkout` and zero
+#      `yarn`/`npm install` on Node 24 (which bundles npm >= 11.5.1 for native
+#      OIDC Trusted Publishing), verifies the tarball checksum, and runs a
+#      single `npm publish <tarball> --provenance` command.
+#   3. `create-github-release` (`contents: write` only, no `id-token: write`):
+#      creates a `--draft` GitHub Release (`js/v<version>`) after a non-dry-run
+#      publish succeeds.
+name: JS - publish package
+
 on:
   workflow_dispatch:
-permissions:
-  contents: read
+    inputs:
+      expected_version:
+        description: "Exact non-dev SemVer version in js/package.json to publish (e.g. 1.1.0 or 1.1.0-rc.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Run npm publish --dry-run (skip actual npm upload and GitHub Release)"
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
 
 jobs:
-  build:
+  # Runs before the Environment approval gate with read-only permissions (zero
+  # `id-token: write` and zero npm access) so invalid inputs, non-main refs,
+  # snapshot mismatches, or test failures abort immediately without waking up
+  # `publish` or pinging reviewers.
+  build-and-test:
+    name: Build, test, and pack magika ${{ inputs.expected_version }}
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    outputs:
+      version: ${{ steps.validate-inputs.outputs.version }}
+      dist_tag: ${{ steps.validate-inputs.outputs.dist_tag }}
+      tarball_sha256: ${{ steps.pack.outputs.tarball_sha256 }}
+
     steps:
+      - name: Validate ref and expected version
+        id: validate-inputs
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Error: Publishing is only permitted from refs/heads/main (got '${GITHUB_REF}')." >&2
+            exit 1
+          fi
+
+          if [[ ! "${EXPECTED_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)(\.[0-9]+|[0-9]+))?$ ]]; then
+            echo "Error: Invalid or non-publishable expected_version '${EXPECTED_VERSION}'." >&2
+            exit 1
+          fi
+
+          # npm 11 requires an explicit dist-tag for pre-releases, and
+          # pre-releases must never overwrite `latest`.
+          DIST_TAG="latest"
+          if [[ "${EXPECTED_VERSION}" == *-* ]]; then
+            DIST_TAG="next"
+          fi
+
+          echo "version=${EXPECTED_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "dist_tag=${DIST_TAG}" >> "${GITHUB_OUTPUT}"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -15,34 +89,248 @@ jobs:
       - name: Install uv
         uses: ./.github/actions/setup-uv
 
-      # Release gate: js/package.json must declare a stable version whose frozen
-      # supported-content-types snapshot (created by `just sync-kb` in the
-      # release PR) is reproduced by this tree.
+      # Release gate: js/package.json must match `expected_version` and (for
+      # stable versions) reproduce its frozen supported-content-types snapshot
+      # created by `just sync-kb` in the release PR.
       - name: Verify release snapshot
-        run: uv run --locked scripts/sync_kb.py --verify-release js
+        env:
+          EXPECTED_VERSION: ${{ steps.validate-inputs.outputs.version }}
+        run: uv run --locked scripts/sync_kb.py --verify-release js --expected-version "${EXPECTED_VERSION}"
 
-      - name: Enable Corepack
-        run: corepack enable
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Node 24+ is currently blocked for tests by @tensorflow/tfjs-node (#1577).
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22.x"
+          node-version: "22"
+          package-manager-cache: false
 
-      - name: Build
+      - name: Install dependencies, build, and test
         working-directory: js
         run: |
           yarn install --frozen-lockfile
           yarn run build
           yarn run test
 
-      - name: Configure npm registry auth
+      - name: Pack and verify npm tarball
+        id: pack
+        working-directory: js
+        env:
+          EXPECTED_VERSION: ${{ steps.validate-inputs.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          PACK_DIR="${RUNNER_TEMP}/pack"
+          rm -rf "${PACK_DIR}"
+          mkdir -p "${PACK_DIR}"
+
+          npm pack --pack-destination "${PACK_DIR}"
+
+          TARBALL="${PACK_DIR}/magika-${EXPECTED_VERSION}.tgz"
+          if [[ ! -f "${TARBALL}" || -L "${TARBALL}" ]]; then
+            echo "Error: Expected packed tarball '${TARBALL}' not found." >&2
+            ls -la "${PACK_DIR}" >&2
+            exit 1
+          fi
+
+          # Verify package.json metadata inside the packed tarball (consumed
+          # directly by `npm publish <tarball>` and npm provenance validation).
+          tar -xOf "${TARBALL}" package/package.json | node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync(0, "utf8"));
+            if (pkg.name !== "magika") {
+              throw new Error(`Unexpected package name: ${pkg.name}`);
+            }
+            if (pkg.version !== process.env.EXPECTED_VERSION) {
+              throw new Error(`Tarball version ${pkg.version} != expected ${process.env.EXPECTED_VERSION}`);
+            }
+            const repoUrl = typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url;
+            if (
+              repoUrl !== "git+https://github.com/google/magika.git" &&
+              repoUrl !== "https://github.com/google/magika"
+            ) {
+              throw new Error(`Unexpected repository URL for npm provenance: ${JSON.stringify(pkg.repository)}`);
+            }
+          '
+
+          # Verify expected compiled entry points are present in the tarball.
+          TAR_ENTRIES=$(tar -tzf "${TARBALL}")
+          for required in \
+            "package/dist/cjs/magika.js" \
+            "package/dist/mjs/magika.js" \
+            "package/dist/cjs/magika-node.js" \
+            "package/dist/mjs/magika-node.js" \
+            "package/dist/cjs/magika-cli.js" \
+            "package/dist/mjs/magika-cli.js"
+          do
+            if ! grep -Fxq "${required}" <<< "${TAR_ENTRIES}"; then
+              echo "Error: Missing expected entry '${required}' in $(basename "${TARBALL}")." >&2
+              exit 1
+            fi
+          done
+
+          TARBALL_SHA256=$(sha256sum "${TARBALL}" | awk '{print $1}')
+          echo "Packed $(basename "${TARBALL}") (sha256: ${TARBALL_SHA256})"
+          echo "tarball_sha256=${TARBALL_SHA256}" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/pack/magika-${{ steps.validate-inputs.outputs.version }}.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Minimal privileged job: the ONLY job with `id-token: write` and the `npm`
+  # Environment. Runs with zero `actions/checkout` and zero dependency installs.
+  # Unlike PyPI (which uses `pypa/gh-action-pypi-publish`), npm Trusted
+  # Publishing has no separate official GitHub Action: the official npm CLI
+  # (>= 11.5.1, bundled natively in Node 24) performs the OIDC token exchange
+  # and Sigstore provenance signing directly inside `npm publish --provenance`
+  # (and skips all package lifecycle scripts when given a `.tgz` tarball).
+  publish:
+    name: ${{ inputs.dry_run && 'Dry-run publish' || 'Publish' }} magika ${{ inputs.expected_version }} to npm
+    needs: [build-and-test]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    # The Environment is enforced server-side by GitHub (Selected branches ->
+    # `main` only, Required reviewers, Prevent self-review, Admin bypass
+    # disabled) and embedded as the `"environment"` claim in the OIDC JWT
+    # validated by npm Trusted Publishing.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/magika
+
+    # Minimal permissions for this job:
+    # - `id-token: write`: required by npm Trusted Publishing (OIDC token
+    #   exchange) and `--provenance` Sigstore signing (no static `NPM_TOKEN`).
+    # - `contents` is omitted because this job never checks out the repo or
+    #   modifies git refs/releases.
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download tarball artifact
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: npm-package
+          path: artifacts/
+
+      # Node 24 bundles npm >= 11.5.1 (required for OIDC Trusted Publishing).
+      # Omit `registry-url` so actions/setup-node does not write a conflicting
+      # `_authToken=${NODE_AUTH_TOKEN}` entry to `.npmrc`.
+      - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22.x"
-          registry-url: "https://registry.npmjs.org"
+          node-version: "24"
+          package-manager-cache: false
 
-      - name: Publish
-        working-directory: js
-        run: yarn publish
+      - name: Verify tarball checksum
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.build-and-test.outputs.version }}
+          TARBALL_SHA256: ${{ needs.build-and-test.outputs.tarball_sha256 }}
+        run: printf '%s  artifacts/magika-%s.tgz\n' "${TARBALL_SHA256}" "${VERSION}" | sha256sum -c -
+
+      - name: Publish to npm (dry-run)
+        if: inputs.dry_run
+        env:
+          VERSION: ${{ needs.build-and-test.outputs.version }}
+          DIST_TAG: ${{ needs.build-and-test.outputs.dist_tag }}
+        run: npm publish "artifacts/magika-${VERSION}.tgz" --provenance --access public --tag "${DIST_TAG}" --dry-run
+
+      - name: Publish to npm
+        if: "!inputs.dry_run"
+        env:
+          VERSION: ${{ needs.build-and-test.outputs.version }}
+          DIST_TAG: ${{ needs.build-and-test.outputs.dist_tag }}
+        run: npm publish "artifacts/magika-${VERSION}.tgz" --provenance --access public --tag "${DIST_TAG}"
+
+  # Creates a draft GitHub Release pointing to the exact commit that built the
+  # published tarball. Uses `--draft` so a maintainer can review the notes and
+  # click "Publish release" (which creates the immutable `js/v<version>` tag).
+  # Runs only after a real (non-dry-run) `publish` succeeds.
+  create-github-release:
+    name: Create draft GitHub Release (js/v${{ needs.build-and-test.outputs.version }})
+    needs: [build-and-test, publish]
+    if: "!inputs.dry_run"
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    # Minimal permissions for creating the draft GitHub Release:
+    # - `contents: write`: required by `gh release create --draft` and for
+    #   reading `js/CHANGELOG.md` at `GITHUB_SHA` via `gh api`.
+    # - `id-token` is omitted: this job has no npm / OIDC access and only runs
+    #   after `publish` has passed the `npm` Environment approval gate.
+    permissions:
+      contents: write
+
+    steps:
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build-and-test.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          TAG="js/v${VERSION}"
+
+          # Refuse to create a duplicate release (draft or published) or attach
+          # to an existing raw git tag (which would ignore `--target GITHUB_SHA`).
+          EXISTING=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases" \
+            | jq --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag)] | length')
+          if [[ "${EXISTING}" -gt 0 ]]; then
+            echo "Error: A GitHub Release (draft or published) already exists for '${TAG}'." >&2
+            exit 1
+          fi
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Error: Git tag '${TAG}' already exists." >&2
+            exit 1
+          fi
+
+          # Extract the matching section from js/CHANGELOG.md at GITHUB_SHA
+          # without checking out the repository.
+          gh api "repos/${GITHUB_REPOSITORY}/contents/js/CHANGELOG.md?ref=${GITHUB_SHA}" \
+            -H "Accept: application/vnd.github.raw" > "${RUNNER_TEMP}/CHANGELOG.md"
+
+          python3 - "${RUNNER_TEMP}/CHANGELOG.md" "${VERSION}" "${GITHUB_REPOSITORY}" "${TAG}" > "${RUNNER_TEMP}/release-notes.md" <<'EOF'
+          import re
+          import sys
+          from pathlib import Path
+
+          changelog_text = Path(sys.argv[1]).read_text(encoding="utf-8")
+          version, repo, tag = sys.argv[2], sys.argv[3], sys.argv[4]
+
+          heading_re = re.compile(rf"^## \[?{re.escape(version)}\]?(?:\s|$)")
+          lines = changelog_text.splitlines()
+          section = []
+          in_section = False
+          for line in lines:
+              if not in_section:
+                  if heading_re.match(line):
+                      in_section = True
+              else:
+                  if line.startswith("## "):
+                      break
+                  section.append(line)
+
+          body = "\n".join(section).strip()
+          footer = f"See all CHANGELOGs here: https://github.com/{repo}/blob/{tag}/js/CHANGELOG.md"
+          if body:
+              print(f"{body}\n\n{footer}")
+          else:
+              print(f"Release `{tag}` (built from `{repo}` commit).\n\n{footer}")
+          EOF
+
+          PRERELEASE_ARGS=()
+          if [[ "${VERSION}" == *-* ]]; then
+            PRERELEASE_ARGS=(--prerelease)
+          fi
+
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft \
+            --target "${GITHUB_SHA}" \
+            --title "${TAG}" \
+            --latest=false \
+            "${PRERELEASE_ARGS[@]}" \
+            --notes-file "${RUNNER_TEMP}/release-notes.md"

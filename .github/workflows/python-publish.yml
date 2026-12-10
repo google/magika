@@ -1,6 +1,6 @@
 # Publishes verified, SLSA-attested Python wheels built by
 # `.github/workflows/python-build-and-test.yml` on `main` to PyPI or TestPyPI,
-# and (for non-dry-run production PyPI releases) creates a GitHub Release.
+# and (for production PyPI releases) creates a GitHub Release.
 #
 # Triggered strictly via manual `workflow_dispatch` on `main` (zero tag
 # triggers, zero `actions/checkout`, zero local scripts/package installs).
@@ -11,12 +11,10 @@
 #      any Environment reviewer.
 #   2. `publish` (`actions: read`, `attestations: read`, `id-token: write`,
 #      `environment: pypi | testpypi`): the ONLY job with PyPI access.
-#      Downloads directly from `inputs.run_id` (no artifacts from `validate`),
-#      runs only a minimal, zero-`jq` attestation re-check, and uploads unless
-#      `inputs.dry_run` is true.
+#      Downloads directly from `inputs.run_id` (no artifacts from `validate`)
+#      and runs only a minimal, zero-`jq` attestation re-check before upload.
 #   3. `create-github-release` (`contents: write` only, no `id-token: write`):
-#      creates a GitHub Release (`python/v<version>`, `--latest=false`) after a
-#      non-dry-run PyPI publish succeeds.
+#      creates a GitHub Release (`python/v<version>`, `--latest=false`) on PyPI runs.
 name: Python - publish package
 
 on:
@@ -38,11 +36,6 @@ on:
         options:
           - testpypi
           - pypi
-      dry_run:
-        description: "Validate and re-verify wheels without uploading to PyPI/TestPyPI or creating a GitHub Release"
-        required: true
-        type: boolean
-        default: true
 
 permissions: {}
 
@@ -266,16 +259,7 @@ jobs:
           done
           ls -al artifacts/
 
-      - name: Publish distribution (dry-run)
-        if: inputs.dry_run
-        env:
-          TARGET: ${{ inputs.target }}
-          EXPECTED_VERSION: ${{ inputs.expected_version }}
-        run: |
-          echo "Dry-run enabled: skipping upload of magika ${EXPECTED_VERSION} to ${TARGET} and skipping GitHub Release creation."
-
       - name: Publish distribution
-        if: "!inputs.dry_run"
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: artifacts/
@@ -283,12 +267,12 @@ jobs:
 
   # Creates a published GitHub Release pointing to the exact commit that built
   # the published wheels (with `--latest=false` so it does not override the
-  # CLI's "Latest" release badge). Runs only after a non-dry-run `publish`
-  # succeeds on production PyPI.
+  # CLI's "Latest" release badge). Runs only after `publish` succeeds on
+  # production PyPI.
   create-github-release:
     name: Create GitHub Release (python/v${{ needs.validate.outputs.version }})
     needs: [validate, publish]
-    if: inputs.target == 'pypi' && !inputs.dry_run
+    if: inputs.target == 'pypi'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
 

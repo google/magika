@@ -39,6 +39,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.target }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   # Runs before the Environment approval gate with zero publish permissions so
   # invalid inputs, wrong runs, or failed checks abort immediately without
@@ -253,11 +257,109 @@ jobs:
           done
           ls -al artifacts/
 
-      - name: Publish distribution
+      - name: Publish distribution to TestPyPI
+        if: inputs.target == 'testpypi'
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: artifacts/
-          repository-url: ${{ inputs.target == 'pypi' && 'https://upload.pypi.org/legacy/' || 'https://test.pypi.org/legacy/' }}
+          repository-url: https://test.pypi.org/legacy/
+
+      - name: Authenticate to OSS Exit Gate via WIF
+        if: inputs.target == 'pypi'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: "projects/305452601764/locations/global/workloadIdentityPools/builders/providers/github"
+
+      - name: Set up gcloud CLI
+        if: inputs.target == 'pypi'
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: Mint masked Exit Gate token and clean existing staged version
+        if: inputs.target == 'pypi'
+        id: eg-staging
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          AR_PROJECT: oss-exit-gate-prod
+          AR_LOCATION: us
+          AR_REPO: magika--pypi
+          PACKAGE_NAME: magika
+        run: |
+          set -euo pipefail
+          umask 077
+
+          existing_pkg="$(gcloud artifacts packages list \
+            --project="${AR_PROJECT}" \
+            --location="${AR_LOCATION}" \
+            --repository="${AR_REPO}" \
+            --format=json | jq -r --arg pkg "${PACKAGE_NAME}" \
+              '.[] | select(.name == $pkg or (.name | endswith("/packages/" + $pkg)) or (.name | endswith("/packages/" + ($pkg | @uri)))) | .name')"
+
+          if [[ -n "${existing_pkg}" ]]; then
+            existing_ver="$(gcloud artifacts versions list \
+              --project="${AR_PROJECT}" \
+              --location="${AR_LOCATION}" \
+              --repository="${AR_REPO}" \
+              --package="${PACKAGE_NAME}" \
+              --format=json | jq -r --arg ver "${EXPECTED_VERSION}" \
+                '.[] | select(.name == $ver or (.name | endswith("/versions/" + $ver)) or (.name | endswith("/versions/" + ($ver | @uri)))) | .name')"
+            if [[ -n "${existing_ver}" ]]; then
+              gcloud artifacts versions delete "${EXPECTED_VERSION}" \
+                --project="${AR_PROJECT}" \
+                --location="${AR_LOCATION}" \
+                --repository="${AR_REPO}" \
+                --package="${PACKAGE_NAME}" \
+                --quiet
+            fi
+          fi
+
+          access_token="$(gcloud auth print-access-token)"
+          echo "::add-mask::${access_token}"
+          echo "token=${access_token}" >> "${GITHUB_OUTPUT}"
+
+      - name: Stage wheels to OSS Exit Gate Artifact Registry
+        if: inputs.target == 'pypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          user: oauth2accesstoken
+          password: ${{ steps.eg-staging.outputs.token }}
+          repository-url: https://us-python.pkg.dev/oss-exit-gate-prod/magika--pypi/
+          packages-dir: artifacts/
+          skip-existing: false
+          attestations: false
+
+      - name: Trigger OSS Exit Gate PyPI release
+        if: inputs.target == 'pypi'
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PACKAGE_NAME: magika
+          MANIFEST_BUCKET: gs://oss-exit-gate-prod-projects-bucket/magika/pypi/manifests
+        run: |
+          set -euo pipefail
+          umask 077
+          manifest_path="${RUNNER_TEMP}/manifest-${EXPECTED_VERSION}-${RUN_ID}-${RUN_ATTEMPT}.json"
+          trap 'rm -f "${manifest_path}"' EXIT
+
+          jq -n \
+            --arg pkg "${PACKAGE_NAME}" \
+            --arg ver "${EXPECTED_VERSION}" \
+            '{
+              publish_all: false,
+              publishing_groups: [
+                {
+                  packages: [
+                    { name: $pkg, version: $ver }
+                  ]
+                }
+              ]
+            }' > "${manifest_path}"
+
+          gcloud storage cp --if-generation-match=0 \
+            "${manifest_path}" \
+            "${MANIFEST_BUCKET}/manifest-${EXPECTED_VERSION}-${RUN_ID}-${RUN_ATTEMPT}.json"
 
   # Creates a draft GitHub Release pointing to the exact commit that built the
   # published wheels. Uses `--draft` so a maintainer can review the notes and

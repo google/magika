@@ -1,6 +1,6 @@
 # Publishes verified, SLSA-attested Python wheels built by
 # `.github/workflows/python-build-and-test.yml` on `main` to PyPI or TestPyPI,
-# and (for production PyPI releases) creates a draft GitHub Release.
+# and (for production PyPI releases) creates a GitHub Release.
 #
 # Triggered strictly via manual `workflow_dispatch` on `main` (zero tag
 # triggers, zero `actions/checkout`, zero local scripts/package installs).
@@ -14,7 +14,7 @@
 #      Downloads directly from `inputs.run_id` (no artifacts from `validate`)
 #      and runs only a minimal, zero-`jq` attestation re-check before upload.
 #   3. `create-github-release` (`contents: write` only, no `id-token: write`):
-#      creates a `--draft` GitHub Release (`python/v<version>`) on PyPI runs.
+#      creates a GitHub Release (`python/v<version>`, `--latest=false`) on PyPI runs.
 name: Python - publish package
 
 on:
@@ -239,15 +239,21 @@ jobs:
           # `build-wheels` in `.github/workflows/python-build-and-test.yml`.
           EXPECTED_WHEEL_COUNT=10
 
-          [[ "${BUILD_SHA}" =~ ^[0-9a-f]{40}$ ]]
-          [[ "${EXPECTED_VERSION}" =~ ^[0-9]+(\.[0-9]+)*((a|b|rc)[0-9]+)?(\.post[0-9]+)?$ ]]
+          [[ "${BUILD_SHA}" =~ ^[0-9a-f]{40}$ ]] \
+            || { echo "Error: Invalid BUILD_SHA '${BUILD_SHA}'." >&2; exit 1; }
+          [[ "${EXPECTED_VERSION}" =~ ^[0-9]+(\.[0-9]+)*((a|b|rc)[0-9]+)?(\.post[0-9]+)?$ ]] \
+            || { echo "Error: Invalid or non-publishable EXPECTED_VERSION '${EXPECTED_VERSION}'." >&2; exit 1; }
 
           mapfile -t wheels < <(find artifacts -mindepth 1)
-          [[ "${#wheels[@]}" -eq "${EXPECTED_WHEEL_COUNT}" ]]
+          [[ "${#wheels[@]}" -eq "${EXPECTED_WHEEL_COUNT}" ]] \
+            || { echo "Error: Expected ${EXPECTED_WHEEL_COUNT} wheel files in artifacts/, found ${#wheels[@]}." >&2; exit 1; }
 
           for whl in "${wheels[@]}"; do
-            [[ -f "${whl}" && ! -L "${whl}" ]]
-            [[ "$(basename "${whl}")" == "magika-${EXPECTED_VERSION}-cp38-abi3-"*.whl ]]
+            [[ -f "${whl}" && ! -L "${whl}" ]] \
+              || { echo "Error: Expected regular non-symlink file, got '${whl}'." >&2; exit 1; }
+            fname=$(basename "${whl}")
+            [[ "${fname}" == "magika-${EXPECTED_VERSION}-cp38-abi3-"*.whl ]] \
+              || { echo "Error: Unexpected wheel filename '${fname}' (expected magika-${EXPECTED_VERSION}-cp38-abi3-*.whl)." >&2; exit 1; }
             gh attestation verify "${whl}" \
               --repo "${GITHUB_REPOSITORY}" \
               --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/python-build-and-test.yml" \
@@ -361,19 +367,19 @@ jobs:
             "${manifest_path}" \
             "${MANIFEST_BUCKET}/manifest-${EXPECTED_VERSION}-${RUN_ID}-${RUN_ATTEMPT}.json"
 
-  # Creates a draft GitHub Release pointing to the exact commit that built the
-  # published wheels. Uses `--draft` so a maintainer can review the notes and
-  # click "Publish release" (which creates the immutable `python/v<version>`
-  # tag). Runs only after `publish` succeeds on production PyPI.
+  # Creates a published GitHub Release pointing to the exact commit that built
+  # the published wheels (with `--latest=false` so it does not override the
+  # CLI's "Latest" release badge). Runs only after `publish` succeeds on
+  # production PyPI.
   create-github-release:
-    name: Create draft GitHub Release (python/v${{ needs.validate.outputs.version }})
+    name: Create GitHub Release (python/v${{ needs.validate.outputs.version }})
     needs: [validate, publish]
     if: inputs.target == 'pypi'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
 
-    # Minimal permissions for creating the draft GitHub Release:
-    # - `contents: write`: required by `gh release create --draft` and for
+    # Minimal permissions for creating the GitHub Release:
+    # - `contents: write`: required by `gh release create` and for
     #   reading `python/CHANGELOG.md` at `BUILD_SHA` via `gh api`.
     # - `id-token` is omitted: this job has no PyPI / OIDC access and only runs
     #   after `publish` has passed the `pypi` Environment approval gate.
@@ -381,7 +387,7 @@ jobs:
       contents: write
 
     steps:
-      - name: Create draft GitHub Release
+      - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_SHA: ${{ needs.validate.outputs.build_sha }}
@@ -399,7 +405,9 @@ jobs:
             echo "Error: A GitHub Release (draft or published) already exists for '${TAG}'." >&2
             exit 1
           fi
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" >/dev/null 2>&1; then
+          EXISTING_TAG=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/${TAG}" \
+            | jq --arg ref "refs/tags/${TAG}" '[.[][] | select(.ref == $ref)] | length')
+          if [[ "${EXISTING_TAG}" -gt 0 ]]; then
             echo "Error: Git tag '${TAG}' already exists." >&2
             exit 1
           fi
@@ -409,13 +417,13 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/contents/python/CHANGELOG.md?ref=${BUILD_SHA}" \
             -H "Accept: application/vnd.github.raw" > "${RUNNER_TEMP}/CHANGELOG.md"
 
-          python3 - "${RUNNER_TEMP}/CHANGELOG.md" "${VERSION}" "${GITHUB_REPOSITORY}" "${TAG}" > "${RUNNER_TEMP}/release-notes.md" <<'EOF'
+          python3 - "${RUNNER_TEMP}/CHANGELOG.md" "${VERSION}" "${GITHUB_REPOSITORY}" "${TAG}" "${BUILD_SHA}" > "${RUNNER_TEMP}/release-notes.md" <<'EOF'
           import re
           import sys
           from pathlib import Path
 
           changelog_text = Path(sys.argv[1]).read_text(encoding="utf-8")
-          version, repo, tag = sys.argv[2], sys.argv[3], sys.argv[4]
+          version, repo, tag, build_sha = sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 
           heading_re = re.compile(rf"^## \[?{re.escape(version)}\]?(?:\s|$)")
           lines = changelog_text.splitlines()
@@ -435,7 +443,7 @@ jobs:
           if body:
               print(f"{body}\n\n{footer}")
           else:
-              print(f"Release `{tag}` (built from `{repo}` commit).\n\n{footer}")
+              print(f"Release `{tag}` (built from `{repo}@{build_sha}`).\n\n{footer}")
           EOF
 
           PRERELEASE_ARGS=()
@@ -445,7 +453,6 @@ jobs:
 
           gh release create "${TAG}" \
             --repo "${GITHUB_REPOSITORY}" \
-            --draft \
             --target "${BUILD_SHA}" \
             --title "${TAG}" \
             --latest=false \

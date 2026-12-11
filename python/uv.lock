@@ -859,6 +859,7 @@ ci-wheel-test = [
     { name = "pytest", version = "8.3.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.9'" },
     { name = "pytest", version = "8.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.9.*'" },
     { name = "pytest", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
 ]
 dev = [
     { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -892,6 +893,7 @@ ci-pip = [{ name = "pip", marker = "python_full_version >= '3.10'", specifier = 
 ci-wheel-test = [
     { name = "click", specifier = ">=8.1.7" },
     { name = "pytest", specifier = ">=8.3.2" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0.1" },
 ]
 dev = [
     { name = "click", specifier = ">=8.1.7" },
@@ -902,6 +904,7 @@ dev = [
     { name = "requests", specifier = ">=2.32.4" },
     { name = "ruff", specifier = ">=0.14.3" },
     { name = "tomli", specifier = ">=2.0.1" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0.1" },
     { name = "tomli-w", specifier = ">=1.0.0" },
     { name = "tqdm", specifier = ">=4.67.1" },
     { name = "ty", specifier = ">=0.0.87" },

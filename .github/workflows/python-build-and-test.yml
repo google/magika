@@ -1,5 +1,5 @@
 # Pipeline (all in one run, so a green run means everything passed):
-#   gate -> source-checks -> build-wheels -> test-wheels & verify-release-snapshot
+#   source-checks -> build-wheels -> test-wheels & verify-release-snapshot
 #
 # Publishing to PyPI / TestPyPI lives in a separate manual workflow
 # (`.github/workflows/python-publish.yml`) that consumes attested wheel
@@ -27,9 +27,7 @@ on:
       - ".github/actions/setup-uv/**"
       - ".github/workflows/python-build-and-test.yml"
   schedule:
-    # Note: These need to match the schedules checked in the gate job below.
-    - cron: "12 0 * * *" # Daily: always run.
-    - cron: "12 6,12,18 * * *" # Every 6 hours: only run if there were relevant changes.
+    - cron: "12 0 * * *" # Daily drift check.
 
 permissions:
   contents: read
@@ -38,59 +36,11 @@ env:
   MATURIN_VERSION: "v1.16.0"
 
 jobs:
-  # Decides whether the rest of the pipeline should run. Non-scheduled triggers
-  # (pushes to main, manual runs, PRs touching this workflow) always run. The
-  # daily schedule always runs; the other schedules only run if there were
-  # relevant commits in the last 6 hours.
-  gate:
-    name: Check whether the pipeline should run
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    outputs:
-      should-run: ${{ steps.check-should-run.outputs.should-run }}
-    steps:
-      - name: Checkout code
-        if: github.event_name == 'schedule'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-
-      - name: Check whether the pipeline should run
-        id: check-should-run
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          if [[ "${EVENT_NAME}" != "schedule" ]]; then
-            echo "Triggered by ${EVENT_NAME}; running the pipeline."
-            echo "should-run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          if [[ "${EVENT_SCHEDULE}" == "12 0 * * *" ]]; then
-            echo "Daily scheduled run; running the pipeline."
-            echo "should-run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          RECENT_COMMITS=$(git --no-pager log --since="6 hours ago" --oneline -- assets/content_types.yaml assets/content_types_snapshots.sha256 assets/exposed_content_types.txt python/ rust/ tests_data/ ".github/actions/setup-python-and-uv/" ".github/actions/setup-uv/" ".github/workflows/python-*")
-          if [[ -n "${RECENT_COMMITS}" ]]; then
-            echo "Found relevant commits in the last 6 hours; running the pipeline:"
-            echo "${RECENT_COMMITS}"
-            echo "should-run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No relevant commits in the last 6 hours; skipping the pipeline."
-            echo "should-run=false" >> "$GITHUB_OUTPUT"
-          fi
-
   # Source checks (ruff, ty, full test suite, quick tests, report-only
   # pre-release check) on a single representative configuration. This is the
   # same workflow that runs on PRs.
   source-checks:
     name: Source checks
-    needs: [gate]
-    if: needs.gate.outputs.should-run == 'true'
     uses: ./.github/workflows/python-test-suite.yml
 
   build-wheels:
@@ -432,7 +382,7 @@ jobs:
           else
             source ../test-pip-venv/bin/activate
           fi
-          DECLARED_VERSION=$(python -c "import sys; tomllib = __import__('tomllib' if sys.version_info >= (3, 11) else 'tomli'); print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          DECLARED_VERSION=$(python -c "import sys; from pathlib import Path; tomllib = __import__('tomllib' if sys.version_info >= (3, 11) else 'tomli'); print(tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'], end='')" | tr -d '\r')
           # Enforce strict pre-release checks whenever pyproject.toml declares a
           # publishable (non-dev) version, so a green `push` run on `main` is
           # guaranteed ready for `python-publish.yml`.
@@ -530,7 +480,7 @@ jobs:
       - name: Verify release snapshot (non-dev versions)
         run: |
           set -euo pipefail
-          DECLARED_VERSION=$(python3 -c "import tomllib; print(tomllib.load(open('python/pyproject.toml', 'rb'))['project']['version'])")
+          DECLARED_VERSION=$(python3 -c "from pathlib import Path; import tomllib; print(tomllib.loads(Path('python/pyproject.toml').read_text(encoding='utf-8'))['project']['version'], end='')")
           if [[ "${DECLARED_VERSION}" =~ (\.dev[0-9]*|-dev)$ ]]; then
             echo "Dev version (${DECLARED_VERSION}); skipping release snapshot verification."
             exit 0

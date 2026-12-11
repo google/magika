@@ -185,3 +185,105 @@ pub(crate) fn srt(prefix: &[u8], size: u64) -> Option<Label> {
     let _ = get_slice(prefix, 0, end_off.min(prefix.len()));
     Some(Label::Srt)
 }
+
+/// Blu-ray Disc Movie Index Table (`bluray_indx`, 2006): `"INDX0100"`, `"INDX0200"`, or
+/// `"INDX0300"` signature at `@0..8` and bounded `indexes_start_address` (`>= 40`, `<= size`)
+/// BE at `@8..12`.
+pub(crate) fn bluray_indx(prefix: &[u8], size: u64) -> Option<Label> {
+    const V100: &[u8; 8] = b"INDX0100";
+    const V200: &[u8; 8] = b"INDX0200";
+    const V300: &[u8; 8] = b"INDX0300";
+    const INDEXES_START: usize = 8; // @8: u32 BE — indexes_start_address (>= 40)
+    const MIN_SIZE: u64 = 40;
+    const MIN_PREFIX: usize = 20;
+
+    require!(
+        size >= MIN_SIZE,
+        prefix.len() >= MIN_PREFIX,
+        starts(prefix, V100) || starts(prefix, V200) || starts(prefix, V300),
+    );
+    let start_addr = u64::from(be32(prefix, INDEXES_START)?);
+    require!(start_addr >= MIN_SIZE && start_addr <= size, has_non_ascii_text_byte(&prefix[8..20]),);
+    Some(Label::BlurayIndx)
+}
+
+/// ISO/IEC 11172-1 / 13818-1 MPEG Program Stream (`mpeg_ps`, 1993) and PlayStation PSMF:
+/// - Pack header `00 00 01 BA` with valid MPEG-1 (12 B) or MPEG-2 (`14 + stuffing` B) marker bits
+///   followed immediately by a pack-layer start code (`00 00 01 [B9..FF]`);
+/// - Video sequence header `00 00 01 B3` with non-zero dimensions, valid aspect/frame-rate codes,
+///   bitrate marker bit, and a subsequent `00 00 01` start code within `@12..256`; or
+/// - `"PSMF"` with 4 ASCII version digits and bounded `stream_offset` (`>= 0x80`) + `stream_size`.
+pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
+    const PACK_START: &[u8; 4] = hex2bin!("00 00 01 BA");
+    const SEQ_START: &[u8; 4] = hex2bin!("00 00 01 B3");
+    const START_PREFIX: &[u8; 3] = hex2bin!("00 00 01");
+    const PSMF_MAGIC: &[u8; 4] = b"PSMF";
+    const MIN_SIZE: u64 = 32;
+    const MIN_PREFIX: usize = 16;
+
+    require!(size >= MIN_SIZE, prefix.len() >= MIN_PREFIX);
+    if starts(prefix, PSMF_MAGIC) {
+        let stream_off = u64::from(be32(prefix, 8)?);
+        let stream_size = u64::from(be32(prefix, 12)?);
+        require!(
+            get_slice(prefix, 4, 8)?.iter().all(u8::is_ascii_digit),
+            stream_off >= 0x80,
+            stream_size > 0,
+            stream_off + stream_size <= size,
+        );
+        return Some(Label::MpegPs);
+    }
+    if starts(prefix, PACK_START) {
+        let b4 = u8_at(prefix, 4)?;
+        let b6 = u8_at(prefix, 6)?;
+        let b8 = u8_at(prefix, 8)?;
+        let b9 = u8_at(prefix, 9)?;
+        let next_off = if (b4 & 0xC4) == 0x44 {
+            // ISO/IEC 13818-1 MPEG-2 Pack Header (14 + pack_stuffing_length bytes)
+            let b12 = u8_at(prefix, 12)?;
+            let b13 = u8_at(prefix, 13)?;
+            require!(
+                (b6 & 0x04) == 0x04,
+                (b8 & 0x04) == 0x04,
+                (b9 & 0x01) == 0x01,
+                (b12 & 0x03) == 0x03
+            );
+            14 + usize::from(b13 & 0x07)
+        } else if (b4 & 0xF1) == 0x21 {
+            // ISO/IEC 11172-1 MPEG-1 Pack Header (12 bytes)
+            let b11 = u8_at(prefix, 11)?;
+            require!(
+                (b6 & 0x01) == 0x01,
+                (b8 & 0x01) == 0x01,
+                (b9 & 0x80) == 0x80,
+                (b11 & 0x01) == 0x01
+            );
+            12
+        } else {
+            return None;
+        };
+        require!(eq_at(prefix, next_off, START_PREFIX), u8_at(prefix, next_off + 3)? >= 0xB9,);
+        return Some(Label::MpegPs);
+    }
+    if starts(prefix, SEQ_START) {
+        let b4 = u8_at(prefix, 4)?;
+        let b5 = u8_at(prefix, 5)?;
+        let b6 = u8_at(prefix, 6)?;
+        let b7 = u8_at(prefix, 7)?;
+        let b10 = u8_at(prefix, 10)?;
+        let width = (u16::from(b4) << 4) | (u16::from(b5) >> 4);
+        let height = ((u16::from(b5) & 0x0F) << 8) | u16::from(b6);
+        let aspect = b7 >> 4;
+        let fps = b7 & 0x0F;
+        require!(
+            width > 0,
+            height > 0,
+            (1..=14).contains(&aspect),
+            (1..=8).contains(&fps),
+            (b10 & 0x20) != 0,
+            scan_range(prefix, 12, prefix.len().min(256), START_PREFIX),
+        );
+        return Some(Label::MpegPs);
+    }
+    None
+}

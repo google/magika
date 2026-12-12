@@ -17,6 +17,7 @@ from __future__ import annotations
 import dataclasses
 import io
 import signal
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any, List, Optional
@@ -405,10 +406,13 @@ def test_magika_module_with_really_many_files() -> None:
 
 @pytest.mark.slow
 def test_magika_module_with_big_file() -> None:
+    is_windows = sys.platform == "win32"
+
     def signal_handler(signum: int, frame: Any) -> None:
         raise Exception("Timeout")
 
-    signal.signal(signal.SIGALRM, signal_handler)
+    if not is_windows:
+        signal.signal(signal.SIGALRM, signal_handler)
 
     # It should take much less than this, but pytest weird scheduling sometimes
     # creates unexpected slow downs.
@@ -421,10 +425,12 @@ def test_magika_module_with_big_file() -> None:
             sample_path = Path(td) / "sample.dat"
             utils.write_random_file_with_size(sample_path, sample_size)
             print(f"Starting running Magika with a timeout of {timeout}")
-            signal.alarm(timeout)
+            if not is_windows:
+                signal.alarm(timeout)
             res = m.identify_path(sample_path)
             assert res.ok
-            signal.alarm(0)
+            if not is_windows:
+                signal.alarm(0)
             print("Done running Magika")
 
 

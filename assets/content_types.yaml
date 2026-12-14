@@ -702,13 +702,6 @@
   extensions: ["cubin"]
   is_text: false
 
-"custom_destinations":
-  mime_type: "application/x-windows-jump-list"
-  group: "application"
-  description: "Windows Jump List custom destinations"
-  extensions: ["customDestinations-ms"]
-  is_text: false
-
 "dart":
   mime_type: "text/plain"
   group: "code"
@@ -894,8 +887,8 @@
 "dxbc":
   mime_type: "application/x-dxbc"
   group: "executable"
-  description: "DirectX bytecode shader container"
-  extensions: ["dxbc", "cso", "fxc"]
+  description: "DirectX shader container"
+  extensions: ["dxbc", "dxil", "cso", "fxc"]
   is_text: false
 
 "dxf":
@@ -904,13 +897,6 @@
   description: "Autocad Drawing Exchange Format"
   extensions: ["dxf"]
   is_text: true
-
-"dxil":
-  mime_type: "application/x-dxil"
-  group: "executable"
-  description: "DirectX Intermediate Language shader"
-  extensions: ["dxil", "cso", "dxbc"]
-  is_text: false
 
 "dylib":
   mime_type: "application/x-mach-o"
@@ -1563,6 +1549,13 @@
   extensions: ["jl"]
   is_text: true
 
+"jumplist":
+  mime_type: "application/x-windows-jump-list"
+  group: "application"
+  description: "Windows Jump List"
+  extensions: ["customDestinations-ms", "automaticDestinations-ms"]
+  is_text: false
+
 "jxl":
   mime_type: "image/jxl"
   group: "image"
@@ -1913,11 +1906,11 @@
   extensions: ["mp4"]
   is_text: false
 
-"mpeg_ps":
+"mpegps":
   mime_type: "video/mpeg"
   group: "video"
   description: "MPEG Program Stream"
-  extensions: ["mpg", "mpeg", "vob", "ps", "m2p"]
+  extensions: ["mpg", "mpeg", "vob", "m2p", "m1v", "m2v"]
   is_text: false
 
 "mpegts":
@@ -2441,7 +2434,7 @@
 "prefetch":
   mime_type: "application/x-windows-prefetch"
   group: "application"
-  description: "Windows SuperFetch prefetch trace"
+  description: "Windows Prefetch / SuperFetch file"
   extensions: ["pf"]
   is_text: false
 
@@ -2555,6 +2548,13 @@
   group: "video"
   description: "QuickTime"
   extensions: ["mov"]
+  is_text: false
+
+"quattropro":
+  mime_type: "application/x-quattro-pro"
+  group: "document"
+  description: "Quattro Pro spreadsheet"
+  extensions: ["wb1", "wb2", "wb3", "wq1", "wq2", "wkq", "qpw"]
   is_text: false
 
 "r":
@@ -3212,7 +3212,7 @@
   mime_type: "application/x-unity-assetbundle"
   group: "archive"
   description: "Unity AssetBundle archive"
-  extensions: ["bundle", "unity3d", "assets"]
+  extensions: ["bundle", "unity3d"]
   is_text: false
 
 "unixcompress":
@@ -3266,7 +3266,7 @@
 
 "vcdiff":
   mime_type: "application/x-vcdiff"
-  group: "archive"
+  group: "application"
   description: "VCDIFF binary delta patch"
   extensions: ["vcdiff", "xdelta", "xdelta3"]
   is_text: false
@@ -3367,13 +3367,6 @@
   group: "audio"
   description: "Waveform Audio file (WAV)"
   extensions: ["wav"]
-  is_text: false
-
-"wb3":
-  mime_type: "application/x-quattro-pro"
-  group: "document"
-  description: "Quattro Pro spreadsheet"
-  extensions: ["wb1", "wb2", "wb3", "wq1", "wq2", "wkq"]
   is_text: false
 
 "webm":

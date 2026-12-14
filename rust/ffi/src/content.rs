@@ -748,15 +748,6 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
-#[rustfmt::skip] pub(crate) static CUSTOM_DESTINATIONS: MagikaTypeInfo = MagikaTypeInfo {
-    label: c"custom_destinations".as_ptr(),
-    mime_type: c"application/x-windows-jump-list".as_ptr(),
-    group: c"application".as_ptr(),
-    description: c"Windows Jump List custom destinations".as_ptr(),
-    extensions: [c"customDestinations-ms".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
-};
-
 #[rustfmt::skip] pub(crate) static DART: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dart".as_ptr(),
     mime_type: c"text/plain".as_ptr(),
@@ -950,8 +941,8 @@ use crate::MagikaTypeInfo;
     label: c"dxbc".as_ptr(),
     mime_type: c"application/x-dxbc".as_ptr(),
     group: c"executable".as_ptr(),
-    description: c"DirectX bytecode shader container".as_ptr(),
-    extensions: [c"dxbc".as_ptr(), c"cso".as_ptr(), c"fxc".as_ptr(), ptr::null()].as_ptr(),
+    description: c"DirectX shader container".as_ptr(),
+    extensions: [c"dxbc".as_ptr(), c"dxil".as_ptr(), c"cso".as_ptr(), c"fxc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -962,15 +953,6 @@ use crate::MagikaTypeInfo;
     description: c"Autocad Drawing Exchange Format".as_ptr(),
     extensions: [c"dxf".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
-};
-
-#[rustfmt::skip] pub(crate) static DXIL: MagikaTypeInfo = MagikaTypeInfo {
-    label: c"dxil".as_ptr(),
-    mime_type: c"application/x-dxil".as_ptr(),
-    group: c"executable".as_ptr(),
-    description: c"DirectX Intermediate Language shader".as_ptr(),
-    extensions: [c"dxil".as_ptr(), c"cso".as_ptr(), c"dxbc".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static ELF: MagikaTypeInfo = MagikaTypeInfo {
@@ -1702,6 +1684,15 @@ use crate::MagikaTypeInfo;
     is_text: true,
 };
 
+#[rustfmt::skip] pub(crate) static JUMPLIST: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"jumplist".as_ptr(),
+    mime_type: c"application/x-windows-jump-list".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Windows Jump List".as_ptr(),
+    extensions: [c"customDestinations-ms".as_ptr(), c"automaticDestinations-ms".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static JXL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"jxl".as_ptr(),
     mime_type: c"image/jxl".as_ptr(),
@@ -2071,12 +2062,12 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
-#[rustfmt::skip] pub(crate) static MPEG_PS: MagikaTypeInfo = MagikaTypeInfo {
-    label: c"mpeg_ps".as_ptr(),
+#[rustfmt::skip] pub(crate) static MPEGPS: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"mpegps".as_ptr(),
     mime_type: c"video/mpeg".as_ptr(),
     group: c"video".as_ptr(),
     description: c"MPEG Program Stream".as_ptr(),
-    extensions: [c"mpg".as_ptr(), c"mpeg".as_ptr(), c"vob".as_ptr(), c"ps".as_ptr(), c"m2p".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"mpg".as_ptr(), c"mpeg".as_ptr(), c"vob".as_ptr(), c"m2p".as_ptr(), c"m1v".as_ptr(), c"m2v".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -2624,7 +2615,7 @@ use crate::MagikaTypeInfo;
     label: c"prefetch".as_ptr(),
     mime_type: c"application/x-windows-prefetch".as_ptr(),
     group: c"application".as_ptr(),
-    description: c"Windows SuperFetch prefetch trace".as_ptr(),
+    description: c"Windows Prefetch / SuperFetch file".as_ptr(),
     extensions: [c"pf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -2761,6 +2752,15 @@ use crate::MagikaTypeInfo;
     group: c"video".as_ptr(),
     description: c"QuickTime".as_ptr(),
     extensions: [c"mov".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static QUATTROPRO: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"quattropro".as_ptr(),
+    mime_type: c"application/x-quattro-pro".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"Quattro Pro spreadsheet".as_ptr(),
+    extensions: [c"wb1".as_ptr(), c"wb2".as_ptr(), c"wb3".as_ptr(), c"wq1".as_ptr(), c"wq2".as_ptr(), c"wkq".as_ptr(), c"qpw".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -3453,7 +3453,7 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/x-unity-assetbundle".as_ptr(),
     group: c"archive".as_ptr(),
     description: c"Unity AssetBundle archive".as_ptr(),
-    extensions: [c"bundle".as_ptr(), c"unity3d".as_ptr(), c"assets".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"bundle".as_ptr(), c"unity3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -3523,7 +3523,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VCDIFF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vcdiff".as_ptr(),
     mime_type: c"application/x-vcdiff".as_ptr(),
-    group: c"archive".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"VCDIFF binary delta patch".as_ptr(),
     extensions: [c"vcdiff".as_ptr(), c"xdelta".as_ptr(), c"xdelta3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3652,15 +3652,6 @@ use crate::MagikaTypeInfo;
     group: c"audio".as_ptr(),
     description: c"Waveform Audio file (WAV)".as_ptr(),
     extensions: [c"wav".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
-};
-
-#[rustfmt::skip] pub(crate) static WB3: MagikaTypeInfo = MagikaTypeInfo {
-    label: c"wb3".as_ptr(),
-    mime_type: c"application/x-quattro-pro".as_ptr(),
-    group: c"document".as_ptr(),
-    description: c"Quattro Pro spreadsheet".as_ptr(),
-    extensions: [c"wb1".as_ptr(), c"wb2".as_ptr(), c"wb3".as_ptr(), c"wq1".as_ptr(), c"wq2".as_ptr(), c"wkq".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -4008,7 +3999,6 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Css => &CSS,
         magika::ContentType::Csv => &CSV,
         magika::ContentType::Cubin => &CUBIN,
-        magika::ContentType::CustomDestinations => &CUSTOM_DESTINATIONS,
         magika::ContentType::Dart => &DART,
         magika::ContentType::Db2 => &DB2,
         magika::ContentType::Dbase => &DBASE,
@@ -4031,7 +4021,6 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Dwg => &DWG,
         magika::ContentType::Dxbc => &DXBC,
         magika::ContentType::Dxf => &DXF,
-        magika::ContentType::Dxil => &DXIL,
         magika::ContentType::Elf => &ELF,
         magika::ContentType::Elixir => &ELIXIR,
         magika::ContentType::Emf => &EMF,
@@ -4113,6 +4102,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Json => &JSON,
         magika::ContentType::Jsonl => &JSONL,
         magika::ContentType::Julia => &JULIA,
+        magika::ContentType::Jumplist => &JUMPLIST,
         magika::ContentType::Jxl => &JXL,
         magika::ContentType::Keras => &KERAS,
         magika::ContentType::Kml => &KML,
@@ -4154,7 +4144,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Mp2 => &MP2,
         magika::ContentType::Mp3 => &MP3,
         magika::ContentType::Mp4 => &MP4,
-        magika::ContentType::MpegPs => &MPEG_PS,
+        magika::ContentType::Mpegps => &MPEGPS,
         magika::ContentType::Mpegts => &MPEGTS,
         magika::ContentType::Mscompress => &MSCOMPRESS,
         magika::ContentType::Msgpack => &MSGPACK,
@@ -4231,6 +4221,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Qgis => &QGIS,
         magika::ContentType::Qoi => &QOI,
         magika::ContentType::Qt => &QT,
+        magika::ContentType::Quattropro => &QUATTROPRO,
         magika::ContentType::R => &R,
         magika::ContentType::Randombytes => &RANDOMBYTES,
         magika::ContentType::Randomtxt => &RANDOMTXT,
@@ -4328,7 +4319,6 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Wad => &WAD,
         magika::ContentType::Wasm => &WASM,
         magika::ContentType::Wav => &WAV,
-        magika::ContentType::Wb3 => &WB3,
         magika::ContentType::Webm => &WEBM,
         magika::ContentType::Webp => &WEBP,
         magika::ContentType::Wim => &WIM,

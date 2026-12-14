@@ -8,9 +8,9 @@ This reference lists the supported output content types (`output.label`) and det
 
 ## Pipeline Coverage Summary
 
-- **Native Rust pipeline (`magika` CLI, Rust `magika`, Python `magika`, C `magika-ffi`)**: **431** supported outputs (**428** regular-file `ContentType`s plus **3** filesystem path `FileType`s: `directory`, `symlink`, `unsupported`).
+- **Native Rust pipeline (`magika` CLI, Rust `magika`, Python `magika`, C `magika-ffi`)**: **430** supported outputs (**427** regular-file `ContentType`s plus **3** filesystem path `FileType`s: `directory`, `symlink`, `unsupported`).
   - **Heuristics (`in_heuristics`)**: **6** content types (`directory`, `empty`, `symlink`, `txt`, `unknown`, `unsupported`) — path metadata checks, empty-file detection, and short-file / low-confidence fallbacks.
-  - **Format Resolvers (`in_resolvers`)**: **340** content types (**99** marked `vetoed_by_resolvers`, meaning the resolver matches all valid files of that format and vetoes unverified ML predictions).
+  - **Format Resolvers (`in_resolvers`)**: **339** content types (**99** marked `vetoed_by_resolvers`, meaning the resolver matches all valid files of that format and vetoes unverified ML predictions).
   - **ML Model (`in_ml_model`)**: **212** content types predicted by [`standard_v3_3`](/magika/models/standard_v3_3) (after `overwrite_map`).
 - **JavaScript / TypeScript TensorFlow.js pipeline (`magika` on `main`)**: **214** supported outputs — runs byte/stream heuristics (`empty`, `txt`, `unknown`) plus the [`standard_v3_3`](/magika/models/standard_v3_3) ML model (`in_ml_model`), without filesystem `stat` checks or native Rust format resolvers (`in_resolvers`).
 
@@ -99,7 +99,6 @@ This reference lists the supported output content types (`output.label`) and det
 | `css` | CSS source | `text/css` | `code` | `css` | ✓ |  |  | ✓ |  |
 | `csv` | CSV document | `text/csv` | `code` | `csv` | ✓ |  |  | ✓ |  |
 | `cubin` | NVIDIA CUDA binary | `application/octet-stream` | `executable` | `cubin` |  |  | ✓ |  | ✓ |
-| `custom_destinations` | Windows Jump List custom destinations | `application/x-windows-jump-list` | `application` | `customDestinations-ms` |  |  | ✓ |  |  |
 | `dart` | Dart source | `text/plain` | `code` | `dart` | ✓ |  |  | ✓ |  |
 | `db2` | IBM DB2 database / backup | `application/octet-stream` | `application` | `db2` |  |  | ✓ |  |  |
 | `dbase` | dBASE / FoxPro table | `application/octet-stream` | `application` | `dbf` |  |  | ✓ |  |  |
@@ -121,9 +120,8 @@ This reference lists the supported output content types (`output.label`) and det
 | `dsstore` | Application Desktop Services Store | `application/octet-stream` | `application` | — |  |  | ✓ | ✓ | ✓ |
 | `duckdb` | DuckDB database | `application/octet-stream` | `application` | `duckdb` |  |  | ✓ |  | ✓ |
 | `dwg` | Autocad Drawing | `image/x-dwg` | `image` | `dwg` |  |  | ✓ | ✓ | ✓ |
-| `dxbc` | DirectX bytecode shader container | `application/x-dxbc` | `executable` | `dxbc`, `cso`, `fxc` |  |  | ✓ |  |  |
+| `dxbc` | DirectX shader container | `application/x-dxbc` | `executable` | `dxbc`, `dxil`, `cso`, `fxc` |  |  | ✓ |  |  |
 | `dxf` | Autocad Drawing Exchange Format | `image/vnd.dxf` | `image` | `dxf` | ✓ |  | ✓ | ✓ |  |
-| `dxil` | DirectX Intermediate Language shader | `application/x-dxil` | `executable` | `dxil`, `cso`, `dxbc` |  |  | ✓ |  |  |
 | `elf` | ELF executable | `application/x-executable-elf` | `executable` | `elf` |  |  | ✓ | ✓ |  |
 | `elixir` | Elixir script | `text/plain` | `code` | `ex`, `exs` | ✓ |  |  | ✓ |  |
 | `emf` | Windows Enhanced Metafile image data | `image/emf` | `image` | `emf` |  |  | ✓ | ✓ |  |
@@ -205,6 +203,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `json` | JSON document | `application/json` | `code` | `json` | ✓ |  | ✓ | ✓ |  |
 | `jsonl` | JSONL document | `application/json` | `code` | `jsonl`, `jsonld` | ✓ |  |  | ✓ |  |
 | `julia` | Julia source | `text/x-julia` | `code` | `jl` | ✓ |  |  | ✓ |  |
+| `jumplist` | Windows Jump List | `application/x-windows-jump-list` | `application` | `customDestinations-ms`, `automaticDestinations-ms` |  |  | ✓ |  |  |
 | `jxl` | JPEG XL | `image/jxl` | `image` | `jxl` |  |  | ✓ |  |  |
 | `keras` | Keras model archive | `application/octet-stream` | `application` | `keras` |  |  | ✓ |  | ✓ |
 | `kml` | Keyhole Markup Language | `application/vnd.google-earth.kml+xml` | `application` | `kml` | ✓ |  | ✓ |  | ✓ |
@@ -246,7 +245,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `mp2` | MP2 stream | `audio/mpeg` | `audio` | `mp2` |  |  | ✓ |  |  |
 | `mp3` | MP3 media file | `audio/mpeg` | `audio` | `mp3` |  |  | ✓ | ✓ |  |
 | `mp4` | MP4 media file | `video/mp4` | `video` | `mp4` |  |  | ✓ | ✓ |  |
-| `mpeg_ps` | MPEG Program Stream | `video/mpeg` | `video` | `mpg`, `mpeg`, `vob`, `ps`, `m2p` |  |  | ✓ |  |  |
+| `mpegps` | MPEG Program Stream | `video/mpeg` | `video` | `mpg`, `mpeg`, `vob`, `m2p`, `m1v`, `m2v` |  |  | ✓ |  |  |
 | `mpegts` | MPEG Transport stream | `video/MP2T` | `video` | `ts`, `tsv`, `tsa`, `m2t` |  |  | ✓ |  | ✓ |
 | `mscompress` | MS Compress archive data | `application/x-ms-compress-szdd` | `archive` | — |  |  | ✓ | ✓ |  |
 | `msgpack` | MessagePack | `application/vnd.msgpack` | `application` | `mpk`, `msgpack` |  |  | ✓ |  |  |
@@ -307,7 +306,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `powershell` | Powershell source | `application/x-powershell` | `code` | `ps1` | ✓ |  |  | ✓ |  |
 | `ppt` | Microsoft PowerPoint CDF document | `application/vnd.ms-powerpoint` | `document` | `ppt` |  |  | ✓ | ✓ |  |
 | `pptx` | Microsoft PowerPoint 2007+ document | `application/vnd.openxmlformats-officedocument.presentationml.presentation` | `document` | `pptx`, `pptm` |  |  | ✓ | ✓ |  |
-| `prefetch` | Windows SuperFetch prefetch trace | `application/x-windows-prefetch` | `application` | `pf` |  |  | ✓ |  |  |
+| `prefetch` | Windows Prefetch / SuperFetch file | `application/x-windows-prefetch` | `application` | `pf` |  |  | ✓ |  |  |
 | `printfox` | Commodore 64 Printfox bitmap | `application/octet-stream` | `image` | — |  |  | ✓ |  |  |
 | `prolog` | Prolog source | `text/x-prolog` | `code` | `pl`, `pro`, `P` | ✓ |  |  | ✓ |  |
 | `proteindb` | Protein DB | `text/plain` | `application` | `pdb` | ✓ |  | ✓ | ✓ |  |
@@ -323,6 +322,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `qgis` | QGIS project archive | `application/octet-stream` | `application` | `qgz` |  |  | ✓ |  | ✓ |
 | `qoi` | Quite Ok Image | `image/x-qoi` | `image` | `qoi` |  |  | ✓ |  | ✓ |
 | `qt` | QuickTime | `video/quicktime` | `video` | `mov` |  |  | ✓ | ✓ |  |
+| `quattropro` | Quattro Pro spreadsheet | `application/x-quattro-pro` | `document` | `wb1`, `wb2`, `wb3`, `wq1`, `wq2`, `wkq`, `qpw` |  |  | ✓ |  |  |
 | `r` | R (language) | `text/x-R` | `code` | `R` | ✓ |  |  | ✓ |  |
 | `rar` | RAR archive data | `application/vnd.rar` | `archive` | `rar` |  |  | ✓ | ✓ | ✓ |
 | `rdata` | R serialized data | `application/octet-stream` | `application` | `rda`, `rdata`, `rds` |  |  | ✓ |  |  |
@@ -396,7 +396,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `udf` | Universal Disc Format | `application/x-udf-image` | `archive` | `udf`, `iso` |  |  | ✓ |  |  |
 | `uefi_fv` | UEFI firmware volume | `application/octet-stream` | `executable` | `fd`, `fv` |  |  | ✓ |  |  |
 | `uf2` | UF2 firmware | `application/octet-stream` | `executable` | `uf2` |  |  | ✓ |  | ✓ |
-| `unityfs` | Unity AssetBundle archive | `application/x-unity-assetbundle` | `archive` | `bundle`, `unity3d`, `assets` |  |  | ✓ |  |  |
+| `unityfs` | Unity AssetBundle archive | `application/x-unity-assetbundle` | `archive` | `bundle`, `unity3d` |  |  | ✓ |  |  |
 | `unixcompress` | Unix compress archive data | `application/x-compress` | `archive` | `z` |  |  | ✓ |  |  |
 | `unknown` | Unknown binary data | `application/octet-stream` | `unknown` | — |  | ✓ |  |  |  |
 | `unsupported` | Unsupported file type | `inode/x-unsupported` | `inode` | — |  | ✓ |  |  |  |
@@ -404,7 +404,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `vba` | MS Visual Basic source (VBA) | `text/vbscript` | `code` | `vbs`, `vba`, `vb` | ✓ |  |  | ✓ |  |
 | `vbe` | Encoded VBScript | `application/octet-stream` | `code` | `vbe`, `jse` |  |  | ✓ |  |  |
 | `vcard` | vCard | `text/vcard` | `application` | `vcard`, `vcf` | ✓ |  | ✓ |  |  |
-| `vcdiff` | VCDIFF binary delta patch | `application/x-vcdiff` | `archive` | `vcdiff`, `xdelta`, `xdelta3` |  |  | ✓ |  |  |
+| `vcdiff` | VCDIFF binary delta patch | `application/x-vcdiff` | `application` | `vcdiff`, `xdelta`, `xdelta3` |  |  | ✓ |  |  |
 | `vcf_genomics` | Variant Call Format | `text/plain` | `application` | `vcf` | ✓ |  | ✓ |  |  |
 | `vcs` | vCalendar | `text/x-vcalendar` | `application` | `vcs` | ✓ |  | ✓ |  |  |
 | `vcxproj` | Visual Studio MSBuild project | `application/xml` | `code` | `vcxproj` | ✓ |  |  | ✓ |  |
@@ -419,7 +419,6 @@ This reference lists the supported output content types (`output.label`) and det
 | `wad` | WAD | `application/wad` | `archive` | `wad` |  |  | ✓ |  | ✓ |
 | `wasm` | Web Assembly | `application/wasm` | `executable` | `wasm` |  |  | ✓ | ✓ | ✓ |
 | `wav` | Waveform Audio file (WAV) | `audio/x-wav` | `audio` | `wav` |  |  | ✓ | ✓ | ✓ |
-| `wb3` | Quattro Pro spreadsheet | `application/x-quattro-pro` | `document` | `wb1`, `wb2`, `wb3`, `wq1`, `wq2`, `wkq` |  |  | ✓ |  |  |
 | `webm` | WebM media file | `video/webm` | `video` | `webm` |  |  | ✓ | ✓ | ✓ |
 | `webp` | WebP media file | `image/webp` | `image` | `webp` |  |  | ✓ | ✓ |  |
 | `wim` | Windows Imaging Format | `application/x-ms-wim` | `archive` | `wim`, `swm`, `esd` |  |  | ✓ |  |  |

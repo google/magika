@@ -79,7 +79,6 @@ csproj
 css
 csv
 cubin
-custom_destinations
 dart
 db2
 dbase
@@ -103,7 +102,6 @@ duckdb
 dwg
 dxbc
 dxf
-dxil
 elf
 elixir
 emf
@@ -185,6 +183,7 @@ jpeg
 json
 jsonl
 julia
+jumplist
 jxl
 keras
 kml
@@ -226,7 +225,7 @@ mkv
 mp2
 mp3
 mp4
-mpeg_ps
+mpegps
 mpegts
 mscompress
 msgpack
@@ -303,6 +302,7 @@ pytorch_export
 qgis
 qoi
 qt
+quattropro
 r
 randombytes
 randomtxt
@@ -402,7 +402,6 @@ vue
 wad
 wasm
 wav
-wb3
 webm
 webp
 wim

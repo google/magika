@@ -157,13 +157,12 @@ pub(crate) fn dsstore_or_isobmff(prefix: &[u8], size: u64) -> Option<Label> {
     probe(|| dsstore(prefix)).or_else(|| probe(|| isobmff(prefix, size)))
 }
 
-/// Disambiguates `00 00 02 00` at `@0` across Lotus 1-2-3 (`123`), Quattro Pro (`wb3`),
-/// Windows Cursor (`ico`), and uncompressed true-color TGA (`tga`).
+/// Disambiguates `00 00 02 00` at `@0` across Lotus 1-2-3 (`123`), Quattro Pro (`quattropro`),
+/// and uncompressed true-color TGA (`tga`).
 #[inline]
-pub(crate) fn lotus_quattro_ico_or_tga(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
+pub(crate) fn lotus_quattro_or_tga(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     probe(|| lotus_123(prefix, ctx.size))
         .or_else(|| probe(|| quattro_pro(prefix, ctx.size)))
-        .or_else(|| probe(|| ico(prefix)))
         .or_else(|| probe(|| tga(prefix, ctx.size, ctx.tail)))
 }
 

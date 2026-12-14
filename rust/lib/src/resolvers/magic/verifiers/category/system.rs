@@ -301,14 +301,14 @@ pub(crate) fn wad(prefix: &[u8]) -> Option<Label> {
 
 /// Android Compiled Resource Table (`arsc`, 2008): `RES_TABLE_TYPE` (`0x0002`) with 12-byte
 /// header (`0x000C`), exact total table size at `@4..8`, `1..=256` resource packages at `@8..12`,
-/// and a valid first child chunk (`RES_STRING_POOL_TYPE` `0x0001` or `RES_TABLE_PACKAGE_TYPE`
-/// `0x0200`) at `@12..20`.
+/// and a valid first child chunk (`RES_STRING_POOL_TYPE` `0x0001` / 28 B header, or
+/// `RES_TABLE_PACKAGE_TYPE` `0x0200` / >= 284 B header) at `@12..20`.
 pub(crate) fn arsc(prefix: &[u8], size: u64) -> Option<Label> {
     const HEADER: &[u8] = hex2bin!("02 00 0C 00"); // @0..4: RES_TABLE_TYPE (0x0002) + headerSize (12)
     const TABLE_SIZE: usize = 4; // @4: u32 LE — total ResTable_header chunk size
     const PKG_COUNT: usize = 8; // @8: u32 LE — packageCount (1..=256)
     const NEXT_TYPE: usize = 12; // @12: u16 LE — first child chunk type
-    const NEXT_HDR_SIZE: usize = 14; // @14: u16 LE — first child headerSize (>= 16)
+    const NEXT_HDR_SIZE: usize = 14; // @14: u16 LE — first child headerSize
     const NEXT_SIZE: usize = 16; // @16: u32 LE — first child chunk size
     const MIN_SIZE: u64 = 24;
     const MIN_PREFIX: usize = 20;
@@ -319,15 +319,25 @@ pub(crate) fn arsc(prefix: &[u8], size: u64) -> Option<Label> {
     let next_type = le16(prefix, NEXT_TYPE)?;
     let next_hdr = u64::from(le16(prefix, NEXT_HDR_SIZE)?);
     let next_size = u64::from(le32(prefix, NEXT_SIZE)?);
+    let valid_child_hdr =
+        (next_type == 0x0001 && next_hdr == 28) || (next_type == 0x0200 && next_hdr >= 284);
     require!(
         table_size == size,
         (1..=256).contains(&pkg_count),
-        matches!(next_type, 0x0001 | 0x0200),
-        next_hdr >= 16,
+        valid_child_hdr,
         next_size >= next_hdr,
         12 + next_size <= size,
     );
     Some(Label::Arsc)
+}
+
+/// Validates an EBP JSON metadata trailer (`{...}`, at most 2048 bytes of valid UTF-8 text
+/// without NUL or disallowed control bytes).
+fn is_valid_ebp_json(slice: &[u8]) -> bool {
+    (2..=2048).contains(&slice.len())
+        && slice.first() == Some(&b'{')
+        && slice.last() == Some(&b'}')
+        && raw_utf8_text_first_bad_offset(slice, slice.len(), 0).is_none()
 }
 
 /// IPS/IPS32 end-of-patch trailer matcher (`"EOF"` / `"EEOF"`, optional 3- or 4-byte truncation
@@ -344,7 +354,9 @@ fn has_valid_ips_tail(tail: &[u8], is_ips32: bool) -> bool {
     }
     if !is_ips32 && tail.last() == Some(&b'}') {
         let win_start = tail.len().saturating_sub(2048);
-        return tail[win_start..].windows(4).rposition(|w| w == b"EOF{").is_some();
+        if let Some(rel) = tail[win_start..].windows(4).rposition(|w| w == b"EOF{") {
+            return is_valid_ebp_json(&tail[win_start + rel + 3..]);
+        }
     }
     false
 }
@@ -385,20 +397,18 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
                 reached_eof = true;
                 break;
             }
-            if !is_ips32 {
-                let starts_json = if after_eof < prefix.len() {
-                    u8_at(prefix, after_eof) == Some(b'{')
+            if !is_ips32 && rem <= 2048 {
+                let json_slice = if ctx.size == prefix.len() as u64 {
+                    prefix.get(after_eof..)
                 } else {
-                    ctx.tail.is_some_and(|t| {
-                        ctx.size
-                            .checked_sub(t.len() as u64)
-                            .and_then(|tail_base| (after_eof as u64).checked_sub(tail_base))
-                            .and_then(|rel| usize::try_from(rel).ok())
-                            .is_some_and(|idx| u8_at(t, idx) == Some(b'{'))
+                    ctx.tail.and_then(|t| {
+                        let tail_base = ctx.size.checked_sub(t.len() as u64)?;
+                        let rel = (after_eof as u64).checked_sub(tail_base)?;
+                        let idx = usize::try_from(rel).ok()?;
+                        t.get(idx..)
                     })
                 };
-                let ends_json = ctx.tail.is_some_and(|t| t.last() == Some(&b'}'));
-                if starts_json && ends_json {
+                if json_slice.is_some_and(is_valid_ebp_json) {
                     reached_eof = true;
                     break;
                 }
@@ -453,11 +463,13 @@ pub(crate) fn ips_patch(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     Some(Label::IpsPatch)
 }
 
-/// Microsoft Windows Prefetch (`prefetch`, 2001): Windows 10/11 MAM-compressed header
-/// (`"MAM\x04"` or `"MAM\x84"` with bounded uncompressed size `84..=64 MiB` at `@4..8`),
-/// or uncompressed XP–Windows 10 header (version `17 | 23 | 26 | 30` LE at `@0..4`,
+/// Microsoft Windows Prefetch / SuperFetch (`prefetch`, 2001): Windows 10/11 MAM-compressed
+/// header (`"MAM\x04"` or `"MAM\x84"` with bounded uncompressed size `84..=64 MiB` at `@4..8`),
+/// or uncompressed XP–Windows 11 header (version `17 | 23 | 26 | 30 | 31` LE at `@0..4`,
 /// `"SCCA"` signature at `@4..8`, `size >= 84`, and exact file size at `@12..16`).
 pub(crate) fn prefetch(prefix: &[u8], size: u64) -> Option<Label> {
+    static PREFETCH_MAM: Subformat = Subformat::new("Windows Prefetch (MAM compressed)");
+    static PREFETCH_SCCA: Subformat = Subformat::new("Windows Prefetch (SCCA)");
     const MAM_MAGIC: &[u8; 3] = b"MAM"; // @0..3: Windows 10+ XPRESS Huffman container
     const SCCA_MAGIC: &[u8; 4] = b"SCCA"; // @4..8: uncompressed Prefetch signature
     const MIN_LEN: usize = 16;
@@ -469,22 +481,24 @@ pub(crate) fn prefetch(prefix: &[u8], size: u64) -> Option<Label> {
             matches!(u8_at(prefix, 3)?, 0x04 | 0x84),
             (84..=0x0400_0000).contains(&le32(prefix, 4)?),
         );
-        return Some(Label::Prefetch);
+        return with_subformat(Label::Prefetch, &PREFETCH_MAM);
     }
     require!(
         size >= MIN_SCCA_LEN,
-        matches!(le32(prefix, 0)?, 17 | 23 | 26 | 30),
+        matches!(le32(prefix, 0)?, 17 | 23 | 26 | 30 | 31),
         eq_at(prefix, 4, SCCA_MAGIC),
         u64::from(le32(prefix, 12)?) == size,
     );
-    Some(Label::Prefetch)
+    with_subformat(Label::Prefetch, &PREFETCH_SCCA)
 }
 
-/// Microsoft Windows Jump List Custom Destinations (`custom_destinations`, 2009): header
-/// version `2` at `@0..4`, `1..=64` categories at `@4..8`, reserved `0` at `@8..12`,
-/// category type `<= 2` at `@12..16`, and an embedded Shell Link (`0x4C` + CLSID) or
-/// category footer sentinel (`AB FB BF BA`) within `@16..512`.
+/// Microsoft Windows Jump List (`jumplist`, 2009): umbrella label for Windows Jump List files.
+/// This verifier handles `.customDestinations-ms` (header version `2` at `@0..4`, `1..=64`
+/// categories at `@4..8`, reserved `0` at `@8..12`, category type `<= 2` at `@12..16`, and an
+/// embedded Shell Link `0x4C` + CLSID or category footer sentinel `AB FB BF BA` within `@16..512`);
+/// OLE2-backed `.automaticDestinations-ms` files belong in `verifiers/meta/ole2.rs`.
 pub(crate) fn custom_destinations(prefix: &[u8], size: u64) -> Option<Label> {
+    static CUSTOM_DEST: Subformat = Subformat::new("Windows Jump List (Custom Destinations)");
     const HEADER_VER: usize = 0; // @0: u32 LE — format version (2)
     const CAT_COUNT: usize = 4; // @4: u32 LE — category count (1..=64)
     const RESERVED: usize = 8; // @8: u32 LE — reserved (0)
@@ -503,7 +517,7 @@ pub(crate) fn custom_destinations(prefix: &[u8], size: u64) -> Option<Label> {
         le32(prefix, CAT_TYPE)? <= 2,
         scan_range(prefix, 16, 512, LNK_SIG) || scan_range(prefix, 16, 512, FOOTER_SIG),
     );
-    Some(Label::CustomDestinations)
+    with_subformat(Label::Jumplist, &CUSTOM_DEST)
 }
 
 /// freedesktop.org Shared MIME-info binary magic database (`freedesktop_mime_magic`, 2003):

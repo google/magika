@@ -1076,19 +1076,6 @@ pub(crate) static CUBIN: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
-pub(crate) static CUSTOM_DESTINATIONS: TypeInfo = TypeInfo {
-    label: "custom_destinations",
-    mime_type: "application/x-windows-jump-list",
-    group: "application",
-    description: "Windows Jump List custom destinations",
-    extensions: &["customDestinations-ms"],
-    is_text: false,
-    in_heuristics: false,
-    in_resolvers: true,
-    in_ml_model: false,
-    vetoed_by_resolvers: false,
-};
-
 pub(crate) static DART: TypeInfo = TypeInfo {
     label: "dart",
     mime_type: "text/plain",
@@ -1366,8 +1353,8 @@ pub(crate) static DXBC: TypeInfo = TypeInfo {
     label: "dxbc",
     mime_type: "application/x-dxbc",
     group: "executable",
-    description: "DirectX bytecode shader container",
-    extensions: &["dxbc", "cso", "fxc"],
+    description: "DirectX shader container",
+    extensions: &["dxbc", "dxil", "cso", "fxc"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -1385,19 +1372,6 @@ pub(crate) static DXF: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: true,
-    vetoed_by_resolvers: false,
-};
-
-pub(crate) static DXIL: TypeInfo = TypeInfo {
-    label: "dxil",
-    mime_type: "application/x-dxil",
-    group: "executable",
-    description: "DirectX Intermediate Language shader",
-    extensions: &["dxil", "cso", "dxbc"],
-    is_text: false,
-    in_heuristics: false,
-    in_resolvers: true,
-    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -2454,6 +2428,19 @@ pub(crate) static JULIA: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static JUMPLIST: TypeInfo = TypeInfo {
+    label: "jumplist",
+    mime_type: "application/x-windows-jump-list",
+    group: "application",
+    description: "Windows Jump List",
+    extensions: &["customDestinations-ms", "automaticDestinations-ms"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static JXL: TypeInfo = TypeInfo {
     label: "jxl",
     mime_type: "image/jxl",
@@ -2987,12 +2974,12 @@ pub(crate) static MP4: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
-pub(crate) static MPEG_PS: TypeInfo = TypeInfo {
-    label: "mpeg_ps",
+pub(crate) static MPEGPS: TypeInfo = TypeInfo {
+    label: "mpegps",
     mime_type: "video/mpeg",
     group: "video",
     description: "MPEG Program Stream",
-    extensions: &["mpg", "mpeg", "vob", "ps", "m2p"],
+    extensions: &["mpg", "mpeg", "vob", "m2p", "m1v", "m2v"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -3784,7 +3771,7 @@ pub(crate) static PREFETCH: TypeInfo = TypeInfo {
     label: "prefetch",
     mime_type: "application/x-windows-prefetch",
     group: "application",
-    description: "Windows SuperFetch prefetch trace",
+    description: "Windows Prefetch / SuperFetch file",
     extensions: &["pf"],
     is_text: false,
     in_heuristics: false,
@@ -3985,6 +3972,19 @@ pub(crate) static QT: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static QUATTROPRO: TypeInfo = TypeInfo {
+    label: "quattropro",
+    mime_type: "application/x-quattro-pro",
+    group: "document",
+    description: "Quattro Pro spreadsheet",
+    extensions: &["wb1", "wb2", "wb3", "wq1", "wq2", "wkq", "qpw"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -4981,7 +4981,7 @@ pub(crate) static UNITYFS: TypeInfo = TypeInfo {
     mime_type: "application/x-unity-assetbundle",
     group: "archive",
     description: "Unity AssetBundle archive",
-    extensions: &["bundle", "unity3d", "assets"],
+    extensions: &["bundle", "unity3d"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -5083,7 +5083,7 @@ pub(crate) static VCARD: TypeInfo = TypeInfo {
 pub(crate) static VCDIFF: TypeInfo = TypeInfo {
     label: "vcdiff",
     mime_type: "application/x-vcdiff",
-    group: "archive",
+    group: "application",
     description: "VCDIFF binary delta patch",
     extensions: &["vcdiff", "xdelta", "xdelta3"],
     is_text: false,
@@ -5273,19 +5273,6 @@ pub(crate) static WAV: TypeInfo = TypeInfo {
     in_resolvers: true,
     in_ml_model: true,
     vetoed_by_resolvers: true,
-};
-
-pub(crate) static WB3: TypeInfo = TypeInfo {
-    label: "wb3",
-    mime_type: "application/x-quattro-pro",
-    group: "document",
-    description: "Quattro Pro spreadsheet",
-    extensions: &["wb1", "wb2", "wb3", "wq1", "wq2", "wkq"],
-    is_text: false,
-    in_heuristics: false,
-    in_resolvers: true,
-    in_ml_model: false,
-    vetoed_by_resolvers: false,
 };
 
 pub(crate) static WEBM: TypeInfo = TypeInfo {
@@ -5667,7 +5654,7 @@ pub(crate) static ZST: TypeInfo = TypeInfo {
 
 impl TypeInfo {
     /// All file type information ordered by label.
-    pub const ALL: [&'static Self; 434] = [
+    pub const ALL: [&'static Self; 433] = [
         &_123,
         &_3DS,
         &_3DSM,
@@ -5749,7 +5736,6 @@ impl TypeInfo {
         &CSS,
         &CSV,
         &CUBIN,
-        &CUSTOM_DESTINATIONS,
         &DART,
         &DB2,
         &DBASE,
@@ -5773,7 +5759,6 @@ impl TypeInfo {
         &DWG,
         &DXBC,
         &DXF,
-        &DXIL,
         &ELF,
         &ELIXIR,
         &EMF,
@@ -5855,6 +5840,7 @@ impl TypeInfo {
         &JSON,
         &JSONL,
         &JULIA,
+        &JUMPLIST,
         &JXL,
         &KERAS,
         &KML,
@@ -5896,7 +5882,7 @@ impl TypeInfo {
         &MP2,
         &MP3,
         &MP4,
-        &MPEG_PS,
+        &MPEGPS,
         &MPEGTS,
         &MSCOMPRESS,
         &MSGPACK,
@@ -5973,6 +5959,7 @@ impl TypeInfo {
         &QGIS,
         &QOI,
         &QT,
+        &QUATTROPRO,
         &R,
         &RANDOMBYTES,
         &RANDOMTXT,
@@ -6072,7 +6059,6 @@ impl TypeInfo {
         &WAD,
         &WASM,
         &WAV,
-        &WB3,
         &WEBM,
         &WEBP,
         &WIM,
@@ -6271,8 +6257,6 @@ pub enum ContentType {
     Csv,
     /// NVIDIA CUDA binary
     Cubin,
-    /// Windows Jump List custom destinations
-    CustomDestinations,
     /// Dart source
     Dart,
     /// IBM DB2 database / backup
@@ -6313,12 +6297,10 @@ pub enum ContentType {
     Duckdb,
     /// Autocad Drawing
     Dwg,
-    /// DirectX bytecode shader container
+    /// DirectX shader container
     Dxbc,
     /// Autocad Drawing Exchange Format
     Dxf,
-    /// DirectX Intermediate Language shader
-    Dxil,
     /// ELF executable
     Elf,
     /// Elixir script
@@ -6481,6 +6463,8 @@ pub enum ContentType {
     Jsonl,
     /// Julia source
     Julia,
+    /// Windows Jump List
+    Jumplist,
     /// JPEG XL
     Jxl,
     /// Keras model archive
@@ -6564,7 +6548,7 @@ pub enum ContentType {
     /// MP4 media file
     Mp4,
     /// MPEG Program Stream
-    MpegPs,
+    Mpegps,
     /// MPEG Transport stream
     Mpegts,
     /// MS Compress archive data
@@ -6685,7 +6669,7 @@ pub enum ContentType {
     Ppt,
     /// Microsoft PowerPoint 2007+ document
     Pptx,
-    /// Windows SuperFetch prefetch trace
+    /// Windows Prefetch / SuperFetch file
     Prefetch,
     /// Commodore 64 Printfox bitmap
     Printfox,
@@ -6717,6 +6701,8 @@ pub enum ContentType {
     Qoi,
     /// QuickTime
     Qt,
+    /// Quattro Pro spreadsheet
+    Quattropro,
     /// R (language)
     R,
     /// Random bytes
@@ -6911,8 +6897,6 @@ pub enum ContentType {
     Wasm,
     /// Waveform Audio file (WAV)
     Wav,
-    /// Quattro Pro spreadsheet
-    Wb3,
     /// WebM media file
     Webm,
     /// WebP media file
@@ -7058,7 +7042,6 @@ impl ContentType {
             "css" => Self::Css,
             "csv" => Self::Csv,
             "cubin" => Self::Cubin,
-            "custom_destinations" => Self::CustomDestinations,
             "dart" => Self::Dart,
             "db2" => Self::Db2,
             "dbase" => Self::Dbase,
@@ -7081,7 +7064,6 @@ impl ContentType {
             "dwg" => Self::Dwg,
             "dxbc" => Self::Dxbc,
             "dxf" => Self::Dxf,
-            "dxil" => Self::Dxil,
             "elf" => Self::Elf,
             "elixir" => Self::Elixir,
             "emf" => Self::Emf,
@@ -7163,6 +7145,7 @@ impl ContentType {
             "json" => Self::Json,
             "jsonl" => Self::Jsonl,
             "julia" => Self::Julia,
+            "jumplist" => Self::Jumplist,
             "jxl" => Self::Jxl,
             "keras" => Self::Keras,
             "kml" => Self::Kml,
@@ -7204,7 +7187,7 @@ impl ContentType {
             "mp2" => Self::Mp2,
             "mp3" => Self::Mp3,
             "mp4" => Self::Mp4,
-            "mpeg_ps" => Self::MpegPs,
+            "mpegps" => Self::Mpegps,
             "mpegts" => Self::Mpegts,
             "mscompress" => Self::Mscompress,
             "msgpack" => Self::Msgpack,
@@ -7281,6 +7264,7 @@ impl ContentType {
             "qgis" => Self::Qgis,
             "qoi" => Self::Qoi,
             "qt" => Self::Qt,
+            "quattropro" => Self::Quattropro,
             "r" => Self::R,
             "randombytes" => Self::Randombytes,
             "randomtxt" => Self::Randomtxt,
@@ -7378,7 +7362,6 @@ impl ContentType {
             "wad" => Self::Wad,
             "wasm" => Self::Wasm,
             "wav" => Self::Wav,
-            "wb3" => Self::Wb3,
             "webm" => Self::Webm,
             "webp" => Self::Webp,
             "wim" => Self::Wim,
@@ -7496,7 +7479,6 @@ impl ContentType {
             ContentType::Css => &CSS,
             ContentType::Csv => &CSV,
             ContentType::Cubin => &CUBIN,
-            ContentType::CustomDestinations => &CUSTOM_DESTINATIONS,
             ContentType::Dart => &DART,
             ContentType::Db2 => &DB2,
             ContentType::Dbase => &DBASE,
@@ -7519,7 +7501,6 @@ impl ContentType {
             ContentType::Dwg => &DWG,
             ContentType::Dxbc => &DXBC,
             ContentType::Dxf => &DXF,
-            ContentType::Dxil => &DXIL,
             ContentType::Elf => &ELF,
             ContentType::Elixir => &ELIXIR,
             ContentType::Emf => &EMF,
@@ -7601,6 +7582,7 @@ impl ContentType {
             ContentType::Json => &JSON,
             ContentType::Jsonl => &JSONL,
             ContentType::Julia => &JULIA,
+            ContentType::Jumplist => &JUMPLIST,
             ContentType::Jxl => &JXL,
             ContentType::Keras => &KERAS,
             ContentType::Kml => &KML,
@@ -7642,7 +7624,7 @@ impl ContentType {
             ContentType::Mp2 => &MP2,
             ContentType::Mp3 => &MP3,
             ContentType::Mp4 => &MP4,
-            ContentType::MpegPs => &MPEG_PS,
+            ContentType::Mpegps => &MPEGPS,
             ContentType::Mpegts => &MPEGTS,
             ContentType::Mscompress => &MSCOMPRESS,
             ContentType::Msgpack => &MSGPACK,
@@ -7719,6 +7701,7 @@ impl ContentType {
             ContentType::Qgis => &QGIS,
             ContentType::Qoi => &QOI,
             ContentType::Qt => &QT,
+            ContentType::Quattropro => &QUATTROPRO,
             ContentType::R => &R,
             ContentType::Randombytes => &RANDOMBYTES,
             ContentType::Randomtxt => &RANDOMTXT,
@@ -7816,7 +7799,6 @@ impl ContentType {
             ContentType::Wad => &WAD,
             ContentType::Wasm => &WASM,
             ContentType::Wav => &WAV,
-            ContentType::Wb3 => &WB3,
             ContentType::Webm => &WEBM,
             ContentType::Webp => &WEBP,
             ContentType::Wim => &WIM,

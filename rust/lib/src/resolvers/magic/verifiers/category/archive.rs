@@ -621,6 +621,8 @@ pub(crate) fn java_pack200(prefix: &[u8], size: u64) -> Option<Label> {
 
 /// StuffIt (`sit`, classic v1–v4 and v5) and StuffIt X (`sitx`) archives.
 pub(crate) fn stuffit(prefix: &[u8], size: u64) -> Option<Label> {
+    static STUFFIT_CLASSIC: Subformat = Subformat::new("StuffIt (classic)");
+    static STUFFIT_V5: Subformat = Subformat::with_ids("StuffIt 5", "fmt/639", None);
     const RLAU_OFF: usize = 10; // @10..14: "rLau" secondary signature
     const RLAU_MAGIC: &[u8; 4] = b"rLau";
     const V5_BANNER: &[u8; 16] = b"StuffIt (c)1997-"; // @0..16: StuffIt v5 banner prefix
@@ -635,7 +637,7 @@ pub(crate) fn stuffit(prefix: &[u8], size: u64) -> Option<Label> {
         && eq_at(prefix, RLAU_OFF, RLAU_MAGIC)
         && has_non_ascii_text_byte(&prefix[4..10])
     {
-        return Some(Label::Sit);
+        return with_subformat(Label::Sit, &STUFFIT_CLASSIC);
     }
     if starts(prefix, SITX_MAGIC) || starts(prefix, SITX_ALT_MAGIC) {
         let size_usize = usize::try_from(size).unwrap_or(usize::MAX);
@@ -651,7 +653,7 @@ pub(crate) fn stuffit(prefix: &[u8], size: u64) -> Option<Label> {
         && (u8_at(prefix, 79) == Some(0x1A) || u8_at(prefix, 80) == Some(0x1A))
         && u8_at(prefix, 82) == Some(5)
     {
-        return Some(Label::Sit);
+        return with_subformat(Label::Sit, &STUFFIT_V5);
     }
     None
 }

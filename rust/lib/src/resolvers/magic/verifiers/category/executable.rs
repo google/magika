@@ -739,12 +739,14 @@ pub(crate) fn pe_or_dos_mz(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     probe(|| pe(prefix, ctx)).or_else(|| probe(|| pe_or_autoit(prefix, ctx)))
 }
 
-/// DirectX Shader Bytecode (`dxbc`, SM4/SM5) and DirectX Intermediate Language (`dxil`, SM6+)
-/// container: `"DXBC"` magic, version `1.0`, container size, validated part offset table at
-/// `@32..`, and shader chunk FourCC disambiguation (`DXIL`/`ILDB`/`ILDN`/`PSV0`/`RDAT`/`HASH`
-/// for DXIL; `SHEX`/`SHDR`/etc. for DXBC; shared container chunks like `RDEF`/`ISGN`/`OSGN`
-/// only classify as DXBC once every part in the table has been inspected within `prefix`).
-pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
+/// DirectX shader container (`dxbc`): `"DXBC"` magic, version `1.0`, container size, validated
+/// part offset table at `@32..`, and recognized DirectX chunk FourCCs. Reports `"DirectX
+/// Intermediate Language (DXIL)"` (SM6+) or `"DirectX Bytecode (DXBC)"` (SM4/SM5) as subformat
+/// metadata when distinguishable within `prefix`, and still returns `dxbc` (without subformat)
+/// on larger containers where only shared chunks (such as `RDEF`/`ISGN`/`OSGN`) fit in `prefix`.
+pub(crate) fn dxbc(prefix: &[u8], size: u64) -> Option<Label> {
+    static DXIL_SUB: Subformat = Subformat::new("DirectX Intermediate Language (DXIL)");
+    static DXBC_SUB: Subformat = Subformat::new("DirectX Bytecode (DXBC)");
     const MAGIC: &[u8; 4] = b"DXBC"; // @0..4: DirectX container signature
     const VERSION_OFF: usize = 20; // @20..24: u16 LE major (1) + u16 LE minor (0)
     const TOTAL_SIZE_OFF: usize = 24; // @24..28: u32 LE declared container byte size
@@ -799,16 +801,20 @@ pub(crate) fn dxbc_or_dxil(prefix: &[u8], size: u64) -> Option<Label> {
         }
     }
     if seen_dxil {
-        return Some(Label::Dxil);
+        return with_subformat(Label::Dxbc, &DXIL_SUB);
     }
     if seen_dxbc_exclusive || (seen_shared && all_parts_inspected) {
+        return with_subformat(Label::Dxbc, &DXBC_SUB);
+    }
+    if seen_shared {
         return Some(Label::Dxbc);
     }
     None
 }
 
 /// AmigaOS Hunk load-file executable: `HUNK_HEADER` (`00 00 03 F3`), zero-length resident library
-/// list at `@4..8`, hunk count `1..=4096`, and `first <= last < num_hunks`.
+/// list at `@4..8`, hunk count `1..=4096`, `first <= last < num_hunks`, and valid first hunk ID
+/// (`0x03E7..=0x0400`) after the hunk size table when within `prefix`.
 pub(crate) fn amiga_hunk(prefix: &[u8], size: u64) -> Option<Label> {
     const HUNK_HEADER: &[u8; 4] = hex2bin!("00 00 03 F3"); // @0..4: HUNK_HEADER magic
     const RESIDENT_LEN_OFF: usize = 4; // @4..8: u32 BE resident library name length (0)
@@ -826,12 +832,13 @@ pub(crate) fn amiga_hunk(prefix: &[u8], size: u64) -> Option<Label> {
     let num_hunks = be32(prefix, NUM_HUNKS_OFF)?;
     let first = be32(prefix, FIRST_HUNK_OFF)?;
     let last = be32(prefix, LAST_HUNK_OFF)?;
-    require!(
-        (1..=4096).contains(&num_hunks),
-        first <= last,
-        last < num_hunks,
-        20u64 + ((last - first + 1) as u64) * 4 <= size,
-    );
+    require!((1..=4096).contains(&num_hunks), first <= last, last < num_hunks);
+    let first_block_off = 20u64 + ((last - first + 1) as u64) * 4;
+    require!(first_block_off <= size);
+    if first_block_off + 4 <= prefix.len() as u64 {
+        let hunk_id = be32(prefix, first_block_off as usize)? & 0x3FFF_FFFF;
+        require!((0x03E7..=0x0400).contains(&hunk_id));
+    }
     Some(Label::AmigaHunk)
 }
 
@@ -855,10 +862,11 @@ pub(crate) fn atari_tos(prefix: &[u8], size: u64) -> Option<Label> {
     let res1 = be32(prefix, RES1_OFF)?;
     let absflag = be16(prefix, ABSFLAG_OFF)?;
     let payload = 28u64.saturating_add(tlen).saturating_add(dlen).saturating_add(slen);
+    let min_end = if absflag == 0 { payload.saturating_add(4) } else { payload };
     require!(
         tlen > 0,
         tlen.is_multiple_of(2),
-        payload <= size,
+        min_end <= size,
         blen <= 0x0400_0000,
         res1 == 0 || eq_at(prefix, RES1_OFF, b"MiNT"),
         matches!(absflag, 0 | 1 | 0xFFFF),
@@ -866,20 +874,23 @@ pub(crate) fn atari_tos(prefix: &[u8], size: u64) -> Option<Label> {
     Some(Label::AtariTos)
 }
 
-/// Novell NetWare Loadable Module (`"NetWare Loadable Module"` + NUL/EOF) or Personal NetWare
-/// Packed File (`"Packed File "` + `0x1A` at `@24`).
+/// Novell NetWare Loadable Module (`"NetWare Loadable Module"` + `0x1A`/`0x00`, NLM header
+/// version `1..=32` at `@24..28`, bounded Pascal module name length `<= 12` at `@28`, and
+/// `size >= 130`).
 pub(crate) fn netware_nlm(prefix: &[u8], size: u64) -> Option<Label> {
     const NLM_MAGIC: &[u8; 23] = b"NetWare Loadable Module"; // @0..23: NLM header signature
-    const PACKED_MAGIC: &[u8; 12] = b"Packed File "; // @0..12: Personal NetWare packed header
-    const PACKED_EOF_OFF: usize = 24; // @24: 0x1A DOS EOF marker
+    const VERSION_OFF: usize = 24; // @24..28: u32 LE NLM header version (bit 7/31: compressed)
+    const MODNAME_LEN_OFF: usize = 28; // @28: u8 moduleName Pascal length (<= 12)
+    const MIN_SIZE: u64 = 130; // fixed NLM header length
+    const MIN_PREFIX: usize = 42;
 
-    require!(size >= 25, prefix.len() >= 25);
-    if prefix.len() >= 28 && starts(prefix, NLM_MAGIC) && matches!(u8_at(prefix, 23)?, 0x00 | 0x1A)
-    {
-        return Some(Label::NetwareNlm);
-    }
-    if starts(prefix, PACKED_MAGIC) && u8_at(prefix, PACKED_EOF_OFF) == Some(0x1A) {
-        return Some(Label::NetwareNlm);
-    }
-    None
+    require!(
+        size >= MIN_SIZE,
+        prefix.len() >= MIN_PREFIX,
+        starts(prefix, NLM_MAGIC),
+        matches!(u8_at(prefix, 23)?, 0x00 | 0x1A),
+        (1..=32).contains(&(le32(prefix, VERSION_OFF)? & 0x7FFF_FF7F)),
+        u8_at(prefix, MODNAME_LEN_OFF)? <= 12,
+    );
+    Some(Label::NetwareNlm)
 }

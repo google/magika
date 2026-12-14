@@ -658,36 +658,52 @@ pub(crate) fn axml(prefix: &[u8], size: u64) -> Option<Label> {
 }
 
 /// Borland / Embarcadero Delphi Binary Form (`dfm`, 1995): `"TPF0"` signature at `@0..4`,
-/// optional `TFilerFlags` byte (`0xF1..=0xF7`), Pascal-prefixed ASCII identifier class name
-/// (`1..=63` bytes), and binary framing within the header window.
+/// optional `TFilerFlags` byte (`0xF1..=0xF7`, plus `TValueType`-tagged `ChildPos` integer when
+/// `ffChildPos` bit `0x02` is set), Pascal-prefixed ASCII identifier class name (`1..=63` bytes),
+/// and non-UTF-8-text framing.
 pub(crate) fn delphi_form(prefix: &[u8], size: u64) -> Option<Label> {
+    static DFM_TPF0: Subformat = Subformat::new("Delphi binary form (TPF0)");
     const MAGIC: &[u8; 4] = b"TPF0"; // @0..4: Delphi VCL binary form signature
     const MIN_LEN: usize = 16;
 
     require!(size >= MIN_LEN as u64, prefix.len() >= MIN_LEN, starts(prefix, MAGIC));
     let b4 = u8_at(prefix, 4)?;
-    let (cls_len_off, cls_len) = if (0xF1..=0xF7).contains(&b4) {
-        (5usize, usize::from(u8_at(prefix, 5)?))
+    let cls_len_off = if (0xF1..=0xF7).contains(&b4) {
+        if (b4 & 0x02) != 0 {
+            // ffChildPos: TValueType (vaInt8=2, vaInt16=3, vaInt32=4) + integer payload
+            let val_size = match u8_at(prefix, 5)? {
+                2 => 1,
+                3 => 2,
+                4 => 4,
+                _ => return None,
+            };
+            6 + val_size
+        } else {
+            5
+        }
     } else {
-        (4usize, usize::from(b4))
+        4
     };
+    let cls_len = usize::from(u8_at(prefix, cls_len_off)?);
     require!((1..=63).contains(&cls_len));
     let cls_start = cls_len_off + 1;
     let cls_end = cls_start + cls_len;
     require!(cls_end < prefix.len());
     let cls_name = get_slice(prefix, cls_start, cls_end)?;
+    let size_usize = usize::try_from(size).unwrap_or(usize::MAX);
     require!(
         cls_name[0].is_ascii_alphabetic() || cls_name[0] == b'_',
         cls_name.iter().all(|&b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.')),
-        has_non_ascii_text_byte(&prefix[4..prefix.len().min(128)]),
+        !is_utf8_text_header(prefix, size_usize),
     );
-    Some(Label::Dfm)
+    with_subformat(Label::Dfm, &DFM_TPF0)
 }
 
 /// Borland Delphi 1 16-bit Binary Form Resource (`dfm`, 1995): 16-bit `RT_RCDATA` resource
 /// prologue `FF 0A 00`, NUL-terminated ASCII identifier (`1..=63` bytes), 6-byte resource
 /// header, and embedded `"TPF0"` signature.
 pub(crate) fn delphi_form_rsrc16(prefix: &[u8], size: u64) -> Option<Label> {
+    static DFM_RSRC16: Subformat = Subformat::new("Delphi 1 binary form resource (16-bit)");
     const MAGIC: &[u8; 3] = hex2bin!("FF 0A 00"); // @0..3: 16-bit Windows RT_RCDATA resource prologue
     const TPF0: &[u8; 4] = b"TPF0";
     const MIN_LEN: usize = 20;
@@ -706,5 +722,5 @@ pub(crate) fn delphi_form_rsrc16(prefix: &[u8], size: u64) -> Option<Label> {
     let nul_pos = nul_off?;
     let name_len = nul_pos - 3;
     require!((1..=63).contains(&name_len), eq_at(prefix, nul_pos + 1 + 6, TPF0));
-    Some(Label::Dfm)
+    with_subformat(Label::Dfm, &DFM_RSRC16)
 }

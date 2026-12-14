@@ -186,10 +186,13 @@ pub(crate) fn srt(prefix: &[u8], size: u64) -> Option<Label> {
     Some(Label::Srt)
 }
 
-/// Blu-ray Disc Movie Index Table (`bluray_indx`, 2006): `"INDX0100"`, `"INDX0200"`, or
+/// Blu-ray Disc Movie Index Table (`bluray_indx`, 2006): `"INDX0100"` (AVCHD), `"INDX0200"`, or
 /// `"INDX0300"` signature at `@0..8` and bounded `indexes_start_address` (`>= 40`, `<= size`)
 /// BE at `@8..12`.
 pub(crate) fn bluray_indx(prefix: &[u8], size: u64) -> Option<Label> {
+    static AVCHD_INDX: Subformat = Subformat::with_ids("AVCHD Index (INDX0100)", "fmt/1076", None);
+    static BDMV_INDX_200: Subformat = Subformat::new("Blu-ray Disc Index (INDX0200)");
+    static BDMV_INDX_300: Subformat = Subformat::new("Ultra HD Blu-ray Disc Index (INDX0300)");
     const V100: &[u8; 8] = b"INDX0100";
     const V200: &[u8; 8] = b"INDX0200";
     const V300: &[u8; 8] = b"INDX0300";
@@ -197,23 +200,34 @@ pub(crate) fn bluray_indx(prefix: &[u8], size: u64) -> Option<Label> {
     const MIN_SIZE: u64 = 40;
     const MIN_PREFIX: usize = 20;
 
-    require!(
-        size >= MIN_SIZE,
-        prefix.len() >= MIN_PREFIX,
-        starts(prefix, V100) || starts(prefix, V200) || starts(prefix, V300),
-    );
+    require!(size >= MIN_SIZE, prefix.len() >= MIN_PREFIX);
+    let sub = if starts(prefix, V100) {
+        &AVCHD_INDX
+    } else if starts(prefix, V200) {
+        &BDMV_INDX_200
+    } else if starts(prefix, V300) {
+        &BDMV_INDX_300
+    } else {
+        return None;
+    };
     let start_addr = u64::from(be32(prefix, INDEXES_START)?);
-    require!(start_addr >= MIN_SIZE && start_addr <= size, has_non_ascii_text_byte(&prefix[8..20]),);
-    Some(Label::BlurayIndx)
+    require!(start_addr >= MIN_SIZE && start_addr <= size, has_non_ascii_text_byte(&prefix[8..20]));
+    with_subformat(Label::BlurayIndx, sub)
 }
 
-/// ISO/IEC 11172-1 / 13818-1 MPEG Program Stream (`mpeg_ps`, 1993) and PlayStation PSMF:
+/// ISO/IEC 11172-1 / 13818-1 MPEG Program Stream (`mpegps`, 1993), MPEG Video Elementary Stream,
+/// and PlayStation PSMF:
 /// - Pack header `00 00 01 BA` with valid MPEG-1 (12 B) or MPEG-2 (`14 + stuffing` B) marker bits
 ///   followed immediately by a pack-layer start code (`00 00 01 [B9..FF]`);
 /// - Video sequence header `00 00 01 B3` with non-zero dimensions, valid aspect/frame-rate codes,
 ///   bitrate marker bit, and a subsequent `00 00 01` start code within `@12..256`; or
 /// - `"PSMF"` with 4 ASCII version digits and bounded `stream_offset` (`>= 0x80`) + `stream_size`.
-pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
+pub(crate) fn mpegps(prefix: &[u8], size: u64) -> Option<Label> {
+    static MPEG1_PS: Subformat = Subformat::with_ids("MPEG-1 Program Stream", "x-fmt/385", None);
+    static MPEG2_PS: Subformat =
+        Subformat::with_ids("MPEG-2 Program Stream", "x-fmt/386", Some("fdd000637"));
+    static MPEG_VIDEO_ES: Subformat = Subformat::new("MPEG Video Elementary Stream");
+    static PSP_PSMF: Subformat = Subformat::new("PlayStation Portable PSMF");
     const PACK_START: &[u8; 4] = hex2bin!("00 00 01 BA");
     const SEQ_START: &[u8; 4] = hex2bin!("00 00 01 B3");
     const START_PREFIX: &[u8; 3] = hex2bin!("00 00 01");
@@ -231,14 +245,14 @@ pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
             stream_size > 0,
             stream_off + stream_size <= size,
         );
-        return Some(Label::MpegPs);
+        return with_subformat(Label::Mpegps, &PSP_PSMF);
     }
     if starts(prefix, PACK_START) {
         let b4 = u8_at(prefix, 4)?;
         let b6 = u8_at(prefix, 6)?;
         let b8 = u8_at(prefix, 8)?;
         let b9 = u8_at(prefix, 9)?;
-        let next_off = if (b4 & 0xC4) == 0x44 {
+        let (next_off, sub) = if (b4 & 0xC4) == 0x44 {
             // ISO/IEC 13818-1 MPEG-2 Pack Header (14 + pack_stuffing_length bytes)
             let b12 = u8_at(prefix, 12)?;
             let b13 = u8_at(prefix, 13)?;
@@ -248,7 +262,7 @@ pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
                 (b9 & 0x01) == 0x01,
                 (b12 & 0x03) == 0x03
             );
-            14 + usize::from(b13 & 0x07)
+            (14 + usize::from(b13 & 0x07), &MPEG2_PS)
         } else if (b4 & 0xF1) == 0x21 {
             // ISO/IEC 11172-1 MPEG-1 Pack Header (12 bytes)
             let b11 = u8_at(prefix, 11)?;
@@ -258,12 +272,12 @@ pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
                 (b9 & 0x80) == 0x80,
                 (b11 & 0x01) == 0x01
             );
-            12
+            (12, &MPEG1_PS)
         } else {
             return None;
         };
-        require!(eq_at(prefix, next_off, START_PREFIX), u8_at(prefix, next_off + 3)? >= 0xB9,);
-        return Some(Label::MpegPs);
+        require!(eq_at(prefix, next_off, START_PREFIX), u8_at(prefix, next_off + 3)? >= 0xB9);
+        return with_subformat(Label::Mpegps, sub);
     }
     if starts(prefix, SEQ_START) {
         let b4 = u8_at(prefix, 4)?;
@@ -283,7 +297,7 @@ pub(crate) fn mpeg_ps(prefix: &[u8], size: u64) -> Option<Label> {
             (b10 & 0x20) != 0,
             scan_range(prefix, 12, prefix.len().min(256), START_PREFIX),
         );
-        return Some(Label::MpegPs);
+        return with_subformat(Label::Mpegps, &MPEG_VIDEO_ES);
     }
     None
 }

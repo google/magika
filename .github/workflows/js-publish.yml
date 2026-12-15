@@ -1,11 +1,11 @@
 # Builds, tests, packs, and publishes the JavaScript/TypeScript `magika`
-# package to npm via Trusted Publishing (OIDC + `--provenance`), and (on real
-# publishes) creates a draft GitHub Release.
+# package to npm via Trusted Publishing (OIDC + `--provenance`).
 #
 # Triggered strictly via manual `workflow_dispatch` on `main` (zero tag
-# triggers, zero static `NPM_TOKEN` secrets, zero Corepack).
+# triggers, zero static `NPM_TOKEN` secrets, zero Corepack, and zero
+# `contents: write` permissions).
 #
-# Three isolated jobs keep privileges strictly separated:
+# Two isolated jobs keep privileges strictly separated:
 #   1. `build-and-test` (`contents: read` only, no `id-token: write`, no
 #      Environment): validates `refs/heads/main` and `expected_version`,
 #      verifies the frozen KB release snapshot, installs/builds/tests on
@@ -16,9 +16,6 @@
 #      `yarn`/`npm install` on Node 24 (which bundles npm >= 11.5.1 for native
 #      OIDC Trusted Publishing), verifies the tarball checksum, and runs a
 #      single `npm publish <tarball> --provenance` command.
-#   3. `create-github-release` (`contents: write` only, no `id-token: write`):
-#      creates a `--draft` GitHub Release (`js/v<version>`) after a non-dry-run
-#      publish succeeds.
 name: JS - publish package
 
 on:
@@ -29,7 +26,7 @@ on:
         required: true
         type: string
       dry_run:
-        description: "Run npm publish --dry-run (skip actual npm upload and GitHub Release)"
+        description: "Run npm publish --dry-run (skip actual npm upload)"
         required: true
         type: boolean
         default: true
@@ -244,93 +241,3 @@ jobs:
           VERSION: ${{ needs.build-and-test.outputs.version }}
           DIST_TAG: ${{ needs.build-and-test.outputs.dist_tag }}
         run: npm publish "artifacts/magika-${VERSION}.tgz" --provenance --access public --tag "${DIST_TAG}"
-
-  # Creates a draft GitHub Release pointing to the exact commit that built the
-  # published tarball. Uses `--draft` so a maintainer can review the notes and
-  # click "Publish release" (which creates the immutable `js/v<version>` tag).
-  # Runs only after a real (non-dry-run) `publish` succeeds.
-  create-github-release:
-    name: Create draft GitHub Release (js/v${{ needs.build-and-test.outputs.version }})
-    needs: [build-and-test, publish]
-    if: "!inputs.dry_run"
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-
-    # Minimal permissions for creating the draft GitHub Release:
-    # - `contents: write`: required by `gh release create --draft` and for
-    #   reading `js/CHANGELOG.md` at `GITHUB_SHA` via `gh api`.
-    # - `id-token` is omitted: this job has no npm / OIDC access and only runs
-    #   after `publish` has passed the `npm` Environment approval gate.
-    permissions:
-      contents: write
-
-    steps:
-      - name: Create draft GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.build-and-test.outputs.version }}
-        run: |
-          set -euo pipefail
-
-          TAG="js/v${VERSION}"
-
-          # Refuse to create a duplicate release (draft or published) or attach
-          # to an existing raw git tag (which would ignore `--target GITHUB_SHA`).
-          EXISTING=$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases" \
-            | jq --arg tag "${TAG}" '[.[][] | select(.tag_name == $tag)] | length')
-          if [[ "${EXISTING}" -gt 0 ]]; then
-            echo "Error: A GitHub Release (draft or published) already exists for '${TAG}'." >&2
-            exit 1
-          fi
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" >/dev/null 2>&1; then
-            echo "Error: Git tag '${TAG}' already exists." >&2
-            exit 1
-          fi
-
-          # Extract the matching section from js/CHANGELOG.md at GITHUB_SHA
-          # without checking out the repository.
-          gh api "repos/${GITHUB_REPOSITORY}/contents/js/CHANGELOG.md?ref=${GITHUB_SHA}" \
-            -H "Accept: application/vnd.github.raw" > "${RUNNER_TEMP}/CHANGELOG.md"
-
-          python3 - "${RUNNER_TEMP}/CHANGELOG.md" "${VERSION}" "${GITHUB_REPOSITORY}" "${TAG}" > "${RUNNER_TEMP}/release-notes.md" <<'EOF'
-          import re
-          import sys
-          from pathlib import Path
-
-          changelog_text = Path(sys.argv[1]).read_text(encoding="utf-8")
-          version, repo, tag = sys.argv[2], sys.argv[3], sys.argv[4]
-
-          heading_re = re.compile(rf"^## \[?{re.escape(version)}\]?(?:\s|$)")
-          lines = changelog_text.splitlines()
-          section = []
-          in_section = False
-          for line in lines:
-              if not in_section:
-                  if heading_re.match(line):
-                      in_section = True
-              else:
-                  if line.startswith("## "):
-                      break
-                  section.append(line)
-
-          body = "\n".join(section).strip()
-          footer = f"See all CHANGELOGs here: https://github.com/{repo}/blob/{tag}/js/CHANGELOG.md"
-          if body:
-              print(f"{body}\n\n{footer}")
-          else:
-              print(f"Release `{tag}` (built from `{repo}` commit).\n\n{footer}")
-          EOF
-
-          PRERELEASE_ARGS=()
-          if [[ "${VERSION}" == *-* ]]; then
-            PRERELEASE_ARGS=(--prerelease)
-          fi
-
-          gh release create "${TAG}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --draft \
-            --target "${GITHUB_SHA}" \
-            --title "${TAG}" \
-            --latest=false \
-            "${PRERELEASE_ARGS[@]}" \
-            --notes-file "${RUNNER_TEMP}/release-notes.md"

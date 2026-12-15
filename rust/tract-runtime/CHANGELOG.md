@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.2
+
+### Patch
+
+- Update and pin `tract` dependencies to `=0.23.11`
+- Support `Reducer::Mean` in embedded graph loader and LayerNorm fusion and regenerate embedded model
+  files
+
 ## 0.0.1
 
 This is the initial version of the tract inference runtime shared by the Magika library and CLI.

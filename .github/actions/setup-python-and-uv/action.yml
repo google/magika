@@ -29,7 +29,7 @@ runs:
         allow-prereleases: ${{ inputs.allow-prereleases }}
 
     - name: Install uv
-      uses: ./.github/actions/setup-uv
+      uses: $/.github/actions/setup-uv
 
     # Upgrade pip via uv from the hash-pinned python/uv.lock because the
     # default pre-installed pip may be vulnerable and cannot be trusted to

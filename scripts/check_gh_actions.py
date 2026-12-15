@@ -82,6 +82,7 @@ ALLOWED_OWNERS: frozenset[str] = frozenset(
         "coverallsapp",
         "docker",
         "github",
+        "google-github-actions",
         "ossf",
         "pypa",
     }

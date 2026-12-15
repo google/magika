@@ -1,3 +1,4 @@
+123
 1c_enterprise_1cd
 1c_enterprise_cf
 2dkgt2_demo
@@ -73,6 +74,7 @@ amiga_ahx
 amiga_cdtv_resident_tm
 amiga_dbm
 amiga_fc
+amiga_hunk
 amiga_okt
 amiga_packdev
 amiga_squash
@@ -80,11 +82,13 @@ amiga_zoom
 amlogic_mpt
 amlogic_upgrade
 amplesound_umsk
+amr
 ams_extreme
 amx_synth
 anc_cruncher
 anders_oland
 android_art_profile
+android_boot
 android_bootloader_img
 android_dtbo
 android_hyb
@@ -136,8 +140,10 @@ arj
 arm_mali_csffw
 arm_vector_rom
 arrow
+arsc
 art
 art_of_noise_aon
+asar
 asd
 asdf
 asf
@@ -159,6 +165,7 @@ atari_msa
 atari_sap
 atari_st_guide_hyp
 atari_stx
+atari_tos
 atari_ym
 atlus_gfs
 atomik
@@ -184,6 +191,7 @@ avr_audio
 avro
 award_bios_stf
 awk
+axml
 bahn_nt3
 bai
 bam
@@ -240,6 +248,7 @@ blosc
 bluebyte_tpwm
 bluestripe_hb
 bluray_clpi
+bluray_indx
 bluray_mobj
 bluray_mpls
 bmf_font
@@ -346,6 +355,7 @@ chrome_vlnk
 chromeos_fmap
 chromeos_vb21
 chromeos_vboot
+chromium_pak
 chronomaster_dfa
 chx_font
 cigames_dpk4
@@ -449,6 +459,7 @@ dbpf
 dca
 dcs_world_edm
 ddi1_bgra
+dds
 deb
 dec_rt11
 dec_xxdp
@@ -467,6 +478,7 @@ desktop_tracker
 desqview_hlp
 desy_fpack_bos
 dex
+dfm
 dg_nova_rb
 diablo2_d2s
 dicom
@@ -527,6 +539,7 @@ dvd_ifo
 dwg
 dwin_dgus3_icl
 dxa
+dxbc
 dxf
 dxtk_spritefont
 dynamic_studio_dsm
@@ -647,6 +660,7 @@ foxpro_form_sct
 fpx
 freearc
 freebasic_hf
+freedesktop_mime_magic
 freedom_force_sav
 fromsoft_binder
 fromsoft_dcx
@@ -863,6 +877,7 @@ internetshortcut
 interplay_acm
 ion_pml_dgm
 iosapp
+ips_patch
 ipynb
 irlog1_log
 is3_archive
@@ -886,6 +901,7 @@ jamcracker_jam
 jar
 jason_page_old
 java
+java_pack200
 java_webstart_idx
 javabytecode
 javascript
@@ -915,6 +931,7 @@ juce_vc2_preset
 julia
 julia_ji
 jumbf_c2pa
+jumplist
 jvc_everio_moi
 jwlaunch_p2
 jxl
@@ -1137,6 +1154,7 @@ mozlz4
 mp2
 mp3
 mp4
+mpegps
 mpegts
 mpq
 mpu401_mtk
@@ -1206,6 +1224,7 @@ nes_rom
 netcdf
 netgear_chk
 netron_nfw
+netware_nlm
 newword_ovr
 nexon_kartrider_1s
 nextstep_wmd
@@ -1318,6 +1337,7 @@ paul_robotham_dat
 pazligsaw_pzl
 pbm
 pbp
+pbzx
 pc88_t88
 pcap
 pcapng
@@ -1343,6 +1363,7 @@ pepakura_pdi1
 perf_jitdump
 perl
 perq_seg
+pff2
 pfm
 pfpart3
 pfr
@@ -1395,6 +1416,7 @@ ppf_patch
 ppm_mpd
 ppt
 pptx
+prefetch
 premiere_prmi
 preset_sap
 pretracker_prt
@@ -1471,6 +1493,7 @@ quartet_set
 quartet_st
 quartus_pof
 quattro_pro_wb1
+quattropro
 quest_cas
 quicken_3_database_file_qst
 quicklink_qfx
@@ -1539,6 +1562,7 @@ rlib
 rnc
 rns
 rob_hubbard_rho
+roblox_rbxm
 roboplay_ply
 rockchip_rkaf
 rockchip_rkfw
@@ -1655,6 +1679,8 @@ sinclair_qdos
 sinclair_ql_f3
 singbox_srs
 sisx
+sit
+sitx
 sketchup
 skops
 sks
@@ -1881,6 +1907,7 @@ unity_enlighten_caw
 unity_enlighten_vis
 unity_preview_info
 unity_webdata
+unityfs
 unixcompress
 unixware_bfs
 unknown
@@ -1909,6 +1936,7 @@ vam_vab
 vba
 vbe
 vcard
+vcdiff
 vcf_genomics
 vcs
 vctr_vector
@@ -2011,6 +2039,7 @@ woff
 woff2
 wolfrpg_map_mps
 woodworks_cwb
+wordpro
 wordstar_2000
 worldcraft_cmdseq
 wow_dbc

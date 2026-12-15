@@ -28,38 +28,112 @@ pub(crate) fn macho(prefix: &[u8]) -> Option<Label> {
     const SIZEOFCMDS: usize = 20; // @20: u32 — total byte size of load commands
     const MIN_LEN_32: usize = 28;
     const MIN_LEN_64: usize = 32;
+    const MH_FILESET: u32 = 12;
+
+    static MACHO_SUBFORMATS: [[Subformat; 13]; 4] = [
+        [
+            Subformat::with_ids("Mach-O 32-bit (little-endian)", "fmt/692", None),
+            Subformat::with_ids(
+                "Mach-O 32-bit relocatable object (little-endian)",
+                "fmt/692",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 32-bit executable (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit fixed VM library (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit core dump (little-endian)", "fmt/692", None),
+            Subformat::with_ids(
+                "Mach-O 32-bit preloaded executable (little-endian)",
+                "fmt/692",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 32-bit dynamic library (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit dynamic linker (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit bundle (little-endian)", "fmt/692", None),
+            Subformat::with_ids(
+                "Mach-O 32-bit dynamic library stub (little-endian)",
+                "fmt/692",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 32-bit dSYM (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit kernel extension (little-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit fileset (little-endian)", "fmt/692", None),
+        ],
+        [
+            Subformat::with_ids("Mach-O 32-bit (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit relocatable object (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit executable (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit fixed VM library (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit core dump (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit preloaded executable (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit dynamic library (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit dynamic linker (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit bundle (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit dynamic library stub (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit dSYM (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit kernel extension (big-endian)", "fmt/692", None),
+            Subformat::with_ids("Mach-O 32-bit fileset (big-endian)", "fmt/692", None),
+        ],
+        [
+            Subformat::with_ids("Mach-O 64-bit (little-endian)", "fmt/693", None),
+            Subformat::with_ids(
+                "Mach-O 64-bit relocatable object (little-endian)",
+                "fmt/693",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 64-bit executable (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit fixed VM library (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit core dump (little-endian)", "fmt/693", None),
+            Subformat::with_ids(
+                "Mach-O 64-bit preloaded executable (little-endian)",
+                "fmt/693",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 64-bit dynamic library (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit dynamic linker (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit bundle (little-endian)", "fmt/693", None),
+            Subformat::with_ids(
+                "Mach-O 64-bit dynamic library stub (little-endian)",
+                "fmt/693",
+                None,
+            ),
+            Subformat::with_ids("Mach-O 64-bit dSYM (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit kernel extension (little-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit fileset (little-endian)", "fmt/693", None),
+        ],
+        [
+            Subformat::with_ids("Mach-O 64-bit (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit relocatable object (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit executable (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit fixed VM library (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit core dump (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit preloaded executable (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit dynamic library (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit dynamic linker (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit bundle (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit dynamic library stub (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit dSYM (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit kernel extension (big-endian)", "fmt/693", None),
+            Subformat::with_ids("Mach-O 64-bit fileset (big-endian)", "fmt/693", None),
+        ],
+    ];
 
     require!(prefix.len() >= MIN_LEN_32);
-    let (read_u32, is_64): (ReadU32, bool) = match le32(prefix, 0)? {
-        MH_MAGIC => (le32, false),
-        MH_MAGIC_64 => (le32, true),
+    let (read_u32, is_64, is_le): (ReadU32, bool, bool) = match le32(prefix, 0)? {
+        MH_MAGIC => (le32, false, true),
+        MH_MAGIC_64 => (le32, true, true),
         _ => match be32(prefix, 0)? {
-            MH_MAGIC => (be32, false),
-            MH_MAGIC_64 => (be32, true),
+            MH_MAGIC => (be32, false, false),
+            MH_MAGIC_64 => (be32, true, false),
             _ => return None,
         },
     };
-    require!(!is_64 || prefix.len() >= MIN_LEN_64, read_u32(prefix, FILETYPE)? >= 1);
+    let filetype = read_u32(prefix, FILETYPE)?;
+    require!(!is_64 || prefix.len() >= MIN_LEN_64, filetype >= 1);
     let (ncmds, sizeofcmds) = (read_u32(prefix, NCMDS)?, read_u32(prefix, SIZEOFCMDS)?);
     require!((ncmds == 0 && sizeofcmds == 0) || (ncmds >= 1 && sizeofcmds >= 8));
-    static MACHO_32_LE: Subformat =
-        Subformat::with_ids("Mach-O 32-bit (little-endian)", "fmt/692", None);
-    static MACHO_32_BE: Subformat =
-        Subformat::with_ids("Mach-O 32-bit (big-endian)", "fmt/692", None);
-    static MACHO_64_LE: Subformat =
-        Subformat::with_ids("Mach-O 64-bit (little-endian)", "fmt/693", None);
-    static MACHO_64_BE: Subformat =
-        Subformat::with_ids("Mach-O 64-bit (big-endian)", "fmt/693", None);
-    let is_le = matches!(le32(prefix, 0)?, MH_MAGIC | MH_MAGIC_64);
-    with_subformat(
-        Label::Macho,
-        match (is_64, is_le) {
-            (false, true) => &MACHO_32_LE,
-            (false, false) => &MACHO_32_BE,
-            (true, true) => &MACHO_64_LE,
-            (true, false) => &MACHO_64_BE,
-        },
-    )
+    let variant = usize::from(is_64) * 2 + usize::from(!is_le);
+    let kind = if filetype <= MH_FILESET { filetype as usize } else { 0 };
+    with_subformat(Label::Macho, &MACHO_SUBFORMATS[variant][kind])
 }
 
 /// Microsoft Program Database (PDB): MSF 7.00 header (`"Microsoft C/C++ MSF 7.00\r\n\x1aDS\0\0\0"`)
@@ -157,43 +231,84 @@ pub(crate) const ZM_MAGIC: &[u8; 2] = b"ZM";
 
 pub(crate) const PE_MAGIC: &[u8; 4] = b"PE\0\0";
 
-/// Checks whether `prefix` (of an input of `size` bytes) holds a valid Windows PE/COFF image
-/// header with `IMAGE_FILE_EXECUTABLE_IMAGE` set, not a resource-only DLL (`is_dll &&
-/// entry_point == 0`), Windows subsystem in `1..=16`, and a shipping Windows `Machine`
-/// architecture.
-pub(crate) fn is_windows_pebin(prefix: &[u8], size: u64) -> bool {
+/// Validates a Windows PE/COFF image header (`IMAGE_FILE_EXECUTABLE_IMAGE` set, not a
+/// resource-only DLL where `is_dll && entry_point == 0`, Windows subsystem in `1..=16`, and a
+/// shipping Windows `Machine` architecture) and returns its PE32 / PE32+ subformat descriptor.
+pub(crate) fn windows_pe_subformat(prefix: &[u8], size: u64) -> Option<&'static Subformat> {
+    const PE32_MAGIC: u16 = 0x010B;
+    const PE32_PLUS_MAGIC: u16 = 0x020B;
+    const IMAGE_FILE_EXECUTABLE_IMAGE: u16 = 0x0002;
+    const IMAGE_FILE_DLL: u16 = 0x2000;
+    const SUBSYSTEM_NATIVE: u16 = 1;
+    const SUBSYSTEM_WINDOWS_GUI: u16 = 2;
+    const SUBSYSTEM_WINDOWS_CUI: u16 = 3;
+    const SUBSYSTEM_WINDOWS_CE_GUI: u16 = 9;
+    const SUBSYSTEM_EFI_APPLICATION: u16 = 10;
+    const SUBSYSTEM_EFI_BOOT_SERVICE_DRIVER: u16 = 11;
+    const SUBSYSTEM_EFI_RUNTIME_DRIVER: u16 = 12;
+    const SUBSYSTEM_EFI_ROM: u16 = 13;
+    const SUBSYSTEM_WINDOWS_BOOT_APPLICATION: u16 = 16;
+
+    // [0] = PE32 (fmt/899), [1] = PE32+ (fmt/900)
+    static PE_SUBFORMATS: [[Subformat; 11]; 2] = [
+        [
+            Subformat::with_ids("PE32 executable", "fmt/899", None),
+            Subformat::with_ids("PE32 GUI executable", "fmt/899", None),
+            Subformat::with_ids("PE32 console executable", "fmt/899", None),
+            Subformat::with_ids("PE32 DLL", "fmt/899", None),
+            Subformat::with_ids("PE32 native image", "fmt/899", None),
+            Subformat::with_ids("PE32 Windows CE executable", "fmt/899", None),
+            Subformat::with_ids("PE32 EFI application", "fmt/899", None),
+            Subformat::with_ids("PE32 EFI boot service driver", "fmt/899", None),
+            Subformat::with_ids("PE32 EFI runtime driver", "fmt/899", None),
+            Subformat::with_ids("PE32 EFI ROM image", "fmt/899", None),
+            Subformat::with_ids("PE32 Windows boot application", "fmt/899", None),
+        ],
+        [
+            Subformat::with_ids("PE32+ executable", "fmt/900", None),
+            Subformat::with_ids("PE32+ GUI executable", "fmt/900", None),
+            Subformat::with_ids("PE32+ console executable", "fmt/900", None),
+            Subformat::with_ids("PE32+ DLL", "fmt/900", None),
+            Subformat::with_ids("PE32+ native image", "fmt/900", None),
+            Subformat::with_ids("PE32+ Windows CE executable", "fmt/900", None),
+            Subformat::with_ids("PE32+ EFI application", "fmt/900", None),
+            Subformat::with_ids("PE32+ EFI boot service driver", "fmt/900", None),
+            Subformat::with_ids("PE32+ EFI runtime driver", "fmt/900", None),
+            Subformat::with_ids("PE32+ EFI ROM image", "fmt/900", None),
+            Subformat::with_ids("PE32+ Windows boot application", "fmt/900", None),
+        ],
+    ];
+
     if !starts(prefix, MZ_MAGIC) {
-        return false;
+        return None;
     }
-    let Some(e_lfanew) = le32(prefix, 0x3C) else {
-        return false;
-    };
+    let e_lfanew = le32(prefix, 0x3C)?;
     let headers_end = u64::from(e_lfanew) + 24;
     if e_lfanew < 4 || headers_end > prefix.len() as u64 {
-        return false;
+        return None;
     }
     let sig = e_lfanew as usize;
     if !eq_at(prefix, sig, PE_MAGIC) {
-        return false;
+        return None;
     }
     let coff = sig + 4;
     let machine = le16(prefix, coff).unwrap_or(0);
     let sections = le16(prefix, coff + 2).unwrap_or(0);
     let soh = u64::from(le16(prefix, coff + 16).unwrap_or(0));
     let characteristics = le16(prefix, coff + 18).unwrap_or(0);
-    let is_dll = characteristics & 0x2000 != 0;
-    let is_executable_image = characteristics & 0x0002 != 0;
+    let is_dll = characteristics & IMAGE_FILE_DLL != 0;
+    let is_executable_image = characteristics & IMAGE_FILE_EXECUTABLE_IMAGE != 0;
     let opt = coff + 20;
     let magic = le16(prefix, opt).unwrap_or(0);
     let entry_point = le32(prefix, opt + 16).unwrap_or(0);
     let subsystem = le16(prefix, opt + 68).unwrap_or(0);
-    let fixed = match magic {
-        0x010B => 96u64,
-        0x020B => 112u64,
-        _ => return false,
+    let (fixed, is_plus) = match magic {
+        PE32_MAGIC => (96u64, 0usize),
+        PE32_PLUS_MAGIC => (112u64, 1usize),
+        _ => return None,
     };
     let table_end = (opt as u64) + soh + 40 * u64::from(sections);
-    soh >= fixed
+    let valid = soh >= fixed
         && (1..=96).contains(&sections)
         && table_end <= prefix.len() as u64
         && table_end <= size
@@ -219,23 +334,27 @@ pub(crate) fn is_windows_pebin(prefix: &[u8], size: u64) -> bool {
                 | 0xA642
                 | 0xA64E
                 | 0xAA64
-        )
-}
-
-static PE32: Subformat = Subformat::with_ids("PE32", "fmt/899", None);
-static PE32_PLUS: Subformat = Subformat::with_ids("PE32+", "fmt/900", None);
-
-/// Names the optional header magic (`0x010B` PE32 / `0x020B` PE32+) already validated by
-/// [`is_windows_pebin`].
-fn windows_pe_subformat(prefix: &[u8]) -> &'static Subformat {
-    let magic = le32(prefix, 0x3C).and_then(|e_lfanew| le16(prefix, e_lfanew as usize + 24));
-    if magic == Some(0x020B) { &PE32_PLUS } else { &PE32 }
+        );
+    require!(valid);
+    let kind = match subsystem {
+        SUBSYSTEM_EFI_APPLICATION => 6,
+        SUBSYSTEM_EFI_BOOT_SERVICE_DRIVER => 7,
+        SUBSYSTEM_EFI_RUNTIME_DRIVER => 8,
+        SUBSYSTEM_EFI_ROM => 9,
+        SUBSYSTEM_NATIVE => 4,
+        SUBSYSTEM_WINDOWS_BOOT_APPLICATION => 10,
+        _ if is_dll => 3,
+        SUBSYSTEM_WINDOWS_GUI => 1,
+        SUBSYSTEM_WINDOWS_CUI => 2,
+        SUBSYSTEM_WINDOWS_CE_GUI => 5,
+        _ => 0,
+    };
+    Some(&PE_SUBFORMATS[is_plus][kind])
 }
 
 /// Windows PE/COFF executable (`taxonomy_pebin`).
 pub(crate) fn pe(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
-    require!(is_windows_pebin(prefix, ctx.size));
-    with_subformat(Label::Pebin, windows_pe_subformat(prefix))
+    with_subformat(Label::Pebin, windows_pe_subformat(prefix, ctx.size)?)
 }
 
 /// Standalone Microsoft / DJGPP COFF Object File (`coff`): `Machine` (`0x014C` i386,
@@ -292,8 +411,8 @@ pub(crate) const AUTOIT_V3_MAGIC: &[u8] = &[
 /// AutoIt v3 EA05/EA06 archive marker (`"AU3!EA0"`).
 pub(crate) const AUTOIT_EA0_MAGIC: &[u8] = b"AU3!EA0";
 
-/// Checks for AutoIt v3 compiled executable signature (`\xA3\x48\x4B\xBE...` or `"AU3!EA0"`)
-/// before falling back to Windows PE/DOS MZ (`pebin`).
+/// Windows PE / DOS MZ executable (`pebin`) that [`pe`] did not accept. An AutoIt v3 compiled
+/// executable signature (`\xA3\x48\x4B\xBE...` or `"AU3!EA0"`) is reported as a subformat.
 pub(crate) fn pe_or_autoit(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     const KKRUNCHY_TAG: &[u8] = b"KKRUNCHY";
     const DOS32_ADAM_MAGIC: &[u8; 4] = b"Adam";
@@ -313,15 +432,15 @@ pub(crate) fn pe_or_autoit(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     static DOS_ZM: Subformat = Subformat::with_ids("MS-DOS ZM executable", "x-fmt/409", None);
 
     if contains(prefix, AUTOIT_V3_MAGIC) || contains(prefix, AUTOIT_EA0_MAGIC) {
-        return with_subformat(Label::Autoit, &AUTOIT_EXE);
+        return with_subformat(Label::Pebin, &AUTOIT_EXE);
     }
     if let Some(t) = ctx.tail
         && (contains(t, AUTOIT_V3_MAGIC) || contains(t, AUTOIT_EA0_MAGIC))
     {
-        return with_subformat(Label::Autoit, &AUTOIT_EXE);
+        return with_subformat(Label::Pebin, &AUTOIT_EXE);
     }
-    if is_windows_pebin(prefix, ctx.size) {
-        return with_subformat(Label::Pebin, windows_pe_subformat(prefix));
+    if let Some(sub) = windows_pe_subformat(prefix, ctx.size) {
+        return with_subformat(Label::Pebin, sub);
     }
     if prefix.len() >= 0x28
         && eq_at(prefix, 2, PE_MAGIC)
@@ -614,10 +733,166 @@ pub(crate) fn aout(prefix: &[u8], size: u64) -> Option<Label> {
     with_subformat(Label::Aout, sub)
 }
 
-/// Disambiguates `MZ`/`ZM` executables between Windows PE (`pebin`), AutoIt v3 (`autoit`), and DOS MZ (`pebin`).
+/// Identifies `MZ`/`ZM` executables (`pebin`): Windows PE, AutoIt v3 compiled executables, and DOS MZ.
 #[inline]
 pub(crate) fn pe_or_dos_mz(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
     probe(|| pe(prefix, ctx)).or_else(|| probe(|| pe_or_autoit(prefix, ctx)))
+}
+
+/// DirectX shader container (`dxbc`): `"DXBC"` magic, version `1.0`, container size, validated
+/// part offset table at `@32..`, and recognized DirectX chunk FourCCs. Reports `"DirectX
+/// Intermediate Language (DXIL)"` (SM6+) or `"DirectX Bytecode (DXBC)"` (SM4/SM5) as subformat
+/// metadata when distinguishable within `prefix`, and still returns `dxbc` (without subformat)
+/// on larger containers where only shared chunks (such as `RDEF`/`ISGN`/`OSGN`) fit in `prefix`.
+pub(crate) fn dxbc(prefix: &[u8], size: u64) -> Option<Label> {
+    static DXIL_SUB: Subformat = Subformat::new("DirectX Intermediate Language (DXIL)");
+    static DXBC_SUB: Subformat = Subformat::new("DirectX Bytecode (DXBC)");
+    const MAGIC: &[u8; 4] = b"DXBC"; // @0..4: DirectX container signature
+    const VERSION_OFF: usize = 20; // @20..24: u16 LE major (1) + u16 LE minor (0)
+    const TOTAL_SIZE_OFF: usize = 24; // @24..28: u32 LE declared container byte size
+    const PART_COUNT_OFF: usize = 28; // @28..32: u32 LE chunk count
+    const TABLE_OFF: usize = 32; // @32..: array of u32 LE chunk offsets
+    const MIN_LEN: usize = 36;
+    const DXIL_EXCLUSIVE_TAGS: &[&[u8; 4]] =
+        &[b"DXIL", b"ILDB", b"ILDN", b"PSV0", b"RDAT", b"HASH"];
+    const DXBC_EXCLUSIVE_TAGS: &[&[u8; 4]] =
+        &[b"SHEX", b"SHDR", b"Aon9", b"FX10", b"FXLC", b"LIBF", b"LIBH"];
+    const SHARED_TAGS: &[&[u8; 4]] = &[
+        b"RDEF", b"ISGN", b"OSGN", b"STAT", b"SPDB", b"SDBG", b"SFI0", b"RTS0", b"ISG1", b"OSG1",
+        b"OSG5", b"PCSG", b"PSG1", b"IFCE", b"PRIV", b"VERS",
+    ];
+
+    require!(
+        size >= MIN_LEN as u64,
+        prefix.len() >= MIN_LEN,
+        starts(prefix, MAGIC),
+        le32(prefix, VERSION_OFF) == Some(1),
+    );
+    let total_size = u64::from(le32(prefix, TOTAL_SIZE_OFF)?);
+    let part_count = le32(prefix, PART_COUNT_OFF)? as usize;
+    require!(total_size >= MIN_LEN as u64, total_size <= size, (1..=64).contains(&part_count));
+    let min_part_off = TABLE_OFF + part_count * 4;
+    let mut seen_dxil = false;
+    let mut seen_dxbc_exclusive = false;
+    let mut seen_shared = false;
+    let mut all_parts_inspected = true;
+    for i in 0..part_count {
+        let entry_off = TABLE_OFF + i * 4;
+        if entry_off + 4 > prefix.len() {
+            all_parts_inspected = false;
+            break;
+        }
+        let part_off_u64 = u64::from(le32(prefix, entry_off)?);
+        require!(part_off_u64 >= min_part_off as u64, part_off_u64 + 8 <= total_size);
+        let part_off = part_off_u64 as usize;
+        if part_off + 8 <= prefix.len() {
+            let part_size = u64::from(le32(prefix, part_off + 4)?);
+            require!(part_off_u64 + 8 + part_size <= total_size);
+            let tag = get_slice(prefix, part_off, part_off + 4)?;
+            if DXIL_EXCLUSIVE_TAGS.iter().any(|t| *t == tag) {
+                seen_dxil = true;
+            } else if DXBC_EXCLUSIVE_TAGS.iter().any(|t| *t == tag) {
+                seen_dxbc_exclusive = true;
+            } else if SHARED_TAGS.iter().any(|t| *t == tag) {
+                seen_shared = true;
+            }
+        } else {
+            all_parts_inspected = false;
+        }
+    }
+    if seen_dxil {
+        return with_subformat(Label::Dxbc, &DXIL_SUB);
+    }
+    if seen_dxbc_exclusive || (seen_shared && all_parts_inspected) {
+        return with_subformat(Label::Dxbc, &DXBC_SUB);
+    }
+    if seen_shared {
+        return Some(Label::Dxbc);
+    }
+    None
+}
+
+/// AmigaOS Hunk load-file executable: `HUNK_HEADER` (`00 00 03 F3`), zero-length resident library
+/// list at `@4..8`, hunk count `1..=4096`, `first <= last < num_hunks`, and valid first hunk ID
+/// (`0x03E7..=0x0400`) after the hunk size table when within `prefix`.
+pub(crate) fn amiga_hunk(prefix: &[u8], size: u64) -> Option<Label> {
+    const HUNK_HEADER: &[u8; 4] = hex2bin!("00 00 03 F3"); // @0..4: HUNK_HEADER magic
+    const RESIDENT_LEN_OFF: usize = 4; // @4..8: u32 BE resident library name length (0)
+    const NUM_HUNKS_OFF: usize = 8; // @8..12: u32 BE total hunk table size
+    const FIRST_HUNK_OFF: usize = 12; // @12..16: u32 BE first hunk index
+    const LAST_HUNK_OFF: usize = 16; // @16..20: u32 BE last hunk index
+    const MIN_LEN: usize = 24;
+
+    require!(
+        size >= 32,
+        prefix.len() >= MIN_LEN,
+        starts(prefix, HUNK_HEADER),
+        be32(prefix, RESIDENT_LEN_OFF) == Some(0),
+    );
+    let num_hunks = be32(prefix, NUM_HUNKS_OFF)?;
+    let first = be32(prefix, FIRST_HUNK_OFF)?;
+    let last = be32(prefix, LAST_HUNK_OFF)?;
+    require!((1..=4096).contains(&num_hunks), first <= last, last < num_hunks);
+    let first_block_off = 20u64 + ((last - first + 1) as u64) * 4;
+    require!(first_block_off <= size);
+    if first_block_off + 4 <= prefix.len() as u64 {
+        let hunk_id = be32(prefix, first_block_off as usize)? & 0x3FFF_FFFF;
+        require!((0x03E7..=0x0400).contains(&hunk_id));
+    }
+    Some(Label::AmigaHunk)
+}
+
+/// Atari TOS / GEMDOS Motorola 68000 executable (`.prg`, `.tos`, `.ttp`, `.app`, `.acc`):
+/// `60 1A` (`BRA.S +26`) header with segment sizes, reserved/MiNT word, and relocation flag.
+pub(crate) fn atari_tos(prefix: &[u8], size: u64) -> Option<Label> {
+    const MAGIC: &[u8; 2] = hex2bin!("60 1A"); // @0..2: GEMDOS BRA.S +26 signature
+    const TLEN_OFF: usize = 2; // @2..6: u32 BE TEXT segment size
+    const DLEN_OFF: usize = 6; // @6..10: u32 BE DATA segment size
+    const BLEN_OFF: usize = 10; // @10..14: u32 BE BSS segment size
+    const SLEN_OFF: usize = 14; // @14..18: u32 BE symbol table size
+    const RES1_OFF: usize = 18; // @18..22: reserved (0) or "MiNT"
+    const ABSFLAG_OFF: usize = 26; // @26..28: u16 BE relocation suppression flag
+    const HEADER_LEN: usize = 28;
+
+    require!(size >= 32, prefix.len() >= HEADER_LEN, starts(prefix, MAGIC));
+    let tlen = be32(prefix, TLEN_OFF)? as u64;
+    let dlen = be32(prefix, DLEN_OFF)? as u64;
+    let blen = be32(prefix, BLEN_OFF)? as u64;
+    let slen = be32(prefix, SLEN_OFF)? as u64;
+    let res1 = be32(prefix, RES1_OFF)?;
+    let absflag = be16(prefix, ABSFLAG_OFF)?;
+    let payload = 28u64.saturating_add(tlen).saturating_add(dlen).saturating_add(slen);
+    let min_end = if absflag == 0 { payload.saturating_add(4) } else { payload };
+    require!(
+        tlen > 0,
+        tlen.is_multiple_of(2),
+        min_end <= size,
+        blen <= 0x0400_0000,
+        res1 == 0 || eq_at(prefix, RES1_OFF, b"MiNT"),
+        matches!(absflag, 0 | 1 | 0xFFFF),
+    );
+    Some(Label::AtariTos)
+}
+
+/// Novell NetWare Loadable Module (`"NetWare Loadable Module"` + `0x1A`/`0x00`, NLM header
+/// version `1..=32` at `@24..28`, bounded Pascal module name length `<= 12` at `@28`, and
+/// `size >= 130`).
+pub(crate) fn netware_nlm(prefix: &[u8], size: u64) -> Option<Label> {
+    const NLM_MAGIC: &[u8; 23] = b"NetWare Loadable Module"; // @0..23: NLM header signature
+    const VERSION_OFF: usize = 24; // @24..28: u32 LE NLM header version (bit 7/31: compressed)
+    const MODNAME_LEN_OFF: usize = 28; // @28: u8 moduleName Pascal length (<= 12)
+    const MIN_SIZE: u64 = 130; // fixed NLM header length
+    const MIN_PREFIX: usize = 42;
+
+    require!(
+        size >= MIN_SIZE,
+        prefix.len() >= MIN_PREFIX,
+        starts(prefix, NLM_MAGIC),
+        matches!(u8_at(prefix, 23)?, 0x00 | 0x1A),
+        (1..=32).contains(&(le32(prefix, VERSION_OFF)? & 0x7FFF_FF7F)),
+        u8_at(prefix, MODNAME_LEN_OFF)? <= 12,
+    );
+    Some(Label::NetwareNlm)
 }
 
 // =============================================================================

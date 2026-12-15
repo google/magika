@@ -8,9 +8,9 @@ This reference lists the supported output content types (`output.label`) and det
 
 ## Pipeline Coverage Summary
 
-- **Native Rust pipeline (`magika` CLI, Rust `magika`, Python `magika`, C `magika-ffi`)**: **2099** supported outputs (**2096** regular-file `ContentType`s plus **3** filesystem path `FileType`s: `directory`, `symlink`, `unsupported`).
+- **Native Rust pipeline (`magika` CLI, Rust `magika`, Python `magika`, C `magika-ffi`)**: **2128** supported outputs (**2125** regular-file `ContentType`s plus **3** filesystem path `FileType`s: `directory`, `symlink`, `unsupported`).
   - **Heuristics (`in_heuristics`)**: **6** content types (`directory`, `empty`, `symlink`, `txt`, `unknown`, `unsupported`) — path metadata checks, empty-file detection, and short-file / low-confidence fallbacks.
-  - **Format Resolvers (`in_resolvers`)**: **2008** content types (**99** marked `vetoed_by_resolvers`, meaning the resolver matches all valid files of that format and vetoes unverified ML predictions).
+  - **Format Resolvers (`in_resolvers`)**: **2037** content types (**99** marked `vetoed_by_resolvers`, meaning the resolver matches all valid files of that format and vetoes unverified ML predictions).
   - **ML Model (`in_ml_model`)**: **212** content types predicted by [`standard_v3_3`](/magika/models/standard_v3_3) (after `overwrite_map`).
 - **JavaScript / TypeScript TensorFlow.js pipeline (`magika` on `main`)**: **214** supported outputs — runs byte/stream heuristics (`empty`, `txt`, `unknown`) plus the [`standard_v3_3`](/magika/models/standard_v3_3) ML model (`in_ml_model`), without filesystem `stat` checks or native Rust format resolvers (`in_resolvers`).
 
@@ -18,12 +18,13 @@ This reference lists the supported output content types (`output.label`) and det
 
 | Label | Description | MIME Type | Group | Extensions | Text | Heuristics | Resolvers | ML Model | Vetoed |
 | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
-| `1c_enterprise_1cd` | 1C:Enterprise 8 Infobase Database (1Cv8.1CD) | `application/x-1c-enterprise-db` | `database` | `1cd` |  |  | ✓ |  |  |
+| `123` | Lotus 1-2-3 worksheet | `application/vnd.lotus-1-2-3` | `document` | `123`, `wk1`, `wk3`, `wk4`, `wks`, `wrk` |  |  | ✓ |  |  |
+| `1c_enterprise_1cd` | 1C:Enterprise 8 Infobase Database (1Cv8.1CD) | `application/x-1c-enterprise-db` | `application` | `1cd` |  |  | ✓ |  |  |
 | `1c_enterprise_cf` | 1C:Enterprise 8 Configuration Container (.cf) | `application/x-1c-enterprise-cf` | `archive` | `cf` |  |  | ✓ |  |  |
 | `2dkgt2_demo` | 2D Fighter Maker 2nd (2DKGT2) Replay Demo (.demo, 2002) Enterbrain | `application/x-2dkgt2-demo` | `archive` | `demo` |  |  | ✓ |  |  |
-| `3ds` | Nintendo 3DS roms | `application/octet-stream` | `unknown` | `3ds` |  |  | ✓ |  |  |
+| `3ds` | Nintendo 3DS ROM | `application/octet-stream` | `executable` | `3ds` |  |  | ✓ |  |  |
 | `3dsm` | 3D studio Max | `application/x-3ds` | `image` | `3ds` |  |  | ✓ |  | ✓ |
-| `3dsx` | Nintendo 3DS homebrew | `application/octet-stream` | `unknown` | `3dsx` |  |  | ✓ |  | ✓ |
+| `3dsx` | Nintendo 3DS homebrew | `application/octet-stream` | `executable` | `3dsx` |  |  | ✓ |  | ✓ |
 | `3gp` | 3GPP multimedia file | `video/3gpp` | `video` | `3gp` |  |  | ✓ | ✓ | ✓ |
 | `3mf` | 3D Manufacturing Format | `application/vnd.ms-package.3dmanufacturing-3dmodel+xml` | `image` | `3mf` |  |  | ✓ |  |  |
 | `a2r` | Applesauce A2R floppy flux capture | `application/x-floppy-image` | `archive` | — |  |  | ✓ |  |  |
@@ -33,16 +34,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `abcomp` | ABComp v2.x Compressed Data (.abp) | `application/x-abcomp` | `archive` | `abp` |  |  | ✓ |  |  |
 | `ableton_amxd` | Ableton Live / Cycling '74 Max for Live Device (.amxd, 2009) Ableton & Cycling '74 | `application/x-ableton-amxd` | `audio` | `amxd` |  |  | ✓ |  |  |
 | `ableton_asd` | Ableton Live Audio Analysis & Warp Sidecar (.asd) | `application/x-ableton-asd` | `audio` | `asd` |  |  | ✓ |  |  |
-| `absolute_db_qc` | ComponentAce Absolute Database File (.abs / .qc) | `application/x-absolute-db-qc` | `database` | `abs`, `qc` |  |  | ✓ |  |  |
+| `absolute_db_qc` | ComponentAce Absolute Database File (.abs / .qc) | `application/x-absolute-db-qc` | `application` | `abs`, `qc` |  |  | ✓ |  |  |
 | `ac1d_packer` | Anarchy Amiga AC1D Packer Module (.ac1d) | `audio/x-mod` | `audio` | `ac1d` |  |  | ✓ |  |  |
-| `access` | Microsoft Access database | `application/octet-stream` | `database` | `accdb`, `mdb` |  |  | ✓ |  |  |
+| `access` | Microsoft Access database | `application/octet-stream` | `application` | `accdb`, `mdb` |  |  | ✓ |  |  |
 | `ace` | ACE archive | `application/x-ace-compressed` | `archive` | `ace` |  |  | ✓ | ✓ | ✓ |
-| `acr5_icdb` | ACDSee ACR5 Image Catalog Database (.icdb, ACDSee) | `application/x-acr5-icdb` | `database` | `icdb` |  |  | ✓ |  |  |
+| `acr5_icdb` | ACDSee ACR5 Image Catalog Database (.icdb, ACDSee) | `application/x-acr5-icdb` | `application` | `icdb` |  |  | ✓ |  |  |
 | `acronis_msg_catalog` | Acronis Bootable Media Builder UTF-16LE Message String Catalog (.msg) | `application/x-acronis-msg-catalog` | `application` | `msg` |  |  | ✓ |  |  |
 | `acronis_tib` | Acronis True Image backup container (.tib) | `application/x-acronis-tib` | `archive` | `tib` |  |  | ✓ |  |  |
 | `acta_outline` | Symmetry Acta / Acta Advantage Macintosh Outline Document (.acta) | `application/x-acta-outline` | `document` | `acta` |  |  | ✓ |  |  |
 | `actionamics_ast` | Actionamics Amiga Sound Tool Module (.ast) | `audio/x-ast` | `audio` | `ast` |  |  | ✓ |  |  |
-| `adexplorer_dat` | Sysinternals Active Directory Explorer Snapshot (.dat) | `application/x-adexplorer-dat` | `database` | `dat` |  |  | ✓ |  |  |
+| `adexplorer_dat` | Sysinternals Active Directory Explorer Snapshot (.dat) | `application/x-adexplorer-dat` | `application` | `dat` |  |  | ✓ |  |  |
 | `adlib_a2m` | Subz3ro AdLib Tracker II Module (.a2m) | `audio/x-a2m` | `audio` | `a2m` |  |  | ✓ |  |  |
 | `adlib_bam` | Bob's AdLib Music Module (.bam) | `audio/x-adlib-bam` | `audio` | `bam` |  |  | ✓ |  |  |
 | `adlib_cmf` | Creative Labs AdLib / Sound Blaster Creative Music File (.cmf) | `audio/x-cmf` | `audio` | `cmf` |  |  | ✓ |  |  |
@@ -52,7 +53,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `adlib_raw` | RdosPlay AdLib OPL2 Raw Register Capture (.raw) | `audio/x-adlib-raw` | `audio` | `raw` |  |  | ✓ |  |  |
 | `adlib_rol` | AdLib Visual Composer FM Song (.rol) | `audio/x-rol` | `audio` | `rol` |  |  | ✓ |  |  |
 | `adlib_sbi` | Creative Labs Sound Blaster FM Instrument Patch (.sbi) | `audio/x-sbi` | `audio` | `sbi` |  |  | ✓ |  |  |
-| `adobe_asn_sif` | Adobe Developer Association (ASN) Search Index File (.sif, 1995) Adobe | `application/x-adobe-asn-sif` | `database` | `sif` |  |  | ✓ |  |  |
+| `adobe_asn_sif` | Adobe Developer Association (ASN) Search Index File (.sif, 1995) Adobe | `application/x-adobe-asn-sif` | `application` | `sif` |  |  | ✓ |  |  |
 | `adobe_rna` | Adobe Acrobat Reader RNA IPC Message (.13ec / .7a4) | `application/x-adobe-rna` | `application` | `13ec`, `7a4` |  |  | ✓ |  |  |
 | `adobe_swatch_exchange_ase` | Adobe Swatch Exchange (.ase, PRONOM fmt/1816) | `application/x-adobe-swatch-exchange-ase` | `document` | `ase` |  |  | ✓ |  |  |
 | `adobe_techpool_tutorial_tpp` | Adobe / TechPool Interactive Tutorial Presentation (.tpp, 1995) TechPool Studios / Adobe | `application/x-adobe-techpool-tutorial-tpp` | `document` | `tpp` |  |  | ✓ |  |  |
@@ -60,12 +61,12 @@ This reference lists the supported output content types (`output.label`) and det
 | `advanced_forensic_format_aff` | Advanced Forensic Format (.aff, PRONOM fmt/844) | `application/x-advanced-forensic-format-aff` | `document` | `aff` |  |  | ✓ |  |  |
 | `advsys` | AdvSys Compiled Adventure (.dat) | `application/x-advsys` | `executable` | `dat` |  |  | ✓ |  |  |
 | `aerofly_tmt` | IPACS Aerofly Texture Map (.tmt) | `image/x-aerofly-tmt` | `image` | `tmt` |  |  | ✓ |  |  |
-| `aff` | Hunspell Affix | `text/plain` | `unknown` | `aff` | ✓ |  | ✓ |  |  |
-| `ags_tra` | Adventure Game Studio Compiled Translation (.tra, 2001) Chris Jones | `application/x-ags-tra` | `database` | `tra` |  |  | ✓ |  |  |
+| `aff` | Hunspell Affix | `text/plain` | `text` | `aff` | ✓ |  | ✓ |  |  |
+| `ags_tra` | Adventure Game Studio Compiled Translation (.tra, 2001) Chris Jones | `application/x-ags-tra` | `application` | `tra` |  |  | ✓ |  |  |
 | `agt_agx` | AGT Adventure Game Toolkit AGX Game (.agx) | `application/x-agt-agx` | `executable` | `agx` |  |  | ✓ |  |  |
 | `ai` | Adobe Illustrator Artwork | `application/pdf` | `document` | `ai` |  |  | ✓ | ✓ |  |
 | `aidaim_sfs` | AidAim Software SingleFileSystem (SFS) Container (AAMVHFSS, .edb / .plr / .loader) | `application/x-aidaim-sfs` | `archive` | `edb`, `plr`, `loader` |  |  | ✓ |  |  |
-| `aidl` | Android Interface Definition Language | `text/plain` | `unknown` | `aidl` | ✓ |  |  | ✓ |  |
+| `aidl` | Android Interface Definition Language | `text/plain` | `code` | `aidl` | ✓ |  |  | ✓ |  |
 | `alan3_game` | Alan 3 Compiled Adventure (.a3c) | `application/x-alan-adventure` | `executable` | `a3c` |  |  | ✓ |  |  |
 | `alch_gal` | Alchemy Mindworks Image Gallery (.gal) | `image/x-alchemy-gallery` | `image` | `gal` |  |  | ✓ |  |  |
 | `alembic` | Alembic geometry cache | `application/octet-stream` | `image` | `abc` |  |  | ✓ |  |  |
@@ -93,6 +94,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `amiga_cdtv_resident_tm` | Commodore Amiga CDTV Resident Trademark / Device Module (CDTV.TM, 1991) Commodore-Amiga | `application/x-amiga-cdtv-resident-tm` | `executable` | `tm` |  |  | ✓ |  |  |
 | `amiga_dbm` | Amiga DigiBooster / DigiBooster Pro Tracker Module (.dbm / .digi) | `audio/x-dbm` | `audio` | `dbm`, `digi` |  |  | ✓ |  |  |
 | `amiga_fc` | Amiga Future Composer v1.0-v1.4 Synth Module (.fc / .fc13 / .fc14 / .smod) | `audio/x-future-composer` | `audio` | `fc`, `fc13`, `fc14`, `smod` |  |  | ✓ |  |  |
+| `amiga_hunk` | AmigaOS Hunk executable | `application/x-amiga-executable` | `executable` | `hunk`, `library`, `device` |  |  | ✓ |  |  |
 | `amiga_okt` | Amiga Oktalyzer 8-Channel Tracker Module (.okt) | `audio/x-mod` | `audio` | `okt` |  |  | ✓ |  |  |
 | `amiga_packdev` | Amiga PackDev Device Archive (.pkd / .dsq) | `application/x-amiga-packdev` | `archive` | `pkd`, `dsq` |  |  | ✓ |  |  |
 | `amiga_squash` | Squash Amiga Data Compressor (.sqsh) | `application/x-amiga-squash` | `archive` | `sqsh` |  |  | ✓ |  |  |
@@ -100,11 +102,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `amlogic_mpt` | Amlogic SoC eMMC Partition Table (MPT\\0) | `application/x-amlogic-mpt` | `application` | — |  |  | ✓ |  |  |
 | `amlogic_upgrade` | Amlogic USB Burning Tool Upgrade Package (aml_upgrade_package.img) Amlogic | `application/x-amlogic-upgrade` | `application` | `img` |  |  | ✓ |  |  |
 | `amplesound_umsk` | Ample Sound Guitar/Bass Keyswitch Articulation Map (.umsk) Ample Sound | `application/x-amplesound-umsk` | `audio` | `umsk` |  |  | ✓ |  |  |
+| `amr` | Adaptive Multi-Rate audio | `audio/amr` | `audio` | `amr`, `awb` |  |  | ✓ |  |  |
 | `ams_extreme` | Velvet Development Extreme's Tracker Module (.ams) | `audio/x-ams` | `audio` | `ams` |  |  | ✓ |  |  |
 | `amx_synth` | And X Synth Module (.amx) | `audio/x-amx` | `audio` | `amx` |  |  | ✓ |  |  |
 | `anc_cruncher` | ANC Cruncher Amiga Data Stream (.anc) | `application/x-anc-cruncher` | `archive` | `anc` |  |  | ✓ |  |  |
 | `anders_oland` | Anders 0land Amiga Music Module (.hot) | `audio/x-anders-oland` | `audio` | `hot` |  |  | ✓ |  |  |
 | `android_art_profile` | Android Runtime (ART) Baseline Profile (.prof / .profm) | `application/vnd.android.prof` | `executable` | `prof`, `profm` |  |  | ✓ |  |  |
+| `android_boot` | Android boot image | `application/x-android-bootimg` | `application` | `img` |  |  | ✓ |  |  |
 | `android_bootloader_img` | Android Bootloader Signed Image Wrapper (BOOTAND) | `application/x-android-bootloader` | `application` | `img` |  |  | ✓ |  |  |
 | `android_dtbo` | Android Device Tree Blob Overlay Partition Image (.dtbo, 0x1EABB7D7) | `application/x-android-dtbo` | `application` | `dtbo` |  |  | ✓ |  |  |
 | `android_hyb` | Android Minikin Compiled Hyphenation Dictionary (.hyb) | `application/x-android-hyb` | `application` | `hyb` |  |  | ✓ |  |  |
@@ -112,7 +116,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `android_sparse` | Android Sparse Ext4/EROFS System Partition Image (.simg) | `application/x-android-sparse` | `archive` | `simg` |  |  | ✓ |  |  |
 | `android_vbmeta` | Google Android Verified Boot 2.0 VBMeta Image (AVB0) | `application/x-android-vbmeta` | `application` | — |  |  | ✓ |  |  |
 | `android_winscope_trace` | Android AOSP Winscope WindowManager / SurfaceFlinger / ProtoLog Trace | `application/x-android-winscope-trace` | `application` | `winscope` |  |  | ✓ |  |  |
-| `ani` | Animated cursor | `application/x-navi-animation` | `unknown` | `ani` |  |  | ✓ |  | ✓ |
+| `ani` | Animated cursor | `application/x-navi-animation` | `image` | `ani` |  |  | ✓ |  | ✓ |
 | `ansi_csi_art` | ANSI X3.64 / ECMA-48 CSI Escape BBS Text Art (.ans / .imp) | `application/x-ansi-csi-art` | `image` | `ans`, `imp` |  |  | ✓ |  |  |
 | `ansi_tape` | ANSI X3.27 / ISO 1001 Labeled Magnetic Tape Volume (VOL1/HDR1 ASCII labels, 1969) ANSI | `application/x-ansi-tape` | `archive` | `ct` |  |  | ✓ |  |  |
 | `aoe_drs` | Ensemble Studios Age of Empires DRS Resource Archive (.drs, 1997) Ensemble Studios | `application/x-ensemble-drs` | `archive` | `drs` |  |  | ✓ |  |  |
@@ -134,17 +138,17 @@ This reference lists the supported output content types (`output.label`) and det
 | `apple_nibarchive` | Apple Compiled Interface Builder NIBArchive (.nib) | `application/x-apple-nibarchive` | `executable` | `nib` |  |  | ✓ |  |  |
 | `apple_securityd_blob` | Apple SecurityServer CommonBlob Key/Database Store (.db, 2000) Apple | `application/x-apple-securityd-blob` | `application` | `db` |  |  | ✓ |  |  |
 | `apple_sparseimage` | Apple macOS Sparse Disk Image (.sparseimage, sprs) | `application/x-apple-sparseimage` | `archive` | `sparseimage` |  |  | ✓ |  |  |
-| `apple_spotlight_store` | Apple Spotlight Metadata Store Database (store.db) | `application/x-apple-spotlight-store` | `database` | `db` |  |  | ✓ |  |  |
+| `apple_spotlight_store` | Apple Spotlight Metadata Store Database (store.db) | `application/x-apple-spotlight-store` | `application` | `db` |  |  | ✓ |  |  |
 | `apple_vmp4` | Apple Maps Vector Map Tile Container (VMP4, .vf) Apple | `application/x-apple-vmp4` | `application` | `vf` |  |  | ✓ |  |  |
 | `applebplist` | Apple binary property list | `application/x-bplist` | `application` | `bplist`, `plist` |  |  | ✓ | ✓ | ✓ |
-| `appledouble` | AppleDouble | `multipart/appledouble` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `appledouble` | AppleDouble | `multipart/appledouble` | `application` | — |  |  | ✓ |  | ✓ |
 | `appleplist` | Apple property list | `application/x-plist` | `application` | `plist` | ✓ |  | ✓ | ✓ |  |
-| `applesingle` | AppleSingle | `application/applefile` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `applesingle` | AppleSingle | `application/applefile` | `application` | — |  |  | ✓ |  | ✓ |
 | `aprosys_aps` | Petter Urstad AProSys Amiga Synth Module (.aps) | `audio/x-aprosys` | `audio` | `aps` |  |  | ✓ |  |  |
 | `aps_n64_patch` | Nintendo 64 APS 1.0 ROM Patch (.aps, APS10) | `application/x-aps-patch` | `application` | `aps` |  |  | ✓ |  |  |
-| `ar` | AR Archive | `application/x-archive` | `archive` | — |  |  | ✓ |  |  |
-| `arc` | Arc | `application/x-arc` | `archive` | `arc` |  |  | ✓ |  |  |
-| `arc_castpart` | ARC CAST Airport Simulation Component (CT COBJ2, .CASTPart) | `application/x-arc-castpart` | `geometry` | `castpart` |  |  | ✓ |  |  |
+| `ar` | AR Archive | `application/x-archive` | `archive` | `a`, `ar` |  |  | ✓ |  |  |
+| `arc` | ARC archive | `application/x-arc` | `archive` | `arc` |  |  | ✓ |  |  |
+| `arc_castpart` | ARC CAST Airport Simulation Component (CT COBJ2, .CASTPart) | `application/x-arc-castpart` | `image` | `castpart` |  |  | ✓ |  |  |
 | `arcadyan_fw` | Arcadyan Obfuscated LZMA Router Firmware Image (.bin) | `application/x-arcadyan-firmware` | `application` | `bin` |  |  | ✓ |  |  |
 | `arcgrid` | ESRI ASCII Grid | `text/plain` | `application` | `asc`, `grd` | ✓ |  | ✓ |  |  |
 | `archive_hash_rtm` | ARCHIVE# v2 Resource Package (.rtm) | `application/x-archive-hash-rtm` | `archive` | `rtm` |  |  | ✓ |  |  |
@@ -152,26 +156,28 @@ This reference lists the supported output content types (`output.label`) and det
 | `arcv` | Eschalon Setup ARCV Compressed Container (.arv) | `application/x-arcv` | `archive` | `arv` |  |  | ✓ |  |  |
 | `argonaut_asf` | Argonaut Games ASF ADPCM Audio Stream (.asf) | `audio/x-argonaut-asf` | `audio` | `asf` |  |  | ✓ |  |  |
 | `argonaut_brp` | Argonaut Games BRPP Full-Motion Video (.brp) | `video/x-argonaut-brp` | `video` | `brp` |  |  | ✓ |  |  |
-| `arj` | Arj | `application/arj` | `archive` | — |  |  | ✓ |  |  |
+| `arj` | ARJ archive | `application/arj` | `archive` | `arj` |  |  | ✓ |  |  |
 | `arm_mali_csffw` | ARM Mali GPU Command Stream Frontend MCU Firmware (mali_csffw.bin) | `application/x-arm-mali-csffw` | `application` | `bin` |  |  | ✓ |  |  |
 | `arm_vector_rom` | ARM32 Exception Vector Firmware ROM Image (.rom) | `application/x-arm-vector-rom` | `executable` | `rom` |  |  | ✓ |  |  |
-| `arrow` | arrow | `application/vnd.apache.arrow.file` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `arrow` | Apache Arrow | `application/vnd.apache.arrow.file` | `application` | `arrow`, `feather` |  |  | ✓ |  | ✓ |
+| `arsc` | Android compiled resource table | `application/x-android-resource-table` | `application` | `arsc` |  |  | ✓ |  |  |
 | `art` | Android Runtime Image (ART) | `application/vnd.android.art` | `executable` | — |  |  | ✓ |  |  |
 | `art_of_noise_aon` | Bastian Spiegel Art Of Noise 4/8-Channel Amiga Tracker (.aon, AON4/AON8) | `audio/x-aon` | `audio` | `aon` |  |  | ✓ |  |  |
-| `asd` | asd | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `asar` | Electron ASAR archive | `application/x-asar` | `archive` | `asar` |  |  | ✓ |  |  |
+| `asd` | ASD archive | `application/octet-stream` | `archive` | `asd` |  |  | ✓ |  |  |
 | `asdf` | Advanced Scientific Data Format (ASDF, YAML + binary blocks) | `application/x-asdf` | `application` | — |  |  | ✓ |  |  |
 | `asf` | Microsoft Advanced Systems Format | `video/x-ms-asf` | `application` | `asf` |  |  | ✓ |  |  |
 | `ashampoo_ashlang` | Ashampoo URESFILE Localization Package (.ashlang) Ashampoo | `application/x-ashampoo-ashlang` | `archive` | `ashlang` |  |  | ✓ |  |  |
-| `asksam` | askSam Free-Form Database (.ask, PRONOM fmt/2019) | `application/x-asksam` | `database` | `ask` |  |  | ✓ |  |  |
+| `asksam` | askSam Free-Form Database (.ask, PRONOM fmt/2019) | `application/x-asksam` | `application` | `ask` |  |  | ✓ |  |  |
 | `asm` | Assembly | `text/x-asm` | `code` | `s`, `S`, `asm` | ✓ |  |  | ✓ |  |
 | `asp` | ASP source | `text/html` | `code` | `aspx`, `asp` | ✓ |  |  | ✓ |  |
-| `assetto_corsa_kn5` | Kunos Simulazioni Assetto Corsa KN5 3D Model (.kn5) | `model/x-assetto-corsa-kn5` | `geometry` | `kn5` |  |  | ✓ |  |  |
+| `assetto_corsa_kn5` | Kunos Simulazioni Assetto Corsa KN5 3D Model (.kn5) | `model/x-assetto-corsa-kn5` | `image` | `kn5` |  |  | ✓ |  |  |
 | `assettocorsa_acd` | Kunos Simulazioni Assetto Corsa Encrypted Car Data Archive (.acd, 2013) Kunos Simulazioni | `application/x-assettocorsa-acd` | `archive` | `acd` |  |  | ✓ |  |  |
 | `astc` | ARM Adaptive Scalable Texture Compression Image (.astc) | `image/astc` | `image` | `astc` |  |  | ✓ |  |  |
-| `astm_e57` | ASTM E57 3D Imaging Lidar Point Cloud (.e57, ASTM-E57) | `model/e57` | `geometry` | `e57` |  |  | ✓ |  |  |
+| `astm_e57` | ASTM E57 3D Imaging Lidar Point Cloud (.e57, ASTM-E57) | `model/e57` | `image` | `e57` |  |  | ✓ |  |  |
 | `asylum_music_format_amf` | Asylum Music Format (.amf, PRONOM fmt/1622) | `application/x-asylum-music-format-amf` | `document` | `amf` |  |  | ✓ |  |  |
 | `asz_package` | ASzf Zlib-Compressed Resource Package (.asz) | `application/x-asz-package` | `archive` | `asz` |  |  | ✓ |  |  |
-| `atari_cad3d2` | Antic Software Atari ST Cyber Studio CAD-3D 2.0 3D Object (.3d2, 1987) Tom Hudson / Antic Publishing | `model/x-atari-cad3d2` | `geometry` | `3d2` |  |  | ✓ |  |  |
+| `atari_cad3d2` | Antic Software Atari ST Cyber Studio CAD-3D 2.0 3D Object (.3d2, 1987) Tom Hudson / Antic Publishing | `model/x-atari-cad3d2` | `image` | `3d2` |  |  | ✓ |  |  |
 | `atari_crackart` | Atari ST CrackArt Raster Image (.ca1 / .ca2 / .ca3) | `image/x-crackart` | `image` | `ca1`, `ca2`, `ca3` |  |  | ✓ |  |  |
 | `atari_gfa_basic` | GFA Systemtechnik Atari ST GFA-BASIC 3.x Program (.gfa, 1988) Frank Ostrowski / GFA Systemtechnik | `application/x-gfa-basic` | `executable` | `gfa` |  |  | ✓ |  |  |
 | `atari_mpp` | Atari ST Multi Palette Picture File (.mpp, PRONOM fmt/1471) | `image/x-atari-mpp` | `document` | `mpp` |  |  | ✓ |  |  |
@@ -179,8 +185,9 @@ This reference lists the supported output content types (`output.label`) and det
 | `atari_sap` | Atari 8-Bit Slight Atari Player POKEY Chiptune (.sap) | `audio/x-sap` | `audio` | `sap` |  |  | ✓ |  |  |
 | `atari_st_guide_hyp` | Atari ST-Guide Compiled Hypertext (.hyp, HDOC) | `application/x-atari-st-guide` | `document` | `hyp` |  |  | ✓ |  |  |
 | `atari_stx` | Atari ST Pasti Copy-Protected Floppy Disk Image (.stx) | `application/x-atari-stx` | `archive` | `stx` |  |  | ✓ |  |  |
+| `atari_tos` | Atari TOS executable | `application/x-atari-tos-executable` | `executable` | `prg`, `tos`, `ttp`, `app`, `acc` |  |  | ✓ |  |  |
 | `atari_ym` | Atari ST / Amstrad CPC YM2149 Sound Chip Music (.ym) | `audio/x-ym` | `audio` | `ym` |  |  | ✓ |  |  |
-| `atlus_gfs` | Atlus GFS0 3D Model / Texture Container (.gmd / .gfs, 2016) Atlus / Sega | `model/x-atlus-gfs` | `geometry` | `gmd`, `gfs` |  |  | ✓ |  |  |
+| `atlus_gfs` | Atlus GFS0 3D Model / Texture Container (.gmd / .gfs, 2016) Atlus / Sega | `model/x-atlus-gfs` | `image` | `gmd`, `gfs` |  |  | ✓ |  |  |
 | `atomik` | Atari ST Atomik Cruncher v3.5 Compressed File (ATM5) | `application/x-atomik` | `archive` | — |  |  | ✓ |  |  |
 | `au` | NeXT/Sun AU | `audio/basic` | `audio` | `au` |  |  | ✓ |  | ✓ |
 | `audfprint` | Audfprint Audio Landmark Fingerprint Database (.afpt / .afpk) | `application/x-audfprint` | `audio` | `afpt`, `afpk` |  |  | ✓ |  |  |
@@ -192,7 +199,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `auroradsp_state` | Aurora DSP Audio Plugin State Preset (.afx / .lpa) Aurora DSP | `application/x-auroradsp-state` | `audio` | `afx`, `lpa` |  |  | ✓ |  |  |
 | `autel_ecc` | Autel Diagnostic Encrypted Firmware Container (.ecc) | `application/x-autel-ecc` | `application` | `ecc` |  |  | ✓ |  |  |
 | `autocad_vlx` | Autodesk AutoCAD Visual LISP Compiled Application Package (.vlx, 1999) Autodesk | `application/x-autocad-vlx` | `executable` | `vlx` |  |  | ✓ |  |  |
-| `autohotkey` | AutoHotKey script | `text/plain` | `code` | — | ✓ |  |  | ✓ |  |
+| `autohotkey` | AutoHotKey script | `text/plain` | `code` | `ahk` | ✓ |  |  | ✓ |  |
 | `autoit` | AutoIt script | `text/plain` | `code` | `au3` | ✓ |  | ✓ | ✓ |  |
 | `autolisp_fas` | Autodesk AutoCAD Visual LISP Compiled Fast-Load Bytecode (.fas, 1999) Autodesk | `application/x-autolisp-fas` | `executable` | `fas` |  |  | ✓ |  |  |
 | `autorun_maestro_menu_file_mnu` | Longtion AutoRun Pro / Autorun Maestro Menu (.mnu, PRONOM fmt/1461) | `application/x-autorun-maestro-menu-file-mnu` | `document` | `mnu` |  |  | ✓ |  |  |
@@ -201,12 +208,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `avi` | Audio Video Interleave | `video/x-msvideo` | `video` | `avi` |  |  | ✓ |  | ✓ |
 | `avif` | AV1 Image File Format | `image/avif` | `image` | `avif`, `avifs` |  |  | ✓ |  | ✓ |
 | `avr_audio` | Atari ST Audio Visual Research Sampled Sound (.avr, 2BIT) | `audio/x-avr` | `audio` | `avr` |  |  | ✓ |  |  |
-| `avro` | Apache Avro binary | `application/x-avro-binary` | `unknown` | `avro` |  |  | ✓ |  | ✓ |
+| `avro` | Apache Avro binary | `application/x-avro-binary` | `application` | `avro` |  |  | ✓ |  | ✓ |
 | `award_bios_stf` | Award Software BIOS Setup Language Module (_XX_CODE.BIN, .stf) | `application/x-award-bios-stf` | `executable` | `stf` |  |  | ✓ |  |  |
 | `awk` | Awk | `text/plain` | `code` | `awk` | ✓ |  |  | ✓ |  |
+| `axml` | Android binary XML | `application/x-android-binary-xml` | `application` | `xml`, `axml` |  |  | ✓ |  |  |
 | `bahn_nt3` | JB Software BAHN 3.2 Railway Simulation Network Layout (.nt3, 1995) Jan Bochmann | `application/x-bahn-nt3` | `document` | `nt3` |  |  | ✓ |  |  |
-| `bai` | SAMtools BAM Index (.bai) | `application/x-bai` | `database` | `bai` |  |  | ✓ |  |  |
-| `bam` | BAM alignment | `application/octet-stream` | `scientific` | `bam` |  |  | ✓ |  | ✓ |
+| `bai` | SAMtools BAM Index (.bai) | `application/x-bai` | `application` | `bai` |  |  | ✓ |  |  |
+| `bam` | BAM alignment | `application/octet-stream` | `application` | `bam` |  |  | ✓ |  | ✓ |
 | `bandai_namco_nus3` | Bandai Namco NUS3 Audio Container (.nus3audio / .nus3bank) | `audio/x-bandai-namco-nus3` | `audio` | `nus3audio`, `nus3bank` |  |  | ✓ |  |  |
 | `bannermania_fnt` | Broderbund BannerMania Vector Font (.fnt) | `application/x-font` | `font` | `fnt` |  |  | ✓ |  |  |
 | `bartender_btw` | Seagull Scientific BarTender Barcode Label Document (.btw, 1992) Seagull Scientific | `application/x-bartender-btw` | `document` | `btw` |  |  | ✓ |  |  |
@@ -220,14 +228,14 @@ This reference lists the supported output content types (`output.label`) and det
 | `beam` | Erlang BEAM | `application/octet-stream` | `executable` | `beam` |  |  | ✓ |  | ✓ |
 | `beaver_sweeper` | Beaver Sweeper Tracker Module (.gtk) | `audio/x-beaver-sweeper` | `audio` | `gtk` |  |  | ✓ |  |  |
 | `berkeley_vfont` | Berkeley Unix / SunOS vfont Bitmap Font (.vfont, 1979) UC Berkeley CSRG / Sun Microsystems | `font/x-berkeley-vfont` | `font` | `vfont` |  |  | ✓ |  |  |
-| `berkeleydb` | Berkeley DB | `application/octet-stream` | `database` | `db` |  |  | ✓ |  |  |
+| `berkeleydb` | Berkeley DB | `application/octet-stream` | `application` | `db` |  |  | ✓ |  |  |
 | `berotracker_brt` | Benjamin Rosseaux BeRoTracker Module (.brt) | `audio/x-brt` | `audio` | `brt` |  |  | ✓ |  |  |
 | `bethesda_bgsm` | Bethesda Creation Engine Shader Material (.bgsm / .bgem) | `application/x-bethesda-bgsm` | `application` | `bgsm`, `bgem` |  |  | ✓ |  |  |
-| `bethesda_esp` | Bethesda Creation Engine Plugin / Master (.esp / .esm / .esl) | `application/x-bethesda-esp` | `database` | `esp`, `esm`, `esl` |  |  | ✓ |  |  |
+| `bethesda_esp` | Bethesda Creation Engine Plugin / Master (.esp / .esm / .esl) | `application/x-bethesda-esp` | `application` | `esp`, `esm`, `esl` |  |  | ✓ |  |  |
 | `bethesda_fuz` | Bethesda Creation Engine Voice & Lip-Sync Audio (.fuz) | `audio/x-bethesda-fuz` | `audio` | `fuz` |  |  | ✓ |  |  |
 | `bethesda_pex` | Bethesda Creation Engine Compiled Papyrus Script Bytecode (.pex, 2011) Bethesda Game Studios | `application/x-bethesda-pex` | `executable` | `pex` |  |  | ✓ |  |  |
 | `bethesda_vid` | Bethesda Softworks XnGine VID Video (.vid) | `video/x-bethesda-vid` | `video` | `vid` |  |  | ✓ |  |  |
-| `beyondtrust_brdf_rdf` | BeyondTrust / Bomgar Remote Support Binary Resource Definition (BRDF, .rdf) | `application/x-beyondtrust-brdf` | `database` | `rdf` |  |  | ✓ |  |  |
+| `beyondtrust_brdf_rdf` | BeyondTrust / Bomgar Remote Support Binary Resource Definition (BRDF, .rdf) | `application/x-beyondtrust-brdf` | `application` | `rdf` |  |  | ✓ |  |  |
 | `beyondtrust_scc_ui` | BeyondTrust Remote Support UI RPC Cache (.cache-scc-ui) | `application/x-beyondtrust-scc-ui` | `application` | `cache-scc-ui` |  |  | ✓ |  |  |
 | `bfi_video` | Blue Byte Brute Force & Ignorance Video (.bfi, BF&I) | `video/x-bfi` | `video` | `bfi` |  |  | ✓ |  |  |
 | `bfres` | Nintendo Wii U / Switch NW4F Binary Cafe Resource Package (.bfres) | `application/x-nintendo-bfres` | `archive` | `bfres` |  |  | ✓ |  |  |
@@ -240,26 +248,27 @@ This reference lists the supported output content types (`output.label`) and det
 | `binexport2` | Google BinExport v2 Binary Disassembly Protobuf (.binexport, 2011) zynamics / Google | `application/x-binexport2` | `application` | `binexport` |  |  | ✓ |  |  |
 | `bink` | RAD Game Tools Bink Video Container (.bik / .bk2) | `video/vnd.radgametools.bink` | `video` | `bik`, `bk2` |  |  | ✓ |  |  |
 | `biosemi_24_bit_bdf` | BioSemi 24-Bit BDF Electrophysiology (.bdf, PRONOM fmt/2102) | `application/x-biosemi-bdf` | `document` | `bdf` |  |  | ✓ |  |  |
-| `bioware_fxm` | BioWare Eclipse / OC3 FaceFX Facial Animation (.fxm, 2009) BioWare Edmonton | `application/x-bioware-fxm` | `geometry` | `fxm` |  |  | ✓ |  |  |
+| `bioware_fxm` | BioWare Eclipse / OC3 FaceFX Facial Animation (.fxm, 2009) BioWare Edmonton | `application/x-bioware-fxm` | `image` | `fxm` |  |  | ✓ |  |  |
 | `bioware_gff` | BioWare Aurora / Odyssey / Eclipse Generic File Format (.gff / .uti / .utc / .dlg / .are, 2002) BioWare | `application/x-bioware-gff` | `application` | `gff`, `uti`, `utc`, `dlg`, `are` |  |  | ✓ |  |  |
-| `bioware_key` | BioWare Infinity / Aurora Engine Key Index (.key, 1998) BioWare | `application/x-bioware-key` | `database` | `key` |  |  | ✓ |  |  |
+| `bioware_key` | BioWare Infinity / Aurora Engine Key Index (.key, 1998) BioWare | `application/x-bioware-key` | `application` | `key` |  |  | ✓ |  |  |
 | `bioware_ncs` | BioWare Aurora / Odyssey NWScript Compiled Bytecode (.ncs, 2002) BioWare | `application/x-bioware-ncs` | `executable` | `ncs` |  |  | ✓ |  |  |
 | `bioware_rim` | BioWare Odyssey / Eclipse Engine Resource Image Archive (.rim / .erf) | `application/x-bioware-rim` | `archive` | `rim`, `erf` |  |  | ✓ |  |  |
-| `bioware_tlk` | BioWare Aurora / Odyssey / Eclipse Talk Table (.tlk, 2002) BioWare | `application/x-bioware-tlk` | `database` | `tlk` |  |  | ✓ |  |  |
+| `bioware_tlk` | BioWare Aurora / Odyssey / Eclipse Talk Table (.tlk, 2002) BioWare | `application/x-bioware-tlk` | `application` | `tlk` |  |  | ✓ |  |  |
 | `bitdefender_avxs` | Bitdefender Antivirus Engine Threat Signature Segment (AVXS, .008 / .ivd) | `application/x-bitdefender-avxs` | `archive` | `ivd` |  |  | ✓ |  |  |
-| `bittorrent_btdb` | BitTorrent Speed / uTorrent Ledger Database (BTComm format 0, .btdb) | `application/x-bittorrent-btdb` | `database` | `btdb` |  |  | ✓ |  |  |
+| `bittorrent_btdb` | BitTorrent Speed / uTorrent Ledger Database (BTComm format 0, .btdb) | `application/x-bittorrent-btdb` | `application` | `btdb` |  |  | ✓ |  |  |
 | `bitwig_preset` | Bitwig Studio Preset / Device / Modulator (.bwpreset / .bwdevice / .bwmodulator) | `application/x-bitwig-preset` | `audio` | `bwpreset`, `bwdevice`, `bwmodulator` |  |  | ✓ |  |  |
 | `biztree_btd` | BizTree Business-in-a-Box Encrypted Document Template (.btd) | `application/x-biztree-btd` | `document` | `btd` |  |  | ✓ |  |  |
 | `blackdragon_zl` | BlackDragon v3 Archive (.zl) | `application/x-blackdragon-zl` | `archive` | `zl` |  |  | ✓ |  |  |
-| `blend` | Blender scene | `application/octet-stream` | `geometry` | `blend` |  |  | ✓ |  | ✓ |
+| `blend` | Blender scene | `application/octet-stream` | `image` | `blend` |  |  | ✓ |  | ✓ |
 | `blitz3d_file_format_b3d` | Blitz3D File Format (.b3d, PRONOM fmt/1182) | `application/x-blitz3d-file-format-b3d` | `document` | `b3d` |  |  | ✓ |  |  |
-| `blizzard_m3` | Blizzard Entertainment StarCraft II M3 3D Model (.m3) | `model/x-blizzard-m3` | `geometry` | `m3` |  |  | ✓ |  |  |
+| `blizzard_m3` | Blizzard Entertainment StarCraft II M3 3D Model (.m3) | `model/x-blizzard-m3` | `image` | `m3` |  |  | ✓ |  |  |
 | `blizzard_woo_tbl` | Blizzard Entertainment Diablo II String Table (.tbl, 2000) Blizzard Entertainment | `application/x-blizzard-woo-tbl` | `archive` | `tbl` |  |  | ✓ |  |  |
 | `blizzard_wow_bls` | Blizzard World of Warcraft Compiled Shader Bundle (.bls) | `application/x-blizzard-wow-bls` | `executable` | `bls` |  |  | ✓ |  |  |
 | `blosc` | C-Blosc2 Contiguous / Sparse Compressed Frame (.b2frame) | `application/x-blosc2` | `archive` | `b2frame` |  |  | ✓ |  |  |
 | `bluebyte_tpwm` | Blue Byte Turbo Packer Wolfgang Mayerhofer (.tpwm) | `application/x-bluebyte-tpwm` | `archive` | `tpwm` |  |  | ✓ |  |  |
 | `bluestripe_hb` | BlueStripe FactFinder / Microsoft Monitoring BlackBox Capture (.hb) BlueStripe Software | `application/x-bluestripe-hb` | `application` | `hb` |  |  | ✓ |  |  |
 | `bluray_clpi` | Blu-ray Disc Clip Information (.clpi) | `application/x-bluray-clpi` | `video` | `clpi` |  |  | ✓ |  |  |
+| `bluray_indx` | Blu-ray Disc index table | `application/x-bluray-index` | `video` | `bdmv`, `bdm` |  |  | ✓ |  |  |
 | `bluray_mobj` | Blu-ray Disc MovieObject Navigation Commands (MovieObject.bdmv) | `application/x-bluray-mobj` | `video` | — |  |  | ✓ |  |  |
 | `bluray_mpls` | Blu-ray Disc Movie PlayList (.mpls) | `application/x-bluray-mpls` | `video` | `mpls` |  |  | ✓ |  |  |
 | `bmf_font` | Tomaž Kac / CRS ByteMap Font (.bmf, 1998) Tomaž Kac | `font/x-bmf` | `font` | `bmf` |  |  | ✓ |  |  |
@@ -269,14 +278,14 @@ This reference lists the supported output content types (`output.label`) and det
 | `bns_dialog_cbf` | Blade & Soul Dialog Screenshots Bundle (.cbf) | `application/x-bns-dialog-cbf` | `archive` | `cbf` |  |  | ✓ |  |  |
 | `bntl` | Vector 35 Binary Ninja Type Library (.bntl) | `application/x-binja-bntl` | `executable` | `bntl` |  |  | ✓ |  |  |
 | `bochs_disk` | Bochs x86 Emulator Growing Virtual HD Image (Bochs Virtual HD Image) | `application/x-bochs-disk` | `archive` | `bochs` |  |  | ✓ |  |  |
-| `bodyslide_osd` | BodySlide Outfit Studio Morph Diff Data (.osd) | `model/x-bodyslide-osd` | `geometry` | `osd` |  |  | ✓ |  |  |
-| `bohemia_p3d` | Bohemia Interactive Real Virtuality P3D 3D Model (.p3d, 2001) Bohemia Interactive | `model/x-bohemia-p3d` | `geometry` | `p3d` |  |  | ✓ |  |  |
+| `bodyslide_osd` | BodySlide Outfit Studio Morph Diff Data (.osd) | `model/x-bodyslide-osd` | `image` | `osd` |  |  | ✓ |  |  |
+| `bohemia_p3d` | Bohemia Interactive Real Virtuality P3D 3D Model (.p3d, 2001) Bohemia Interactive | `model/x-bohemia-p3d` | `image` | `p3d` |  |  | ✓ |  |  |
 | `bohemia_paa` | Bohemia Interactive Real Virtuality PAA / PAC Texture (.paa / .pac, 2001) Bohemia Interactive | `image/x-bohemia-paa` | `image` | `paa`, `pac` |  |  | ✓ |  |  |
-| `bohemia_rtm` | Bohemia Interactive Real Virtuality Skeletal Animation (.rtm, 2001) Bohemia Interactive | `application/x-bohemia-rtm` | `geometry` | `rtm` |  |  | ✓ |  |  |
-| `bolt_db` | BoltDB / bbolt Go Key-Value Database (.bolt / .bdb) | `application/x-bolt-db` | `database` | `bolt`, `bdb` |  |  | ✓ |  |  |
+| `bohemia_rtm` | Bohemia Interactive Real Virtuality Skeletal Animation (.rtm, 2001) Bohemia Interactive | `application/x-bohemia-rtm` | `image` | `rtm` |  |  | ✓ |  |  |
+| `bolt_db` | BoltDB / bbolt Go Key-Value Database (.bolt / .bdb) | `application/x-bolt-db` | `application` | `bolt`, `bdb` |  |  | ✓ |  |  |
 | `bom` | Apple / NeXTSTEP Bill of Materials (BOMStore) | `application/x-apple-bom` | `application` | — |  |  | ✓ |  |  |
 | `boomtracker_cff` | CUD BoomTracker 4.0 AdLib OPL2 Module (.cff) | `audio/x-boomtracker` | `audio` | `cff` |  |  | ✓ |  |  |
-| `borland_bde_locale_btl` | Borland Database Engine (BDE) Locale Driver (.btl, 1994) Borland | `application/x-borland-bde-locale-btl` | `database` | `btl` |  |  | ✓ |  |  |
+| `borland_bde_locale_btl` | Borland Database Engine (BDE) Locale Driver (.btl, 1994) Borland | `application/x-borland-bde-locale-btl` | `application` | `btl` |  |  | ✓ |  |  |
 | `borland_bgi` | Borland Graphics Interface Video Driver (.bgi, 1987) Borland | `application/x-borland-bgi` | `executable` | `bgi` |  |  | ✓ |  |  |
 | `borland_dpmi_overlay_ovy` | Borland C++ / Pascal DPMI Protected-Mode Overlay (.ovy, 1991) Borland | `application/x-borland-dpmi-overlay-ovy` | `executable` | `ovy` |  |  | ✓ |  |  |
 | `borland_tpu` | Borland Turbo Pascal Compiled Unit (.tpu / .tpp / .tpw, 1987) Borland | `application/x-borland-tpu` | `executable` | `tpu`, `tpp`, `tpw` |  |  | ✓ |  |  |
@@ -285,13 +294,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `box86_86f` | 86Box Emulator Surface Floppy Disk Image (.86f, 86BF) | `application/x-86box-86f` | `archive` | `86f` |  |  | ✓ |  |  |
 | `boyscout_bsf` | PID BoyScout Game Boy Chiptune Module (.bsf) | `audio/x-boyscout-bsf` | `audio` | `bsf` |  |  | ✓ |  |  |
 | `bpg` | BPG | `image/bpg` | `image` | `bpg` |  |  | ✓ |  | ✓ |
-| `bpl` | bpl | `application/octet-stream` | `unknown` | `bpl` |  |  | ✓ |  |  |
+| `bpl` | BCPL source | `text/plain` | `code` | `bpl`, `bcpl` | ✓ |  | ✓ |  |  |
 | `br_as3trace` | B&R Industrial Automation Studio 3 Trace Capture (.as3trace) B&R Industrial Automation | `application/x-br-as3trace` | `application` | `as3trace` |  |  | ✓ |  |  |
 | `broadcom_cfe` | Broadcom CFE ImageTag Router Firmware Image (.bin) | `application/x-broadcom-cfe` | `application` | `bin` |  |  | ✓ |  |  |
 | `broadcom_hcd` | Broadcom / Cypress Bluetooth HCI RAM Patch Download Image (.hcd) | `application/x-broadcom-hcd` | `application` | `hcd` |  |  | ✓ |  |  |
 | `broadcom_stb_bootloader` | Broadcom Set-Top Box Bootloader Image (%BL!) | `application/x-broadcom-bootloader` | `application` | `img` |  |  | ✓ |  |  |
 | `broadcom_trx` | Broadcom TRX Router Firmware Image (HDR0) | `application/x-broadcom-trx` | `application` | `trx` |  |  | ✓ |  |  |
-| `brother_pes` | Brother / Babylock / Bernina PES Embroidery Design (.pes) | `application/x-brother-pes` | `geometry` | `pes` |  |  | ✓ |  |  |
+| `brother_pes` | Brother / Babylock / Bernina PES Embroidery Design (.pes) | `application/x-brother-pes` | `image` | `pes` |  |  | ✓ |  |  |
 | `brsar` | Nintendo GameCube / Wii Sound Archive (.brsar) | `application/x-nintendo-rsar` | `audio` | `brsar` |  |  | ✓ |  |  |
 | `brstm` | Nintendo Wii Binary Revolution Stream Audio (.brstm) | `audio/x-brstm` | `audio` | `brstm` |  |  | ✓ |  |  |
 | `brunsli` | Google Brunsli Lossless Repacked JPEG (.brn) | `image/x-brunsli` | `image` | `brn` |  |  | ✓ |  |  |
@@ -299,8 +308,8 @@ This reference lists the supported output content types (`output.label`) and det
 | `bsa_ba2` | Bethesda Game Studios Creation Engine Archive (.bsa / .ba2) | `application/x-bethesda-archive` | `archive` | `bsa`, `ba2` |  |  | ✓ |  |  |
 | `bsd_dump` | BSD / Unix UFS dump(8) Backup Archive (.dump, 1983) UC Berkeley CSRG | `application/x-bsd-dump` | `archive` | `dump` |  |  | ✓ |  |  |
 | `bsdiff` | Colin Percival bsdiff / Chromium Courgette Binary Patch | `application/x-bsdiff` | `archive` | — |  |  | ✓ |  |  |
-| `bson` | BSON | `application/octet-stream` | `application` | `bson` |  |  | ✓ |  |  |
-| `bsp` | Valve Source / Quake II / III Binary Space Partitioning Map (.bsp) | `model/x-bsp` | `geometry` | `bsp` |  |  | ✓ |  |  |
+| `bson` | BSON | `application/bson` | `application` | `bson` |  |  | ✓ |  |  |
+| `bsp` | Valve Source / Quake II / III Binary Space Partitioning Map (.bsp) | `model/x-bsp` | `image` | `bsp` |  |  | ✓ |  |  |
 | `btrfs_send_stream` | Linux Btrfs Incremental Subvolume Send Stream (btrfs-stream\\0) | `application/x-btrfs-stream` | `archive` | `stream` |  |  | ✓ |  |  |
 | `bun_pile` | Bun JavaScript Runtime Transpiler Cache (.pile) | `application/x-bun-pile` | `executable` | `pile` |  |  | ✓ |  |  |
 | `burnpipe_ba` | WiX Burn Elevation Pipe Manifest (.ba) | `application/x-burnpipe-ba` | `application` | `ba` |  |  | ✓ |  |  |
@@ -310,19 +319,19 @@ This reference lists the supported output content types (`output.label`) and det
 | `bzip3` | bzip3 compressed data | `application/x-bzip3` | `archive` | `bz3` |  |  | ✓ |  |  |
 | `c` | C source | `text/x-c` | `code` | `c` | ✓ |  |  | ✓ |  |
 | `c1581_d81` | Commodore 1581 3.5-Inch 800 KB Floppy Disk Image (.d81) | `application/x-c64-d81` | `archive` | `d81` |  |  | ✓ |  |  |
-| `c3_maxfile` | TQ Digital C3 Engine 3D Physics Mesh (.c3, 2003) NetDragon / TQ Digital | `application/x-c3-maxfile` | `geometry` | `c3` |  |  | ✓ |  |  |
+| `c3_maxfile` | TQ Digital C3 Engine 3D Physics Mesh (.c3, 2003) NetDragon / TQ Digital | `application/x-c3-maxfile` | `image` | `c3` |  |  | ✓ |  |  |
 | `c64_godot` | Commodore 64 GoDot Image / Clip (.4bt / .clp, GOD0/GOD1) | `image/x-c64-godot` | `image` | `4bt`, `clp` |  |  | ✓ |  |  |
 | `c64_tap` | Commodore 64 / C16 CCS64 Raw Datasette Tape Pulse Image (.tap) | `application/x-c64-tap` | `archive` | `tap` |  |  | ✓ |  |  |
 | `cab` | Microsoft Cabinet archive data | `application/vnd.ms-cab-compressed` | `archive` | `cab` |  |  | ✓ | ✓ |  |
-| `cadcorp_sis_nol` | Cadcorp SIS Named Object Library (.nol) | `application/x-cadcorp-sis-nol` | `database` | `nol` |  |  | ✓ |  |  |
+| `cadcorp_sis_nol` | Cadcorp SIS Named Object Library (.nol) | `application/x-cadcorp-sis-nol` | `application` | `nol` |  |  | ✓ |  |  |
 | `caf` | Apple Core Audio Format (.caf, PRONOM fmt/416, LoC fdd000591) | `audio/x-caf` | `audio` | `caf` |  |  | ✓ |  |  |
-| `caffeine_cscheme` | Caffeine.Scheme Database Schema (.cscheme) | `application/x-caffeine-cscheme` | `database` | `cscheme` |  |  | ✓ |  |  |
+| `caffeine_cscheme` | Caffeine.Scheme Database Schema (.cscheme) | `application/x-caffeine-cscheme` | `application` | `cscheme` |  |  | ✓ |  |  |
 | `cakewalk_wrk` | Twelve Tone Systems Cakewalk Project (.wrk) | `audio/x-cakewalk` | `audio` | `wrk` |  |  | ✓ |  |  |
-| `cal3d` | Cal3D 3D Character Skeleton / Mesh / Animation / Material (.csf / .cmf / .caf / .crf) | `model/x-cal3d` | `geometry` | `csf`, `cmf`, `caf`, `crf` |  |  | ✓ |  |  |
+| `cal3d` | Cal3D 3D Character Skeleton / Mesh / Animation / Material (.csf / .cmf / .caf / .crf) | `model/x-cal3d` | `image` | `csf`, `cmf`, `caf`, `crf` |  |  | ✓ |  |  |
 | `cals_dcl` | CALS MIL-STD-1840 Raster Declaration File (.dcl) | `application/x-cals-dcl` | `document` | `dcl` |  |  | ✓ |  |  |
 | `canon_vrd` | Canon Digital Photo Professional Recipe Data (.vrd / .dr4) | `application/x-canon-vrd` | `image` | `vrd`, `dr4` |  |  | ✓ |  |  |
-| `capcom_mt_gmd` | Capcom MT Framework Localized Text Message Database (.gmd, 2009) Capcom | `application/x-capcom-mt-gmd` | `database` | `gmd` |  |  | ✓ |  |  |
-| `capcom_mt_mrl` | Capcom MT Framework Material Library (.mrl, 2006) Capcom | `model/x-capcom-mt-mrl` | `geometry` | `mrl` |  |  | ✓ |  |  |
+| `capcom_mt_gmd` | Capcom MT Framework Localized Text Message Database (.gmd, 2009) Capcom | `application/x-capcom-mt-gmd` | `application` | `gmd` |  |  | ✓ |  |  |
+| `capcom_mt_mrl` | Capcom MT Framework Material Library (.mrl, 2006) Capcom | `model/x-capcom-mt-mrl` | `image` | `mrl` |  |  | ✓ |  |  |
 | `capcom_re_pak` | Capcom RE Engine KPKA Game Archive (.pak, 2017) Capcom | `application/x-capcom-re-pak` | `archive` | `pak` |  |  | ✓ |  |  |
 | `caps_ipf` | Software Preservation Society (SPS / CAPS) Interchangeable Preservation Format Flux Image (.ipf) | `application/x-caps-ipf` | `archive` | `ipf` |  |  | ✓ |  |  |
 | `carv_vrac` | CARV VRAC Metadata Container (.vrac) | `application/x-carv-vrac` | `archive` | `vrac` |  |  | ✓ |  |  |
@@ -338,48 +347,49 @@ This reference lists the supported output content types (`output.label`) and det
 | `cbor` | CBOR | `application/cbor` | `application` | `cbor` |  |  | ✓ |  |  |
 | `ccz` | Cocos2d / TexturePacker Compressed PVR Container (.ccz) | `application/x-cocos2d-ccz` | `archive` | `ccz` |  |  | ✓ |  |  |
 | `cdes_encrypted_enc` | CDES Encrypted File Container (.enc) | `application/x-cdes-encrypted-enc` | `application` | `enc` |  |  | ✓ |  |  |
-| `cdf` | cdf | `application/octet-stream` | `archive` | — |  |  | ✓ |  |  |
+| `cdf` | Common Data Format | `application/octet-stream` | `application` | `cdf` |  |  | ✓ |  |  |
 | `cdfm_670` | Renaissance CDFM / Composer 670 Packed Module (.670) | `audio/x-cdfm-670` | `audio` | `670` |  |  | ✓ |  |  |
-| `cdtree_cd` | cdTree Offline Media Catalog Database (.cd) | `application/x-cdtree-cd` | `database` | `cd` |  |  | ✓ |  |  |
+| `cdtree_cd` | cdTree Offline Media Catalog Database (.cd) | `application/x-cdtree-cd` | `application` | `cd` |  |  | ✓ |  |  |
 | `cdx` | ChemDraw Chemical Draw Exchange (.cdx, PRONOM fmt/378, LoC fdd000582) | `chemical/x-cdx` | `document` | `cdx` |  |  | ✓ |  |  |
-| `cedict_unit_u8` | CC-CEDICT ASCII-0x1F Unit-Delimited Chinese Dictionary (.u8) | `application/x-cedict-unit-u8` | `database` | `u8` |  |  | ✓ |  |  |
+| `cedict_unit_u8` | CC-CEDICT ASCII-0x1F Unit-Delimited Chinese Dictionary (.u8) | `application/x-cedict-unit-u8` | `application` | `u8` |  |  | ✓ |  |  |
 | `cedit_ucview_his` | Chinese DOS CEdit / UCVIEW Revision History (.his) | `application/x-cedit-ucview-his` | `document` | `his` |  |  | ✓ |  |  |
 | `cedit_ucview_hlp` | Chinese DOS CEdit / UCVIEW Help File (.hlp) | `application/x-cedit-ucview-hlp` | `document` | `hlp` |  |  | ✓ |  |  |
 | `cern_root` | CERN ROOT Binary Data File (.root) | `application/x-cern-root` | `application` | `root` |  |  | ✓ |  |  |
 | `cern_zebra_fz` | CERNLIB ZEBRA FZ Sequential Exchange File (.fz / .xsdst) | `application/x-cern-zebra-fz` | `application` | `fz`, `xsdst` |  |  | ✓ |  |  |
-| `cern_zebra_rz` | CERNLIB ZEBRA RZ Direct-Access File / HBOOK (.rz / .hbook / .dat) | `application/x-cern-zebra-rz` | `database` | `rz`, `hbook`, `dat` |  |  | ✓ |  |  |
-| `cesium_b3dm` | Cesium OGC 3D Tiles Batched 3D Model (.b3dm) | `model/gltf-binary` | `geometry` | `b3dm` |  |  | ✓ |  |  |
-| `cesium_geom` | Cesium 3D Tiles Geometry Tile (.geom) | `application/x-cesium-geom` | `geometry` | `geom` |  |  | ✓ |  |  |
+| `cern_zebra_rz` | CERNLIB ZEBRA RZ Direct-Access File / HBOOK (.rz / .hbook / .dat) | `application/x-cern-zebra-rz` | `application` | `rz`, `hbook`, `dat` |  |  | ✓ |  |  |
+| `cesium_b3dm` | Cesium OGC 3D Tiles Batched 3D Model (.b3dm) | `model/gltf-binary` | `image` | `b3dm` |  |  | ✓ |  |  |
+| `cesium_geom` | Cesium 3D Tiles Geometry Tile (.geom) | `application/x-cesium-geom` | `image` | `geom` |  |  | ✓ |  |  |
 | `cfl3` | Jari Komppa Compressed File Library v3 (.cfl) | `application/x-cfl3-archive` | `archive` | `cfl` |  |  | ✓ |  |  |
-| `chaps_timetable_tt` | CHAPS TimeTable Version 004 Transit Schedule Database (.tt) | `application/x-chaps-timetable-tt` | `database` | `tt` |  |  | ✓ |  |  |
+| `chaps_timetable_tt` | CHAPS TimeTable Version 004 Transit Schedule Database (.tt) | `application/x-chaps-timetable-tt` | `application` | `tt` |  |  | ✓ |  |  |
 | `chd` | MAME / MESS Compressed Hunks of Data (CHD) | `application/x-chd` | `archive` | — |  |  | ✓ |  |  |
 | `chemstation_gas_chromatography_mass_ms` | Agilent / HP ChemStation Gas Chromatography / Mass Spectrometry (GC/MS) Data (.ms, PRONOM fmt/2101) | `application/x-chemstation-gas-chromatography-mass-ms` | `document` | `ms` |  |  | ✓ |  |  |
-| `chessbase_tree_ctb` | ChessBase Opening Book Tree Table (.ctb) | `application/x-chessbase-tree-ctb` | `database` | `ctb` |  |  | ✓ |  |  |
+| `chessbase_tree_ctb` | ChessBase Opening Book Tree Table (.ctb) | `application/x-chessbase-tree-ctb` | `application` | `ctb` |  |  | ✓ |  |  |
 | `chiptracker_kris` | Kris Hatlelid Chiptracker Amiga Module (.mod / .kris) | `audio/x-chiptracker` | `audio` | `mod`, `kris` |  |  | ✓ |  |  |
 | `chm` | MS Windows HtmlHelp Data | `application/chm` | `application` | `chm` |  |  | ✓ | ✓ |  |
-| `chrome_bdic` | Google Chrome Compiled Hunspell Spellcheck Dictionary (.bdic) | `application/x-chrome-bdic` | `database` | `bdic` |  |  | ✓ |  |  |
-| `chrome_cache_blockfile` | Google Chromium Disk Cache v2 Blockfile (data_0..data_3) | `application/x-chromium-cache-blockfile` | `database` | `data_3` |  |  | ✓ |  |  |
-| `chrome_simple_cache` | Google Chromium Simple Cache Stream Entry (_0.._9) | `application/x-chromium-simple-cache` | `database` | — |  |  | ✓ |  |  |
+| `chrome_bdic` | Google Chrome Compiled Hunspell Spellcheck Dictionary (.bdic) | `application/x-chrome-bdic` | `application` | `bdic` |  |  | ✓ |  |  |
+| `chrome_cache_blockfile` | Google Chromium Disk Cache v2 Blockfile (data_0..data_3) | `application/x-chromium-cache-blockfile` | `application` | `data_3` |  |  | ✓ |  |  |
+| `chrome_simple_cache` | Google Chromium Simple Cache Stream Entry (_0.._9) | `application/x-chromium-simple-cache` | `application` | — |  |  | ✓ |  |  |
 | `chrome_snss` | Google Chrome / Chromium Session & Tab Restore File (SNSS) | `application/x-chrome-snss` | `application` | — |  |  | ✓ |  |  |
-| `chrome_v4store` | Google Chrome Safe Browsing V4 Store (.store, 0x600D71FE) | `application/x-chrome-safebrowsing-store` | `database` | `store` |  |  | ✓ |  |  |
-| `chrome_vlnk` | Google Chrome / Chromium Visited Links History (VLnk) | `application/x-chrome-visited-links` | `database` | `vlnk` |  |  | ✓ |  |  |
+| `chrome_v4store` | Google Chrome Safe Browsing V4 Store (.store, 0x600D71FE) | `application/x-chrome-safebrowsing-store` | `application` | `store` |  |  | ✓ |  |  |
+| `chrome_vlnk` | Google Chrome / Chromium Visited Links History (VLnk) | `application/x-chrome-visited-links` | `application` | `vlnk` |  |  | ✓ |  |  |
 | `chromeos_fmap` | Google ChromeOS / Coreboot Flash Map (__FMAP__) | `application/x-chromeos-fmap` | `application` | `fmap` |  |  | ✓ |  |  |
 | `chromeos_vb21` | Google ChromeOS Verified Boot 2.1 Structure (Vb2B / Vb2F / Vb2I / Vb2K / Vb2P / Vb2S, 2014) ChromiumOS | `application/x-chromeos-vb21` | `application` | `vb2` |  |  | ✓ |  |  |
 | `chromeos_vboot` | Google ChromeOS Verified Boot Keyblock (CHROMEOS) | `application/x-chromeos-vboot` | `application` | `keyblock` |  |  | ✓ |  |  |
+| `chromium_pak` | Chromium resource pack | `application/x-chromium-pak` | `application` | `pak` |  |  | ✓ |  |  |
 | `chronomaster_dfa` | DreamForge Chronomaster DFIA Animation Video (.dfa) | `video/x-dfa` | `video` | `dfa` |  |  | ✓ |  |  |
 | `chx_font` | CHX Big Font (.chx) | `application/x-font` | `font` | `chx` |  |  | ✓ |  |  |
 | `cigames_dpk4` | CI Games DPK4 Package Archive (.dpk) | `application/x-cigames-dpk4` | `archive` | `dpk` |  |  | ✓ |  |  |
-| `cinema4d` | Cinema 4D scene | `application/octet-stream` | `geometry` | `c4d` |  |  | ✓ |  |  |
+| `cinema4d` | Cinema 4D scene | `application/octet-stream` | `image` | `c4d` |  |  | ✓ |  |  |
 | `cineon` | Kodak Cineon Digital Film Image (.cin) | `image/x-cineon` | `image` | `cin` |  |  | ✓ |  |  |
 | `civ3_bic` | Firaxis Games Civilization III Editor Scenario (.bic / .bix / .biq, 2001) Firaxis Games | `application/x-civ3-bic` | `application` | `bic`, `bix`, `biq` |  |  | ✓ |  |  |
 | `clang_offload_bundle` | Clang Offload Bundle (CCOB / __CLANG_OFFLOAD_BUNDLE__) | `application/x-clang-offload-bundle` | `executable` | `bundle` |  |  | ✓ |  |  |
 | `clarion_hlp` | Barrington Systems Clarion for DOS Help File (.hlp) | `application/x-clarion-hlp` | `document` | `hlp` |  |  | ✓ |  |  |
-| `clarion_mem` | Barrington Systems Clarion for DOS Memo File (.mem) | `application/x-clarion-mem` | `database` | `mem` |  |  | ✓ |  |  |
+| `clarion_mem` | Barrington Systems Clarion for DOS Memo File (.mem) | `application/x-clarion-mem` | `application` | `mem` |  |  | ✓ |  |  |
 | `claris_resolve` | Claris Resolve Macintosh Spreadsheet (.rsv, BAT_BTSS) | `application/x-claris-resolve` | `document` | `rsv` |  |  | ✓ |  |  |
 | `clickteam_ccn` | Clickteam Multimedia Fusion / Fusion 2.5 Sub-Application (.ccn / .cca, 2006) Clickteam | `application/x-clickteam-ccn` | `executable` | `ccn`, `cca` |  |  | ✓ |  |  |
 | `clickteam_mfa` | Clickteam Fusion / Multimedia Fusion 2 Unicode Project (.mfa, 2006) Clickteam | `application/x-clickteam-mfa` | `archive` | `mfa` |  |  | ✓ |  |  |
 | `clip_studio_paint` | Celsys Clip Studio Paint Illustration Document (.clip) | `application/x-clip-studio-paint` | `image` | `clip` |  |  | ✓ |  |  |
-| `clipper_ntx` | Nantucket / CA-Clipper NTX Database Index (.ntx, 1987) Nantucket / Computer Associates | `application/x-clipper-ntx` | `database` | `ntx` |  |  | ✓ |  |  |
+| `clipper_ntx` | Nantucket / CA-Clipper NTX Database Index (.ntx, 1987) Nantucket / Computer Associates | `application/x-clipper-ntx` | `application` | `ntx` |  |  | ✓ |  |  |
 | `clojure` | Clojure | `text/x-clojure` | `code` | `clj`, `cljs`, `cljc`, `cljr` | ✓ |  |  | ✓ |  |
 | `cmake` | CMake build file | `text/x-cmake` | `code` | `cmake` | ✓ |  |  | ✓ |  |
 | `cmap_cmp` | CMAP Zlib-Compressed Collision Tile Map (.cmp) | `application/x-cmap-cmp` | `archive` | `cmp` |  |  | ✓ |  |  |
@@ -390,13 +400,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `coff` | Intel 80386 COFF | `application/x-coff` | `executable` | `obj`, `o` |  |  | ✓ | ✓ |  |
 | `coffeescript` | CoffeeScript | `text/coffeescript` | `code` | `coffee` | ✓ |  |  | ✓ |  |
 | `coktel_stk2` | Coktel Vision STK21 Archive (.stk / .itk) | `application/x-coktel-stk2` | `archive` | `stk`, `itk` |  |  | ✓ |  |  |
-| `collada` | COLLADA digital asset | `model/vnd.collada+xml` | `geometry` | `dae` | ✓ |  | ✓ |  | ✓ |
+| `collada` | COLLADA digital asset | `model/vnd.collada+xml` | `image` | `dae` | ✓ |  | ✓ |  | ✓ |
 | `combiloader_bcf` | SMS-Soft CombiLoader Binary Container File (.bcf) SMS-Soft | `application/x-combiloader-bcf` | `application` | `bcf` |  |  | ✓ |  |  |
 | `common_instrument_ci1` | Common Instrument File Format (.ci1 / .ci2, PRONOM fmt/1887) | `application/x-common-instrument-cif` | `document` | `ci1`, `ci2` |  |  | ✓ |  |  |
 | `common_loudspeaker_cf1` | Common Loudspeaker Format Binary (.cf1 / .cf2, PRONOM fmt/1944) | `application/x-common-loudspeaker-clf` | `document` | `cf1`, `cf2` |  |  | ✓ |  |  |
 | `composer_667` | Future Crew Composer 667 OPL2 Module (.667) | `audio/x-composer-667` | `audio` | `667` |  |  | ✓ |  |  |
-| `cons_dict_nx2` | CONS+ DICT(HUGE) Dictionary Database (.nx2) | `application/x-cons-dict-nx2` | `database` | `nx2` |  |  | ✓ |  |  |
-| `consultantplus_dt5` | ConsultantPlus Information Bank Database (.dt5) | `application/x-consultantplus-dt5` | `database` | `dt5` |  |  | ✓ |  |  |
+| `cons_dict_nx2` | CONS+ DICT(HUGE) Dictionary Database (.nx2) | `application/x-cons-dict-nx2` | `application` | `nx2` |  |  | ✓ |  |  |
+| `consultantplus_dt5` | ConsultantPlus Information Bank Database (.dt5) | `application/x-consultantplus-dt5` | `application` | `dt5` |  |  | ✓ |  |  |
 | `coreboot_cbfs` | coreboot CBFS ROM Component File (LARCHIVE) | `application/x-coreboot-cbfs` | `application` | — |  |  | ✓ |  |  |
 | `cosmigo_brc` | Cosmigo Pro Motion Brush Container (.brc, 2012) Cosmigo | `image/x-cosmigo-brc` | `image` | `brc` |  |  | ✓ |  |  |
 | `cosmigo_stm` | Cosmigo Pro Motion Simple Tile Map (.stm, 2017) Cosmigo | `image/x-cosmigo-stm` | `image` | `stm` |  |  | ✓ |  |  |
@@ -404,14 +414,14 @@ This reference lists the supported output content types (`output.label`) and det
 | `cpk` | CRI Middleware CRIWARE FileMajik PRO Package (.cpk) | `application/x-criware-cpk` | `archive` | `cpk` |  |  | ✓ |  |  |
 | `cpp` | C++ source | `text/x-c` | `code` | `cc`, `cpp`, `cxx`, `c++`, `cppm`, `ixx` | ✓ |  |  | ✓ |  |
 | `cpx` | CorelDRAW Compressed Drawing (.cpx, PRONOM x-fmt/36) | `application/x-coreldraw-cpx` | `document` | `cpx` |  |  | ✓ |  |  |
-| `cram` | CRAM alignment | `application/octet-stream` | `scientific` | `cram` |  |  | ✓ |  | ✓ |
+| `cram` | CRAM alignment | `application/octet-stream` | `application` | `cram` |  |  | ✓ |  | ✓ |
 | `cramfs` | Linux Compressed ROM File System Image (.cramfs) | `application/x-cramfs` | `archive` | `cramfs` |  |  | ✓ |  |  |
 | `crashpad_cpad` | Google Chrome Crashpad Database Settings (CPAD) | `application/x-crashpad-settings` | `application` | `dat` |  |  | ✓ |  |  |
 | `creative_xfi_fw` | Creative Sound Blaster X-Fi / CA0132 DSP Microcode Container (ctefx.bin) | `application/x-creative-xfi-firmware` | `application` | `bin` |  |  | ✓ |  |  |
 | `cri_hca` | CRI Middleware High Compression Audio (.hca) | `audio/x-cri-hca` | `audio` | `hca` |  |  | ✓ |  |  |
 | `cri_usm` | CRI Middleware Sofdec2 USM Video Container (.usm) | `video/x-cri-usm` | `video` | `usm` |  |  | ✓ |  |  |
 | `criware_awb` | CRI Middleware CRIWARE AFS2 / ADX2 Wave Bank Archive (.awb, 2009) CRI Middleware | `audio/x-criware-awb` | `audio` | `awb` |  |  | ✓ |  |  |
-| `crt` | Certificates (binary format) | `application/x-x509-ca-cert` | `text` | `der`, `cer`, `crt` |  |  | ✓ | ✓ |  |
+| `crt` | Certificates (binary format) | `application/x-x509-ca-cert` | `application` | `der`, `cer`, `crt` |  |  | ✓ | ✓ |  |
 | `crunch_mania` | Thomas Schwarz Crunch-Mania Amiga Data Archive (.crm) | `application/x-crunchmania` | `archive` | `crm` |  |  | ✓ |  |  |
 | `crush` | PocketWare CRUSH Archive / Index (.cru / .cri) | `application/x-crush` | `archive` | `cru`, `cri` |  |  | ✓ |  |  |
 | `crx` | Google Chrome extension | `application/x-chrome-extension` | `executable` | `crx` |  |  | ✓ | ✓ |  |
@@ -430,7 +440,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `csr_dfu2` | Cambridge Silicon Radio CSR-dfu2 Bluetooth Firmware Image (.dfu) | `application/x-csr-dfu2` | `application` | `dfu` |  |  | ✓ |  |  |
 | `css` | CSS source | `text/css` | `code` | `css` | ✓ |  |  | ✓ |  |
 | `csv` | CSV document | `text/csv` | `code` | `csv` | ✓ |  |  | ✓ |  |
-| `ctm2_map` | CTM v2 Tile Map (.ctm) | `application/x-ctm2-map` | `geometry` | `ctm` |  |  | ✓ |  |  |
+| `ctm2_map` | CTM v2 Tile Map (.ctm) | `application/x-ctm2-map` | `image` | `ctm` |  |  | ✓ |  |  |
 | `ctos_run` | Convergent CTOS / Burroughs BTOS Executable (.run / .sys, 1981) Convergent Technologies | `application/x-ctos-run` | `executable` | `run`, `sys` |  |  | ✓ |  |  |
 | `ctos_vol` | Convergent CTOS / Burroughs BTOS Disk Volume (.img / .ima, 1981) Convergent Technologies | `application/x-ctos-volume` | `archive` | `img`, `ima` |  |  | ✓ |  |  |
 | `ctrader_algo` | Spotware cTrader / cAlgo Compiled Trading Algorithm (.algo) | `application/x-ctrader-algo` | `archive` | `algo` |  |  | ✓ |  |  |
@@ -445,7 +455,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `cybertracker_c64` | Commodore 64 Noname Cybertracker SID Module (.ct) | `audio/x-cybertracker-c64` | `audio` | `ct` |  |  | ✓ |  |  |
 | `cypress_clm_blob` | Cypress / Broadcom Wi-Fi Country Locale Matrix Regulatory Blob (.clm_blob) | `application/x-cypress-clm-blob` | `application` | `clm_blob` |  |  | ✓ |  |  |
 | `cz_help` | CZ Help File (.hlp) | `application/x-cz-help` | `document` | `hlp` |  |  | ✓ |  |  |
-| `d3d_index_buffer_ib` | Direct3D 32-Bit Triangle Mesh Index Buffer (.ib) | `application/x-d3d-index-buffer-ib` | `geometry` | `ib` |  |  | ✓ |  |  |
+| `d3d_index_buffer_ib` | Direct3D 32-Bit Triangle Mesh Index Buffer (.ib) | `application/x-d3d-index-buffer-ib` | `image` | `ib` |  |  | ✓ |  |  |
 | `dagor_dxp` | Gaijin Dagor Engine Texture Pack Archive (.dxp.bin, 2012) Gaijin Entertainment | `application/x-dagor-dxp` | `archive` | `dxp` |  |  | ✓ |  |  |
 | `dagor_grp` | Gaijin Dagor Engine Game Resource Pack Archive (.grp, 2012) Gaijin Entertainment | `application/x-dagor-grp` | `archive` | `grp` |  |  | ✓ |  |  |
 | `dagor_vromfs` | Gaijin Dagor Engine Virtual ROM Filesystem Archive (.vromfs.bin, 2012) Gaijin Entertainment | `application/x-dagor-vromfs` | `archive` | `vromfs` |  |  | ✓ |  |  |
@@ -455,20 +465,21 @@ This reference lists the supported output content types (`output.label`) and det
 | `darpa_cgc` | DARPA Cyber Grand Challenge DECREE Executable (.cgc, 2014) DARPA | `application/x-darpa-cgc` | `executable` | `cgc` |  |  | ✓ |  |  |
 | `dart` | Dart source | `text/plain` | `code` | `dart` | ✓ |  |  | ✓ |  |
 | `dart_dsk` | Dart Desktop State File (.dsk) | `application/x-dart-dsk` | `application` | `dsk` |  |  | ✓ |  |  |
-| `databento_dbn` | Databento Binary Encoding Market Data Stream (.dbn) | `application/x-databento-dbn` | `database` | `dbn` |  |  | ✓ |  |  |
+| `databento_dbn` | Databento Binary Encoding Market Data Stream (.dbn) | `application/x-databento-dbn` | `application` | `dbn` |  |  | ✓ |  |  |
 | `dave_lowe_dln` | Dave Lowe New Uncle Art Amiga Module (.dln) | `audio/x-dave-lowe-new` | `audio` | `dln` |  |  | ✓ |  |  |
 | `david_hanney_dh` | David Hanney Amiga Chiptune Module (.dh) | `audio/x-dh` | `audio` | `dh` |  |  | ✓ |  |  |
 | `david_whittaker` | David Whittaker Amiga 68000 Music Module (.dw) | `audio/x-dw` | `audio` | `dw` |  |  | ✓ |  |  |
 | `dawesome_abyss2` | Tracktion / Dawesome Abyss 2 Synthesizer Preset (.abyss2) Peter V / Dawesome | `application/x-dawesome-abyss2` | `audio` | `abyss2` |  |  | ✓ |  |  |
 | `dawesome_kult` | Tracktion / Dawesome KULT Synthesizer Preset (.kult) Peter V / Dawesome | `application/x-dawesome-kult` | `audio` | `kult` |  |  | ✓ |  |  |
 | `db2` | IBM DB2 database / backup | `application/octet-stream` | `application` | `db2` |  |  | ✓ |  |  |
-| `dbase` | dBASE / FoxPro table | `application/octet-stream` | `database` | `dbf` |  |  | ✓ |  |  |
-| `dbase_lbl` | Ashton-Tate dBASE IV Label / Report Design File (.lbl) | `application/x-dbase-lbl` | `database` | `lbl` |  |  | ✓ |  |  |
+| `dbase` | dBASE / FoxPro table | `application/octet-stream` | `application` | `dbf` |  |  | ✓ |  |  |
+| `dbase_lbl` | Ashton-Tate dBASE IV Label / Report Design File (.lbl) | `application/x-dbase-lbl` | `application` | `lbl` |  |  | ✓ |  |  |
 | `dbg` | Windows Separate Debug file (.dbg) | `application/x-debug-symbols` | `executable` | `dbg` |  |  | ✓ |  |  |
 | `dbpf` | Maxis / Electronic Arts Database Packed File (.package / .dat) | `application/x-maxis-dbpf` | `archive` | `package`, `dat` |  |  | ✓ |  |  |
 | `dca` | IBM DisplayWrite DCA RFT/FFT (.dca, PRONOM x-fmt/148) | `application/x-ibm-dca` | `document` | `dca` |  |  | ✓ |  |  |
-| `dcs_world_edm` | DCS World / Eagle Dynamics 3D Model (.edm) | `application/x-dcs-world-edm` | `geometry` | `edm` |  |  | ✓ |  |  |
+| `dcs_world_edm` | DCS World / Eagle Dynamics 3D Model (.edm) | `application/x-dcs-world-edm` | `image` | `edm` |  |  | ✓ |  |  |
 | `ddi1_bgra` | DDI1 Uncompressed 32-Bit BGRA Bitmap (.bgra) | `application/x-ddi1-bgra` | `image` | `bgra` |  |  | ✓ |  |  |
+| `dds` | DirectDraw Surface texture | `image/vnd.ms-dds` | `image` | `dds` |  |  | ✓ |  |  |
 | `deb` | Debian binary package | `application/vnd.debian.binary-package` | `archive` | `deb` |  |  | ✓ | ✓ |  |
 | `dec_rt11` | DEC PDP-11 RT-11 Disk Filesystem Image (.dsk) | `application/x-dec-rt11` | `archive` | `dsk` |  |  | ✓ |  |  |
 | `dec_xxdp` | DEC PDP-11 XXDP Diagnostic Filesystem Image (.dsk, 1973) Digital Equipment | `application/x-dec-xxdp` | `archive` | `dsk` |  |  | ✓ |  |  |
@@ -477,7 +488,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `degas` | Atari ST DEGAS image | `application/octet-stream` | `image` | `pi1`, `pi2`, `pi3`, `pc1`, `pc2`, `pc3` |  |  | ✓ |  |  |
 | `dell_diagnostics_mlm` | Dell Modular System Diagnostics Module (.mlm, 1994) Dell | `application/x-dell-diagnostics-mlm` | `executable` | `mlm` |  |  | ✓ |  |  |
 | `delphi_card_publisher_lcp` | Borland Delphi TCardDocument / Desktop Card Publisher (.pub, 1995) | `application/x-delphi-card-publisher-lcp` | `document` | `pub` |  |  | ✓ |  |  |
-| `delphi_cds` | Borland / Embarcadero Delphi ClientDataSet Binary Packet (.cds / .rds, MIDAS) | `application/x-delphi-cds` | `database` | `cds`, `rds` |  |  | ✓ |  |  |
+| `delphi_cds` | Borland / Embarcadero Delphi ClientDataSet Binary Packet (.cds / .rds, MIDAS) | `application/x-delphi-cds` | `application` | `cds`, `rds` |  |  | ✓ |  |  |
 | `delphi_dcu` | Borland / Embarcadero Delphi Compiled Unit (.dcu, 1996) Borland | `application/x-delphi-dcu` | `executable` | `dcu` |  |  | ✓ |  |  |
 | `delta_rpm` | Red Hat / SUSE Delta RPM Package (.drpm, drpm / DLT3) | `application/x-deltarpm` | `archive` | `drpm` |  |  | ✓ |  |  |
 | `demomaker_flm` | Atari ST DemoMaker / Cyber Paint Film Animation (.flm / .seq) | `video/x-demomaker-flm` | `video` | `flm`, `seq` |  |  | ✓ |  |  |
@@ -487,10 +498,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `desqview_hlp` | Quarterdeck DESQview / DESQview/X Help File (.hlp) | `application/x-desqview-hlp` | `document` | `hlp` |  |  | ✓ |  |  |
 | `desy_fpack_bos` | DESY FPACK / BOS Particle Physics Event Stream (.fpack / .bos) | `application/x-desy-fpack-bos` | `application` | `fpack`, `bos` |  |  | ✓ |  |  |
 | `dex` | Dalvik dex file | `application/x-android-dex` | `executable` | `dex` |  |  | ✓ | ✓ | ✓ |
+| `dfm` | Delphi binary form resource | `application/x-delphi-form` | `application` | `dfm`, `fmx`, `xfm` |  |  | ✓ |  |  |
 | `dg_nova_rb` | Data General Nova Relocatable Binary (.rb, 1969) Data General | `application/x-dg-nova-rb` | `executable` | `rb` |  |  | ✓ |  |  |
 | `diablo2_d2s` | Blizzard North Diablo II Character Save (.d2s, 2000) Blizzard Entertainment | `application/x-diablo2-save` | `application` | `d2s` |  |  | ✓ |  |  |
 | `dicom` | DICOM | `application/dicom` | `image` | `dcm` |  |  | ✓ | ✓ | ✓ |
-| `diesel_gai` | Grin / Overkill Diesel Engine Skeletal Animation (.gai) | `application/x-diesel-gai` | `geometry` | `gai` |  |  | ✓ |  |  |
+| `diesel_gai` | Grin / Overkill Diesel Engine Skeletal Animation (.gai) | `application/x-diesel-gai` | `image` | `gai` |  |  | ✓ |  |  |
 | `diff` | Diff file | `text/plain` | `text` | `diff`, `patch` | ✓ |  |  | ✓ |  |
 | `diffracplus_raw_data` | Bruker AXS DIFFRAC.suite / DIFFRACplus X-Ray Diffraction Raw Data (.raw, PRONOM fmt/1120) | `application/x-diffracplus-raw-data` | `document` | `raw` |  |  | ✓ |  |  |
 | `difstream_svf` | DifStream Smart Version Patch (DFS File, .svf, Gentee / DifStream) | `application/x-difstream-svf` | `archive` | `svf` |  |  | ✓ |  |  |
@@ -522,7 +534,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `dos16m_bw` | Rational Systems / Tenberry DOS/16M Protected-Mode BW Executable (.exp / .exe) | `application/x-dos16m-bw` | `executable` | `exp`, `exe` |  |  | ✓ |  |  |
 | `dos_dim` | Ray Arachelian Disk IMage Floppy Archive (.dim) | `application/x-disk-image` | `archive` | `dim` |  |  | ✓ |  |  |
 | `dos_hayes_mdm` | DOS Hayes AT Command Modem Definition File (.mdm) | `application/x-dos-hayes-mdm` | `application` | `mdm` |  |  | ✓ |  |  |
-| `dosmbr` | Master boot record | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `dosmbr` | Master boot record | `application/octet-stream` | `executable` | — |  |  | ✓ |  |  |
 | `dotnet_jit_profile` | .NET Runtime Multicore JIT Startup Profile (.profile) | `application/x-dotnet-jit-profile` | `executable` | `profile` |  |  | ✓ |  |  |
 | `dotx` | Office Word 2007 template | `application/vnd.openxmlformats-officedocument.wordprocessingml.template` | `document` | `dotx` |  |  | ✓ |  |  |
 | `dpx` | SMPTE 268M Digital Picture Exchange Image (.dpx) | `image/x-dpx` | `image` | `dpx` |  |  | ✓ |  |  |
@@ -535,24 +547,25 @@ This reference lists the supported output content types (`output.label`) and det
 | `dsk_act` | ACT Apricot disk image | `application/x-apricot-disk` | `archive` | — |  |  | ✓ |  |  |
 | `dsm_dsik` | Carlos Hasan Digital Sound Interface Kit Module (.dsm) | `audio/x-dsm` | `audio` | `dsm` |  |  | ✓ |  |  |
 | `dss_dreamstation` | Audio Simulation DreamStation Synthesizer Song (.dss) | `audio/x-dss` | `audio` | `dss` |  |  | ✓ |  |  |
-| `dsstore` | Application Desktop Services Store | `application/octet-stream` | `unknown` | — |  |  | ✓ | ✓ | ✓ |
+| `dsstore` | Application Desktop Services Store | `application/octet-stream` | `application` | — |  |  | ✓ | ✓ | ✓ |
 | `dsym` | Acorn Archimedes Digital Symphony Tracker Module (.dsym) | `audio/x-dsym` | `audio` | `dsym` |  |  | ✓ |  |  |
 | `dtb` | Flattened Device Tree Blob (.dtb) | `application/x-dtb` | `application` | `dtb` |  |  | ✓ |  |  |
-| `dtch_chart` | DTCH Song Chart Database (.dtc) | `application/x-dtch-chart` | `database` | `dtc` |  |  | ✓ |  |  |
+| `dtch_chart` | DTCH Song Chart Database (.dtc) | `application/x-dtch-chart` | `application` | `dtc` |  |  | ✓ |  |  |
 | `dtm` | Softjee Atari Falcon Digital Tracker Module (.dtm) | `audio/x-dtm` | `audio` | `dtm` |  |  | ✓ |  |  |
-| `duckdb` | DuckDB database | `application/octet-stream` | `database` | `duckdb` |  |  | ✓ |  | ✓ |
+| `duckdb` | DuckDB database | `application/octet-stream` | `application` | `duckdb` |  |  | ✓ |  | ✓ |
 | `durager_uv_real` | Durager UV Lamp Calibration Record (.real) | `application/x-durager-uv-real` | `application` | `real` |  |  | ✓ |  |  |
 | `dv_video` | IEC 61834 / SMPTE 314M Digital Video DIF Stream (.dv / .dif, 1995) | `video/x-dv` | `video` | `dv`, `dif` |  |  | ✓ |  |  |
 | `dvd_ifo` | DVD-Video VMGI / VTSI Navigation Information (.ifo / .bup) | `application/x-dvd-ifo` | `video` | `ifo`, `bup` |  |  | ✓ |  |  |
 | `dwg` | Autocad Drawing | `image/x-dwg` | `image` | `dwg` |  |  | ✓ | ✓ | ✓ |
 | `dwin_dgus3_icl` | DWIN Technology DGUS II/III T5L HMI Icon Library (.icl, 2017) DWIN Technology | `application/x-dwin-dgus3-icl` | `image` | `icl` |  |  | ✓ |  |  |
 | `dxa` | Adventure Soft / ScummVM DXA Compressed Video (.dxa) | `video/x-dxa` | `video` | `dxa` |  |  | ✓ |  |  |
+| `dxbc` | DirectX shader container | `application/x-dxbc` | `executable` | `dxbc`, `dxil`, `cso`, `fxc` |  |  | ✓ |  |  |
 | `dxf` | Autocad Drawing Exchange Format | `image/vnd.dxf` | `image` | `dxf` | ✓ |  | ✓ | ✓ |  |
 | `dxtk_spritefont` | Microsoft DirectX Tool Kit SpriteFont (DXTKfont .spritefont) | `application/x-font` | `font` | `spritefont` |  |  | ✓ |  |  |
 | `dynamic_studio_dsm` | Dynamic Studio Professional Tracker Module (.dsm) | `audio/x-dsm` | `audio` | `dsm` |  |  | ✓ |  |  |
 | `ea_abk` | Electronic Arts Sports Audio Bank (.abk, 2004) EA Sports | `application/x-ea-abk` | `archive` | `abk` |  |  | ✓ |  |  |
 | `ea_bnk` | Electronic Arts Audio Sample Bank (.bnk, BNKl/BNKb) | `audio/x-ea-bnk` | `audio` | `bnk` |  |  | ✓ |  |  |
-| `ea_ebo` | Electronic Arts Sports EBO 3D Stadium/Player Mesh (.ebo, 2002) EA Sports | `application/x-ea-ebo` | `geometry` | `ebo` |  |  | ✓ |  |  |
+| `ea_ebo` | Electronic Arts Sports EBO 3D Stadium/Player Mesh (.ebo, 2002) EA Sports | `application/x-ea-ebo` | `image` | `ebo` |  |  | ✓ |  |  |
 | `ea_ffn` | Electronic Arts FNTF / FNTS / FNTI Game Font (.ffn / .fnt) | `application/x-font` | `font` | `ffn`, `fnt` |  |  | ✓ |  |  |
 | `ea_fsh` | Electronic Arts FSH / SHPI Shape Image (.fsh / .ssh) | `image/x-ea-fsh` | `image` | `fsh`, `ssh` |  |  | ✓ |  |  |
 | `ea_schl` | Electronic Arts SCHl / SHEN Multimedia Audio/Video Stream (.asf / .exa) | `audio/x-ea-schl` | `audio` | `asf`, `exa` |  |  | ✓ |  |  |
@@ -562,16 +575,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `eastwest_tchk_key` | EastWest Soundsonline TChk License Key File (.key) | `application/x-eastwest-tchk-key` | `application` | `key` |  |  | ✓ |  |  |
 | `ecm` | Error Code Modeler CD-ROM Sector Image (.ecm) | `application/x-ecm` | `archive` | `ecm` |  |  | ✓ |  |  |
 | `ecw` | Enhanced Compression Wavelet Geospatial (.ecw, PRONOM fmt/371, LoC fdd000648) | `image/x-ecw` | `image` | `ecw` |  |  | ✓ |  |  |
-| `edf_mesh` | PiBoSo Engine 3D Model (.edf) | `application/x-edf-mesh` | `geometry` | `edf` |  |  | ✓ |  |  |
+| `edf_mesh` | PiBoSo Engine 3D Model (.edf) | `application/x-edf-mesh` | `image` | `edf` |  |  | ✓ |  |  |
 | `edilzss` | EDI Install / EDI LZSSLib LZSS Packed File | `application/x-edilzss` | `archive` | — |  |  | ✓ |  |  |
 | `edlib_d00` | Vibrants (Jens-Christian Huus) EdLib AdLib FM Audio (.d00) | `audio/x-d00` | `audio` | `d00` |  |  | ✓ |  |  |
 | `edlib_edl` | Jens-Christian Huus EdLib Packed OPL2 Module (.edl) | `audio/x-edlib-edl` | `audio` | `edl` |  |  | ✓ |  |  |
 | `egg` | ESTsoft EGG compressed archive | `application/x-egg` | `archive` | — |  |  | ✓ |  |  |
 | `elc` | GNU Emacs Byte-Compiled Lisp (.elc) | `application/x-elc` | `executable` | `elc` |  |  | ✓ |  |  |
 | `elf` | ELF executable | `application/x-executable-elf` | `executable` | `elf` |  |  | ✓ | ✓ |  |
-| `elixir` | Elixir script | `text/plain` | `code` | `exs` | ✓ |  |  | ✓ |  |
+| `elixir` | Elixir script | `text/plain` | `code` | `ex`, `exs` | ✓ |  |  | ✓ |  |
 | `emd` | ABT Extended MOD Module (.emd) | `audio/x-emd` | `audio` | `emd` |  |  | ✓ |  |  |
-| `emf` | Windows Enhanced Metafile image data | `application/octet-stream` | `application` | `emf` |  |  | ✓ | ✓ |  |
+| `emf` | Windows Enhanced Metafile image data | `image/emf` | `image` | `emf` |  |  | ✓ | ✓ |  |
 | `eml` | RFC 822 mail | `message/rfc822` | `text` | `eml` | ✓ |  | ✓ | ✓ |  |
 | `empty` | Empty file | `inode/x-empty` | `inode` | — |  | ✓ |  |  |  |
 | `ems_v1` | Milanerny Electronic Music System v1 Amiga Module (.ems) | `audio/x-ems-v1` | `audio` | `ems` |  |  | ✓ |  |  |
@@ -589,16 +602,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `envision_svf` | Envision Publisher Scalable Vector Font (.svf) | `application/x-font` | `font` | `svf` |  |  | ✓ |  |  |
 | `eo_webengine` | Essential Objects EO.WebEngine IPC Cache (.0_1 / .0_1_x64) Essential Objects | `application/x-eo-webengine` | `application` | `0_1`, `0_1_x64` |  |  | ✓ |  |  |
 | `epd` | Power Up Express Publisher Document (.epd) | `application/x-express-publisher` | `document` | `epd` |  |  | ✓ |  |  |
-| `eplan_eox_db` | EPLAN Electric P8 / EEC Engineering Object Database (.eox) | `application/x-eplan-eox-db` | `database` | `eox` |  |  | ✓ |  |  |
-| `eplybnds_model` | EPLYBNDS 3D Polygon Bounding Model (EPLYBNDS) | `model/x-eplybnds` | `geometry` | — |  |  | ✓ |  |  |
+| `eplan_eox_db` | EPLAN Electric P8 / EEC Engineering Object Database (.eox) | `application/x-eplan-eox-db` | `application` | `eox` |  |  | ✓ |  |  |
+| `eplybnds_model` | EPLYBNDS 3D Polygon Bounding Model (EPLYBNDS) | `model/x-eplybnds` | `image` | — |  |  | ✓ |  |  |
 | `eps_dos` | MS-DOS Binary Encapsulated PostScript (.eps) | `application/postscript` | `document` | `eps` |  |  | ✓ |  |  |
 | `epub` | EPUB document | `application/epub+zip` | `document` | `epub` |  |  | ✓ | ✓ |  |
 | `erb` | Embedded Ruby source | `text/x-ruby` | `code` | `erb` | ✓ |  |  | ✓ |  |
 | `erdas` | ERDAS Imagine | `application/octet-stream` | `image` | `img` |  |  | ✓ |  |  |
 | `erlang` | Erlang source | `text/x-erlang` | `code` | `erl`, `hrl` | ✓ |  |  | ✓ |  |
-| `ese` | ESE Db | `application/x-ms-ese` | `unknown` | `dat` |  |  | ✓ |  | ✓ |
+| `ese` | Microsoft ESE database | `application/x-ms-ese` | `application` | `dat` |  |  | ✓ |  | ✓ |
 | `esp_parttable` | Espressif ESP-IDF Flash Partition Table Binary | `application/x-espressif-partition-table` | `application` | `bin` |  |  | ✓ |  |  |
-| `ethereum_era1` | Ethereum Era1 / Era / E2Store Historical Block Archive (.era1 / .era / .e2s) | `application/x-ethereum-era1` | `database` | `era1`, `era`, `e2s` |  |  | ✓ |  |  |
+| `ethereum_era1` | Ethereum Era1 / Era / E2Store Historical Block Archive (.era1 / .era / .e2s) | `application/x-ethereum-era1` | `application` | `era1`, `era`, `e2s` |  |  | ✓ |  |  |
 | `etx` | EasyTrax Module (.etx) | `audio/x-etx` | `audio` | `etx` |  |  | ✓ |  |  |
 | `euphony_eup` | Fujitsu FM Towns Euphony Song Module (.eup) | `audio/x-euphony` | `audio` | `eup` |  |  | ✓ |  |  |
 | `eurekalog_el` | Neos Eureka S.r.l. EurekaLog Delphi/C++Builder Exception Log (.el, 2011) EurekaLog | `application/x-eurekalog-el` | `application` | `el` |  |  | ✓ |  |  |
@@ -612,11 +625,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `exr` | ILM OpenEXR high dynamic range image (.exr) | `image/x-exr` | `image` | `exr` |  |  | ✓ |  |  |
 | `ext4` | Linux Extended Filesystem (Ext2/Ext3/Ext4) | `application/x-raw-disk-image` | `archive` | — |  |  | ✓ |  |  |
 | `ezart` | EZ-Art Professional Graphic (.eza) | `image/x-ezart` | `image` | `eza` |  |  | ✓ |  |  |
-| `eznec_ez` | EZNEC Antenna Modeling Description (.ez, Roy Lewallen W7EL) | `application/x-eznec-ez` | `geometry` | `ez` |  |  | ✓ |  |  |
+| `eznec_ez` | EZNEC Antenna Modeling Description (.ez, Roy Lewallen W7EL) | `application/x-eznec-ez` | `image` | `ez` |  |  | ✓ |  |  |
 | `fabylon` | Fabylon electronic book | `application/x-fabylon` | `document` | — |  |  | ✓ |  |  |
-| `facegen_tri` | Singular Inversions FaceGen / Creation Engine TRI Head Morph Mesh (.tri, 2003) Singular Inversions | `application/x-facegen-tri` | `geometry` | `tri` |  |  | ✓ |  |  |
+| `facegen_tri` | Singular Inversions FaceGen / Creation Engine TRI Head Morph Mesh (.tri, 2003) Singular Inversions | `application/x-facegen-tri` | `image` | `tri` |  |  | ✓ |  |  |
 | `fairygui_fui` | FairyGUI Binary UI Asset Package (.fui) | `application/x-fairygui-fui` | `archive` | `fui` |  |  | ✓ |  |  |
-| `falcom_mi` | Nihon Falcom Trails / Kuro Engine Binary JSON Model Info (.mi) | `application/x-falcom-mi` | `geometry` | `mi` |  |  | ✓ |  |  |
+| `falcom_mi` | Nihon Falcom Trails / Kuro Engine Binary JSON Model Info (.mi) | `application/x-falcom-mi` | `image` | `mi` |  |  | ✓ |  |  |
 | `fanuc_pmc_patch` | Fanuc PMC CNC Machine Controller Patch (.bfd/.kcf) | `application/x-fanuc-pmc-patch` | `executable` | `bfd`, `kcf` |  |  | ✓ |  |  |
 | `farbrausch_v2m` | Farbrausch V2 Synthesizer Module (.v2m) | `audio/x-v2m` | `audio` | `v2m` |  |  | ✓ |  |  |
 | `fasta` | FASTA sequence data | `text/plain` | `application` | `fa`, `fasta` | ✓ |  | ✓ |  |  |
@@ -626,31 +639,31 @@ This reference lists the supported output content types (`output.label`) and det
 | `fastq` | FASTQ sequence data | `text/plain` | `application` | `fastq`, `fq` | ✓ |  | ✓ |  |  |
 | `fba_fs` | FinalBurn Alpha / FBNeo Emulator Savestate (.fs, 2002) Team FBAlpha | `application/x-fba-fs` | `application` | `fs` |  |  | ✓ |  |  |
 | `fbchunks_ngp` | FBCHUNKS Chunked Package (.ngp) | `application/x-fbchunks-ngp` | `archive` | `ngp` |  |  | ✓ |  |  |
-| `fbs_timetable_fpl` | iRFP FBS Railway Timetable (.fpl) | `application/x-fbs-timetable-fpl` | `database` | `fpl` |  |  | ✓ |  |  |
-| `fbx` | Autodesk FBX | `application/octet-stream` | `geometry` | `fbx` |  |  | ✓ |  | ✓ |
+| `fbs_timetable_fpl` | iRFP FBS Railway Timetable (.fpl) | `application/x-fbs-timetable-fpl` | `application` | `fpl` |  |  | ✓ |  |  |
+| `fbx` | Autodesk FBX | `application/octet-stream` | `image` | `fbx` |  |  | ✓ |  | ✓ |
 | `fds` | Nintendo Famicom Disk System Disk Image (.fds) | `application/x-fds-rom` | `archive` | `fds` |  |  | ✓ |  |  |
 | `fieldlog_fl` | NetManila / Deventec FieldLog Binary Diagnostic Trace (.fl) | `application/x-fieldlog-fl` | `application` | `fl` |  |  | ✓ |  |  |
 | `fif` | Iterated Systems Fractal Image Format (.fif) | `image/x-fif` | `image` | `fif` |  |  | ✓ |  |  |
 | `fifa_fifamod` | FIFA Editor Tool Mod Package (.fifamod) | `application/x-fifa-fifamod` | `archive` | `fifamod` |  |  | ✓ |  |  |
 | `fighter_maker_kgt` | ASCII / Enterbrain 2D Fighter Maker 95 Game Data (.kgt / .bg, 1999) Enterbrain | `application/x-fighter-maker-kgt` | `archive` | `kgt`, `bg` |  |  | ✓ |  |  |
 | `figma_fig` | Figma Binary Kiwi Canvas Document (.fig) | `application/x-figma` | `image` | `fig` |  |  | ✓ |  |  |
-| `filament_filamat` | Google Filament Compiled Material Package (.filamat) | `application/x-filament-material` | `geometry` | `filamat` |  |  | ✓ |  |  |
-| `filemaker` | FileMaker database | `application/octet-stream` | `database` | `fmp12`, `fp7` |  |  | ✓ |  |  |
+| `filament_filamat` | Google Filament Compiled Material Package (.filamat) | `application/x-filament-material` | `image` | `filamat` |  |  | ✓ |  |  |
+| `filemaker` | FileMaker database | `application/octet-stream` | `application` | `fmp12`, `fp7` |  |  | ✓ |  |  |
 | `fineprint_fp` | FinePrint Saved Output (.fp, PRONOM fmt/1396) | `application/x-fineprint-fp` | `document` | `fp` |  |  | ✓ |  |  |
 | `fio_verify_state` | fio (Flexible I/O Tester) Verify State (.state) | `application/x-fio-verify-state` | `application` | `state` |  |  | ✓ |  |  |
 | `firebird` | Firebird / InterBase database | `application/octet-stream` | `application` | `fdb`, `gdb` |  |  | ✓ |  |  |
 | `fit` | Garmin Flexible and Interoperable Data Transfer (.fit) | `application/vnd.garmin.fit` | `document` | `fit` |  |  | ✓ |  |  |
-| `fits` | FITS astronomy data | `application/octet-stream` | `scientific` | `fit`, `fits`, `fts` |  |  | ✓ |  | ✓ |
+| `fits` | FITS astronomy data | `application/fits` | `application` | `fit`, `fits`, `fts` |  |  | ✓ |  | ✓ |
 | `fl_studio_flp` | Image-Line FruityLoops / FL Studio Project (.flp, FLhd) | `application/x-flp` | `audio` | `flp` |  |  | ✓ |  |  |
 | `flac` | FLAC audio bitstream data | `audio/flac` | `audio` | `flac` |  |  | ✓ | ✓ |  |
 | `flash_sol` | Adobe Flash Player Local Shared Object (.sol, 2002) Macromedia / Adobe | `application/x-flash-sol` | `application` | `sol` |  |  | ✓ |  |  |
-| `flatgeobuf` | FlatGeobuf | `application/octet-stream` | `gis` | `fgb` |  |  | ✓ |  |  |
+| `flatgeobuf` | FlatGeobuf | `application/octet-stream` | `application` | `fgb` |  |  | ✓ |  |  |
 | `flatpak_bundle` | Flatpak Single-File Application Bundle (.flatpak) | `application/vnd.flatpak` | `executable` | `flatpak` |  |  | ✓ |  |  |
-| `flightsim_name_air` | Flight Simulator Tagged Aircraft Descriptor (.air) | `application/x-flightsim-name-air` | `geometry` | `air` |  |  | ✓ |  |  |
+| `flightsim_name_air` | Flight Simulator Tagged Aircraft Descriptor (.air) | `application/x-flightsim-name-air` | `image` | `air` |  |  | ✓ |  |  |
 | `flir_fpf` | Teledyne FLIR Public Image Format Thermal Radiometric Image (.fpf) | `image/x-flir-fpf` | `image` | `fpf` |  |  | ✓ |  |  |
 | `flmobile_flmrack` | Image-Line FL Studio Mobile Effect/Instrument Rack (.flmrack) Image-Line | `application/x-flmobile-flmrack` | `audio` | `flmrack` |  |  | ✓ |  |  |
 | `flog` | Flogiciels / Loriciels image (.cpt/.lcr) | `image/x-flogiciels` | `image` | `cpt`, `lcr` |  |  | ✓ |  |  |
-| `fluent_interp_ip` | ANSYS Fluent Interpolation Field Data (.ip) | `application/x-fluent-interp-ip` | `geometry` | `ip` |  |  | ✓ |  |  |
+| `fluent_interp_ip` | ANSYS Fluent Interpolation Field Data (.ip) | `application/x-fluent-interp-ip` | `image` | `ip` |  |  | ✓ |  |  |
 | `flv` | Flash Video | `video/x-flv` | `video` | `flv` |  |  | ✓ | ✓ | ✓ |
 | `fm_fmf` | Sports Interactive Football Manager Data Archive (.fmf, Sports Interactive) | `application/x-fm-fmf` | `archive` | `fmf` |  |  | ✓ |  |  |
 | `fm_kingtracker` | FM-Kingtracker AdLib Module (.fmk) | `audio/x-fmk` | `audio` | `fmk` |  |  | ✓ |  |  |
@@ -663,15 +676,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `fontconfig_cache` | Freedesktop.org Fontconfig Binary Font Cache (.cache-*) | `application/x-fontconfig-cache` | `font` | `cache` |  |  | ✓ |  |  |
 | `fortran` | Fortran | `text/x-fortran` | `code` | `f90`, `f95`, `f03`, `F90` | ✓ |  |  | ✓ |  |
 | `fourdos_help` | JP Software 4DOS Compressed Help Database (.hlp, 1991) JP Software | `application/x-4dos-help` | `document` | `hlp` |  |  | ✓ |  |  |
-| `foxpro_form_sct` | Microsoft Visual FoxPro 3.0 Form/Class Memo (.sct / .vct) | `application/x-foxpro-form-sct` | `database` | `sct`, `vct` |  |  | ✓ |  |  |
+| `foxpro_form_sct` | Microsoft Visual FoxPro 3.0 Form/Class Memo (.sct / .vct) | `application/x-foxpro-form-sct` | `application` | `sct`, `vct` |  |  | ✓ |  |  |
 | `fpx` | Flashpix | `application/octet-stream` | `image` | `fpx` |  |  | ✓ |  |  |
 | `freearc` | FreeArc Compressed Archive (.arc) | `application/x-freearc` | `archive` | `arc` |  |  | ✓ |  |  |
 | `freebasic_hf` | Borland Turbo Vision / FreeVision Compiled Help File (.hlp / .hf, 1990) Borland | `application/x-freebasic-hf` | `document` | `hlp`, `hf` |  |  | ✓ |  |  |
+| `freedesktop_mime_magic` | Freedesktop shared MIME magic rules | `application/x-freedesktop-mime-magic` | `application` | `magic` |  |  | ✓ |  |  |
 | `freedom_force_sav` | Irrational Games Freedom Force Save Game (.dat) | `application/x-freedom-force-save` | `application` | `dat` |  |  | ✓ |  |  |
 | `fromsoft_binder` | FromSoftware Binder Archive / Header (.bnd / .bhf / .tpf, 2009) FromSoftware | `application/x-fromsoft-binder` | `archive` | `bnd`, `bhf`, `tpf` |  |  | ✓ |  |  |
 | `fromsoft_dcx` | FromSoftware DCX Compressed Asset Container (.dcx, 2009) FromSoftware | `application/x-fromsoft-dcx` | `archive` | `dcx` |  |  | ✓ |  |  |
-| `fromsoft_flver` | FromSoftware FLVER 3D Model (.flver, 2009) FromSoftware | `model/x-fromsoft-flver` | `geometry` | `flver` |  |  | ✓ |  |  |
-| `fromsoft_tae` | FromSoftware TimeAct Animation Event Table (.tae, 2009) FromSoftware | `application/x-fromsoft-tae` | `geometry` | `tae` |  |  | ✓ |  |  |
+| `fromsoft_flver` | FromSoftware FLVER 3D Model (.flver, 2009) FromSoftware | `model/x-fromsoft-flver` | `image` | `flver` |  |  | ✓ |  |  |
+| `fromsoft_tae` | FromSoftware TimeAct Animation Event Table (.tae, 2009) FromSoftware | `application/x-fromsoft-tae` | `image` | `tae` |  |  | ✓ |  |  |
 | `frosty_fbmod` | Frosty Toolsuite EA Frostbite Engine Mod Package (.fbmod) | `application/x-frosty-fbmod` | `archive` | `fbmod` |  |  | ✓ |  |  |
 | `fsecure_fs02_mf` | F-Secure Signed Update Manifest (FS02, .mf) | `application/x-fsecure-manifest` | `application` | `mf` |  |  | ✓ |  |  |
 | `ftk_ad1` | AccessData Forensic Toolkit (FTK) Logical Evidence Image (.ad1, ADSEGMENTEDFILE) | `application/x-ftk-ad1` | `archive` | `ad1` |  |  | ✓ |  |  |
@@ -697,31 +711,31 @@ This reference lists the supported output content types (`output.label`) and det
 | `gemspec` | Gemspec file | `text/plain` | `code` | `gemspec` | ✓ |  |  | ✓ |  |
 | `genesis_gym` | Sega Genesis YM2612 Audio Log (.gym) | `audio/x-gym` | `audio` | `gym` |  |  | ✓ |  |  |
 | `genh` | vgmstream Generic Headered Audio Stream (.genh) | `audio/x-genh` | `audio` | `genh` |  |  | ✓ |  |  |
-| `geo_gtx` | GEO 3D Voxel Chunk (.gtx) | `application/x-geo-gtx` | `geometry` | `gtx` |  |  | ✓ |  |  |
-| `geojson` | GeoJSON | `application/geo+json` | `gis` | `geojson` | ✓ |  | ✓ |  |  |
-| `geopackage` | OGC GeoPackage | `application/geopackage+sqlite3` | `gis` | `gpkg` |  |  | ✓ |  | ✓ |
+| `geo_gtx` | GEO 3D Voxel Chunk (.gtx) | `application/x-geo-gtx` | `image` | `gtx` |  |  | ✓ |  |  |
+| `geojson` | GeoJSON | `application/geo+json` | `application` | `geojson` | ✓ |  | ✓ |  |  |
+| `geopackage` | OGC GeoPackage | `application/geopackage+sqlite3` | `application` | `gpkg` |  |  | ✓ |  | ✓ |
 | `geosoft_gx` | Geosoft Oasis montaj Compiled GX Executable (.gx) | `application/x-geosoft-gx` | `executable` | `gx` |  |  | ✓ |  |  |
 | `geoworks_geos` | PC/GEOS Geoworks GeoFile Executable / Document (.geo / .vm) | `application/x-geoworks-geos` | `executable` | `geo`, `vm` |  |  | ✓ |  |  |
 | `gettext_mo` | GNU gettext Machine Object Compiled Translation Catalog (.mo) | `application/x-gettext-translation` | `application` | `mo` |  |  | ✓ |  |  |
 | `ggml` | Legacy GGML model | `application/octet-stream` | `application` | `ggml` |  |  | ✓ |  |  |
-| `gguf` | GGUF | `application/octet-stream` | `model` | `gguf` |  |  | ✓ |  | ✓ |
+| `gguf` | GGUF | `application/octet-stream` | `application` | `gguf` |  |  | ✓ |  | ✓ |
 | `ghc_hi` | GHC Team Glasgow Haskell Compiler Interface File (.hi / .dyn_hi / .p_hi) | `application/x-ghc-interface` | `executable` | `hi`, `dyn_hi`, `p_hi` |  |  | ✓ |  |  |
-| `ghidra_bf` | NSA Ghidra Unpacked Indexed BufferFile Database (.bf, /01*49,+) | `application/x-ghidra-bf` | `database` | `bf` |  |  | ✓ |  |  |
+| `ghidra_bf` | NSA Ghidra Unpacked Indexed BufferFile Database (.bf, /01*49,+) | `application/x-ghidra-bf` | `application` | `bf` |  |  | ✓ |  |  |
 | `giants_gdm` | GIANTS Engine Compressed Foliage Density Map (.gdm, 2014) GIANTS Software | `image/x-giants-gdm` | `image` | `gdm` |  |  | ✓ |  |  |
 | `giants_grle` | GIANTS Engine Run-Length Encoded Foliage / Terrain Map (.grle, 2008) GIANTS Software | `image/x-giants-grle` | `image` | `grle` |  |  | ✓ |  |  |
 | `gif` | GIF image data | `image/gif` | `image` | `gif` |  |  | ✓ | ✓ |  |
 | `git_index` | Git Working Tree Staging Index (.git/index, DIRC) | `application/x-git-index` | `application` | `git` |  |  | ✓ |  |  |
 | `git_pack_idx` | Git Packfile v2 Fanout Index (.idx, \\\\xFFtOc) | `application/x-git-pack-idx` | `application` | `idx` |  |  | ✓ |  |  |
-| `git_pack_rev` | Git Packfile Reverse Index (.rev, 2021) Git Project | `application/x-git-pack-rev` | `database` | `rev` |  |  | ✓ |  |  |
+| `git_pack_rev` | Git Packfile Reverse Index (.rev, 2021) Git Project | `application/x-git-pack-rev` | `application` | `rev` |  |  | ✓ |  |  |
 | `gitattributes` | Gitattributes file | `text/plain` | `code` | — | ✓ |  |  | ✓ |  |
 | `gitmodules` | Gitmodules file | `text/plain` | `code` | — | ✓ |  |  | ✓ |  |
 | `glibc_ld_so_cache` | GNU C Library Dynamic Linker Cache (ld.so.cache, glibc-ld.so.cache1.1) | `application/x-glibc-ld-so-cache` | `application` | `cache` |  |  | ✓ |  |  |
 | `glide_3df` | 3dfx Glide Texture File (.3df) | `image/x-3dfx-3df` | `image` | `3df` |  |  | ✓ |  |  |
-| `gltf` | glTF | `application/octet-stream` | `geometry` | `glb`, `gltf` |  |  | ✓ |  | ✓ |
+| `gltf` | glTF | `application/octet-stream` | `image` | `glb`, `gltf` |  |  | ✓ |  | ✓ |
 | `gluemon` | GlueMon Amiga Chiptune Module (.glue) | `audio/x-gluemon` | `audio` | `glue` |  |  | ✓ |  |  |
 | `glulx` | Glulx Virtual Machine Story File (.ulx) | `application/x-glulx` | `executable` | `ulx` |  |  | ✓ |  |  |
 | `gma` | Facepunch Garry's Mod Addon Archive (.gma) | `application/x-garrysmod-gma` | `archive` | `gma` |  |  | ✓ |  |  |
-| `gml` | Geography Markup Language | `application/gml+xml` | `gis` | `gml` | ✓ |  | ✓ |  |  |
+| `gml` | Geography Markup Language | `application/gml+xml` | `application` | `gml` | ✓ |  | ✓ |  |  |
 | `gnome_keyring` | GNOME Keyring Locked Credential Store (.keyring) | `application/x-gnome-keyring` | `application` | `keyring` |  |  | ✓ |  |  |
 | `gnu_locate_db` | GNU findutils locate File Name Database (LOCATE02) | `application/x-locate-db` | `application` | `locatedb` |  |  | ✓ |  |  |
 | `gnunet_gnd` | GNUnet Directory Listing (.gnd, \\\\x89GND\\\\r\\\\n\\\\x1A\\\\n) | `application/x-gnunet-directory` | `application` | `gnd` |  |  | ✓ |  |  |
@@ -734,19 +748,19 @@ This reference lists the supported output content types (`output.label`) and det
 | `godot_rsrc` | Godot Engine Binary Resource / Scene (.res / .scn, 2014) Godot Engine | `application/x-godot-rsrc` | `application` | `res`, `scn` |  |  | ✓ |  |  |
 | `goff` | IBM z/OS Generalized Object File Format (GOFF) | `application/x-ibm-goff` | `executable` | — |  |  | ✓ |  |  |
 | `goldsrc_wad3` | Valve GoldSrc / Half-Life Texture WAD3 Archive (.wad, 1998) Valve | `application/x-goldsrc-wad3` | `archive` | `wad` |  |  | ✓ |  |  |
-| `gpg_trustdb` | GNU Privacy Guard Key Trust Database (trustdb.gpg) | `application/x-gnupg-trustdb` | `database` | `gpg` |  |  | ✓ |  |  |
+| `gpg_trustdb` | GNU Privacy Guard Key Trust Database (trustdb.gpg) | `application/x-gnupg-trustdb` | `application` | `gpg` |  |  | ✓ |  |  |
 | `gpo_registry_pol` | Windows Group Policy Administrative Template Policy (registry.pol, PReg) | `application/x-ms-registry-pol` | `application` | — |  |  | ✓ |  |  |
-| `gpx` | XML document | `application/octet-stream` | `unknown` | `gpx` |  |  | ✓ |  | ✓ |
+| `gpx` | GPS Exchange Format | `application/gpx+xml` | `application` | `gpx` | ✓ |  | ✓ |  | ✓ |
 | `gradle` | Gradle source | `text/x-groovy` | `code` | `gradle` | ✓ |  |  | ✓ |  |
 | `grafx2_pkm` | Sunset Design GrafX2 PKM Paletted Bitmap (.pkm) | `image/x-grafx2-pkm` | `image` | `pkm` |  |  | ✓ |  |  |
 | `graoumf_gt2` | Laurent de Soras Graoumf Tracker 1/2 Module (.gtk / .gt2) | `audio/x-gt2` | `audio` | `gtk`, `gt2` |  |  | ✓ |  |  |
-| `grib` | GRIB meteorological data | `application/octet-stream` | `scientific` | `grb`, `grb2`, `grib`, `grib2` |  |  | ✓ |  | ✓ |
+| `grib` | GRIB meteorological data | `application/octet-stream` | `application` | `grb`, `grb2`, `grib`, `grib2` |  |  | ✓ |  | ✓ |
 | `groovy` | Groovy source | `text/x-groovy` | `code` | `groovy` | ✓ |  |  | ✓ |  |
-| `gsdd_gdd` | GSDD Display Descriptor Database (.gdd) | `application/x-gsdd-gdd` | `database` | `gdd` |  |  | ✓ |  |  |
+| `gsdd_gdd` | GSDD Display Descriptor Database (.gdd) | `application/x-gsdd-gdd` | `application` | `gdd` |  |  | ✓ |  |  |
 | `gssi_dzt` | GSSI SIR-10 RADAN Ground Penetrating Radar Data (.dzt, PRONOM fmt/362) | `application/x-gssi-dzt` | `document` | `dzt` |  |  | ✓ |  |  |
 | `gsym` | LLVM GSYM Debug Symbol File | `application/x-llvm-gsym` | `executable` | — |  |  | ✓ |  |  |
 | `gt_game_systems_dux` | GT Game Systems Amiga Music Module (.dux) | `audio/x-gt-game-systems-dux` | `audio` | `dux` |  |  | ✓ |  |  |
-| `gta_ifp` | Rockstar Games GTA RenderWare Animation Package (.ifp, 2001) Rockstar Games | `application/x-gta-ifp` | `geometry` | `ifp` |  |  | ✓ |  |  |
+| `gta_ifp` | Rockstar Games GTA RenderWare Animation Package (.ifp, 2001) Rockstar Games | `application/x-gta-ifp` | `image` | `ifp` |  |  | ✓ |  |  |
 | `guemap` | GUEmap Interactive Fiction Map (.gmp) | `application/x-guemap` | `document` | `gmp` |  |  | ✓ |  |  |
 | `guitar_pro_gpx` | Arobas Music Guitar Pro 6 Tablature Container (.gpx) | `application/x-guitar-pro-gpx` | `audio` | `gpx` |  |  | ✓ |  |  |
 | `gus_pat` | Gravis Ultrasound GF1 Instrument Patch (.pat) | `audio/x-gus-patch` | `audio` | `pat` |  |  | ✓ |  |  |
@@ -754,7 +768,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `gx2_bitmap` | Show Partner GX2 Graphics File (.gx2, PRONOM fmt/1789) | `image/x-gx2` | `document` | `gx2` |  |  | ✓ |  |  |
 | `gzip` | gzip compressed data | `application/gzip` | `archive` | `gz`, `gzip`, `tgz`, `tar.gz` |  |  | ✓ | ✓ | ✓ |
 | `h2` | H2 database | `application/octet-stream` | `application` | `h2.db`, `mv.db` |  |  | ✓ |  |  |
-| `h5` | Hierarchical Data Format v5 | `application/x-hdf5` | `archive` | `h5`, `hdf5` |  |  | ✓ | ✓ |  |
+| `h5` | Hierarchical Data Format v5 | `application/x-hdf5` | `application` | `h5`, `hdf5` |  |  | ✓ | ✓ |  |
 | `ha_archive` | Harri Hirvola HA Compressed Archive (.ha) | `application/x-ha-archive` | `archive` | `ha` |  |  | ✓ |  |  |
 | `haiku_vector_icon_format_hvif` | Haiku Vector Icon Format (.hvif, PRONOM fmt/1791) | `application/x-haiku-vector-icon-format-hvif` | `document` | `hvif` |  |  | ✓ |  |  |
 | `halo_blf` | Bungie Halo BLF Container / Forge Variant (.blf / .map, 2007) Bungie | `application/x-halo-blf` | `archive` | `blf`, `map` |  |  | ✓ |  |  |
@@ -763,22 +777,22 @@ This reference lists the supported output content types (`output.label`) and det
 | `hanmac_word` | HanMac Word-J / Word-K Macintosh Japanese/Korean Document (.hj / .hk, YLYS / HYLS) | `application/x-hanmac-word` | `document` | `hj`, `hk` |  |  | ✓ |  |  |
 | `harvard` | Software Publishing Harvard Graphics Presentation / Chart (.ch3 / .sh3) | `application/x-harvard-graphics` | `document` | `ch3`, `sh3` |  |  | ✓ |  |  |
 | `haskell` | Haskell source | `text/plain` | `code` | `hs`, `lhs` | ✓ |  |  | ✓ |  |
-| `havok_hkx` | Havok Physics / Animation Binary Tagfile & Packfile (.hkx / .hkt, 2004) Havok | `application/x-havok-hkx` | `geometry` | `hkx`, `hkt` |  |  | ✓ |  |  |
+| `havok_hkx` | Havok Physics / Animation Binary Tagfile & Packfile (.hkx / .hkt, 2004) Havok | `application/x-havok-hkx` | `image` | `hkx`, `hkt` |  |  | ✓ |  |  |
 | `hcl` | HashiCorp configuration language | `text/x-hcl` | `code` | `hcl` | ✓ |  |  | ✓ |  |
-| `hdf4` | HDF4 | `application/octet-stream` | `scientific` | `h4`, `hdf` |  |  | ✓ |  | ✓ |
+| `hdf4` | HDF4 | `application/octet-stream` | `application` | `h4`, `hdf` |  |  | ✓ |  | ✓ |
 | `hdiffpatch` | HouSisong HDiffPatch Binary Differential Patch | `application/x-hdiffpatch` | `archive` | `hdiff` |  |  | ✓ |  |  |
 | `hdr_rgbe` | Radiance RGBE HDR image (.hdr/.pic) | `image/vnd.radiance` | `image` | `hdr`, `pic` |  |  | ✓ |  |  |
 | `heif` | High Efficiency Image File | `image/heic` | `image` | `heif`, `heifs`, `heic`, `heics` |  |  | ✓ |  | ✓ |
 | `helios_save` | HELIOS Save State Container (.save) | `application/x-helios-save` | `application` | `save` |  |  | ✓ |  |  |
-| `helppc_index` | David Jurgens HelpPC Quick Reference Index (.ndx, 1991) | `application/x-helppc-index` | `database` | `ndx` |  |  | ✓ |  |  |
+| `helppc_index` | David Jurgens HelpPC Quick Reference Index (.ndx, 1991) | `application/x-helppc-index` | `application` | `ndx` |  |  | ✓ |  |  |
 | `hemera_hta` | Hemera Photo-Objects Thumbnails Archive (.hta) | `image/x-hemera-hta` | `image` | `hta` |  |  | ✓ |  |  |
 | `herad_adlib` | Herad / Cryo Interactive AdLib Music (.agd / .sdb / .sqx) | `audio/x-herad-adlib` | `audio` | `agd`, `sdb`, `sqx` |  |  | ✓ |  |  |
 | `hercules_dasd` | Hercules IBM System/370 & z/Architecture CKD / FBA DASD Image (CKD_P370 / CKD_C370) | `application/x-hercules-dasd` | `archive` | — |  |  | ✓ |  |  |
 | `hermes` | React Native Hermes JS bytecode (.hbc) | `application/x-hermes-bytecode` | `executable` | `hbc` |  |  | ✓ |  |  |
 | `hes` | PC Engine / TurboGrafx-16 Hudson Entertainment System Sound Format (.hes) | `audio/x-hes` | `audio` | `hes` |  |  | ✓ |  |  |
 | `hfe` | HxC Floppy Emulator disk image (.hfe) | `application/x-floppy-image` | `archive` | `hfe` |  |  | ✓ |  |  |
-| `hfs` | hfs | `application/x-hfs` | `unknown` | `hfs` |  |  | ✓ |  |  |
-| `hfst_ol_transducer` | Helsinki Finite-State Transducer Optimized Lookup (.hfstol) | `application/x-hfst-ol-transducer` | `database` | `hfstol` |  |  | ✓ |  |  |
+| `hfs` | Apple HFS filesystem image | `application/x-hfs` | `archive` | `hfs` |  |  | ✓ |  |  |
+| `hfst_ol_transducer` | Helsinki Finite-State Transducer Optimized Lookup (.hfstol) | `application/x-hfst-ol-transducer` | `application` | `hfstol` |  |  | ✓ |  |  |
 | `hhd_lpack` | HHD Software Localization Pack (.lpack) | `application/x-hhd-lpack` | `archive` | `lpack` |  |  | ✓ |  |  |
 | `hiew_ext` | SEN Hiew External Information / Names / Save File | `application/x-hiew-ext` | `application` | — |  |  | ✓ |  |  |
 | `highlogic_fcp` | High-Logic FontCreator Font Project (.fcp, 2013) High-Logic | `application/x-highlogic-fcp` | `font` | `fcp` |  |  | ✓ |  |  |
@@ -791,8 +805,8 @@ This reference lists the supported output content types (`output.label`) and det
 | `hlp` | MS Windows help | `application/winhlp` | `application` | `hlp` |  |  | ✓ | ✓ |  |
 | `holy_noise` | The Holy Noise Amiga Audio Module (.thn) | `audio/x-thn` | `audio` | `thn` |  |  | ✓ |  |  |
 | `homeworld_lif` | Relic Entertainment Homeworld Library Image Format Texture (.lif) | `image/x-homeworld-lif` | `image` | `lif` |  |  | ✓ |  |  |
-| `homeworld_mex` | Relic Entertainment Homeworld Mesh Extension Data (.mex) | `model/x-homeworld-mex` | `geometry` | `mex` |  |  | ✓ |  |  |
-| `hoops_hsf` | Tech Soft 3D HOOPS Stream File / SolidWorks eDrawings (.hsf / .easm) | `model/x-hoops-hsf` | `geometry` | `hsf`, `easm` |  |  | ✓ |  |  |
+| `homeworld_mex` | Relic Entertainment Homeworld Mesh Extension Data (.mex) | `model/x-homeworld-mex` | `image` | `mex` |  |  | ✓ |  |  |
+| `hoops_hsf` | Tech Soft 3D HOOPS Stream File / SolidWorks eDrawings (.hsf / .easm) | `model/x-hoops-hsf` | `image` | `hsf`, `easm` |  |  | ✓ |  |  |
 | `hp2100_abs` | Hewlett-Packard HP 2100 / HP 1000 Absolute Binary Paper Tape (.hpb / .abs, 1968) Hewlett-Packard | `application/x-hp2100-abs` | `executable` | `hpb`, `abs` |  |  | ✓ |  |  |
 | `hp2100_rel` | Hewlett-Packard HP 2100 / HP 1000 Relocatable Binary Paper Tape (.hpr / .rel, 1968) Hewlett-Packard | `application/x-hp2100-rel` | `executable` | `hpr`, `rel` |  |  | ✓ |  |  |
 | `hp48_bin` | HP 48 / HP 49 Calculator Binary Object (.hp / .grb) | `application/x-hp48` | `executable` | `hp`, `grb` |  |  | ✓ |  |  |
@@ -805,15 +819,15 @@ This reference lists the supported output content types (`output.label`) and det
 | `hsc_tracker` | Hannes Seifert HSC-Tracker OPL2 Module (.hsc) | `audio/x-hsc-tracker` | `audio` | `hsc` |  |  | ✓ |  |  |
 | `hsi_jpeg` | Handmade Software Image Alchemy HSI JPEG (.jpg / .hsi) | `image/x-hsi-jpeg` | `image` | `jpg`, `hsi` |  |  | ✓ |  |  |
 | `hsi_raw` | Handmade Software Image Alchemy HSI Raw Bitmap (.raw) | `image/x-hsi-raw` | `image` | `raw` |  |  | ✓ |  |  |
-| `hta` | HTML Application | `application/hta` | `code` | `hta` |  |  | ✓ |  |  |
+| `hta` | HTML Application | `application/hta` | `code` | `hta` | ✓ |  | ✓ |  |  |
 | `htaccess` | Apache access configuration | `text/x-apache-conf` | `code` | — | ✓ |  |  | ✓ |  |
 | `html` | HTML document | `text/html` | `code` | `html`, `htm`, `xhtml`, `xht` | ✓ |  | ✓ | ✓ |  |
 | `huawei_update_app` | Huawei / HiSilicon Firmware Update Package (UPDATE.APP) Huawei | `application/x-huawei-update-app` | `application` | `app` |  |  | ✓ |  |  |
-| `hve` | hve | `application/octet-stream` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `hve` | Windows Registry hive | `application/octet-stream` | `application` | `hve` |  |  | ✓ |  | ✓ |
 | `hwp` | Hangul Word Processor | `application/x-hwp` | `document` | `hwp` |  |  | ✓ |  |  |
 | `hxnf_troubleshoot` | HXNF Troubleshoot Diagnostic Dump (.troubleshoot) | `application/x-hxnf-troubleshoot` | `application` | `troubleshoot` |  |  | ✓ |  |  |
 | `hyper_archive` | Hyper Compressed Archive (.hyp) | `application/x-hyper-archive` | `archive` | `hyp` |  |  | ✓ |  |  |
-| `hyperplanning_hyp` | Index Education HYPERPLANNING Schedule Database (.hyp) | `application/x-hyperplanning-hyp` | `database` | `hyp` |  |  | ✓ |  |  |
+| `hyperplanning_hyp` | Index Education HYPERPLANNING Schedule Database (.hyp) | `application/x-hyperplanning-hyp` | `application` | `hyp` |  |  | ✓ |  |  |
 | `hyperwriter` | Ntergaid HyperWriter! Hypertext Document (.hw3 / .hw4) | `application/x-hyperwriter` | `document` | `hw3`, `hw4` |  |  | ✓ |  |  |
 | `hytera_fudx` | Hytera DMR Radio Firmware Upgrade Package (.fudx) Hytera Communications | `application/x-hytera-fudx` | `application` | `fudx` |  |  | ✓ |  |  |
 | `ibm_3740` | IBM 3740 / ECMA-58 Basic Exchange 8-Inch Floppy Image (.img / .dsk, 1973) IBM | `application/x-ibm-3740` | `archive` | `img`, `dsk` |  |  | ✓ |  |  |
@@ -826,30 +840,30 @@ This reference lists the supported output content types (`output.label`) and det
 | `ibm_stap_ctl` | IBM Guardium Windows S-TAP Circular Trace Log (.ctl) | `application/x-ibm-stap-ctl` | `application` | `ctl` |  |  | ✓ |  |  |
 | `ibm_terse` | IBM z/OS AMATERSE / TRSMAIN Tersed Data Set (PACK/SPACK) | `application/x-ibm-terse` | `archive` | `terse` |  |  | ✓ |  |  |
 | `ibmpc_ovl` | IBM PC Compiler Runtime Overlay (.ovl) | `application/x-ibmpc-ovl` | `executable` | `ovl` |  |  | ✓ |  |  |
-| `ibus_dict` | Red Hat IBus GVariant Emoji Dictionary (.dict) | `application/x-ibus-dict` | `database` | `dict` |  |  | ✓ |  |  |
-| `icc` | ICC profile | `application/vnd.iccprofile` | `unknown` | `icc` |  |  | ✓ |  | ✓ |
+| `ibus_dict` | Red Hat IBus GVariant Emoji Dictionary (.dict) | `application/x-ibus-dict` | `application` | `dict` |  |  | ✓ |  |  |
+| `icc` | ICC profile | `application/vnd.iccprofile` | `application` | `icc` |  |  | ✓ |  | ✓ |
 | `icns` | Mac OS X icon | `image/x-icns` | `image` | `icns` |  |  | ✓ | ✓ | ✓ |
 | `ico` | MS Windows icon resource | `image/vnd.microsoft.icon` | `image` | `ico` |  |  | ✓ | ✓ |  |
 | `ics` | Internet Calendaring and Scheduling | `text/calendar` | `application` | `ics` | ✓ |  | ✓ | ✓ |  |
 | `icy_tower_itr` | Free Lunch Design Icy Tower Replay Recording (ITR140, .itr) | `application/x-icy-tower-itr` | `archive` | `itr` |  |  | ✓ |  |  |
 | `id_roq` | id Software Quake III / Doom 3 RoQ Video (.roq) | `video/x-roq` | `video` | `roq` |  |  | ✓ |  |  |
 | `id_ted5` | id Software TED5 Tile Editor Game Maps Header (.wl1 / .wl6 / .map) | `application/x-id-ted5` | `archive` | `wl1`, `wl6`, `map` |  |  | ✓ |  |  |
-| `idatil` | Hex-Rays IDA Pro Type Information Library (.til) | `application/x-ida-til` | `database` | `til` |  |  | ✓ |  |  |
-| `idb` | Hex-Rays IDA Pro Disassembly Database (.idb / .i64) | `application/x-ida-database` | `database` | `idb`, `i64` |  |  | ✓ |  |  |
-| `idr_kb` | Interactive Delphi Reconstructor Knowledge Base (.kb, 2009) crypto2011 | `application/x-idr-kb` | `database` | `kb` |  |  | ✓ |  |  |
-| `idsp_spr` | id Software Quake / Valve Half-Life IDSP 2D/3D Sprite (.spr, 1996) id Software / Valve | `application/x-idsp-spr` | `geometry` | `spr` |  |  | ✓ |  |  |
+| `idatil` | Hex-Rays IDA Pro Type Information Library (.til) | `application/x-ida-til` | `application` | `til` |  |  | ✓ |  |  |
+| `idb` | Hex-Rays IDA Pro Disassembly Database (.idb / .i64) | `application/x-ida-database` | `application` | `idb`, `i64` |  |  | ✓ |  |  |
+| `idr_kb` | Interactive Delphi Reconstructor Knowledge Base (.kb, 2009) crypto2011 | `application/x-idr-kb` | `application` | `kb` |  |  | ✓ |  |  |
+| `idsp_spr` | id Software Quake / Valve Half-Life IDSP 2D/3D Sprite (.spr, 1996) id Software / Valve | `application/x-idsp-spr` | `image` | `spr` |  |  | ✓ |  |  |
 | `iebcopy_pds` | IBM z/OS IEBCOPY Unloaded Partitioned Data Set (COPYR1/COPYR2) | `application/x-ibm-iebcopy` | `archive` | — |  |  | ✓ |  |  |
 | `ifd` | Intel SPI Flash Descriptor (IFD) | `application/x-intel-ifd` | `application` | — |  |  | ✓ |  |  |
 | `iges` | IGES CAD exchange | `model/iges` | `image` | `iges`, `igs` | ✓ |  | ✓ |  |  |
 | `ignorefile` | Ignorefile | `text/plain` | `code` | — | ✓ |  |  | ✓ |  |
-| `igo_poi_kns` | NNG iGO Navigation KML POI Search Index (.kns) | `application/x-igo-poi-kns` | `database` | `kns` |  |  | ✓ |  |  |
+| `igo_poi_kns` | NNG iGO Navigation KML POI Search Index (.kns) | `application/x-igo-poi-kns` | `application` | `kns` |  |  | ✓ |  |  |
 | `il2cpp_metadata` | Unity Engine IL2CPP Global Metadata Binary (global-metadata.dat) | `application/x-il2cpp-metadata` | `executable` | `dat` |  |  | ✓ |  |  |
 | `ilbm` | Amiga IFF ILBM image | `image/x-ilbm` | `image` | `iff`, `ilbm`, `lbm` |  |  | ✓ |  |  |
-| `illusion_i3d` | Illusion Softworks LS3D Engine 3D Model (.i3d, 2002) Illusion Softworks | `model/x-illusion-i3d` | `geometry` | `i3d` |  |  | ✓ |  |  |
+| `illusion_i3d` | Illusion Softworks LS3D Engine 3D Model (.i3d, 2002) Illusion Softworks | `model/x-illusion-i3d` | `image` | `i3d` |  |  | ✓ |  |  |
 | `images_music_system` | Images Design Images Music System / Unicorn Tracker Amiga Module (.ims) | `audio/x-images-music-system` | `audio` | `ims` |  |  | ✓ |  |  |
 | `imago_imf` | Lutz Roeder Imago Orpheus Tracker Module (.imf) | `audio/x-imf` | `audio` | `imf` |  |  | ✓ |  |  |
 | `imd` | Dave Dunfield ImageDisk image (.imd) | `application/x-floppy-image` | `archive` | `imd` |  |  | ✓ |  |  |
-| `img` | img | `application/octet-stream` | `unknown` | `img` |  |  | ✓ |  |  |
+| `img` | FAT disk image | `application/octet-stream` | `archive` | `img` |  |  | ✓ |  |  |
 | `imp_archive` | Technelysium IMP Compressed Archive (.imp) | `application/x-imp-archive` | `archive` | `imp` |  |  | ✓ |  |  |
 | `imploder` | Amiga File Imploder Compressed File (IMP!) | `application/x-imploder` | `archive` | — |  |  | ✓ |  |  |
 | `imuse_mcmp` | LucasArts iMUSE MCMP Compressed Audio (.imc) | `audio/x-imuse-mcmp` | `audio` | `imc` |  |  | ✓ |  |  |
@@ -859,11 +873,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `infocrypt_icsl` | Infocrypt ICS Encrypted Audit Log (.icsl) | `application/x-infocrypt-icsl` | `application` | `icsl` |  |  | ✓ |  |  |
 | `infofile_flr` | InfoFile FLR Database (.flr, PRONOM fmt/1785) | `application/x-infofile-flr` | `document` | `flr` |  |  | ✓ |  |  |
 | `infogrames_ins` | Infogrames / Rob Hubbard II Amiga Sample Bank (.ins) | `audio/x-infogrames-ins` | `audio` | `ins` |  |  | ✓ |  |  |
-| `infotrieve_tpx` | INFOTrieve Technologies TPX Record (.tpx, INFOTrieve Technologies) | `application/x-infotrieve-tpx` | `database` | `tpx` |  |  | ✓ |  |  |
+| `infotrieve_tpx` | INFOTrieve Technologies TPX Record (.tpx, INFOTrieve Technologies) | `application/x-infotrieve-tpx` | `application` | `tpx` |  |  | ✓ |  |  |
 | `ini` | INI configuration file | `text/plain` | `text` | `ini` | ✓ |  |  | ✓ |  |
-| `inmagic_dbtext` | Inmagic DB/TextWorks Database File (.dbs / .btx / .tba / .ixl) | `application/x-inmagic-dbtextworks` | `database` | `dbs`, `btx`, `tba`, `ixl` |  |  | ✓ |  |  |
+| `inmagic_dbtext` | Inmagic DB/TextWorks Database File (.dbs / .btx / .tba / .ixl) | `application/x-inmagic-dbtextworks` | `application` | `dbs`, `btx`, `tba`, `ixl` |  |  | ✓ |  |  |
 | `inno_setup` | Jordan Russell Inno Setup Installer Data / Log / Messages (.dat / .msg / .bin) | `application/x-innosetup` | `archive` | `dat`, `msg`, `bin` |  |  | ✓ |  |  |
-| `innodb_tablespace` | MySQL / MariaDB InnoDB Tablespace (.ibd / ibdata1) | `application/x-innodb-tablespace` | `database` | `ibd` |  |  | ✓ |  |  |
+| `innodb_tablespace` | MySQL / MariaDB InnoDB Tablespace (.ibd / ibdata1) | `application/x-innodb-tablespace` | `application` | `ibd` |  |  | ✓ |  |  |
 | `installer_vise_xyz` | MindVision Installer VISE Metadata Container (ESIVCSIM, miscdata.xyz) | `application/x-installer-vise-xyz` | `archive` | `xyz` |  |  | ✓ |  |  |
 | `installshield_ins` | InstallShield Compiled Script (.ins) | `application/x-installshield-ins` | `executable` | `ins` |  |  | ✓ |  |  |
 | `installshield_inx` | InstallShield Compiled Rules Script (.inx / .ins) | `application/x-installshield-inx` | `executable` | `inx`, `ins` |  |  | ✓ |  |  |
@@ -882,7 +896,8 @@ This reference lists the supported output content types (`output.label`) and det
 | `internetshortcut` | MS Windows Internet shortcut | `application/x-mswinurl` | `application` | `url` | ✓ |  | ✓ | ✓ |  |
 | `interplay_acm` | Interplay Entertainment ACM Compressed Audio (.acm) | `audio/x-interplay-acm` | `audio` | `acm` |  |  | ✓ |  |  |
 | `ion_pml_dgm` | Power Measurement / Schneider Electric ION Enterprise PML User Diagram (.dgm) Power Measurement | `application/x-ion-pml-dgm` | `document` | `dgm` |  |  | ✓ |  |  |
-| `iosapp` | iosapp | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `iosapp` | iOS app package | `application/octet-stream` | `executable` | `ipa` |  |  | ✓ |  |  |
+| `ips_patch` | International Patching System binary patch | `application/x-ips-patch` | `application` | `ips`, `ebp` |  |  | ✓ |  |  |
 | `ipynb` | Jupyter notebook | `application/json` | `code` | `ipynb` | ✓ |  | ✓ | ✓ |  |
 | `irlog1_log` | IRLOG1 ECDSA-Signed Incident Response Log (.irlog) | `application/x-irlog1-log` | `application` | `irlog` |  |  | ✓ |  |  |
 | `is3_archive` | InstallShield v3 Compressed Installer Archive (_INST32I.EX_ / .EX_) | `application/x-installshield` | `archive` | `ex_` |  |  | ✓ |  |  |
@@ -897,15 +912,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `ivf` | Duck TrueMotion / On2 / AOMedia IVF Video Container (.ivf) | `video/x-ivf` | `video` | `ivf` |  |  | ✓ |  |  |
 | `iw4x_heat` | IW4x Call of Duty: Modern Warfare 2 Multiplayer Heatmap (.iw4heat) | `application/x-iw4x-heat` | `archive` | `iw4heat` |  |  | ✓ |  |  |
 | `iwlwifi_ucode` | Intel PRO/Wireless & Wi-Fi 6/7 Microcode Image (.ucode, IWL\\\\n) | `application/x-intel-iwlwifi-ucode` | `application` | `ucode` |  |  | ✓ |  |  |
-| `ix_index` | IX Binary Database Index (.ix) | `application/x-ix-index` | `database` | `ix` |  |  | ✓ |  |  |
+| `ix_index` | IX Binary Database Index (.ix) | `application/x-ix-index` | `application` | `ix` |  |  | ✓ |  |  |
 | `ixalance_ixs` | Shortcut Ixalance Impulse Tracker Synth Module (.ixs) | `audio/x-ixs` | `audio` | `ixs` |  |  | ✓ |  |  |
-| `j3d` | Nintendo GameCube / Wii JSystem 3D Model / Animation (.bmd / .bdl / .bck / .btk / .brk) | `model/x-nintendo-j3d` | `geometry` | `bmd`, `bdl`, `bck`, `btk`, `brk` |  |  | ✓ |  |  |
-| `jackhammer_jmf` | J.A.C.K. / Jackhammer Binary Map (.jmf, 2006) Jackhammer team / Chain Studios | `application/x-jackhammer-jmf` | `geometry` | `jmf` |  |  | ✓ |  |  |
+| `j3d` | Nintendo GameCube / Wii JSystem 3D Model / Animation (.bmd / .bdl / .bck / .btk / .brk) | `model/x-nintendo-j3d` | `image` | `bmd`, `bdl`, `bck`, `btk`, `brk` |  |  | ✓ |  |  |
+| `jackhammer_jmf` | J.A.C.K. / Jackhammer Binary Map (.jmf, 2006) Jackhammer team / Chain Studios | `application/x-jackhammer-jmf` | `image` | `jmf` |  |  | ✓ |  |  |
 | `jam_packer` | Atari ST JAM Packer Compressed Data (LSD! / LZH! / LZW!) | `application/x-atari-jam-packer` | `archive` | — |  |  | ✓ |  |  |
 | `jamcracker_jam` | M. Gemmel JamCracker Pro Amiga Tracker Module (.jam, BeEp) | `audio/x-jamcracker` | `audio` | `jam` |  |  | ✓ |  |  |
 | `jar` | Java archive data (JAR) | `application/java-archive` | `archive` | `jar`, `klib` |  |  | ✓ | ✓ |  |
 | `jason_page_old` | Jason Page Old Amiga Music Module (.jpo) | `audio/x-jason-page-old` | `audio` | `jpo` |  |  | ✓ |  |  |
 | `java` | Java source | `text/x-java` | `code` | `java` | ✓ |  |  | ✓ |  |
+| `java_pack200` | Java Pack200 compressed JAR archive | `application/x-java-pack200` | `archive` | `pack` |  |  | ✓ |  |  |
 | `java_webstart_idx` | Oracle Java Web Start Deployment Cache Index (.idx) | `application/x-java-webstart-idx` | `application` | `idx` |  |  | ✓ |  |  |
 | `javabytecode` | Java compiled bytecode | `application/x-java-applet` | `executable` | `class` |  |  | ✓ | ✓ | ✓ |
 | `javascript` | JavaScript source | `application/javascript` | `code` | `js`, `mjs`, `cjs` | ✓ |  |  | ✓ |  |
@@ -913,7 +929,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `jbig2` | ITU-T T.88 / ISO/IEC 14492 JBIG2 Bi-Level Image (.jb2 / .jbig2) | `image/x-jbig2` | `image` | `jb2`, `jbig2` |  |  | ✓ |  |  |
 | `jboot_sch2` | JBOOT SCH2 Second-Stage Kernel Header Image (.bin) | `application/x-jboot-sch2` | `application` | `bin` |  |  | ✓ |  |  |
 | `jeroen_tel_jt` | Jeroen Tel / Maniacs of Noise Amiga Module (.jt) | `audio/x-jeroen-tel-jt` | `audio` | `jt` |  |  | ✓ |  |  |
-| `jetbrains_phm_at` | JetBrains IntelliJ / Kotlin PersistentHashMap Value Storage (.values.at) | `application/x-jetbrains-phm` | `database` | `values` |  |  | ✓ |  |  |
+| `jetbrains_phm_at` | JetBrains IntelliJ / Kotlin PersistentHashMap Value Storage (.values.at) | `application/x-jetbrains-phm` | `application` | `values` |  |  | ✓ |  |  |
 | `jffs2` | Red Hat JFFS2 Flash Filesystem Image (.jffs2) | `application/x-jffs2` | `archive` | `jffs2` |  |  | ✓ |  |  |
 | `jfx1` | GMM Entertainment JFX1 / JPK1 Compressed Archive (.jpk) | `application/x-jfx1` | `archive` | `jpk` |  |  | ✓ |  |  |
 | `jgxp_package` | JGXP Game Resource Package (.gxp) | `application/x-jgxp-package` | `archive` | `gxp` |  |  | ✓ |  |  |
@@ -923,7 +939,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `jng` | JPEG network graphics | `image/jng` | `image` | `jng` |  |  | ✓ |  | ✓ |
 | `jnlp` | Java Network Launch Protocol | `application/x-java-jnlp-file` | `code` | `jnlp` | ✓ |  | ✓ |  |  |
 | `joda_tz` | Joda-Time Compiled Time Zone (DateTimeZone) | `application/x-joda-zoneinfo` | `application` | — |  |  | ✓ |  |  |
-| `jp2` | jpeg2000 | `image/jpeg2000` | `image` | `jp2` |  |  | ✓ | ✓ |  |
+| `jp2` | JPEG 2000 image | `image/jpeg2000` | `image` | `jp2` |  |  | ✓ | ✓ |  |
 | `jp2_pgx` | ISO/IEC 15444-4 JPEG 2000 PGX Verification Component Image (.pgx) | `image/x-jp2-pgx` | `image` | `pgx` |  |  | ✓ |  |  |
 | `jpeg` | JPEG image data | `image/jpeg` | `image` | `jpg`, `jpeg` |  |  | ✓ | ✓ |  |
 | `jphp_module` | JPHP (DevelNext) Compiled PHP-on-JVM Module (.phb) | `application/x-jphp-module` | `executable` | `phb` |  |  | ✓ |  |  |
@@ -935,6 +951,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `julia` | Julia source | `text/x-julia` | `code` | `jl` | ✓ |  |  | ✓ |  |
 | `julia_ji` | Julia Project Precompiled Module Image (.ji) | `application/x-julia-ji` | `executable` | `ji` |  |  | ✓ |  |  |
 | `jumbf_c2pa` | ISO/IEC 19566-5 JUMBF / C2PA Content Credentials Manifest (.jumbf / .c2pa, 2019) JPEG / C2PA | `application/x-c2pa-manifest-store` | `application` | `jumbf`, `c2pa` |  |  | ✓ |  |  |
+| `jumplist` | Windows Jump List | `application/x-windows-jump-list` | `application` | `customDestinations-ms`, `automaticDestinations-ms` |  |  | ✓ |  |  |
 | `jvc_everio_moi` | JVC Everio Camcorder Media Object Information Sidecar (.moi) | `application/x-jvc-moi` | `video` | `moi` |  |  | ✓ |  |  |
 | `jwlaunch_p2` | Java Web Start Standalone Launcher Bundle (.p2) | `application/x-jwlaunch-p2` | `archive` | `p2` |  |  | ✓ |  |  |
 | `jxl` | JPEG XL | `image/jxl` | `image` | `jxl` |  |  | ✓ |  |  |
@@ -943,20 +960,20 @@ This reference lists the supported output content types (`output.label`) and det
 | `kaspersky_upds` | Kaspersky Anti-Virus UPDS Gzip Signature Database (.kdc, 2006) Kaspersky Lab | `application/x-kaspersky-upds` | `archive` | `kdc` |  |  | ✓ |  |  |
 | `kd_red` | Knowledge Dynamics RED Compressed Installer File (.001 / .red) | `application/x-kd-red` | `archive` | `red` |  |  | ✓ |  |  |
 | `kde_kwallet` | KDE KWallet Credential Store (.kwl) | `application/x-kwallet` | `application` | `kwl` |  |  | ✓ |  |  |
-| `keepass` | KeePass Password Safe Encrypted Database (.kdb / .kdbx) | `application/x-keepass2` | `database` | `kdb`, `kdbx` |  |  | ✓ |  |  |
+| `keepass` | KeePass Password Safe Encrypted Database (.kdb / .kdbx) | `application/x-keepass2` | `application` | `kdb`, `kdbx` |  |  | ✓ |  |  |
 | `kens_adlib_ksm` | Ken Silverman AdLib Music (.ksm) | `audio/x-kens-ksm` | `audio` | `ksm` |  |  | ✓ |  |  |
 | `kens_digital_kdm` | Ken Silverman Digital Music (.kdm) | `audio/x-kens-kdm` | `audio` | `kdm` |  |  | ✓ |  |  |
-| `keras` | Keras model archive | `application/octet-stream` | `model` | `keras` |  |  | ✓ |  | ✓ |
+| `keras` | Keras model archive | `application/octet-stream` | `application` | `keras` |  |  | ✓ |  | ✓ |
 | `kerberos_kirbi` | Kerberos v5 KRB-CRED Credential Ticket (.kirbi) | `application/x-kerberos-kirbi` | `application` | `kirbi` |  |  | ✓ |  |  |
 | `keychain` | Apple macOS Keychain Encrypted Credential Store (.keychain) | `application/x-apple-keychain` | `application` | `keychain` |  |  | ✓ |  |  |
 | `keyence_lj_ljhp` | Keyence LJ-X8000 / LJ-V7000 Series Laser Profiler Settings (.ljhp) | `application/x-keyence-ljhp` | `application` | `ljhp` |  |  | ✓ |  |  |
 | `kgb` | KGB Archiver Compressed Archive (.kgb) | `application/x-kgb-archive` | `archive` | `kgb` |  |  | ✓ |  |  |
 | `kill_la_kill_dgkp` | APLUS / Arc System Works Kill la Kill: IF DGKP Asset Archive (.pac / .lyt) | `application/x-kill-la-kill-dgkp` | `archive` | `pac`, `lyt` |  |  | ✓ |  |  |
-| `kindle_drmion` | Amazon Kindle KFX DRM-Protected Ion Voucher (.kfx / .azw8, \\\\xEADRMION\\\\xEE) | `application/vnd.amazon.kfx-drm` | `database` | `kfx`, `azw8` |  |  | ✓ |  |  |
-| `kindle_kfx` | Amazon Kindle Format 10 Container (.kfx, CONT) | `application/vnd.amazon.kfx` | `database` | `kfx` |  |  | ✓ |  |  |
+| `kindle_drmion` | Amazon Kindle KFX DRM-Protected Ion Voucher (.kfx / .azw8, \\\\xEADRMION\\\\xEE) | `application/vnd.amazon.kfx-drm` | `application` | `kfx`, `azw8` |  |  | ✓ |  |  |
+| `kindle_kfx` | Amazon Kindle Format 10 Container (.kfx, CONT) | `application/vnd.amazon.kfx` | `application` | `kfx` |  |  | ✓ |  |  |
 | `klei_ktex` | Klei Entertainment KTEX Game Texture (.tex, 2013) Klei Entertainment | `image/x-klei-ktex` | `image` | `tex` |  |  | ✓ |  |  |
-| `kml` | Keyhole Markup Language | `application/vnd.google-earth.kml+xml` | `gis` | `kml` | ✓ |  | ✓ |  | ✓ |
-| `kmz` | Keyhole Markup Language archive | `application/vnd.google-earth.kmz` | `gis` | `kmz` |  |  | ✓ |  |  |
+| `kml` | Keyhole Markup Language | `application/vnd.google-earth.kml+xml` | `application` | `kml` | ✓ |  | ✓ |  | ✓ |
+| `kmz` | Keyhole Markup Language archive | `application/vnd.google-earth.kmz` | `application` | `kmz` |  |  | ✓ |  |  |
 | `koala` | Commodore 64 Koala Painter image | `application/octet-stream` | `image` | `koa` |  |  | ✓ |  |  |
 | `kodak_dc20_preset_pst` | Eastman Kodak DC20 Digital Camera Preset (.pst, 1996) Kodak | `application/x-kodak-dc20-preset-pst` | `application` | `pst` |  |  | ✓ |  |  |
 | `kodak_photo_cd_info_pcd` | Eastman Kodak Photo CD Disc Information (INFO.PCD, 1992) Kodak | `application/x-kodak-photo-cd-info-pcd` | `image` | `pcd` |  |  | ✓ |  |  |
@@ -965,7 +982,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `koei_tecmo_g1t` | Koei Tecmo G1T Texture Archive (.g1t) | `image/x-koei-tecmo-g1t` | `image` | `g1t` |  |  | ✓ |  |  |
 | `koei_tecmo_xws` | Koei Tecmo XWS Wave Stream Audio (.xws) | `audio/x-koei-tecmo-xws` | `audio` | `xws` |  |  | ✓ |  |  |
 | `kohan_snd` | TimeGate Studios Kohan KA Sound Archive (.snd, 2001) TimeGate Studios | `application/x-kohan-snd` | `archive` | `snd` |  |  | ✓ |  |  |
-| `kompas_3d` | ASCON KOMPAS-3D CAD Drawing / Fragment / Model (.cdw / .frw / .m3d) | `application/x-kompas-3d` | `geometry` | `cdw`, `frw`, `m3d` |  |  | ✓ |  |  |
+| `kompas_3d` | ASCON KOMPAS-3D CAD Drawing / Fragment / Model (.cdw / .frw / .m3d) | `application/x-kompas-3d` | `image` | `cdw`, `frw`, `m3d` |  |  | ✓ |  |  |
 | `kontakt_hsin_nki` | Native Instruments Kontakt Monolith Instrument (.nki) | `application/x-kontakt-hsin-nki` | `audio` | `nki` |  |  | ✓ |  |  |
 | `kontakt_ncw` | Native Instruments Kontakt Lossless Compressed Wave (.ncw) | `audio/x-kontakt-ncw` | `audio` | `ncw` |  |  | ✓ |  |  |
 | `kontext_lat` | KONTEXT DOS Word Processor Printer/Keyboard Driver (.lat) | `application/x-kontext-lat` | `application` | `lat` |  |  | ✓ |  |  |
@@ -973,11 +990,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `krita_tile_data` | Krita Layer Tile Data (.kra layer, 2009) KDE / Krita Foundation | `application/x-krita-tile-data` | `image` | `kra` |  |  | ✓ |  |  |
 | `krom_mork_res` | KROM / MORK 64-Bit Resource Table (.1 / .10d0) | `application/x-krom-mork-res` | `archive` | `10d0` |  |  | ✓ |  |  |
 | `kryoflux_raw` | Software Preservation Society KryoFlux Raw Flux Stream (.raw) | `application/x-kryoflux-raw` | `archive` | `raw` |  |  | ✓ |  |  |
-| `ksp_mu` | Squad Kerbal Space Program Part 3D Model (.mu) | `model/x-ksp-mu` | `geometry` | `mu` |  |  | ✓ |  |  |
+| `ksp_mu` | Squad Kerbal Space Program Part 3D Model (.mu) | `model/x-ksp-mu` | `image` | `mu` |  |  | ✓ |  |  |
 | `kss` | MSX / Sega Master System KSS Chiptune Audio (KSCC / KSSX) | `audio/x-kss` | `audio` | — |  |  | ✓ |  |  |
 | `kt` | kometbomb Klystrack Chiptune Song (.kt) | `audio/x-kt` | `audio` | `kt` |  |  | ✓ |  |  |
-| `kudo_catalog_db` | Imspace Kudo Image Browser Catalog Database (.kdb, 1992) Imspace Systems | `application/x-kudo-kdb` | `database` | `kdb` |  |  | ✓ |  |  |
-| `kudo_hash_index` | Imspace Kudo Image Browser Hash Index (.hsh, 1992) Imspace Systems | `application/x-kudo-hsh` | `database` | `hsh` |  |  | ✓ |  |  |
+| `kudo_catalog_db` | Imspace Kudo Image Browser Catalog Database (.kdb, 1992) Imspace Systems | `application/x-kudo-kdb` | `application` | `kdb` |  |  | ✓ |  |  |
+| `kudo_hash_index` | Imspace Kudo Image Browser Hash Index (.hsh, 1992) Imspace Systems | `application/x-kudo-hsh` | `application` | `hsh` |  |  | ✓ |  |  |
 | `kugou_music_kgm` | KuGou Music Encrypted Audio Container (.kgm / .vpr) | `application/x-kugou-music-kgm` | `audio` | `kgm`, `vpr` |  |  | ✓ |  |  |
 | `kvag_audio` | Simon & Schuster Interactive KVAG ADPCM Audio (.vag) | `audio/x-kvag` | `audio` | `vag` |  |  | ✓ |  |  |
 | `kwaj` | Microsoft KWAJ compressed member | `application/x-ms-compress` | `archive` | — |  |  | ✓ |  |  |
@@ -987,14 +1004,14 @@ This reference lists the supported output content types (`output.label`) and det
 | `labgruppen_ipxpreset` | Lab.gruppen IPX Series Amplifier DSP Preset (.ipxpreset) Lab.gruppen | `application/x-labgruppen-ipxpreset` | `audio` | `ipxpreset` |  |  | ✓ |  |  |
 | `larian_lsof` | Larian Studios LSOF Binary Resource (.lsf, 2014) Larian Studios | `application/x-larian-lsof` | `application` | `lsf` |  |  | ✓ |  |  |
 | `larian_lspk` | Larian Studios Divinity / Baldur's Gate 3 LSPK Package (.pak / .lsv, 2014) Larian Studios | `application/x-larian-lspk` | `archive` | `pak`, `lsv` |  |  | ✓ |  |  |
-| `las` | LAS point cloud | `application/octet-stream` | `gis` | `las` |  |  | ✓ |  |  |
+| `las` | LAS point cloud | `application/octet-stream` | `application` | `las` |  |  | ✓ |  |  |
 | `latex` | LaTeX document | `text/x-tex` | `text` | `tex`, `sty` | ✓ |  | ✓ | ✓ |  |
 | `lattice_bitstream` | Lattice iCE40 / ECP5 / MachXO / Nexus FPGA Bitstream (.bit / .bin) Lattice Semiconductor | `application/x-lattice-bitstream` | `application` | `bit`, `bin` |  |  | ✓ |  |  |
 | `laxity_pt` | Laxity Amiga Powertracker Module (.pt) | `audio/x-laxity-pt` | `audio` | `pt` |  |  | ✓ |  |  |
-| `layaair_mesh_lm` | LayaAir 3D Engine Binary Mesh (.lm) | `model/x-layaair-lm` | `geometry` | `lm` |  |  | ✓ |  |  |
+| `layaair_mesh_lm` | LayaAir 3D Engine Binary Mesh (.lm) | `model/x-layaair-lm` | `image` | `lm` |  |  | ✓ |  |  |
 | `lbr` | CP/M LU / LBR Library Archive (.lbr) | `application/x-cpm-lbr` | `archive` | `lbr` |  |  | ✓ |  |  |
 | `lcio_sio` | Linear Collider I/O SIO Event Stream (.slcio) | `application/x-lcio-sio` | `application` | `slcio` |  |  | ✓ |  |  |
-| `ldb` | ASCII / Enterbrain RPG Maker 2000 / 2003 LCF Database / Map / Save (.ldb / .lmt / .lmu / .lsd) | `application/x-lcf-database` | `database` | `ldb`, `lmt`, `lmu`, `lsd` |  |  | ✓ |  |  |
+| `ldb` | ASCII / Enterbrain RPG Maker 2000 / 2003 LCF Database / Map / Save (.ldb / .lmt / .lmu / .lsd) | `application/x-lcf-database` | `application` | `ldb`, `lmt`, `lmu`, `lsd` |  |  | ✓ |  |  |
 | `leadtools_cmp` | LEADTOOLS Compressed Image (.cmp, PRONOM fmt/1337) | `image/x-leadtools-cmp` | `document` | `cmp` |  |  | ✓ |  |  |
 | `leggless_lme` | Leggless / Silents UK Amiga Music Editor Module (.lme) | `audio/x-lme` | `audio` | `lme` |  |  | ✓ |  |  |
 | `lego_alp_tun` | High Voltage Software / LEGO Racers ALP Audio (.tun) | `audio/x-lego-alp` | `audio` | `tun` |  |  | ✓ |  |  |
@@ -1005,13 +1022,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `lenovo_logdat` | Lenovo Smart Engine XOR-Obfuscated Installer Log (.logdat) | `application/x-lenovo-logdat` | `application` | `logdat` |  |  | ✓ |  |  |
 | `leonardo_image_format_leo` | Leonardo Image Format (.leo, PRONOM fmt/1217) | `application/x-leonardo-image-format-leo` | `document` | `leo` |  |  | ✓ |  |  |
 | `leveldb` | LevelDB | `application/octet-stream` | `application` | `ldb`, `log` |  |  | ✓ |  |  |
-| `lfm2_lfmat` | LFM2 3D Material Definition (.lfmat) | `application/x-lfm2-lfmat` | `geometry` | `lfmat` |  |  | ✓ |  |  |
+| `lfm2_lfmat` | LFM2 3D Material Definition (.lfmat) | `application/x-lfm2-lfmat` | `image` | `lfmat` |  |  | ✓ |  |  |
 | `lha` | LHarc archive | `application/x-lha` | `archive` | `lha`, `lzh` |  |  | ✓ | ✓ | ✓ |
-| `libgdx_g3db` | libGDX UBJSON Binary 3D Model (.g3db) | `model/x-libgdx-g3db` | `geometry` | `g3db` |  |  | ✓ |  |  |
+| `libgdx_g3db` | libGDX UBJSON Binary 3D Model (.g3db) | `model/x-libgdx-g3db` | `image` | `g3db` |  |  | ✓ |  |  |
 | `liblzg` | Marcus Geelnard liblzg Compressed Stream (.lzg) | `application/x-lzg` | `archive` | `lzg` |  |  | ✓ |  |  |
-| `lightwave` | LightWave object / scene | `application/octet-stream` | `geometry` | `lwo`, `lws` |  |  | ✓ |  |  |
-| `lineage2_unreal_pkg` | NCSoft Lineage II Encrypted Unreal Engine Package (Lineage2Ver, .usx / .ukx / .utx) | `application/x-lineage2-unreal-pkg` | `geometry` | `usx`, `ukx`, `utx` |  |  | ✓ |  |  |
-| `lingea_lld` | Lingea Lexicon Bilingual Dictionary Database (.lld, 2002) Lingea s.r.o. | `application/x-lingea-lld` | `database` | `lld` |  |  | ✓ |  |  |
+| `lightwave` | LightWave object / scene | `application/octet-stream` | `image` | `lwo`, `lws` |  |  | ✓ |  |  |
+| `lineage2_unreal_pkg` | NCSoft Lineage II Encrypted Unreal Engine Package (Lineage2Ver, .usx / .ukx / .utx) | `application/x-lineage2-unreal-pkg` | `image` | `usx`, `ukx`, `utx` |  |  | ✓ |  |  |
+| `lingea_lld` | Lingea Lexicon Bilingual Dictionary Database (.lld, 2002) Lingea s.r.o. | `application/x-lingea-lld` | `application` | `lld` |  |  | ✓ |  |  |
 | `linux_kmod_index` | Linux kmod / module-init-tools Binary Module Index (.bin, 2009) Alan Jenkins | `application/x-linux-kmod-index` | `application` | `bin` |  |  | ✓ |  |  |
 | `linux_perf` | Linux Kernel perf.data Performance Profile (PERFILE2) | `application/x-linux-perf-data` | `application` | — |  |  | ✓ |  |  |
 | `linux_psf` | Linux Console PC Screen Font (PSF1 / PSF2) | `application/x-font-linux-psf` | `font` | — |  |  | ✓ |  |  |
@@ -1020,29 +1037,29 @@ This reference lists the supported output content types (`output.label`) and det
 | `lisp` | Lisp source | `text/x-lisp` | `code` | `lisp`, `lsp`, `l`, `cl` | ✓ |  |  | ✓ |  |
 | `lithtech_rez` | Monolith LithTech Engine RezMgr Resource Archive (.rez, 1998) Monolith Productions | `application/x-lithtech-rez` | `archive` | `rez` |  |  | ✓ |  |  |
 | `littlefs` | ARM Mbed littlefs Microcontroller Flash Filesystem | `application/x-littlefs-image` | `archive` | — |  |  | ✓ |  |  |
-| `live2d_cmo3` | Live2D Cubism 3+ Editor Model Project (.cmo3 / .can3, 2017) Live2D | `application/x-live2d-cmo3` | `geometry` | `cmo3`, `can3` |  |  | ✓ |  |  |
+| `live2d_cmo3` | Live2D Cubism 3+ Editor Model Project (.cmo3 / .can3, 2017) Live2D | `application/x-live2d-cmo3` | `image` | `cmo3`, `can3` |  |  | ✓ |  |  |
 | `livecode` | Runtime Revolution / LiveCode Stack (.rev / .livecode) | `application/x-livecode-stack` | `document` | `rev`, `livecode` |  |  | ✓ |  |  |
 | `llvm_bitcode` | LLVM bitcode | `application/octet-stream` | `executable` | `bc` |  |  | ✓ |  | ✓ |
 | `llvm_ir` | LLVM textual IR | `text/plain` | `code` | `ll` | ✓ |  | ✓ |  |  |
 | `llvm_profdata` | LLVM InstrProf Indexed / Raw Coverage Profile Data (.profdata / .profraw) | `application/x-llvm-profdata` | `executable` | `profdata`, `profraw` |  |  | ✓ |  |  |
-| `lmdb` | LMDB | `application/octet-stream` | `database` | `mdb` |  |  | ✓ |  |  |
+| `lmdb` | LMDB | `application/octet-stream` | `application` | `mdb` |  |  | ✓ |  |  |
 | `lnk` | MS Windows shortcut | `application/x-ms-shortcut` | `application` | `lnk` |  |  | ✓ | ✓ | ✓ |
 | `lob_multipak` | LOB's File Compressor / Multipak Amiga Data Stream (.lob) | `application/x-lob-multipak` | `archive` | `lob` |  |  | ✓ |  |  |
-| `locale_strndx` | Sequential Offset/Length Localization String Index (.strndx) | `application/x-locale-strndx` | `database` | `strndx` |  |  | ✓ |  |  |
+| `locale_strndx` | Sequential Offset/Length Localization String Index (.strndx) | `application/x-locale-strndx` | `application` | `strndx` |  |  | ✓ |  |  |
 | `locoscript` | Locomotive Software LocoScript Document (.loc) | `application/x-locoscript` | `document` | `loc` |  |  | ✓ |  |  |
 | `logitech_compress` | Logitech LGEXPAND Compressed Installer File (.ex_ / .dl_ / .cu_) | `application/x-logitech-compress` | `archive` | `ex_`, `dl_`, `cu_` |  |  | ✓ |  |  |
 | `loriciel_bnks` | Loriciel Amiga Sample Bank (.bnk) | `audio/x-loriciel-bnks` | `audio` | `bnk` |  |  | ✓ |  |  |
 | `lotus_123_install_dat` | Lotus 1-2-3 Release 3 Installation Driver Database (LOTUS.DAT, 1989) Lotus | `application/x-lotus-123-install-dat` | `document` | `dat` |  |  | ✓ |  |  |
 | `lotus_cmz` | Lotus Ami Pro CMZ Compressed Archive (.cmz) | `application/x-lotus-cmz` | `archive` | `cmz` |  |  | ✓ |  |  |
 | `lpac` | Tilman Liebchen LPAC Lossless Predictive Audio Compressor (.pac, 1999) TU Berlin | `audio/x-lpac` | `audio` | `pac` |  |  | ✓ |  |  |
-| `lrz` | LRZip | `application/x-lrzip` | `unknown` | `lrz` |  |  | ✓ |  | ✓ |
+| `lrz` | LRZip | `application/x-lrzip` | `archive` | `lrz` |  |  | ✓ |  | ✓ |
 | `lsstat_stat` | LSSTAT License/System Status Record (.stat) | `application/x-lsstat-stat` | `application` | `stat` |  |  | ✓ |  |  |
 | `lua` | Lua | `text/plain` | `code` | `lua` | ✓ |  |  | ✓ |  |
 | `luabytecode` | Lua bytecode | `application/octet-stream` | `executable` | `luac` |  |  | ✓ |  | ✓ |
 | `lucasarts_gob` | LucasArts Dark Forces GOB Archive (.gob) | `application/x-lucasarts-gob` | `archive` | `gob` |  |  | ✓ |  |  |
 | `lucasarts_laa` | LucasArts AdLib Audio Music (.laa) | `audio/x-lucasarts-laa` | `audio` | `laa` |  |  | ✓ |  |  |
 | `lucasarts_sou` | LucasArts iMUSE / Monster.SOU VCTL Voice Audio (.sou) | `audio/x-lucasarts-sou` | `audio` | `sou` |  |  | ✓ |  |  |
-| `lucene_si` | Apache Lucene Codec Segment Index File (.si / .cfe / .cfs) | `application/x-lucene-codec` | `database` | `si`, `cfe`, `cfs` |  |  | ✓ |  |  |
+| `lucene_si` | Apache Lucene Codec Segment Index File (.si / .cfe / .cfs) | `application/x-lucene-codec` | `application` | `si`, `cfe`, `cfs` |  |  | ✓ |  |  |
 | `lurawave_lwf` | LuraTech LuraWave Wavelet Bitmap (.lwf) | `image/x-lurawave` | `image` | `lwf` |  |  | ✓ |  |  |
 | `luxonix_purity_pth` | Luxonix / Sonic Cat Purity Rompler Synthesizer Patch (.pth, 2005) Luxonix | `application/x-luxonix-purity-pth` | `audio` | `pth` |  |  | ✓ |  |  |
 | `lytro_lfp` | Lytro Light Field Picture Container (.lfp / .lfr) | `application/x-lytro-lfp` | `image` | `lfp`, `lfr` |  |  | ✓ |  |  |
@@ -1054,7 +1071,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `lzop` | lzop LZO compressed file (.lzo) | `application/x-lzop` | `archive` | `lzo` |  |  | ✓ |  |  |
 | `lzp1` | Charles Bloom LZP1 Compressed Stream (.lzp) | `application/x-lzp1` | `archive` | `lzp` |  |  | ✓ |  |  |
 | `lzsa` | Emmanuel Marty LZSA Compressed Stream (.lzsa) | `application/x-lzsa` | `archive` | `lzsa` |  |  | ✓ |  |  |
-| `lzx` | lzx | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `lzx` | LZX archive | `application/octet-stream` | `archive` | `lzx` |  |  | ✓ |  |  |
 | `m3u` | M3U playlist | `text/plain` | `application` | `m3u8`, `m3u` | ✓ |  | ✓ | ✓ |  |
 | `m4` | GNU Macro | `text/plain` | `code` | `m4` | ✓ |  |  | ✓ |  |
 | `mac_word` | Microsoft Word for Macintosh Classic Document (.mcw, v1-v5) | `application/msword` | `document` | `mcw` |  |  | ✓ |  |  |
@@ -1063,15 +1080,15 @@ This reference lists the supported output content types (`output.label`) and det
 | `macos_utmpx` | Apple macOS User Accounting Log (utmpx) | `application/x-apple-utmpx` | `application` | `utmpx` |  |  | ✓ |  |  |
 | `macro_express_mex` | Insight Software Solutions Macro Express Macro File (.mex) | `application/x-macro-express-mex` | `application` | `mex` |  |  | ✓ |  |  |
 | `macwrite2` | Claris MacWrite II Document (.mw2) | `application/x-macwrite-ii` | `document` | `mw2` |  |  | ✓ |  |  |
-| `maff` | maff | `application/x-maff` | `unknown` | `maff` |  |  | ✓ |  |  |
-| `magicavoxel_vox` | ephtracy MagicaVoxel 3D Voxel Model (.vox, VOX ) | `model/x-magicavoxel` | `geometry` | `vox` |  |  | ✓ |  |  |
+| `maff` | Mozilla Archive Format | `application/x-maff` | `archive` | `maff` |  |  | ✓ |  |  |
+| `magicavoxel_vox` | ephtracy MagicaVoxel 3D Voxel Model (.vox, VOX ) | `model/x-magicavoxel` | `image` | `vox` |  |  | ✓ |  |  |
 | `magnetic_scrolls_gfx` | Magnetic Scrolls Picture Container (.gfx) | `application/x-magnetic-scrolls-gfx` | `image` | `gfx` |  |  | ✓ |  |  |
 | `magnetic_scrolls_mag` | Magnetic Scrolls Game Data (.mag) | `application/x-magnetic-scrolls` | `executable` | `mag` |  |  | ✓ |  |  |
 | `makefile` | Makefile source | `text/x-makefile` | `code` | — | ✓ |  |  | ✓ |  |
-| `malcat_csig` | Malcat Constant & Kesakode Signature Database (.csig) | `application/x-malcat-csig` | `database` | `csig` |  |  | ✓ |  |  |
-| `mandelbulb3d_m3p` | Mandelbulb 3D Fractal Parameter Preset (.m3p) | `application/x-mandelbulb3d-m3p` | `geometry` | `m3p` |  |  | ✓ |  |  |
+| `malcat_csig` | Malcat Constant & Kesakode Signature Database (.csig) | `application/x-malcat-csig` | `application` | `csig` |  |  | ✓ |  |  |
+| `mandelbulb3d_m3p` | Mandelbulb 3D Fractal Parameter Preset (.m3p) | `application/x-mandelbulb3d-m3p` | `image` | `m3p` |  |  | ✓ |  |  |
 | `manuscript` | Lotus Manuscript Technical Document (.doc) | `application/x-lotus-manuscript` | `document` | `doc` |  |  | ✓ |  |  |
-| `mapinfo` | MapInfo dataset | `application/octet-stream` | `application` | `map`, `mid`, `mif`, `tab` |  |  | ✓ |  |  |
+| `mapinfo` | MapInfo dataset | `text/plain` | `application` | `map`, `mid`, `mif`, `tab` | ✓ |  | ✓ |  |  |
 | `mapsforge_binary_vector_map` | Mapsforge Binary Vector Map (.map, PRONOM fmt/915) | `application/x-mapsforge-map` | `document` | `map` |  |  | ✓ |  |  |
 | `mar_archive_mac` | ListingPro / MAR Archive (.mac, PRONOM fmt/1483) | `application/x-mar-archive-mac` | `document` | `mac` |  |  | ✓ |  |  |
 | `mariner_write` | Mariner Write Classic Mac Document (.mwd) | `application/x-mariner-write` | `document` | `mwd` |  |  | ✓ |  |  |
@@ -1082,25 +1099,25 @@ This reference lists the supported output content types (`output.label`) and det
 | `marvell_cpt_ucode` | Marvell OCTEON TX2 / CN10K Cryptographic Acceleration Engine Microcode (CPT01) | `application/x-marvell-cpt-microcode` | `application` | `out` |  |  | ✓ |  |  |
 | `mas` | ISI gMotor / rFactor MAS Game Data Archive (.mas / .gtl, GMOTORMAS10) | `application/x-gmotor-mas` | `archive` | `mas`, `gtl` |  |  | ✓ |  |  |
 | `master_tracks_mts` | Passport Designs Master Tracks Pro Sequence (.mts) | `audio/x-mts` | `audio` | `mts` |  |  | ✓ |  |  |
-| `mastercam_v9_mc9` | CNC Software Mastercam v9 CAD/CAM Part (.mc9) | `application/x-mastercam-v9-mc9` | `geometry` | `mc9` |  |  | ✓ |  |  |
+| `mastercam_v9_mc9` | CNC Software Mastercam v9 CAD/CAM Part (.mc9) | `application/x-mastercam-v9-mc9` | `image` | `mc9` |  |  | ✓ |  |  |
 | `mastertracker_mtr` | Kane Wood / Arkha Master Tracker Module (.mtr) | `audio/x-mtr` | `audio` | `mtr` |  |  | ✓ |  |  |
-| `mat` | MATLAB MAT data | `application/octet-stream` | `scientific` | `mat` |  |  | ✓ |  | ✓ |
+| `mat` | MATLAB MAT data | `application/octet-stream` | `application` | `mat` |  |  | ✓ |  | ✓ |
 | `matlab` | Matlab Source | `text/x-matlab` | `code` | `m`, `matlab` | ✓ |  |  | ✓ |  |
 | `matter_ota` | Connectivity Standards Alliance Matter OTA Software Update Image (.ota) | `application/x-matter-ota` | `application` | `ota` |  |  | ✓ |  |  |
 | `max` | 3ds Max scene | `application/octet-stream` | `image` | `max` |  |  | ✓ |  |  |
 | `maya` | Maya scene | `application/octet-stream` | `image` | `ma`, `mb` |  |  | ✓ |  |  |
 | `mbms` | MSX MoonBlaster for MoonSound OPL4 Music (.mbm) | `audio/x-msx-mbms` | `audio` | `mbm` |  |  | ✓ |  |  |
-| `mbtiles` | MBTiles tile set | `application/octet-stream` | `gis` | `mbtiles` |  |  | ✓ |  |  |
+| `mbtiles` | MBTiles tile set | `application/octet-stream` | `application` | `mbtiles` |  |  | ✓ |  |  |
 | `mcap` | Foxglove Robotics MCAP Container (.mcap) | `application/vnd.mcap` | `application` | `mcap` |  |  | ✓ |  |  |
 | `mcft_cft` | MCFT Bitmap/Vector Font Resource (.cft) | `application/x-mcft-cft` | `font` | `cft` |  |  | ✓ |  |  |
 | `mcmd` | Amiga MCMD Chiptune Module (.mcmd) | `audio/x-mcmd` | `audio` | `mcmd` |  |  | ✓ |  |  |
 | `mcs_stimulus_stm` | Multi Channel Systems MC_Stimulus II Waveform Definition (.stm) Multi Channel Systems | `application/x-mcs-stimulus-stm` | `document` | `stm` |  |  | ✓ |  |  |
 | `mcuboot_img` | MCUboot / Apache Mynewt Secure Bootloader Firmware Image (.bin) | `application/x-mcuboot-image` | `application` | `bin` |  |  | ✓ |  |  |
-| `md2` | id Software Quake II 3D Model (.md2) | `model/x-md2` | `geometry` | `md2` |  |  | ✓ |  |  |
+| `md2` | id Software Quake II 3D Model (.md2) | `model/x-md2` | `image` | `md2` |  |  | ✓ |  |  |
 | `mdcd` | Dietrich / MDCD Compressed Archive (.mdcd) | `application/x-mdcd-archive` | `archive` | `mdcd` |  |  | ✓ |  |  |
 | `mdl_digitrakker` | Prodatron Digitrakker Module (.mdl) | `audio/x-mdl` | `audio` | `mdl` |  |  | ✓ |  |  |
 | `mds` | Alcohol 120% / DAEMON Tools Media Descriptor (.mds / .mdx) | `application/x-mds` | `archive` | `mds`, `mdx` |  |  | ✓ |  |  |
-| `mdxelm_g2p` | MDXELM DTPS 3D Part Element (.g2p) | `application/x-mdxelm-g2p` | `geometry` | `g2p` |  |  | ✓ |  |  |
+| `mdxelm_g2p` | MDXELM DTPS 3D Part Element (.g2p) | `application/x-mdxelm-g2p` | `image` | `g2p` |  |  | ✓ |  |  |
 | `mediatek_brlyt` | MediaTek BootROM Layout Descriptor Header (.bin) | `application/x-mediatek-brlyt` | `application` | `bin` |  |  | ✓ |  |  |
 | `mediatek_bt_fw` | MediaTek / ALPS Bluetooth Combo Controller Firmware Header (ALPS) | `application/x-mediatek-bt-firmware` | `application` | `bin` |  |  | ✓ |  |  |
 | `mediatek_image` | MediaTek Partition Image (0x58881688, .img / .bin) MediaTek | `application/x-mediatek-image` | `application` | `img`, `bin` |  |  | ✓ |  |  |
@@ -1112,18 +1129,18 @@ This reference lists the supported output content types (`output.label`) and det
 | `megazeux_world` | MegaZeux Game Creation System World (.mzx, 1994) Alexis Janson / DigitalMZX | `application/x-megazeux-world` | `application` | `mzx` |  |  | ✓ |  |  |
 | `melee_slippi` | Project Slippi Super Smash Bros. Melee Replay (.slp, 2018) Project Slippi | `application/x-melee-slippi` | `application` | `slp` |  |  | ✓ |  |  |
 | `mercedes_cff` | Mercedes-Benz Caesar CFF ECU Flash Firmware (.cff) Mercedes-Benz | `application/x-mercedes-cff` | `application` | `cff` |  |  | ✓ |  |  |
-| `metakit` | Metakit v4 Database / Tcl Starkit (.mk4 / .kit, JL/LJ) | `application/x-metakit` | `database` | `mk4`, `kit` |  |  | ✓ |  |  |
+| `metakit` | Metakit v4 Database / Tcl Starkit (.mk4 / .kit, JL/LJ) | `application/x-metakit` | `application` | `mk4`, `kit` |  |  | ✓ |  |  |
 | `metallib` | Apple Metal Shader Library (.metallib) | `application/x-apple-metallib` | `executable` | `metallib` |  |  | ✓ |  |  |
 | `metatrader_ex4` | MetaQuotes MetaTrader 4 Compiled MQL4 Expert Advisor Bytecode (.ex4, 2005) MetaQuotes | `application/x-metatrader-ex4` | `executable` | `ex4` |  |  | ✓ |  |  |
 | `metatrader_ex5` | MetaQuotes MetaTrader 5 Compiled MQL5 Expert Advisor Bytecode (.ex5, 2010) MetaQuotes | `application/x-metatrader-ex5` | `executable` | `ex5` |  |  | ✓ |  |  |
-| `metatrader_hc` | MetaQuotes MetaTrader 5 History Cache (.hc) | `application/x-metatrader-hc` | `database` | `hc` |  |  | ✓ |  |  |
+| `metatrader_hc` | MetaQuotes MetaTrader 5 History Cache (.hc) | `application/x-metatrader-hc` | `application` | `hc` |  |  | ✓ |  |  |
 | `metatrader_srv` | MetaQuotes MetaTrader Broker Server Definition (.srv) | `application/x-metatrader-srv` | `application` | `srv` |  |  | ✓ |  |  |
 | `mgsdrv` | MSX MGSDRV Chiptune Music Data (.mgs) | `audio/x-msx-mgs` | `audio` | `mgs` |  |  | ✓ |  |  |
 | `mht` | MHTML document | `application/x-mimearchive` | `code` | `mht` | ✓ |  | ✓ | ✓ |  |
 | `microchip_mpfs` | Microchip MPFS2 Embedded HTTP Read-Only Filesystem (.mpfs) | `application/x-microchip-mpfs` | `archive` | `mpfs` |  |  | ✓ |  |  |
 | `microfocus_gnt` | Micro Focus COBOL Generated Native Code (.gnt, Micro Focus) | `application/x-microfocus-gnt` | `executable` | `gnt` |  |  | ✓ |  |  |
 | `microhouse_prosec_bin` | Micro House Technical Library Pro-Sec Hardware Database (.bin, 1994) Micro House | `application/x-microhouse-prosec-bin` | `application` | `bin` |  |  | ✓ |  |  |
-| `micromeritics_subset` | Micromeritics Instrument Subset Database (.smp / .mth / .anc) Micromeritics | `application/x-micromeritics-subset` | `database` | `smp`, `mth`, `anc` |  |  | ✓ |  |  |
+| `micromeritics_subset` | Micromeritics Instrument Subset Database (.smp / .mth / .anc) Micromeritics | `application/x-micromeritics-subset` | `application` | `smp`, `mth`, `anc` |  |  | ✓ |  |  |
 | `midi` | Midi | `audio/midi` | `audio` | `mid` |  |  | ✓ | ✓ | ✓ |
 | `miff` | ImageMagick Machine Independent File Format (.miff) | `image/x-miff` | `image` | `miff` |  |  | ✓ |  |  |
 | `mikrotik_npk` | MikroTik RouterOS NPK Firmware Package (.npk) | `application/x-mikrotik-npk` | `application` | `npk` |  |  | ✓ |  |  |
@@ -1135,12 +1152,12 @@ This reference lists the supported output content types (`output.label`) and det
 | `mkjamz_mkj` | MKJamz AdLib FM Module (.mkj) | `audio/x-mkj` | `audio` | `mkj` |  |  | ✓ |  |  |
 | `mkv` | Matroska | `video/x-matroska` | `video` | `mkv` |  |  | ✓ | ✓ | ✓ |
 | `mlat_mad` | Søren Lund MLAT AdLib Tracker Module (.mad) | `audio/x-mad` | `audio` | `mad` |  |  | ✓ |  |  |
-| `mlocate_db` | Linux mlocate File System Index Database (mlocate.db) | `application/x-mlocate-db` | `database` | `db` |  |  | ✓ |  |  |
+| `mlocate_db` | Linux mlocate File System Index Database (mlocate.db) | `application/x-mlocate-db` | `application` | `db` |  |  | ✓ |  |  |
 | `mm_geov1_r565` | Magneti Marelli RT6/SMEG Automotive Navigation GEOV1 RGB565 Image (.r565) Magneti Marelli | `application/x-mm-geov1-r565` | `image` | `r565` |  |  | ✓ |  |  |
 | `mmcmp` | Emmanuel Giasson Music Module Compressor (.mmcmp / .zig) | `application/x-mmcmp` | `archive` | `mmcmp`, `zig` |  |  | ✓ |  |  |
-| `mmd_pmd` | MikuMikuDance Polygon Model Data (.pmd, 2008) Yu Higuchi | `model/x-mmd-pmd` | `geometry` | `pmd` |  |  | ✓ |  |  |
-| `mmd_pmx` | MikuMikuDance Polygon Model eXtended (.pmx, 2011) Yu Higuchi | `model/x-mmd-pmx` | `geometry` | `pmx` |  |  | ✓ |  |  |
-| `mmd_vmd` | MikuMikuDance Vocaloid Motion Data (.vmd, 2008) Yu Higuchi | `application/x-mmd-vmd` | `geometry` | `vmd` |  |  | ✓ |  |  |
+| `mmd_pmd` | MikuMikuDance Polygon Model Data (.pmd, 2008) Yu Higuchi | `model/x-mmd-pmd` | `image` | `pmd` |  |  | ✓ |  |  |
+| `mmd_pmx` | MikuMikuDance Polygon Model eXtended (.pmx, 2011) Yu Higuchi | `model/x-mmd-pmx` | `image` | `pmx` |  |  | ✓ |  |  |
+| `mmd_vmd` | MikuMikuDance Vocaloid Motion Data (.vmd, 2008) Yu Higuchi | `application/x-mmd-vmd` | `image` | `vmd` |  |  | ✓ |  |  |
 | `mo3` | Un4seen Developments MO3 Compressed Tracker Module (.mo3) | `audio/x-mo3` | `audio` | `mo3` |  |  | ✓ |  |  |
 | `mobicore_mclf` | Trustonic Kinibi / G&D MobiCore TEE Loadable Binary (MCLF) | `application/x-mobicore-mclf` | `executable` | `mclf` |  |  | ✓ |  |  |
 | `mom_grf` | Simtex Master of Magic Graphics Resource (.grf, 1994) Simtex / MicroProse | `application/x-mom-grf` | `image` | `grf` |  |  | ✓ |  |  |
@@ -1154,16 +1171,17 @@ This reference lists the supported output content types (`output.label`) and det
 | `mousewrite_doc` | Roger Wagner MouseWrite Apple IIe/IIc/IIGS Word Processor Document (.mw) | `application/x-mousewrite` | `document` | `mw` |  |  | ✓ |  |  |
 | `moxa_frm` | Moxa Industrial Device Firmware Image (.frm) | `application/x-moxa-frm` | `application` | `frm` |  |  | ✓ |  |  |
 | `mozlz4` | Mozilla Firefox LZ4-Compressed JSON Container (.jsonlz4 / .mozlz4) | `application/x-mozlz4` | `archive` | `jsonlz4`, `mozlz4` |  |  | ✓ |  |  |
-| `mp2` | MP2 stream | `application/octet-stream` | `unknown` | `mp2` |  |  | ✓ |  |  |
+| `mp2` | MP2 stream | `audio/mpeg` | `audio` | `mp2` |  |  | ✓ |  |  |
 | `mp3` | MP3 media file | `audio/mpeg` | `audio` | `mp3` |  |  | ✓ | ✓ |  |
 | `mp4` | MP4 media file | `video/mp4` | `video` | `mp4` |  |  | ✓ | ✓ |  |
+| `mpegps` | MPEG Program Stream | `video/mpeg` | `video` | `mpg`, `mpeg`, `vob`, `m2p`, `m1v`, `m2v` |  |  | ✓ |  |  |
 | `mpegts` | MPEG Transport stream | `video/MP2T` | `video` | `ts`, `tsv`, `tsa`, `m2t` |  |  | ✓ |  | ✓ |
 | `mpq` | Blizzard MoPaQ Archive (.mpq) | `application/x-blizzard-mpq` | `archive` | `mpq` |  |  | ✓ |  |  |
 | `mpu401_mtk` | MPU-401 Tracker Compressed Module (.mtk) | `audio/x-mtk` | `audio` | `mtk` |  |  | ✓ |  |  |
 | `mrc_map` | MRC / CCP4 3D Electron Microscopy & Crystallography Density Map (.mrc / .map, 1982) MRC LMB / CCP4 | `image/x-mrc` | `image` | `mrc`, `map` |  |  | ✓ |  |  |
 | `mruby_rite_mrb` | mruby RiteVM Compiled Bytecode (.mrb) | `application/x-mruby-bytecode` | `executable` | `mrb` |  |  | ✓ |  |  |
 | `ms_advisor_hlp` | Microsoft QuickHelp / Advisor Database (.hlp, 1988) Microsoft | `application/x-ms-advisor-help` | `document` | `hlp` |  |  | ✓ |  |  |
-| `ms_answer_wizard_aw` | Microsoft Office Answer Wizard Database (.aw) | `application/x-ms-answer-wizard-aw` | `database` | `aw` |  |  | ✓ |  |  |
+| `ms_answer_wizard_aw` | Microsoft Office Answer Wizard Database (.aw) | `application/x-ms-answer-wizard-aw` | `application` | `aw` |  |  | ✓ |  |  |
 | `ms_cert_store_sst` | Microsoft Serialized Certificate Store (.sst, x00x00x00x00CERT) | `application/x-ms-cert-store-sst` | `application` | `sst` |  |  | ✓ |  |  |
 | `ms_netmon_npb` | Microsoft Network Monitor 3 Compiled Parser (.npb) | `application/x-ms-netmon-npb` | `application` | `npb` |  |  | ✓ |  |  |
 | `ms_prague` | Microsoft Fluid Framework / Loop Prague Binary Serialization (.loop / .fluid) | `application/x-ms-prague` | `application` | `loop`, `fluid` |  |  | ✓ |  |  |
@@ -1177,20 +1195,20 @@ This reference lists the supported output content types (`output.label`) and det
 | `msdelta` | Microsoft Windows Update Delta Compression Patch (PA30 / PA19) | `application/x-ms-delta` | `archive` | — |  |  | ✓ |  |  |
 | `msdos_country_sys` | MS-DOS / PC DOS Country Information Table (COUNTRY.SYS, 1987) Microsoft / IBM | `application/x-msdos-country-sys` | `application` | `sys` |  |  | ✓ |  |  |
 | `msdos_keyboard_sys` | MS-DOS / PC DOS Keyboard Layout Table (KEYBOARD.SYS, 1987) Microsoft / IBM | `application/x-msdos-keyboard-sys` | `application` | `sys` |  |  | ✓ |  |  |
-| `msfs_bgl` | Microsoft Flight Simulator BGL Scenery Database (.bgl, 2003) Microsoft | `application/x-msfs-bgl` | `database` | `bgl` |  |  | ✓ |  |  |
+| `msfs_bgl` | Microsoft Flight Simulator BGL Scenery Database (.bgl, 2003) Microsoft | `application/x-msfs-bgl` | `application` | `bgl` |  |  | ✓ |  |  |
 | `msfs_spb` | Microsoft Flight Simulator SimProp Binary XML (.spb, 2006) Microsoft | `application/x-msfs-spb` | `application` | `spb` |  |  | ✓ |  |  |
-| `msgpack` | MessagePack | `application/octet-stream` | `application` | `mpk`, `msgpack` |  |  | ✓ |  |  |
+| `msgpack` | MessagePack | `application/vnd.msgpack` | `application` | `mpk`, `msgpack` |  |  | ✓ |  |  |
 | `msi` | Microsoft Installer file | `application/x-msi` | `archive` | `msi` |  |  | ✓ | ✓ |  |
 | `msie_index_dat` | Microsoft Internet Explorer WinINet URL Cache (index.dat) | `application/x-msie-cache` | `application` | — |  |  | ✓ |  |  |
 | `msix` | Windows app package | `application/msix` | `application` | `msix` |  |  | ✓ |  |  |
 | `msp_paint` | Microsoft Paint v1/v2 bitmap (.msp) | `image/x-msp` | `image` | `msp` |  |  | ✓ |  |  |
 | `mssscard_ax_log` | Microsoft SmartCard Provider Trace Record (.ax) | `application/x-mssscard-ax-log` | `application` | `ax` |  |  | ✓ |  |  |
-| `mst` | mst | `application/octet-stream` | `unknown` | `mst` |  |  | ✓ |  |  |
+| `mst` | Microsoft Installer transform | `application/octet-stream` | `archive` | `mst` |  |  | ✓ |  |  |
 | `mstor_ibx` | mstor Indexed Mailbox Archive (.ibx) | `application/x-mstor-ibx` | `archive` | `ibx` |  |  | ✓ |  |  |
-| `msts_simis` | Microsoft Train Simulator Kuju SIMIS Binary Data (.s / .ace, SIMISA@F) | `application/x-msts-simis` | `database` | `s`, `ace` |  |  | ✓ |  |  |
+| `msts_simis` | Microsoft Train Simulator Kuju SIMIS Binary Data (.s / .ace, SIMISA@F) | `application/x-msts-simis` | `application` | `s`, `ace` |  |  | ✓ |  |  |
 | `msvc_ifc` | Microsoft Visual C++ C++20 Built Module Interface (.ifc) | `application/x-msvc-ifc` | `executable` | `ifc` |  |  | ✓ |  |  |
-| `msvc_ipdb` | Microsoft Visual C++ Incremental Linker Program Database (.ipdb) | `application/x-msvc-ipdb` | `database` | `ipdb` |  |  | ✓ |  |  |
-| `msworks_wdb` | Microsoft Works Database v1-2 (.wdb / .bdb) | `application/vnd.ms-works` | `database` | `wdb`, `bdb` |  |  | ✓ |  |  |
+| `msvc_ipdb` | Microsoft Visual C++ Incremental Linker Program Database (.ipdb) | `application/x-msvc-ipdb` | `application` | `ipdb` |  |  | ✓ |  |  |
+| `msworks_wdb` | Microsoft Works Database v1-2 (.wdb / .bdb) | `application/vnd.ms-works` | `application` | `wdb`, `bdb` |  |  | ✓ |  |  |
 | `msx_cas` | MSX Emulator Cassette Tape Image (.cas) | `application/x-msx-cas` | `archive` | `cas` |  |  | ✓ |  |  |
 | `msx_fac_mus` | MSX FAC SoundTracker Music Module (.mus / .sm1 / .sm2) | `audio/x-msx-fac` | `audio` | `mus`, `sm1`, `sm2` |  |  | ✓ |  |  |
 | `msx_mpk` | MSX K-kaz MPK Chiptune Music Data (.mpk) | `audio/x-msx-mpk` | `audio` | `mpk` |  |  | ✓ |  |  |
@@ -1211,7 +1229,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `mysql_storage` | MySQL / MariaDB storage | `application/octet-stream` | `application` | `ibd`, `myd`, `myi` |  |  | ✓ |  |  |
 | `n64_rom` | Nintendo 64 ROM Image (.z64 / .n64 / .v64) | `application/x-n64-rom` | `archive` | `z64`, `n64`, `v64` |  |  | ✓ |  |  |
 | `naf_bio` | Nucleotide Archival Format (.naf) | `application/x-naf` | `application` | `naf` |  |  | ✓ |  |  |
-| `namco_hbss` | Bandai Namco Smash Bros. Ultimate NuLibrary Binary Resource (.nuanmb / .numatb / .numshb / .numdlb) | `application/x-namco-hbss` | `geometry` | `nuanmb`, `numatb`, `numshb`, `numdlb` |  |  | ✓ |  |  |
+| `namco_hbss` | Bandai Namco Smash Bros. Ultimate NuLibrary Binary Resource (.nuanmb / .numatb / .numshb / .numdlb) | `application/x-namco-hbss` | `image` | `nuanmb`, `numatb`, `numshb`, `numdlb` |  |  | ✓ |  |  |
 | `namx_profile` | NAMX Neural Amp Modeler Extended Profile (.namx) | `application/x-namx-profile` | `audio` | `namx` |  |  | ✓ |  |  |
 | `nasm_rdoff` | NASM Relocatable Dynamic Object File Format (.rdf, RDOFF2) | `application/x-rdoff` | `executable` | `rdf` |  |  | ✓ |  |  |
 | `nba2k_cmg` | NBA 2K Career Game Save / Mod Archive (.cmg) | `application/x-nba2k-cmg` | `archive` | `cmg` |  |  | ✓ |  |  |
@@ -1223,27 +1241,28 @@ This reference lists the supported output content types (`output.label`) and det
 | `ned` | Bananmos NES NerdTracker II Module (.ned) | `audio/x-ned` | `audio` | `ned` |  |  | ✓ |  |  |
 | `neogeo_abkcpur_srm` | Neo Geo / FBNeo ABKCPUR MAO Battery Save RAM (.srm) | `application/x-neogeo-abkcpur-srm` | `application` | `srm` |  |  | ✓ |  |  |
 | `nes_rom` | Nintendo Entertainment System / Famicom ROM (.nes / iNES / NES 2.0) | `application/x-nes-rom` | `archive` | `nes` |  |  | ✓ |  |  |
-| `netcdf` | NetCDF | `application/octet-stream` | `scientific` | `cdf`, `nc` |  |  | ✓ |  |  |
+| `netcdf` | NetCDF | `application/x-netcdf` | `application` | `cdf`, `nc` |  |  | ✓ |  |  |
 | `netgear_chk` | NETGEAR CHK Router Firmware Image (.chk) | `application/x-netgear-chk` | `application` | `chk` |  |  | ✓ |  |  |
 | `netron_nfw` | Obsidian Control Systems Netron DMX Node Firmware Image (.nfw) Obsidian Control Systems | `application/x-netron-nfw` | `application` | `nfw` |  |  | ✓ |  |  |
+| `netware_nlm` | Novell NetWare Loadable Module | `application/x-netware-nlm` | `executable` | `nlm`, `dsk`, `lan`, `nam`, `ham`, `cdm` |  |  | ✓ |  |  |
 | `newword_ovr` | NewStar NewWord 2 Messages Overlay (.ovr) | `application/x-newword-ovr` | `application` | `ovr` |  |  | ✓ |  |  |
-| `nexon_kartrider_1s` | Nexon Crazyracing KartRider 3D Model (.1s) | `application/x-nexon-kartrider-1s` | `geometry` | `1s` |  |  | ✓ |  |  |
+| `nexon_kartrider_1s` | Nexon Crazyracing KartRider 3D Model (.1s) | `application/x-nexon-kartrider-1s` | `image` | `1s` |  |  | ✓ |  |  |
 | `nextstep_wmd` | NeXTSTEP Workspace Manager Window Attributes (.wmd, binary, 1989 NeXT) | `application/x-nextstep-wmd` | `application` | `wmd` |  |  | ✓ |  |  |
 | `nexus_imgdata` | Google Nexus IMGDATA! Boot Splash Container (.img) | `application/x-nexus-imgdata` | `application` | `img` |  |  | ✓ |  |  |
 | `nfdump_flow` | nfdump NetFlow / IPFIX Binary Capture (nfcapd, 0xA50C) | `application/x-nfdump` | `application` | `nf` |  |  | ✓ |  |  |
 | `ngp_rom` | SNK Neo Geo Pocket / Pocket Color Cartridge ROM (.ngp / .ngc) | `application/x-neo-geo-pocket-rom` | `archive` | `ngp`, `ngc` |  |  | ✓ |  |  |
 | `nibtools_nib` | Commodore 1541 Nibtools Raw/Compressed GCR Disk Image (.nib / .nbz) | `application/x-c64-nib` | `archive` | `nib`, `nbz` |  |  | ✓ |  |  |
-| `nif` | NetImmerse / Gamebryo 3D Model (.nif) | `model/x-nif` | `geometry` | `nif` |  |  | ✓ |  |  |
-| `nifti` | NIfTI neuroimaging data | `application/octet-stream` | `scientific` | `nii` |  |  | ✓ |  |  |
+| `nif` | NetImmerse / Gamebryo 3D Model (.nif) | `model/x-nif` | `image` | `nif` |  |  | ✓ |  |  |
+| `nifti` | NIfTI neuroimaging data | `application/octet-stream` | `application` | `nii` |  |  | ✓ |  |  |
 | `nintendo_aamp` | Nintendo EPD Binary Parameter Archive (.bxml / .baatarc / .aamp, 2015) Nintendo | `application/x-nintendo-aamp` | `application` | `bxml`, `baatarc`, `aamp` |  |  | ✓ |  |  |
 | `nintendo_ainb` | Nintendo AI Node Binary Graph (.ainb, 2022) Nintendo | `application/x-nintendo-ainb` | `executable` | `ainb` |  |  | ✓ |  |  |
 | `nintendo_ast` | Nintendo GameCube / Wii AST Audio Stream (.ast) | `audio/x-nintendo-ast` | `audio` | `ast` |  |  | ✓ |  |  |
-| `nintendo_bmg` | Nintendo JSystem Binary Message Group (.bmg, 2001) Nintendo | `application/x-nintendo-bmg` | `database` | `bmg` |  |  | ✓ |  |  |
+| `nintendo_bmg` | Nintendo JSystem Binary Message Group (.bmg, 2001) Nintendo | `application/x-nintendo-bmg` | `application` | `bmg` |  |  | ✓ |  |  |
 | `nintendo_bntx` | Nintendo Switch Binary Texture Container (.bntx) | `image/x-nintendo-bntx` | `image` | `bntx` |  |  | ✓ |  |  |
 | `nintendo_bwav` | Nintendo Switch / Wii U Binary Wave Audio (.bwav) | `audio/x-nintendo-bwav` | `audio` | `bwav` |  |  | ✓ |  |  |
 | `nintendo_byml` | Nintendo Binary YAML (.byml / .byaml / .bgyml, 2015) Nintendo | `application/x-nintendo-byml` | `application` | `byml`, `byaml`, `bgyml` |  |  | ✓ |  |  |
 | `nintendo_font` | Nintendo NW4R / NW4C Binary Font Resource (RFNT / CFNT / FFNT) | `application/x-font` | `font` | — |  |  | ✓ |  |  |
-| `nintendo_msbt` | Nintendo LMS Binary Message Table / Flow / Project (.msbt / .msbf / .msbp, 2010) Nintendo | `application/x-nintendo-msbt` | `database` | `msbt`, `msbf`, `msbp` |  |  | ✓ |  |  |
+| `nintendo_msbt` | Nintendo LMS Binary Message Table / Flow / Project (.msbt / .msbf / .msbp, 2010) Nintendo | `application/x-nintendo-msbt` | `application` | `msbt`, `msbf`, `msbp` |  |  | ✓ |  |  |
 | `nintendo_narc` | Nintendo DS Nitro Archive (.narc / .carc, NARC) | `application/x-nintendo-narc` | `archive` | `narc`, `carc` |  |  | ✓ |  |  |
 | `nintendo_u8` | Nintendo Wii / Wii U U8 Content Archive (.arc / .szs, U\\\\xAA8-) | `application/x-nintendo-u8` | `archive` | `arc`, `szs` |  |  | ✓ |  |  |
 | `nintendo_wii_bnr` | Nintendo Wii IMET Opening Banner (.bnr) | `application/x-nintendo-wii-bnr` | `application` | `bnr` |  |  | ✓ |  |  |
@@ -1261,14 +1280,14 @@ This reference lists the supported output content types (`output.label`) and det
 | `novell_netware_message_msg` | Novell NetWare / Message Librarian Message Catalog (.msg, 1989) Novell | `application/x-novell-netware-message-msg` | `document` | `msg` |  |  | ✓ |  |  |
 | `novell_netware_rpl_rom` | Novell NetWare Remote Program Load (RPL) Boot ROM (.rom / .rpl, 1989) Novell | `application/x-novell-netware-rpl-rom` | `executable` | `rom`, `rpl` |  |  | ✓ |  |  |
 | `novell_sys_help_hep` | Novell NetWare SYS$HELP Help File (.hep, 1989) Novell | `application/x-novell-sys-help-hep` | `document` | `hep` |  |  | ✓ |  |  |
-| `npy` | Numpy Array | `application/octet-stream` | `archive` | `npy` |  |  | ✓ | ✓ | ✓ |
+| `npy` | Numpy Array | `application/octet-stream` | `application` | `npy` |  |  | ✓ | ✓ | ✓ |
 | `npz` | Numpy Arrays Archive | `application/octet-stream` | `archive` | `npz` |  |  | ✓ | ✓ |  |
-| `nrrd` | Nearly Raw Raster Data | `application/octet-stream` | `scientific` | `nhdr`, `nrrd` |  |  | ✓ |  | ✓ |
+| `nrrd` | Nearly Raw Raster Data | `application/octet-stream` | `application` | `nhdr`, `nrrd` |  |  | ✓ |  | ✓ |
 | `nsf` | Nintendo Entertainment System Sound Format (.nsf / .nsfe) | `audio/x-nsf` | `audio` | `nsf`, `nsfe` |  |  | ✓ |  |  |
 | `nsis` | Nullsoft Scriptable Install System (NSIS) data | `application/x-nsis` | `archive` | — |  |  | ✓ |  |  |
 | `ntfsclone_img` | Linux-NTFS ntfsclone Sparse Partition Backup Image (\\0ntfsclone-image) | `application/x-ntfsclone` | `archive` | `ntfsclone` |  |  | ✓ |  |  |
 | `ntsp_system` | Amiga NTSP-system Audio Module (.ntsp) | `audio/x-ntsp` | `audio` | `ntsp` |  |  | ✓ |  |  |
-| `nupkg` | NuGet Package | `application/octet-stream` | `unknown` | `nupkg` |  |  | ✓ | ✓ |  |
+| `nupkg` | NuGet Package | `application/octet-stream` | `archive` | `nupkg` |  |  | ✓ | ✓ |  |
 | `nuppelvideo` | NuppelVideo / MythTV RTjpeg+LZO Television Capture (.nuv) | `video/x-nuv` | `video` | `nuv` |  |  | ✓ |  |  |
 | `nut_video` | FFmpeg / MPlayer NUT Open Multimedia Container (.nut) | `video/x-nut` | `video` | `nut` |  |  | ✓ |  |  |
 | `obarski_osp` | Karsten Obarski Synth Pack Bank (.osp) | `audio/x-obarski-osp` | `audio` | `osp` |  |  | ✓ |  |  |
@@ -1277,8 +1296,8 @@ This reference lists the supported output content types (`output.label`) and det
 | `objectivec` | ObjectiveC source | `text/x-objcsrc` | `code` | `m`, `mm` | ✓ |  |  | ✓ |  |
 | `ocaml` | OCaml | `text/ocaml` | `code` | `ml`, `mli` | ✓ |  |  | ✓ |  |
 | `ocaml_cmi` | OCaml Compiled Interface & Bytecode Object (.cmi / .cmo / .cma / .cmx / .cmt) | `application/x-ocaml-object` | `executable` | `cmi`, `cmo`, `cma`, `cmx`, `cmt` |  |  | ✓ |  |  |
-| `ocdbt` | Google TensorStore OCDBT B+Tree Node / Manifest (.ocdbt) | `application/x-tensorstore-ocdbt` | `database` | `ocdbt` |  |  | ✓ |  |  |
-| `odex` | ODEX ELF executable | `application/x-executable-elf` | `executable` | `odex` |  |  | ✓ |  |  |
+| `ocdbt` | Google TensorStore OCDBT B+Tree Node / Manifest (.ocdbt) | `application/x-tensorstore-ocdbt` | `application` | `ocdbt` |  |  | ✓ |  |  |
+| `odex` | Optimized Dalvik dex file | `application/x-android-dey` | `executable` | `odex` |  |  | ✓ |  |  |
 | `odp` | OpenDocument Presentation | `application/vnd.oasis.opendocument.presentation` | `document` | `odp` |  |  | ✓ | ✓ |  |
 | `ods` | OpenDocument Spreadsheet | `application/vnd.oasis.opendocument.spreadsheet` | `document` | `ods` |  |  | ✓ | ✓ |  |
 | `odt` | OpenDocument Text | `application/vnd.oasis.opendocument.text` | `document` | `odt` |  |  | ✓ | ✓ |  |
@@ -1286,22 +1305,22 @@ This reference lists the supported output content types (`output.label`) and det
 | `ofr` | OptimFROG Lossless Audio (.ofr / .ofs) | `audio/x-optimfrog` | `audio` | `ofr`, `ofs` |  |  | ✓ |  |  |
 | `ogg` | Ogg data | `audio/ogg` | `audio` | `ogg` |  |  | ✓ | ✓ |  |
 | `ogl` | ObjectGraphics OGL Drawing (.ogl) | `image/x-ogl` | `image` | `ogl` |  |  | ✓ |  |  |
-| `ogre_mesh` | OGRE 3D Engine Binary Mesh (.mesh) | `model/x-ogre-mesh` | `geometry` | `mesh` |  |  | ✓ |  |  |
+| `ogre_mesh` | OGRE 3D Engine Binary Mesh (.mesh) | `model/x-ogre-mesh` | `image` | `mesh` |  |  | ✓ |  |  |
 | `omega_logic_cork` | Omega Logic CORK Compressed Installer File (.dl$ / .ex$) | `application/x-omega-logic-cork` | `archive` | `dl`, `ex` |  |  | ✓ |  |  |
 | `omf` | OMF object | `application/octet-stream` | `executable` | `obj` |  |  | ✓ |  |  |
 | `omf_onyx` | Onyx Music File (.omf) | `audio/x-omf` | `audio` | `omf` |  |  | ✓ |  |  |
 | `one` | OneNote | `application/msonenote` | `document` | `one` |  |  | ✓ | ✓ | ✓ |
 | `onedrive_odl` | Microsoft OneDrive Obfuscated Diagnostic Log (.odl) | `application/x-onedrive-odl` | `application` | `odl` |  |  | ✓ |  |  |
 | `onetoc2` | Microsoft OneNote Table of Contents v2 (.onetoc2) | `application/onenote` | `document` | `onetoc2` |  |  | ✓ |  |  |
-| `onnx` | Open Neural Network Exchange | `application/octet-stream` | `archive` | `onnx` |  |  | ✓ | ✓ |  |
-| `openfst` | OpenFst Weighted Finite-State Transducer / Archive (.fst / .far) | `application/x-openfst` | `database` | `fst`, `far` |  |  | ✓ |  |  |
+| `onnx` | Open Neural Network Exchange | `application/octet-stream` | `application` | `onnx` |  |  | ✓ | ✓ |  |
+| `openfst` | OpenFst Weighted Finite-State Transducer / Archive (.fst / .far) | `application/x-openfst` | `application` | `fst`, `far` |  |  | ✓ |  |  |
 | `openrct2_park` | OpenRCT2 Park Save / Scenario Container (.park, 2021) OpenRCT2 | `application/x-openrct2-park` | `application` | `park` |  |  | ✓ |  |  |
 | `openssh_krl` | OpenSSH Key Revocation List (.krl, SSHKRL\\\\n\\\\x00) | `application/x-openssh-krl` | `application` | `krl` |  |  | ✓ |  |  |
 | `openvino_ir` | OpenVINO IR | `text/plain` | `application` | `xml` | ✓ |  | ✓ |  |  |
 | `openzim_zim` | openZIM Offline Wiki Content Archive (.zim, ZIM\\\\x04) | `application/x-zim` | `archive` | `zim` |  |  | ✓ |  |  |
 | `opx` | MSX / DOS OPLLDRV FM Chiptune (.opx) | `audio/x-opx` | `audio` | `opx` |  |  | ✓ |  |  |
 | `oracle_db` | Oracle database / export | `application/octet-stream` | `application` | `dbf`, `dmp` |  |  | ✓ |  |  |
-| `orc` | Apache ORC | `application/octet-stream` | `scientific` | `orc` |  |  | ✓ |  |  |
+| `orc` | Apache ORC | `application/octet-stream` | `application` | `orc` |  |  | ✓ |  |  |
 | `org` | Studio Pixel Cave Story Organya Music (.org) | `audio/x-org` | `audio` | — |  |  | ✓ |  |  |
 | `oric_dsk` | Oric Atmos / Telestrat MFM Disk Image (.dsk) | `application/x-oric-dsk` | `archive` | `dsk` |  |  | ✓ |  |  |
 | `os2_font` | OS/2 Presentation Manager Bitmap Font (.fnt / .fmf) | `application/x-font-os2` | `font` | `fnt`, `fmf` |  |  | ✓ |  |  |
@@ -1311,36 +1330,37 @@ This reference lists the supported output content types (`output.label`) and det
 | `osask_hrb_exec` | OSASK / Haribote OS Compressed Application Binary (.hrb, OSASKCMP) | `application/x-osask-hrb-exec` | `executable` | `hrb` |  |  | ✓ |  |  |
 | `osgi_framework_info4` | Eclipse OSGi Framework Bundle Info Cache (framework.info.*) | `application/x-osgi-framework-info4` | `application` | `4` |  |  | ✓ |  |  |
 | `osl_oso_binary` | Compiled Binary OSO Shader (.oso) | `application/x-osl-oso-binary` | `executable` | `oso` |  |  | ✓ |  |  |
-| `osm` | OpenStreetMap data | `application/octet-stream` | `gis` | `osm`, `pbf` |  |  | ✓ |  | ✓ |
+| `osm` | OpenStreetMap data | `application/octet-stream` | `application` | `osm`, `pbf` |  |  | ✓ |  | ✓ |
 | `otf` | OpenType font | `font/otf` | `font` | `otf` |  |  | ✓ | ✓ |  |
-| `outlook` | MS Outlook Message | `application/vnd.ms-outlook` | `application` | — |  |  | ✓ | ✓ |  |
-| `outlook_nk2` | Microsoft Outlook Nickname AutoComplete Cache (.nk2) | `application/x-ms-outlook-nk2` | `database` | `nk2` |  |  | ✓ |  |  |
+| `outlook` | MS Outlook Message | `application/vnd.ms-outlook` | `application` | `msg`, `pst`, `ost` |  |  | ✓ | ✓ |  |
+| `outlook_nk2` | Microsoft Outlook Nickname AutoComplete Cache (.nk2) | `application/x-ms-outlook-nk2` | `application` | `nk2` |  |  | ✓ |  |  |
 | `pablopaint` | Atari ST PabloPaint Packed Picture (.pa3 / .ppp) | `image/x-pablopaint` | `image` | `pa3`, `ppp` |  |  | ✓ |  |  |
 | `pack_ice` | Atari ST Pack-Ice Compressed File (ICE! / Ice!) | `application/x-pack-ice` | `archive` | — |  |  | ✓ |  |  |
-| `pads_pcb` | Mentor Graphics PADS Layout Binary PCB Design (.pcb) | `application/x-pads-pcb` | `geometry` | `pcb` |  |  | ✓ |  |  |
-| `paint4d` | 4D Paint 3D Texture Painting Project (.4dp) | `model/x-4dpaint` | `geometry` | `4dp` |  |  | ✓ |  |  |
+| `pads_pcb` | Mentor Graphics PADS Layout Binary PCB Design (.pcb) | `application/x-pads-pcb` | `image` | `pcb` |  |  | ✓ |  |  |
+| `paint4d` | 4D Paint 3D Texture Painting Project (.4dp) | `model/x-4dpaint` | `image` | `4dp` |  |  | ✓ |  |  |
 | `palladix_pcs` | Palladix Amiga Audio Module (.pcs) | `audio/x-pcs` | `audio` | `pcs` |  |  | ✓ |  |  |
-| `palmos` | palmos | `application/octet-stream` | `unknown` | — |  |  | ✓ |  | ✓ |
-| `panasonic_s3d` | Panasonic ISL_PANA_3DMAP 3D Calibration Map (.s3d) Panasonic | `application/x-panasonic-s3d` | `geometry` | `s3d` |  |  | ✓ |  |  |
+| `palmos` | Palm OS application | `application/octet-stream` | `executable` | `prc` |  |  | ✓ |  | ✓ |
+| `panasonic_s3d` | Panasonic ISL_PANA_3DMAP 3D Calibration Map (.s3d) Panasonic | `application/x-panasonic-s3d` | `image` | `s3d` |  |  | ✓ |  |  |
 | `panasonic_upd_firmware` | Panasonic / Leica Camera UPD Firmware Update Container (.bin / .quf / .lfu, 2008) Panasonic / Leica | `application/x-panasonic-upd-firmware` | `application` | `bin`, `quf`, `lfu` |  |  | ✓ |  |  |
 | `pangolin_prr` | Pangolin Laser Systems Request Package (.prr) Pangolin Laser Systems | `application/x-pangolin-prr` | `archive` | `prr` |  |  | ✓ |  |  |
 | `paq_archive` | Matt Mahoney PAQ Context-Mixing Archive (.paq6 / .paq7 / .paq8 / .paq9a) | `application/x-paq` | `archive` | `paq6`, `paq7`, `paq8`, `paq9a` |  |  | ✓ |  |  |
-| `paradox` | Paradox database | `application/octet-stream` | `database` | `db` |  |  | ✓ |  |  |
-| `paradox_mesh` | Paradox Clausewitz / Jomini Engine Binary 3D Mesh (.mesh / .anim, 2013) Paradox Interactive | `model/x-paradox-mesh` | `geometry` | `mesh`, `anim` |  |  | ✓ |  |  |
+| `paradox` | Paradox database | `application/octet-stream` | `application` | `db` |  |  | ✓ |  |  |
+| `paradox_mesh` | Paradox Clausewitz / Jomini Engine Binary 3D Mesh (.mesh / .anim, 2013) Paradox Interactive | `model/x-paradox-mesh` | `image` | `mesh`, `anim` |  |  | ✓ |  |  |
 | `parallels_hdd` | Parallels Desktop Virtual Hard Disk Image (.hdd, WithoutFreeSpace) | `application/x-parallels-hdd` | `archive` | `hdd` |  |  | ✓ |  |  |
 | `parchive` | Parchive Parity Volume Set (.par / .par2 / .par3) | `application/x-par2` | `archive` | `par`, `par2`, `par3` |  |  | ✓ |  |  |
-| `parquet` | Apache Parquet | `application/vnd.apache.parquet` | `unknown` | `pqt`, `parquet` |  |  | ✓ | ✓ | ✓ |
+| `parquet` | Apache Parquet | `application/vnd.apache.parquet` | `application` | `pqt`, `parquet` |  |  | ✓ | ✓ | ✓ |
 | `parsons_wrk` | Parsons Technology Resource Data (.wrk) | `application/x-parsons-wrk` | `archive` | `wrk` |  |  | ✓ |  |  |
 | `pascal` | Pascal source | `text/x-pascal` | `code` | `pas`, `pp` | ✓ |  |  | ✓ |  |
 | `passmark_pt` | PassMark PerformanceTest Baseline Results (PTRESFILE, .pt) | `application/x-passmark-pt` | `application` | `pt` |  |  | ✓ |  |  |
-| `passwordsafe` | Password Safe V3 database | `application/x-passwordsafe` | `database` | — |  |  | ✓ |  |  |
+| `passwordsafe` | Password Safe V3 database | `application/x-passwordsafe` | `application` | — |  |  | ✓ |  |  |
 | `paul_robotham_dat` | Paul Robotham Amiga Music Module (.dat) | `audio/x-paul-robotham-dat` | `audio` | `dat` |  |  | ✓ |  |  |
 | `pazligsaw_pzl` | Pazligsaw Jigsaw Puzzle Package (BOX1, .pzl) | `application/x-pazligsaw-pzl` | `archive` | `pzl` |  |  | ✓ |  |  |
-| `pbm` | pbm | `application/octet-stream` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `pbm` | Netpbm image | `image/x-portable-anymap` | `image` | `pbm`, `pgm`, `ppm`, `pnm` |  |  | ✓ |  | ✓ |
 | `pbp` | Sony PlayStation Portable Executable Package (.pbp / EBOOT.PBP) | `application/x-psp-pbp` | `executable` | `pbp` |  |  | ✓ |  |  |
+| `pbzx` | Apple PBZX payload archive | `application/x-pbzx` | `archive` | `pbzx` |  |  | ✓ |  |  |
 | `pc88_t88` | NEC PC-8801 T88 Cassette Tape Image (.t88, 1999) | `application/x-pc88-t88` | `archive` | `t88` |  |  | ✓ |  |  |
-| `pcap` | pcap capture file | `application/vnd.tcpdump.pcap` | `application` | `pcap`, `pcapng` |  |  | ✓ | ✓ |  |
-| `pcapng` | Packet capture PCAPNG | `application/octet-stream` | `binary` | `pcapng` |  |  | ✓ |  | ✓ |
+| `pcap` | pcap capture file | `application/vnd.tcpdump.pcap` | `application` | `pcap` |  |  | ✓ | ✓ |  |
+| `pcapng` | Packet capture PCAPNG | `application/octet-stream` | `application` | `pcapng` |  |  | ✓ |  | ✓ |
 | `pcboard_ppe` | Clark Development PCBoard PPL Executable (.ppe, 1993) | `application/x-pcboard-ppe` | `executable` | `ppe` |  |  | ✓ |  |  |
 | `pcd` | Point Cloud Data | `application/octet-stream` | `image` | `pcd` |  |  | ✓ |  |  |
 | `pcf` | X11 / Linux Portable Compiled Format Bitmap Font (.pcf / .pmf) | `application/x-font-pcf` | `font` | `pcf`, `pmf` |  |  | ✓ |  |  |
@@ -1350,7 +1370,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `pdb` | Windows Program Database | `application/octet-stream` | `application` | `pdb` |  |  | ✓ | ✓ |  |
 | `pdf` | PDF document | `application/pdf` | `document` | `pdf` |  |  | ✓ | ✓ |  |
 | `pdfannotator_sil` | GRAHL Software Design PDF Annotator Stamp/Item Library (.sil) GRAHL Software Design | `application/x-pdfannotator-sil` | `application` | `sil` |  |  | ✓ |  |  |
-| `pdi2_dictionary` | PDI2 Bilingual Dictionary Database (.pdi) | `application/x-pdi2-dictionary` | `database` | `pdi` |  |  | ✓ |  |  |
+| `pdi2_dictionary` | PDI2 Bilingual Dictionary Database (.pdi) | `application/x-pdi2-dictionary` | `application` | `pdi` |  |  | ✓ |  |  |
 | `pdn` | Paint.NET Layered Raster Image (.pdn) | `image/x-paintnet` | `image` | `pdn` |  |  | ✓ |  |  |
 | `pdp10_failsafe` | DEC PDP-10 TOPS-10 FAILSAFE Tape Stream (1970) Digital Equipment | `application/x-pdp10-failsafe` | `archive` | `fs` |  |  | ✓ |  |  |
 | `pdp11_lda` | DEC PDP-11 Absolute Loader Paper Tape Binary (.lda / .bin, 1970) Digital Equipment | `application/x-pdp11-lda` | `executable` | `lda`, `bin` |  |  | ✓ |  |  |
@@ -1358,17 +1378,18 @@ This reference lists the supported output content types (`output.label`) and det
 | `pdse_prog` | IBM z/OS PDSE Program Object (IEWPLMH) | `application/x-ibm-pdse-program` | `executable` | — |  |  | ✓ |  |  |
 | `pea` | PeaZip PEA archive (.pea) | `application/x-pea` | `archive` | `pea` |  |  | ✓ |  |  |
 | `pebin` | PE Windows executable | `application/x-dosexec` | `executable` | `exe`, `dll` |  |  | ✓ | ✓ |  |
-| `pem` | PEM certificate | `application/x-pem-file` | `application` | `pem`, `pub`, `gpg` | ✓ |  | ✓ | ✓ |  |
-| `pepakura_pdi1` | Tama Software Pepakura Designer Legacy v1 3D Papercraft Model (.pdo, 2002) Tama Software | `application/x-pepakura-pdi1` | `geometry` | `pdo` |  |  | ✓ |  |  |
+| `pem` | PEM certificate | `application/x-pem-file` | `application` | `pem` | ✓ |  | ✓ | ✓ |  |
+| `pepakura_pdi1` | Tama Software Pepakura Designer Legacy v1 3D Papercraft Model (.pdo, 2002) Tama Software | `application/x-pepakura-pdi1` | `image` | `pdo` |  |  | ✓ |  |  |
 | `perf_jitdump` | Linux Kernel perf JIT Dump Binary Log (.dump) | `application/x-perf-jitdump` | `executable` | `dump` |  |  | ✓ |  |  |
 | `perl` | Perl source | `text/x-perl` | `code` | `pl` | ✓ |  |  | ✓ |  |
 | `perq_seg` | Three Rivers PERQ POS / CMU Accent Q-Code Segment (.seg, 1980) Three Rivers Computer | `application/x-perq-seg` | `executable` | `seg` |  |  | ✓ |  |  |
+| `pff2` | GNU GRUB 2 PFF2 bitmap font | `font/x-grub-pff2` | `font` | `pf2` |  |  | ✓ |  |  |
 | `pfm` | Portable FloatMap HDR Raster Image (.pfm) | `image/x-portable-floatmap` | `image` | `pfm` |  |  | ✓ |  |  |
 | `pfpart3` | PFPART3 Partial Download Container (.pfpart) | `application/x-pfpart3` | `archive` | `pfpart` |  |  | ✓ |  |  |
 | `pfr` | Bitstream TrueDoc Portable Font Resource (.pfr) | `application/font-tdpfr` | `font` | `pfr` |  |  | ✓ |  |  |
 | `pgf` | libPGF Progressive Graphics File Wavelet Image (.pgf) | `image/x-pgf` | `image` | `pgf` |  |  | ✓ |  |  |
-| `pgp` | PGP | `application/pgp-keys` | `unknown` | `gpg`, `pgp` |  |  | ✓ |  | ✓ |
-| `pgp_locstr` | PGP Desktop Compiled Localization String Table (.str, 2005) PGP | `application/x-pgp-locstr` | `database` | `str` |  |  | ✓ |  |  |
+| `pgp` | OpenPGP data | `application/pgp-keys` | `application` | `gpg`, `pgp` |  |  | ✓ |  | ✓ |
+| `pgp_locstr` | PGP Desktop Compiled Localization String Table (.str, 2005) PGP | `application/x-pgp-locstr` | `application` | `str` |  |  | ✓ |  |  |
 | `pharo_fuel` | Pharo Smalltalk FUEL Object Serializer Stream (.fuel, 2011) RMoD INRIA | `application/x-pharo-fuel` | `application` | `fuel` |  |  | ✓ |  |  |
 | `phm` | Portable HalfMap 16-Bit Float HDR Image (.phm) | `image/x-portable-halfmap` | `image` | `phm` |  |  | ✓ |  |  |
 | `photoshop_abr` | Adobe Photoshop Brush Preset (.abr) | `application/x-photoshop-abr` | `image` | `abr` |  |  | ✓ |  |  |
@@ -1387,7 +1408,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `playerpro_madg` | Antoine Rosset Macintosh PlayerPRO Module (.madg / .madk) | `audio/x-mad` | `audio` | `madg`, `madk` |  |  | ✓ |  |  |
 | `plextalk_project_file_imdn` | Shinano Kenshi PLEXTALK Recording Project (.imdn, PRONOM fmt/2036) | `application/x-plextalk-project-file-imdn` | `document` | `imdn` |  |  | ✓ |  |  |
 | `plm` | Cubic Team / Statix DisorderTracker 2 Module (.plm) | `audio/x-plm` | `audio` | `plm` |  |  | ✓ |  |  |
-| `ply` | Polygon File Format | `application/octet-stream` | `geometry` | `ply` |  |  | ✓ |  | ✓ |
+| `ply` | Polygon File Format | `application/octet-stream` | `image` | `ply` |  |  | ✓ |  | ✓ |
 | `pm_picture` | PM Picture (VIEW, .pm) | `image/x-pm` | `image` | `pm` |  |  | ✓ |  |  |
 | `pmc_cruncher` | Stephan Fuhrmann PowerPlayer Music Cruncher (.pmc) | `application/x-powerplayer-pmc` | `archive` | `pmc` |  |  | ✓ |  |  |
 | `pmd_m` | Masahiro Kajihara (KAJA) NEC PC-98 PMD FM Module (.m) | `audio/x-pmd` | `audio` | `m` |  |  | ✓ |  |  |
@@ -1403,7 +1424,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `popstarter_vcd` | Sony PlayStation POPStarter Virtual CD-ROM Image (.vcd) | `application/x-popstarter-vcd` | `archive` | `vcd` |  |  | ✓ |  |  |
 | `portable_database_pdb` | QuickVerse / Parsons Technology Palm OS Portable Database (.pdb, PRONOM fmt/1064) | `application/x-portable-database-pdb` | `document` | `pdb` |  |  | ✓ |  |  |
 | `portable_form_file_pff` | Portable Form File (.pff, PRONOM fmt/322) | `application/x-portable-form-file-pff` | `document` | `pff` |  |  | ✓ |  |  |
-| `postgres_dump` | PostgreSQL dump | `application/octet-stream` | `database` | `backup`, `dump`, `sql` |  |  | ✓ |  | ✓ |
+| `postgres_dump` | PostgreSQL dump | `application/octet-stream` | `application` | `backup`, `dump` |  |  | ✓ |  | ✓ |
 | `postscript` | PostScript document | `application/postscript` | `document` | `ps` |  |  | ✓ | ✓ |  |
 | `powerbuilder_pbd` | Sybase / Appeon PowerBuilder Dynamic Library (.pbd / .pbl, 1991) Powersoft / Sybase | `application/x-powerbuilder-pbd` | `archive` | `pbd`, `pbl` |  |  | ✓ |  |  |
 | `powerbuilder_psr` | Sybase / Appeon PowerBuilder Standalone DataWindow Report (.psr / .dw) | `application/x-powerbuilder-psr` | `document` | `psr`, `dw` |  |  | ✓ |  |  |
@@ -1415,20 +1436,21 @@ This reference lists the supported output content types (`output.label`) and det
 | `ppm_mpd` | Bauer+Kirch PPM-Optimierung Data (.mpd, Bauer+Kirch Monschau) | `application/x-ppm-mpd` | `application` | `mpd` |  |  | ✓ |  |  |
 | `ppt` | Microsoft PowerPoint CDF document | `application/vnd.ms-powerpoint` | `document` | `ppt` |  |  | ✓ | ✓ |  |
 | `pptx` | Microsoft PowerPoint 2007+ document | `application/vnd.openxmlformats-officedocument.presentationml.presentation` | `document` | `pptx`, `pptm` |  |  | ✓ | ✓ |  |
-| `premiere_prmi` | Adobe Premiere Pro Media Intelligence Sidecar Index (.prmi) | `application/x-premiere-prmi` | `database` | `prmi` |  |  | ✓ |  |  |
+| `prefetch` | Windows Prefetch / SuperFetch file | `application/x-windows-prefetch` | `application` | `pf` |  |  | ✓ |  |  |
+| `premiere_prmi` | Adobe Premiere Pro Media Intelligence Sidecar Index (.prmi) | `application/x-premiere-prmi` | `application` | `prmi` |  |  | ✓ |  |  |
 | `preset_sap` | Sound Particles / Audio Plugin Preset Data Tree (.sap / .afx) | `application/x-sound-particles-sap` | `audio` | `sap`, `afx` |  |  | ✓ |  |  |
 | `pretracker_prt` | Pink / Abyss preTracker Amiga Chiptune Module (.prt) | `audio/x-pretracker` | `audio` | `prt` |  |  | ✓ |  |  |
-| `printfox` | c64 | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
-| `priston_tale_smd` | Triglow Pictures Priston Tale 3D Model / Motion (.smd / .smb) | `model/x-priston-tale-smd` | `geometry` | `smd`, `smb` |  |  | ✓ |  |  |
+| `printfox` | Commodore 64 Printfox bitmap | `application/octet-stream` | `image` | — |  |  | ✓ |  |  |
+| `priston_tale_smd` | Triglow Pictures Priston Tale 3D Model / Motion (.smd / .smb) | `model/x-priston-tale-smd` | `image` | `smd`, `smb` |  |  | ✓ |  |  |
 | `procmon_pmc` | Microsoft Sysinternals Process Monitor Configuration (.pmc) | `application/x-procmon-pmc` | `application` | `pmc` |  |  | ✓ |  |  |
 | `project64_pj` | Project64 Nintendo 64 Emulator Save State (.pj) | `application/x-project64-state` | `application` | `pj` |  |  | ✓ |  |  |
 | `prolog` | Prolog source | `text/x-prolog` | `code` | `pl`, `pro`, `P` | ✓ |  |  | ✓ |  |
 | `proshape` | ProShape CAD Drawing (.psp) | `image/x-proshape` | `image` | `psp` |  |  | ✓ |  |  |
-| `proteindb` | Protein DB | `application/octet-stream` | `application` | `pdb` | ✓ |  | ✓ | ✓ |  |
-| `proteus_isis_dsn` | Labcenter Proteus ISIS Circuit Schematic (.dsn, 1990) Labcenter Electronics | `application/x-proteus-isis-dsn` | `geometry` | `dsn` |  |  | ✓ |  |  |
-| `proteus_pdspart` | Labcenter Proteus CAD Part Descriptor (.pdspart) Labcenter Electronics | `application/x-proteus-pdspart` | `geometry` | `pdspart` |  |  | ✓ |  |  |
+| `proteindb` | Protein DB | `text/plain` | `application` | `pdb` | ✓ |  | ✓ | ✓ |  |
+| `proteus_isis_dsn` | Labcenter Proteus ISIS Circuit Schematic (.dsn, 1990) Labcenter Electronics | `application/x-proteus-isis-dsn` | `image` | `dsn` |  |  | ✓ |  |  |
+| `proteus_pdspart` | Labcenter Proteus CAD Part Descriptor (.pdspart) Labcenter Electronics | `application/x-proteus-pdspart` | `image` | `pdspart` |  |  | ✓ |  |  |
 | `proto` | Protocol buffer definition | `text/x-proto` | `code` | `proto` | ✓ |  |  | ✓ |  |
-| `protobuf` | Protocol buffers | `application/protobuf` | `unknown` | `protobuf`, `pb` |  |  | ✓ |  |  |
+| `protobuf` | Protocol buffers | `application/protobuf` | `application` | `protobuf`, `pb` |  |  | ✓ |  |  |
 | `protrekkr_ptk` | Franck Charlet ProTrekkr / NoiseTrekkr Module (.ptk, PROTREKK / TWNN) | `audio/x-protrekkr` | `audio` | `ptk` |  |  | ✓ |  |  |
 | `prox_usb_xha` | Pro-face PROX_USB_XS HMI Project Archive (.xha) Pro-face / Schneider Electric | `application/x-prox-usb-xha` | `archive` | `xha` |  |  | ✓ |  |  |
 | `proxmox_pbs` | Proxmox Backup Server Indexed Archive / Blob (.pxar / .fidx / .didx / .blob) | `application/x-proxmox-backup` | `archive` | `pxar`, `fidx`, `didx`, `blob` |  |  | ✓ |  |  |
@@ -1455,7 +1477,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `ptex` | Walt Disney Animation Studios Ptex Per-Face Texture (.ptx) | `image/x-ptex` | `image` | `ptx` |  |  | ✓ |  |  |
 | `ptf` | Digidesign / Avid Pro Tools Session (.ptf / .pts) | `application/x-protools-session` | `audio` | `ptf`, `pts` |  |  | ✓ |  |  |
 | `ptm` | Lone Ranger / Acme PolyTracker Module (.ptm) | `audio/x-ptm` | `audio` | `ptm` |  |  | ✓ |  |  |
-| `pub` | pub | `application/x-mspublisher` | `unknown` | `pub` |  |  | ✓ |  |  |
+| `pub` | Microsoft Publisher document | `application/x-mspublisher` | `document` | `pub` |  |  | ✓ |  |  |
 | `puffin_patch` | Google ChromeOS / Android Puffin Deterministic Deflate Patch (PUF1) | `application/x-puffin-patch` | `archive` | — |  |  | ✓ |  |  |
 | `pumatracker` | Agile Pumatracker Amiga Module (.puma) | `audio/x-pumatracker` | `audio` | `puma` |  |  | ✓ |  |  |
 | `pvi` | NEC PC-98 FMP ADPCM Sample Bank (.pvi) | `audio/x-pvi` | `audio` | `pvi` |  |  | ✓ |  |  |
@@ -1465,7 +1487,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `pxtone` | Studio Pixel PxTone / Piston Collage Noise or Voice (.ptnoise / .ptvoice) | `audio/x-pxtone` | `audio` | `ptnoise`, `ptvoice` |  |  | ✓ |  |  |
 | `python` | Python source | `text/x-python` | `code` | `py`, `pyi` | ✓ |  |  | ✓ |  |
 | `pythonbytecode` | Python compiled bytecode | `application/x-bytecode.python` | `executable` | `pyc`, `pyo` |  |  | ✓ | ✓ |  |
-| `pythonpar` | pythonpar | `application/octet-stream` | `unknown` | `par` |  |  | ✓ |  |  |
+| `pythonpar` | Self-executing Python archive | `application/octet-stream` | `executable` | `par`, `pyz` |  |  | ✓ |  |  |
 | `pytorch` | Pytorch storage file | `application/octet-stream` | `application` | `pt`, `pth` |  |  | ✓ | ✓ |  |
 | `pytorch_export` | PyTorch exported program | `application/octet-stream` | `application` | `pt2` |  |  | ✓ |  |  |
 | `q_a_word_processor` | Symantec Q&A Word Processor Document (.jw, PRONOM fmt/1045) | `application/x-q-a-word-processor` | `document` | `jw` |  |  | ✓ |  |  |
@@ -1474,13 +1496,13 @@ This reference lists the supported output content types (`output.label`) and det
 | `qcdt` | Qualcomm Bootloader Device Tree Table Image (QCDT) | `application/x-qualcomm-qcdt` | `executable` | — |  |  | ✓ |  |  |
 | `qcow2` | QEMU Copy-On-Write Virtual Disk Image (.qcow2) | `application/x-raw-disk-image` | `archive` | `qcow2` |  |  | ✓ |  |  |
 | `qemu_qed` | QEMU Enhanced Disk Image (.qed, QED\\0) | `application/x-qemu-qed` | `archive` | `qed` |  |  | ✓ |  |  |
-| `qgis` | QGIS project archive | `application/octet-stream` | `gis` | `qgz` |  |  | ✓ |  | ✓ |
+| `qgis` | QGIS project archive | `application/octet-stream` | `application` | `qgz` |  |  | ✓ |  | ✓ |
 | `qnx_deflate` | BlackBerry QNX deflate Block-Compressed Filesystem Stream (.deflated) | `application/x-qnx-deflate` | `archive` | `deflated` |  |  | ✓ |  |  |
 | `qnx_ifs` | BlackBerry QNX Neutrino Image Filesystem Boot Image (.ifs) | `application/x-qnx-ifs` | `application` | `ifs` |  |  | ✓ |  |  |
 | `qoi` | Quite Ok Image | `image/x-qoi` | `image` | `qoi` |  |  | ✓ |  | ✓ |
 | `qt` | QuickTime | `video/quicktime` | `video` | `mov` |  |  | ✓ | ✓ |  |
 | `quake3_qvm` | id Tech 3 Quake III Arena Virtual Machine Bytecode (.qvm, 1999) id Software | `application/x-quake3-qvm` | `executable` | `qvm` |  |  | ✓ |  |  |
-| `quake_mdl` | id Software Quake 1 3D Model (.mdl) | `model/x-quake-mdl` | `geometry` | `mdl` |  |  | ✓ |  |  |
+| `quake_mdl` | id Software Quake 1 3D Model (.mdl) | `model/x-quake-mdl` | `image` | `mdl` |  |  | ✓ |  |  |
 | `qualcomm_acdb` | Qualcomm Audio Calibration Database (.acdb) | `application/x-qualcomm-acdb` | `application` | `acdb` |  |  | ✓ |  |  |
 | `qualcomm_fbpk` | Qualcomm Fastboot Firmware Pack (FBPK) | `application/x-qualcomm-fbpk` | `application` | `img` |  |  | ✓ |  |  |
 | `qualcomm_meta_image` | Qualcomm Android Bootloader Meta Image (meta_image) | `application/x-qualcomm-meta-image` | `application` | `img` |  |  | ✓ |  |  |
@@ -1491,11 +1513,12 @@ This reference lists the supported output content types (`output.label`) and det
 | `quartet_st` | MicroDeal Atari ST Quartet 4-Voice Module (.4v / .qpa) | `audio/x-quartet` | `audio` | `4v`, `qpa` |  |  | ✓ |  |  |
 | `quartus_pof` | Altera / Intel Quartus Programmer Object File (.pof, POF\\\\0) | `application/x-altera-pof` | `application` | `pof` |  |  | ✓ |  |  |
 | `quattro_pro_wb1` | Borland Quattro Pro for Windows Encrypted/Packed Notebook (.wb1) Borland | `application/x-quattro-pro-wb1` | `document` | `wb1` |  |  | ✓ |  |  |
+| `quattropro` | Quattro Pro spreadsheet | `application/x-quattro-pro` | `document` | `wb1`, `wb2`, `wb3`, `wq1`, `wq2`, `wkq`, `qpw` |  |  | ✓ |  |  |
 | `quest_cas` | Quest 3/4 Compiled Game (.cas) | `application/x-quest-cas` | `executable` | `cas` |  |  | ✓ |  |  |
 | `quicken_3_database_file_qst` | Intuit Quicken 3 Database File (.qst, PRONOM fmt/1861) | `application/x-quicken-3-database-file-qst` | `document` | `qst` |  |  | ✓ |  |  |
 | `quicklink_qfx` | Smith Micro QuickLink II Fax Image (.qfx) | `image/x-quicklink-fax` | `image` | `qfx` |  |  | ✓ |  |  |
 | `r` | R (language) | `text/x-R` | `code` | `R` | ✓ |  |  | ✓ |  |
-| `racer_dof1` | Racer Simulation Dynamic Object Format 3D Model (.dof, 2001) Ruud van Gaal | `application/x-racer-dof1` | `geometry` | `dof` |  |  | ✓ |  |  |
+| `racer_dof1` | Racer Simulation Dynamic Object Format 3D Model (.dof, 2001) Ruud van Gaal | `application/x-racer-dof1` | `image` | `dof` |  |  | ✓ |  |  |
 | `rad_bink_audio` | RAD Game Tools Bink Audio Stream (.binka) | `audio/x-rad-bink-audio` | `audio` | `binka` |  |  | ✓ |  |  |
 | `raddbg_rdi` | RAD Debugger Debug Information (.rdi) | `application/x-raddbg-rdi` | `executable` | `rdi` |  |  | ✓ |  |  |
 | `radical_rcf` | Radical Entertainment Cement Library Archive (.rcf) | `application/x-radical-cement-library` | `archive` | `rcf` |  |  | ✓ |  |  |
@@ -1507,18 +1530,18 @@ This reference lists the supported output content types (`output.label`) and det
 | `railworks_dav` | RailWorks / Train Simulator XOR-Obfuscated WAV Audio (.dav) | `audio/x-railworks-dav` | `audio` | `dav` |  |  | ✓ |  |  |
 | `railworks_serz` | Kuju Entertainment RailWorks / Train Simulator SERZ Binary XML (.tgpcdx / .geopcdx / .bin) | `application/x-railworks-serz` | `application` | `tgpcdx`, `geopcdx`, `bin` |  |  | ✓ |  |  |
 | `ramtracker_trk` | RamTracker Module (.trk) | `audio/x-trk` | `audio` | `trk` |  |  | ✓ |  |  |
-| `ran_online_ims` | Min Communications Ran Online GLITEM_MIX Item Crafting Table (.ims) | `application/x-ran-online-ims` | `database` | `ims` |  |  | ✓ |  |  |
+| `ran_online_ims` | Min Communications Ran Online GLITEM_MIX Item Crafting Table (.ims) | `application/x-ran-online-ims` | `application` | `ims` |  |  | ✓ |  |  |
 | `rapiscan_rcf` | Rapiscan Dual-Energy X-Ray Scan Archive (.rcf, 0xFFFF1111) | `application/x-rapiscan-rcf` | `image` | `rcf` |  |  | ✓ |  |  |
 | `rar` | RAR archive data | `application/vnd.rar` | `archive` | `rar` |  |  | ✓ | ✓ | ✓ |
 | `rarc` | Nintendo GameCube / Wii JKR Archive (.rarc / .arc) | `application/x-nintendo-rarc` | `archive` | `rarc`, `arc` |  |  | ✓ |  |  |
 | `raven_xbnf_bnx` | Raven Software Engine XBNF Binary Font / Text Resource (.bnx) | `application/x-raven-xbnf` | `font` | `bnx` |  |  | ✓ |  |  |
 | `rcbot_rcw` | Half-Life RCBot Waypoint File (.rcw, 2004) Cheeseh | `application/x-rcbot-rcw` | `archive` | `rcw` |  |  | ✓ |  |  |
-| `rdata` | R serialized data | `application/octet-stream` | `scientific` | `rda`, `rdata`, `rds` |  |  | ✓ |  |  |
+| `rdata` | R serialized data | `application/octet-stream` | `application` | `rda`, `rdata`, `rds` |  |  | ✓ |  |  |
 | `rdf` | Resource Description Framework document (RDF) | `application/rdf+xml` | `text` | `rdf` | ✓ |  | ✓ | ✓ |  |
-| `rdp` | rdp | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
-| `re4_mdt` | Capcom Resident Evil 4 Event Message Table (.mdt) | `application/x-re4-mdt` | `database` | `mdt` |  |  | ✓ |  |  |
-| `re_engine_chain` | Capcom RE Engine Physics Chain Descriptor (.chain.*) | `application/x-re-engine-chain` | `geometry` | `chain` |  |  | ✓ |  |  |
-| `re_engine_mcamlist` | Capcom RE Engine Motion Camera List (clst, .mcamlist.*) | `application/x-re-engine-mcamlist` | `geometry` | `mcamlist` |  |  | ✓ |  |  |
+| `rdp` | Remote Desktop configuration | `text/plain` | `application` | `rdp` | ✓ |  | ✓ |  |  |
+| `re4_mdt` | Capcom Resident Evil 4 Event Message Table (.mdt) | `application/x-re4-mdt` | `application` | `mdt` |  |  | ✓ |  |  |
+| `re_engine_chain` | Capcom RE Engine Physics Chain Descriptor (.chain.*) | `application/x-re-engine-chain` | `image` | `chain` |  |  | ✓ |  |  |
+| `re_engine_mcamlist` | Capcom RE Engine Motion Camera List (clst, .mcamlist.*) | `application/x-re-engine-mcamlist` | `image` | `mcamlist` |  |  | ✓ |  |  |
 | `re_engine_mdf2` | Capcom RE Engine Material Definition v2 (.mdf2) | `application/x-re-engine-mdf2` | `application` | `mdf2` |  |  | ✓ |  |  |
 | `realbasic_rbbf` | REALbasic / Xojo Binary Project or Object (RbBF, .rbp / .rbo) | `application/x-realbasic-rbbf` | `executable` | `rbp`, `rbo` |  |  | ✓ |  |  |
 | `realm` | Realm database | `application/octet-stream` | `application` | `realm` |  |  | ✓ |  |  |
@@ -1529,11 +1552,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `realtek_wifi_fw` | Realtek IEEE 802.11 Wireless MAC/BB/RF Firmware (rtlwifi / rtw88 / rtw89) | `application/x-realtek-wifi-firmware` | `application` | `bin` |  |  | ✓ |  |  |
 | `rebellion_asura` | Rebellion Developments Asura Engine Resource Archive (.asr / .pc, 2005) Rebellion Developments | `application/x-rebellion-asura` | `archive` | `asr`, `pc` |  |  | ✓ |  |  |
 | `recomposer_rcp` | Come On Music Recomposer PC-98 / X68000 MIDI Sequencer (.rcp / .r36) | `audio/x-recomposer` | `audio` | `rcp`, `r36` |  |  | ✓ |  |  |
-| `redb` | Christopher Berner redb Embedded Rust Key-Value Database (.redb / .vectre) | `application/x-redb` | `database` | `redb`, `vectre` |  |  | ✓ |  |  |
+| `redb` | Christopher Berner redb Embedded Rust Key-Value Database (.redb / .vectre) | `application/x-redb` | `application` | `redb`, `vectre` |  |  | ✓ |  |  |
 | `redcode_r3d` | RED Digital Cinema REDCODE RAW Video (.r3d) | `video/x-red-r3d` | `video` | `r3d` |  |  | ✓ |  |  |
 | `redengine_rdar` | CD Projekt RED REDengine 4 Archive (.archive, 2020) CD Projekt RED | `application/x-redengine-rdar` | `archive` | `archive` |  |  | ✓ |  |  |
 | `redis_aof` | Redis append-only log | `application/octet-stream` | `application` | `aof` |  |  | ✓ |  |  |
-| `redis_rdb` | Redis snapshot | `application/octet-stream` | `database` | `rdb` |  |  | ✓ |  | ✓ |
+| `redis_rdb` | Redis snapshot | `application/octet-stream` | `application` | `rdb` |  |  | ✓ |  | ✓ |
 | `redthumb` | RED Digital Cinema Thumbnail (.rtn, PRONOM fmt/1664) | `image/x-red-thumbnail` | `image` | `rtn` |  |  | ✓ |  |  |
 | `refpack_big` | Electronic Arts RefPack-Compressed BIGF Archive (.big, Electronic Arts) | `application/x-refpack-big` | `archive` | `big` |  |  | ✓ |  |  |
 | `reko_cardset` | Amiga / PC REKO Klondike Cardset (.reko) | `image/x-reko-cardset` | `image` | `reko` |  |  | ✓ |  |  |
@@ -1545,7 +1568,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `rgmh_save` | Microsoft Windows Game Explorer Rich Saved Game (.sav / .pcsav) | `application/x-windows-rgmh-save` | `application` | `sav`, `pcsav` |  |  | ✓ |  |  |
 | `rgssad` | Enterbrain RPG Maker XP / VX / VX Ace RGSS Archive (.rgssad / .rgss2a / .rgss3a) | `application/x-rgss-archive` | `archive` | `rgssad`, `rgss2a`, `rgss3a` |  |  | ✓ |  |  |
 | `rhide_gdt` | Robert Hoehne RHIDE DJGPP IDE Project / Desktop File (.gpr / .gdt, 1996) Robert Hoehne | `application/x-rhide-gdt` | `application` | `gpr`, `gdt` |  |  | ✓ |  |  |
-| `rhinoceros` | Rhino 3DM | `application/octet-stream` | `geometry` | `3dm` |  |  | ✓ |  |  |
+| `rhinoceros` | Rhino 3DM | `application/octet-stream` | `image` | `3dm` |  |  | ✓ |  |  |
 | `riegeli` | Google Riegeli Records Structured Container (.riegeli) | `application/x-riegeli` | `application` | `riegeli` |  |  | ✓ |  |  |
 | `rillsoft_rpj` | Rillsoft Project Management Schedule (.rpj / .mbk) Rillsoft | `application/x-rillsoft-rpj` | `document` | `rpj`, `mbk` |  |  | ✓ |  |  |
 | `riscos_font` | Acorn RISC OS Outline / IntMetrics Font (Outlines / IntMetrics) | `application/x-font` | `font` | — |  |  | ✓ |  |  |
@@ -1553,10 +1576,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `rjp` | Richard Joseph / Vectordean Amiga Audio (.rjp / .sng / .ins) | `audio/x-rjp` | `audio` | `rjp`, `sng`, `ins` |  |  | ✓ |  |  |
 | `rka_audio` | Malcolm Taylor RK Audio Lossless Compressor (.rka, RKA7) | `audio/x-rka` | `audio` | `rka` |  |  | ✓ |  |  |
 | `rli` | RealWorld Paint Layered Image (.rli) | `image/x-rli` | `image` | `rli` |  |  | ✓ |  |  |
-| `rlib` | rust library | `application/x-archive` | `archive` | `rlib` |  |  | ✓ |  |  |
+| `rlib` | Rust library | `application/x-archive` | `archive` | `rlib` |  |  | ✓ |  |  |
 | `rnc` | Rob Northen Computing ProPack Compressed File (RNC) | `application/x-rnc` | `archive` | — |  |  | ✓ |  |  |
 | `rns` | Renoise Legacy Binary Song (.rns) | `audio/x-rns` | `audio` | `rns` |  |  | ✓ |  |  |
 | `rob_hubbard_rho` | Rob Hubbard Atari ST Music Module (.rho) | `audio/x-rob-hubbard-st` | `audio` | `rho` |  |  | ✓ |  |  |
+| `roblox_rbxm` | Roblox binary model | `application/x-roblox-model` | `image` | `rbxm`, `rbxl` |  |  | ✓ |  |  |
 | `roboplay_ply` | ROBOPLAY AdLib OPL2 Chiptune Module (.ply) | `application/x-roboplay-ply` | `audio` | `ply` |  |  | ✓ |  |  |
 | `rockchip_rkaf` | Rockchip RKAF Update Archive Image (.img) | `application/x-rockchip-rkaf` | `application` | `img` |  |  | ✓ |  |  |
 | `rockchip_rkfw` | Rockchip RKFW Bootable Firmware Package (.img) | `application/x-rockchip-rkfw` | `application` | `img` |  |  | ✓ |  |  |
@@ -1583,19 +1607,19 @@ This reference lists the supported output content types (`output.label`) and det
 | `ruby_yarb` | CRuby YARV Compiled Instruction Sequence Bytecode (YARB) | `application/x-ruby-yarb` | `executable` | `yarb` |  |  | ✓ |  |  |
 | `rup_ninja2_patch` | errick NINJA 2.0 Raw Ultima ROM Patch (.rup, NINJA2) | `application/x-rup-patch` | `application` | `rup` |  |  | ✓ |  |  |
 | `rust` | Rust source | `application/x-rust` | `code` | `rs` | ✓ |  |  | ✓ |  |
-| `rzip` | Rzip | `application/octet-stream` | `unknown` | `rz` |  |  | ✓ |  | ✓ |
+| `rzip` | Rzip | `application/x-rzip` | `archive` | `rz` |  |  | ✓ |  | ✓ |
 | `s3m` | Scream Tracker 3 Module Audio (.s3m) | `audio/x-mod` | `audio` | `s3m` |  |  | ✓ |  |  |
 | `s98` | NEC PC-88 / PC-98 S98 FM Sound Chip Register Log (.s98) | `audio/x-s98` | `audio` | `s98` |  |  | ✓ |  |  |
 | `sabdu` | SAB Diskette Utility Floppy Image (.sdu) | `application/x-sabdu` | `archive` | `sdu` |  |  | ✓ |  |  |
-| `safari_binarycookies` | Apple Safari Binary Cookies Store (.binarycookies) | `application/x-apple-binarycookies` | `database` | — |  |  | ✓ |  |  |
-| `safetensors` | Safetensors | `application/octet-stream` | `model` | `safetensors` |  |  | ✓ |  | ✓ |
+| `safari_binarycookies` | Apple Safari Binary Cookies Store (.binarycookies) | `application/x-apple-binarycookies` | `application` | — |  |  | ✓ |  |  |
+| `safetensors` | Safetensors | `application/octet-stream` | `application` | `safetensors` |  |  | ✓ |  | ✓ |
 | `sakura_wars_sbx` | SEGA / Overworks Sakura Wars 3 Compiled Script (ASCR, .sbx) | `application/x-sakura-wars-sbx` | `executable` | `sbx` |  |  | ✓ |  |  |
 | `sam_coupe_cop` | SAM Coupé E-Tracker Compiled SAA1099 Module (.cop / .etc) | `audio/x-cop` | `audio` | `cop`, `etc` |  |  | ✓ |  |  |
 | `samsung_pit` | Samsung Odin Partition Information Table (.pit) | `application/x-samsung-pit` | `application` | `pit` |  |  | ✓ |  |  |
 | `sankom_ozd` | Sankom Audytor OZC/CO Heating & HVAC Engineering Project (.ozd) Sankom | `application/x-sankom-ozd` | `document` | `ozd` |  |  | ✓ |  |  |
 | `sar_car` | SAR / CAR v2.0x Compressed Archive (.sar) | `application/x-sar` | `archive` | `sar` |  |  | ✓ |  |  |
 | `sarc` | Nintendo Wii U / 3DS / Switch SARC Resource Archive (.sarc) | `application/x-nintendo-sarc` | `archive` | `sarc` |  |  | ✓ |  |  |
-| `sas` | SAS dataset / transport | `application/octet-stream` | `scientific` | `sas7bdat`, `xpt` |  |  | ✓ |  | ✓ |
+| `sas` | SAS dataset / transport | `application/octet-stream` | `application` | `sas7bdat`, `xpt` |  |  | ✓ |  | ✓ |
 | `sawgrass_dm` | Sawgrass SG400/SG800 RPCS-R Printer Profile (.dm, Sawgrass Technologies) | `application/x-sawgrass-dm` | `application` | `dm` |  |  | ✓ |  |  |
 | `sblight_box` | Stormshield / Arkoon Security BOX Encrypted Container (.box) | `application/x-sbox-file` | `application` | `box` |  |  | ✓ |  |  |
 | `sbstudio_pac` | Henning Sauer SBStudio PAC Module (.pac) | `audio/x-pac` | `audio` | `pac` |  |  | ✓ |  |  |
@@ -1609,30 +1633,30 @@ This reference lists the supported output content types (`output.label`) and det
 | `scpt` | Apple Compiled AppleScript Bytecode (.scpt) | `application/x-applescript` | `executable` | `scpt` |  |  | ✓ |  |  |
 | `scratch_sb` | MIT Scratch 1.x Squeak Binary Project (.sb, 2007) MIT Media Lab | `application/x-scratch-sb` | `archive` | `sb` |  |  | ✓ |  |  |
 | `screencam` | Lotus ScreenCam Movie File (.scm, PRONOM fmt/1938) | `application/vnd.lotus-screencam` | `video` | `scm` |  |  | ✓ |  |  |
-| `scriptwsf` | scriptwsf | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `scriptwsf` | Windows Script File | `text/xml` | `code` | `wsf` | ✓ |  | ✓ |  |  |
 | `scs_hashfs` | SCS Software HashFS Game Archive (.scs, 2012) SCS Software | `application/x-scs-hashfs` | `archive` | `scs` |  |  | ✓ |  |  |
-| `scs_pmd` | SCS Software Prism3D 3D Model Descriptor (.pmd) | `application/x-scs-pmd` | `geometry` | `pmd` |  |  | ✓ |  |  |
-| `scs_pmg` | SCS Software Prism3D Engine 3D Model Geometry (.pmg, 2012) SCS Software | `application/x-scs-pmg` | `geometry` | `pmg` |  |  | ✓ |  |  |
+| `scs_pmd` | SCS Software Prism3D 3D Model Descriptor (.pmd) | `application/x-scs-pmd` | `image` | `pmd` |  |  | ✓ |  |  |
+| `scs_pmg` | SCS Software Prism3D Engine 3D Model Geometry (.pmg, 2012) SCS Software | `application/x-scs-pmg` | `image` | `pmg` |  |  | ✓ |  |  |
 | `scs_sii_enc` | SCS Software Prism3D Encrypted SII Configuration / Save (.sii, 2012) SCS Software | `application/x-scs-sii-encrypted` | `application` | `sii` |  |  | ✓ |  |  |
-| `scs_tobj` | SCS Software Prism3D Engine Texture Object Descriptor (.tobj, 2012) SCS Software | `application/x-scs-tobj` | `geometry` | `tobj` |  |  | ✓ |  |  |
+| `scs_tobj` | SCS Software Prism3D Engine Texture Object Descriptor (.tobj, 2012) SCS Software | `application/x-scs-tobj` | `image` | `tobj` |  |  | ✓ |  |  |
 | `scss` | SCSS source | `text/x-scss` | `code` | `scss` | ✓ |  |  | ✓ |  |
 | `scumm_amiga` | Lucasfilm Games SCUMM Amiga Music Module (.scumm) | `audio/x-scumm-amiga` | `audio` | `scumm` |  |  | ✓ |  |  |
 | `scumm_cutscene_cut` | LucasArts SCUMM Cutscene Resource (.cut) | `application/x-scumm-cutscene-cut` | `video` | `cut` |  |  | ✓ |  |  |
 | `scumm_room_lfl` | LucasArts SCUMM v3 Room Resource File (.lfl, RO/HD/BX) | `application/x-scumm-room-lfl` | `archive` | `lfl` |  |  | ✓ |  |  |
 | `scw` | Movie Magic Screenwriter Screenplay (.scw / .mms) | `application/x-screenwriter` | `document` | `scw`, `mms` |  |  | ✓ |  |  |
-| `sdc_gdb` | Esri Smart Data Compression (SDC FORMAT 1.00) Geospatial Database (.gdb, Esri) | `application/x-sdc-gdb` | `database` | `gdb` |  |  | ✓ |  |  |
-| `sds` | Applied Biosystems / Life Technologies SDS Real-Time PCR Data (.sds, PRONOM fmt/586) | `application/x-lifetech-sds` | `database` | `sds` |  |  | ✓ |  |  |
+| `sdc_gdb` | Esri Smart Data Compression (SDC FORMAT 1.00) Geospatial Database (.gdb, Esri) | `application/x-sdc-gdb` | `application` | `gdb` |  |  | ✓ |  |  |
+| `sds` | Applied Biosystems / Life Technologies SDS Real-Time PCR Data (.sds, PRONOM fmt/586) | `application/x-lifetech-sds` | `application` | `sds` |  |  | ✓ |  |  |
 | `sdw2_snp` | SDW v2 System Snapshot (.snp) | `application/x-sdw2-snp` | `application` | `snp` |  |  | ✓ |  |  |
 | `seama_fw` | Alpha Networks SEAMA Firmware Container (.seama) | `application/x-seama-firmware` | `application` | `seama` |  |  | ✓ |  |  |
 | `sean_conran_scr` | Sean Conran Amiga Music Module (.scr) | `audio/x-sean-conran-scr` | `audio` | `scr` |  |  | ✓ |  |  |
 | `security_cfg_cch` | .NET Code Access Security Config Cache (.config.cch) | `application/x-security-cfg-cch` | `application` | `config` |  |  | ✓ |  |  |
 | `sega_afs` | Sega Dreamcast / PS2 AFS File System Archive (.afs) | `application/x-sega-afs` | `archive` | `afs` |  |  | ✓ |  |  |
 | `sega_film` | Sega Saturn FILM / Cinepak CPK Multimedia Container (.cpk / .cak) | `video/x-sega-film` | `video` | `cpk`, `cak` |  |  | ✓ |  |  |
-| `sega_gsgm` | Sega Ryu Ga Gotoku Dragon Engine 3D Model (.gmd, 2016) Sega | `model/x-sega-gsgm` | `geometry` | `gmd` |  |  | ✓ |  |  |
+| `sega_gsgm` | Sega Ryu Ga Gotoku Dragon Engine 3D Model (.gmd, 2016) Sega | `model/x-sega-gsgm` | `image` | `gmd` |  |  | ✓ |  |  |
 | `segy` | SEG-Y seismic data | `application/octet-stream` | `application` | `segy`, `sgy` |  |  | ✓ |  |  |
 | `selinux_policy` | NSA / Linux Kernel SELinux Binary Security Policy | `application/x-selinux-policy` | `application` | — |  |  | ✓ |  |  |
 | `selinux_pp` | NSA SELinux Compiled Policy Module Package (.pp, 0x8FFF7CF9) | `application/x-selinux-policy-package` | `application` | `pp` |  |  | ✓ |  |  |
-| `semi_oasis` | SEMI P39 OASIS Open Artwork System Interchange Standard IC Layout (.oas) | `application/x-semi-oasis` | `geometry` | `oas` |  |  | ✓ |  |  |
+| `semi_oasis` | SEMI P39 OASIS Open Artwork System Interchange Standard IC Layout (.oas) | `application/x-semi-oasis` | `image` | `oas` |  |  | ✓ |  |  |
 | `senjutsu_s7` | Senjutsu Tactical Campaign Map Data (SENJUTSUMAPDATA, .s7) | `application/x-senjutsu-s7` | `archive` | `s7` |  |  | ✓ |  |  |
 | `sercomm_fw` | Sercomm sErCoMm Router Firmware Image (.bin) | `application/x-sercomm-firmware` | `application` | `bin` |  |  | ✓ |  |  |
 | `serif_pageplus_publication_ppp` | Serif PagePlus Publication (.ppp, PRONOM fmt/1537) | `application/x-serif-pageplus-publication-ppp` | `document` | `ppp` |  |  | ✓ |  |  |
@@ -1643,16 +1667,16 @@ This reference lists the supported output content types (`output.label`) and det
 | `sgc` | Sega Master System / Game Gear / ColecoVision SGC Audio (.sgc) | `audio/x-sgc` | `audio` | `sgc` |  |  | ✓ |  |  |
 | `sgi_movie` | Silicon Graphics Movie Format (.mv/.movie, PRONOM fmt/1901) | `video/x-sgi-movie` | `video` | `mv`, `movie` |  |  | ✓ |  |  |
 | `sgi_rgb` | Silicon Graphics IRIS RGB Image (.sgi / .rgb / .bw) | `image/x-sgi` | `image` | `sgi`, `rgb`, `bw` |  |  | ✓ |  |  |
-| `sgml` | sgml | `application/sgml` | `text` | `sgml` | ✓ |  |  | ✓ |  |
+| `sgml` | SGML document | `application/sgml` | `text` | `sgml` | ✓ |  |  | ✓ |  |
 | `sh3_smart` | SH3 R02.04 Smart Configuration Profile (.smart) | `application/x-sh3-smart` | `application` | `smart` |  |  | ✓ |  |  |
-| `sh3d` | sh3d | `application/octet-stream` | `unknown` | `sh3d` |  |  | ✓ |  |  |
-| `shapefile` | ESRI Shapefile | `application/octet-stream` | `gis` | `dbf`, `prj`, `shp`, `shx` |  |  | ✓ |  | ✓ |
+| `sh3d` | Sweet Home 3D design | `application/octet-stream` | `image` | `sh3d` |  |  | ✓ |  |  |
+| `shapefile` | ESRI Shapefile | `application/octet-stream` | `application` | `dbf`, `prj`, `shp`, `shx` |  |  | ✓ |  | ✓ |
 | `shell` | Shell script | `text/x-shellscript` | `code` | `sh` | ✓ |  |  | ✓ |  |
-| `shinmera_sf3` | Shinmera Simple File Format 3 Container (.sf3, \\\\x81SF3\\\\x00\\\\xE0\\\\xD0\\\\r\\\\n\\\\n) | `application/x-sf3` | `database` | `sf3` |  |  | ✓ |  |  |
+| `shinmera_sf3` | Shinmera Simple File Format 3 Container (.sf3, \\\\x81SF3\\\\x00\\\\xE0\\\\xD0\\\\r\\\\n\\\\n) | `application/x-sf3` | `application` | `sf3` |  |  | ✓ |  |  |
 | `shk` | NuFX / ShrinkIt compressed archive | `application/x-shk` | `archive` | — |  |  | ✓ |  |  |
 | `shn` | Shorten Lossless Audio (.shn) | `audio/x-shorten` | `audio` | `shn` |  |  | ✓ |  |  |
 | `sho` | Shroom Player Module (.sho) | `audio/x-sho` | `audio` | `sho` |  |  | ✓ |  |  |
-| `shockwave_w3d` | Intel / Macromedia Shockwave 3D Scene (IFX, .w3d, 2001) Macromedia / Adobe | `model/x-shockwave-w3d` | `geometry` | `w3d` |  |  | ✓ |  |  |
+| `shockwave_w3d` | Intel / Macromedia Shockwave 3D Scene (IFX, .w3d, 2001) Macromedia / Adobe | `model/x-shockwave-w3d` | `image` | `w3d` |  |  | ✓ |  |  |
 | `showpartner_hlp` | Brightbill-Roberts Show Partner Animator Help File (.hlp) | `application/x-showpartner-hlp` | `document` | `hlp` |  |  | ✓ |  |  |
 | `sid` | LizardTech MrSID Multiresolution Seamless Image (.sid) | `image/x-mrsid` | `image` | `sid` |  |  | ✓ |  |  |
 | `sidmon2` | Reinier van Vliet Amiga SidMon II Module (.sid2) | `audio/x-sidmon2` | `audio` | `sid2` |  |  | ✓ |  |  |
@@ -1673,7 +1697,9 @@ This reference lists the supported output content types (`output.label`) and det
 | `sinclair_ql_f3` | Sinclair QL QLBAS Bitmap Font Resource (.f3) | `application/x-sinclair-ql-f3` | `font` | `f3` |  |  | ✓ |  |  |
 | `singbox_srs` | sing-box Binary Rule-Set Container (SRS v1–v5, .srs) | `application/x-singbox-srs` | `application` | `srs` |  |  | ✓ |  |  |
 | `sisx` | Symbian OS v9 SISX Installation Package (.sis / .sisx) | `application/vnd.symbian.install` | `archive` | `sis`, `sisx` |  |  | ✓ |  |  |
-| `sketchup` | SketchUp model | `application/octet-stream` | `geometry` | `skp` |  |  | ✓ |  | ✓ |
+| `sit` | StuffIt archive | `application/x-stuffit` | `archive` | `sit` |  |  | ✓ |  |  |
+| `sitx` | StuffIt X archive | `application/x-stuffitx` | `archive` | `sitx` |  |  | ✓ |  |  |
+| `sketchup` | SketchUp model | `application/octet-stream` | `image` | `skp` |  |  | ✓ |  | ✓ |
 | `skops` | skops model | `application/octet-stream` | `application` | `skops` |  |  | ✓ |  |  |
 | `sks` | Targhan / Arkos Amstrad CPC Starkos Song (.sks) | `audio/x-sks` | `audio` | `sks` |  |  | ✓ |  |  |
 | `slim_archive` | MS-DOS Dominic Herity SLIM Compressed File (.slm) | `application/x-slim-compressed` | `archive` | `slm` |  |  | ✓ |  |  |
@@ -1698,7 +1724,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `sony_picturegear_pts` | Sony PictureGear / VAIO Theme Package (PTM fnIA, .pts) | `application/x-sony-picturegear-pts` | `archive` | `pts` |  |  | ✓ |  |  |
 | `sony_pmp` | Sony Cyber-shot DSC-F1 PMP Still Image (.pmp, 1996) Sony | `image/x-sony-pmp` | `image` | `pmp` |  |  | ✓ |  |  |
 | `sony_psp_gim` | Sony PlayStation Portable GIM Graphics Image (.gim, MIG.00.1PSP) | `image/x-psp-gim` | `image` | `gim` |  |  | ✓ |  |  |
-| `sony_psp_gmo` | Sony PlayStation Portable GMO 3D Model (.gmo) | `model/x-sony-psp-gmo` | `geometry` | `gmo` |  |  | ✓ |  |  |
+| `sony_psp_gmo` | Sony PlayStation Portable GMO 3D Model (.gmo) | `model/x-sony-psp-gmo` | `image` | `gmo` |  |  | ✓ |  |  |
 | `sony_sgxd` | Sony SCEI SGXD Sound Group Audio Container (.sgd / .sgb, 2006) Sony Computer Entertainment | `application/x-sony-sgxd` | `audio` | `sgd`, `sgb` |  |  | ✓ |  |  |
 | `sophos_ide` | Sophos Anti-Virus Virus Identity Definition (.ide, 1999) Sophos | `application/x-sophos-ide` | `application` | `ide` |  |  | ✓ |  |  |
 | `soprol_spl` | Ione Sound Programming Language Amiga Module (.spl) | `audio/x-soprol` | `audio` | `spl` |  |  | ✓ |  |  |
@@ -1718,17 +1744,17 @@ This reference lists the supported output content types (`output.label`) and det
 | `spreadtrum_dhtb_img` | Spreadtrum / Unisoc DHTB Signed Partition Image (DHTB) | `application/x-spreadtrum-dhtb` | `application` | `img` |  |  | ✓ |  |  |
 | `spreadtrum_pac` | Spreadtrum / Unisoc PAC Firmware Package (.pac) | `application/x-spreadtrum-pac` | `application` | `pac` |  |  | ✓ |  |  |
 | `spritepad_spd` | SpritePad C64 Sprite Image (.spd, PRONOM fmt/1561) | `image/x-spritepad-spd` | `document` | `spd` |  |  | ✓ |  |  |
-| `spss` | SPSS dataset | `application/octet-stream` | `scientific` | `por`, `sav`, `zsav` |  |  | ✓ |  | ✓ |
+| `spss` | SPSS dataset | `application/octet-stream` | `application` | `por`, `sav`, `zsav` |  |  | ✓ |  | ✓ |
 | `spu` | Sony PlayStation SPU Register Dump (.spu) | `audio/x-spu` | `audio` | `spu` |  |  | ✓ |  |  |
 | `sqex_akb` | Square Enix AKB Audio Bank Container (.akb, 2010) Square Enix | `application/x-sqex-akb` | `audio` | `akb` |  |  | ✓ |  |  |
 | `sql` | SQL source | `application/x-sql` | `code` | `sql` | ✓ |  |  | ✓ |  |
-| `sqlite` | SQLITE database | `application/octet-stream` | `application` | `sqlite`, `sqlite3` |  |  | ✓ | ✓ |  |
-| `sqlite2` | SQLite 2.1 database | `application/vnd.sqlite3` | `database` | — |  |  | ✓ |  |  |
-| `sqlite_journal` | SQLite rollback journal | `application/x-sqlite-journal` | `database` | — |  |  | ✓ |  |  |
-| `sqlite_wal` | SQLite 3 Write-Ahead Log | `application/x-sqlite-journal` | `database` | — |  |  | ✓ |  |  |
+| `sqlite` | SQLite database | `application/vnd.sqlite3` | `application` | `sqlite`, `sqlite3` |  |  | ✓ | ✓ |  |
+| `sqlite2` | SQLite 2.1 database | `application/vnd.sqlite3` | `application` | — |  |  | ✓ |  |  |
+| `sqlite_journal` | SQLite rollback journal | `application/x-sqlite-journal` | `application` | — |  |  | ✓ |  |  |
+| `sqlite_wal` | SQLite 3 Write-Ahead Log | `application/x-sqlite-journal` | `application` | — |  |  | ✓ |  |  |
 | `square_enix_scd` | Square Enix Sound Container Data (.scd) | `audio/x-square-enix-scd` | `audio` | `scd` |  |  | ✓ |  |  |
 | `square_enix_spw` | Square Enix SeWave Audio Stream (.spw) | `audio/x-square-enix-spw` | `audio` | `spw` |  |  | ✓ |  |  |
-| `squashfs` | Squash filesystem | `application/octet-stream` | `archive` | — |  |  | ✓ | ✓ | ✓ |
+| `squashfs` | Squash filesystem | `application/octet-stream` | `archive` | `sqfs`, `squashfs` |  |  | ✓ | ✓ | ✓ |
 | `squirrel_cnut` | Squirrel VM Compiled Closure Bytecode (.cnut / .nut) | `application/x-squirrel-bytecode` | `executable` | `cnut`, `nut` |  |  | ✓ |  |  |
 | `sqz_archive` | Jonas I. Hammarberg Squeeze It (SQZ) Archive (.sqz, 1990) | `application/x-sqz` | `archive` | `sqz` |  |  | ✓ |  |  |
 | `sra` | NCBI Sequence Read Archive (.sra) | `application/x-ncbi-sra` | `archive` | `sra` |  |  | ✓ |  |  |
@@ -1739,24 +1765,24 @@ This reference lists the supported output content types (`output.label`) and det
 | `st_dfuse` | STMicroelectronics DfuSe USB Device Firmware Upgrade Image (.dfu) | `application/x-st-dfuse` | `application` | `dfu` |  |  | ✓ |  |  |
 | `stacker` | Stac Electronics Stacker Compressed Disk Volume (.dsk) | `application/x-stacker` | `archive` | `dsk` |  |  | ✓ |  |  |
 | `stad_pac` | Atari ST STAD High-Resolution Compressed Graphic (.pac) | `image/x-stad-pac` | `image` | `pac` |  |  | ✓ |  |  |
-| `stalker_xray_ogf` | GSC Game World X-Ray Engine Compiled 3D Mesh (.ogf, v4) | `application/x-stalker-xray-ogf` | `geometry` | `ogf` |  |  | ✓ |  |  |
+| `stalker_xray_ogf` | GSC Game World X-Ray Engine Compiled 3D Mesh (.ogf, v4) | `application/x-stalker-xray-ogf` | `image` | `ogf` |  |  | ✓ |  |  |
 | `stalker_xray_thm` | GSC Game World X-Ray Engine Texture Descriptor (.thm, 0x0810) | `application/x-stalker-xray-thm` | `image` | `thm` |  |  | ✓ |  |  |
 | `starbound_pak` | Chucklefish Starbound SBAsset6 Game Archive (.pak, 2013) Chucklefish | `application/x-starbound-pak` | `archive` | `pak` |  |  | ✓ |  |  |
 | `startrekker_nt` | Fairlight Startrekker AM Synth Instrument Bank (.nt) | `audio/x-startrekker-nt` | `audio` | `nt` |  |  | ✓ |  |  |
 | `starwriter_legacy_vor` | Star Division StarWriter DOS Legacy Document Template (.vor, 1991) Star Division | `application/x-starwriter-legacy-vor` | `document` | `vor` |  |  | ✓ |  |  |
-| `stata` | Stata dataset | `application/octet-stream` | `scientific` | `dta` |  |  | ✓ |  |  |
-| `statistica_scr` | StatSoft Statistica Scrollsheet (.scr) | `application/x-statistica-scr` | `database` | `scr` |  |  | ✓ |  |  |
-| `statistica_sta` | StatSoft Statistica Spreadsheet (.sta) | `application/x-statistica-sta` | `database` | `sta` |  |  | ✓ |  |  |
+| `stata` | Stata dataset | `application/octet-stream` | `application` | `dta` |  |  | ✓ |  |  |
+| `statistica_scr` | StatSoft Statistica Scrollsheet (.scr) | `application/x-statistica-scr` | `application` | `scr` |  |  | ✓ |  |  |
+| `statistica_sta` | StatSoft Statistica Spreadsheet (.sta) | `application/x-statistica-sta` | `application` | `sta` |  |  | ✓ |  |  |
 | `statistica_stg` | StatSoft Statistica Graph (.stg) | `application/x-statistica-stg` | `image` | `stg` |  |  | ✓ |  |  |
 | `stc` | ZX Spectrum Sound Tracker Compiled Module (.stc) | `audio/x-stc` | `audio` | `stc` |  |  | ✓ |  |  |
 | `steelmc_stlr_srg` | SteelMC Rust Minecraft Server Region Container (STLR, .srg) | `application/x-steelmc-srg` | `archive` | `srg` |  |  | ✓ |  |  |
-| `step` | ISO 10303 STEP CAD model | `model/step` | `geometry` | `step`, `stp` | ✓ |  | ✓ |  | ✓ |
+| `step` | ISO 10303 STEP CAD model | `model/step` | `image` | `step`, `stp` | ✓ |  | ✓ |  | ✓ |
 | `stlbinary` | Stereolithography CAD (binary) | `application/sla` | `image` | `stl` |  |  | ✓ | ✓ |  |
 | `stltext` | Stereolithography CAD (text) | `application/sla` | `image` | `stl` | ✓ |  | ✓ | ✓ |  |
 | `stockfish_nnue` | Stockfish Developers NNUE Chess Neural Network (.nnue) | `application/x-stockfish-nnue` | `application` | `nnue` |  |  | ✓ |  |  |
 | `stonetracker_sps` | Amiga Stonetracker Sample Bank (.sps) | `audio/x-stonetracker-sps` | `audio` | `sps` |  |  | ✓ |  |  |
 | `storm_engine_tx` | Akella Storm Engine Texture (.tx) | `image/x-storm-engine-tx` | `image` | `tx` |  |  | ✓ |  |  |
-| `storm_gm` | Akella Storm Engine 2.x 3D Geometry Model (.gm, 2003) Akella | `application/x-storm-gm` | `geometry` | `gm` |  |  | ✓ |  |  |
+| `storm_gm` | Akella Storm Engine 2.x 3D Geometry Model (.gm, 2003) Akella | `application/x-storm-gm` | `image` | `gm` |  |  | ✓ |  |  |
 | `stos_amos` | Atari ST STOS / Amiga AMOS BASIC Memory Bank (.mbk / .abk) | `application/x-amos-bank` | `archive` | `mbk`, `abk` |  |  | ✓ |  |  |
 | `student_writing_center` | The Learning Company Student Writing Center Document (\\\\x1ATLC\\\\x01FF\\\\x00) | `application/x-student-writing-center` | `document` | — |  |  | ✓ |  |  |
 | `sum` | Checksum file | `text/plain` | `application` | `sum` | ✓ |  |  | ✓ |  |
@@ -1766,7 +1792,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `sunvox` | WarmPlace SunVox Modular Synthesizer Project (.sunvox) | `audio/x-sunvox` | `audio` | `sunvox` |  |  | ✓ |  |  |
 | `sunxi_package` | Allwinner sunxi-package Boot Firmware Container (.fex, 2012) Allwinner Technology | `application/x-sunxi-package` | `application` | `fex` |  |  | ✓ |  |  |
 | `superscape_virtual_reality_format_svr` | Superscape Virtual Reality Format (.svr, PRONOM fmt/734) | `application/x-superscape-virtual-reality-format-svr` | `document` | `svr` |  |  | ✓ |  |  |
-| `svd` | svd | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
+| `svd` | CMSIS System View Description | `application/xml` | `code` | `svd` | ✓ |  | ✓ |  |  |
 | `svg` | SVG Scalable Vector Graphics image data | `image/svg+xml` | `image` | `svg` | ✓ |  | ✓ | ✓ |  |
 | `svm` | Borland VCL Metafile / StarView SVM (.svm / .vcl) | `image/x-svm` | `image` | `svm`, `vcl` |  |  | ✓ |  |  |
 | `swf` | Small Web Format | `application/x-shockwave-flash` | `executable` | `swf` |  |  | ✓ | ✓ | ✓ |
@@ -1778,20 +1804,20 @@ This reference lists the supported output content types (`output.label`) and det
 | `synder_sng` | Synder SNG-Player Chiptune (.sng) | `audio/x-sng` | `audio` | `sng` |  |  | ✓ |  |  |
 | `synopse_synlz` | Synopse mORMot SynLZ Compressed Stream (.synlz, Arnaud Bouchez / Synopse) | `application/x-synopse-synlz` | `archive` | `synlz` |  |  | ✓ |  |  |
 | `synth_dream_sdr` | Synth Dream Amiga Music Module (sdr.*) | `audio/x-synth-dream-sdr` | `audio` | `sdr` |  |  | ✓ |  |  |
-| `systemd_catalog` | Linux systemd Binary Journal Message Catalog (.catalog, 2012) Lennart Poettering | `application/x-systemd-catalog` | `database` | `catalog` |  |  | ✓ |  |  |
+| `systemd_catalog` | Linux systemd Binary Journal Message Catalog (.catalog, 2012) Lennart Poettering | `application/x-systemd-catalog` | `application` | `catalog` |  |  | ✓ |  |  |
 | `systemd_journal` | Linux systemd Structured Binary Journal Log (.journal) | `application/x-systemd-journal` | `application` | `journal` |  |  | ✓ |  |  |
 | `t98next_nfd` | NEC PC-9801 T98-Next Floppy Disk Image (.nfd, T98FDDIMAGE.R0/R1) | `application/x-pc98-nfd` | `archive` | `nfd` |  |  | ✓ |  |  |
 | `tads3_image` | TADS 3 T3 VM Image (.t3) | `application/x-t3vm-image` | `executable` | `t3` |  |  | ✓ |  |  |
 | `tag_adventure` | T.A.G. Text-Adventure-Generator Compiled Game (.tag) | `application/x-tag-adventure` | `executable` | `tag` |  |  | ✓ |  |  |
 | `tally_tcp` | Tally.ERP 9 Compiled Tally Definition Language (.tcp) | `application/x-tally-tcp` | `executable` | `tcp` |  |  | ✓ |  |  |
-| `tangopro_lib` | ACCEL EDA / TangoPRO Component Library V2.0 (.lib) | `application/x-tangopro-lib` | `geometry` | `lib` |  |  | ✓ |  |  |
+| `tangopro_lib` | ACCEL EDA / TangoPRO Component Library V2.0 (.lib) | `application/x-tangopro-lib` | `image` | `lib` |  |  | ✓ |  |  |
 | `tar` | POSIX tar archive | `application/x-tar` | `archive` | `tar` |  |  | ✓ | ✓ |  |
 | `taxprep_tfd` | Wolters Kluwer Taxprep / Canadian CRA Tax Form Definition (.tfd) | `application/x-taxprep-tfd` | `document` | `tfd` |  |  | ✓ |  |  |
 | `tb_tbc` | Borland Turbo Basic Chain Module (.tbc) | `application/x-turbo-basic-tbc` | `executable` | `tbc` |  |  | ✓ |  |  |
 | `tb_tbh` | Borland Turbo Basic Help File (.tbh) | `application/x-turbo-basic-tbh` | `document` | `tbh` |  |  | ✓ |  |  |
 | `tcl` | Tcl | `application/x-tcl` | `code` | `tcl` | ✓ |  |  | ✓ |  |
 | `td0` | Sydex TeleDisk floppy image (.td0) | `application/x-floppy-image` | `archive` | `td0` |  |  | ✓ |  |  |
-| `tdbd_database` | TDBD Binary Database (.tdbd) | `application/x-tdbd-database` | `database` | `tdbd` |  |  | ✓ |  |  |
+| `tdbd_database` | TDBD Binary Database (.tdbd) | `application/x-tdbd-database` | `application` | `tdbd` |  |  | ✓ |  |  |
 | `tds` | Borland Turbo Debugger Symbols (.tds) | `application/x-debug-symbols` | `executable` | `tds` |  |  | ✓ |  |  |
 | `tek_wfm` | Tektronix Oscilloscope Reference Waveform (.wfm, :WFM#001/002/003) | `application/x-tektronix-wfm` | `application` | `wfm` |  |  | ✓ |  |  |
 | `telegram_tdf` | Telegram Desktop Encrypted Data File (TDF$) | `application/x-telegram-tdf` | `application` | `tdf` |  |  | ✓ |  |  |
@@ -1822,7 +1848,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `tiff` | TIFF image data | `image/tiff` | `image` | `tiff`, `tif` |  |  | ✓ | ✓ |  |
 | `time_of_war_d3e` | The Time of War Engine Data File v4.00 (.d3e) | `application/x-time-of-war-d3e` | `archive` | `d3e` |  |  | ✓ |  |  |
 | `tls_session_net443` | ASN.1 DER SSL/TLS Session Cache Entry (.net_443, OpenSSL SSL_SESSION) | `application/x-tls-session-net443` | `application` | `net_443` |  |  | ✓ |  |  |
-| `tmdx` | tmdx | `application/octet-stream` | `unknown` | `tmdx`, `tmvx` |  |  | ✓ |  |  |
+| `tmdx` | SoftMaker TextMaker document | `application/octet-stream` | `document` | `tmdx`, `tmvx` |  |  | ✓ |  |  |
 | `tnef` | Microsoft Transport Neutral Encapsulation Format (winmail.dat / .tnef) | `application/vnd.ms-tnef` | `document` | `tnef` |  |  | ✓ |  |  |
 | `toml` | Tom's obvious, minimal language | `application/toml` | `text` | `toml` | ✓ |  |  | ✓ |  |
 | `tomofon_tomodel` | Klevgränd Tomofon Audio Model (.tomodel) | `audio/x-tomofon-tomodel` | `audio` | `tomodel` |  |  | ✓ |  |  |
@@ -1831,7 +1857,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `tops10_backup` | DEC TOPS-10 BACKUP / Interchange Tape Stream (.bck, 1975) Digital Equipment | `application/x-tops10-backup` | `archive` | `bck` |  |  | ✓ |  |  |
 | `tops20_dumper` | DEC TOPS-20 DUMPER 36-Bit Tape Saveset (.dumper / .tap, 1976) Digital Equipment | `application/x-tops20-dumper` | `archive` | `dumper`, `tap` |  |  | ✓ |  |  |
 | `topsolid_rcf` | Missler TopSolid MFC CArchive Resource Configuration (.rcf) | `application/x-topsolid-rcf` | `application` | `rcf` |  |  | ✓ |  |  |
-| `topspeed_tps` | SoftVelocity Clarion TopSpeed Database (.tps) | `application/x-topspeed-tps` | `database` | `tps` |  |  | ✓ |  |  |
+| `topspeed_tps` | SoftVelocity Clarion TopSpeed Database (.tps) | `application/x-topspeed-tps` | `application` | `tps` |  |  | ✓ |  |  |
 | `torchscript` | TorchScript archive | `application/octet-stream` | `application` | `pt` |  |  | ✓ |  |  |
 | `torquescript_dso` | GarageGames Torque Game Engine Compiled TorqueScript (.dso, 2001) GarageGames | `application/x-torquescript-dso` | `executable` | `dso` |  |  | ✓ |  |  |
 | `torrent` | BitTorrent file | `application/x-bittorrent` | `application` | `torrent` |  |  | ✓ | ✓ |  |
@@ -1843,7 +1869,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `trackerpacker_mexx` | Crazy Crack TrackerPacker Compressed Amiga Module (MEXX_TP / CPLX_TP3) | `audio/x-mod` | `audio` | — |  |  | ✓ |  |  |
 | `trackmania_gbx` | Nadeo GameBox Binary Asset & TrackMania Map (.gbx, 2003) Nadeo / Ubisoft | `application/x-nadeo-gbx` | `application` | `gbx` |  |  | ✓ |  |  |
 | `trainz_cdp` | Auran / N3V Games Trainz Content Dispatcher Pack (.cdp, 2001) N3V Games | `application/x-trainz-cdp` | `archive` | `cdp` |  |  | ✓ |  |  |
-| `trainz_im` | Auran Trainz Jet Indexed Mesh (.im) | `model/x-trainz-im` | `geometry` | `im` |  |  | ✓ |  |  |
+| `trainz_im` | Auran Trainz Jet Indexed Mesh (.im) | `model/x-trainz-im` | `image` | `im` |  |  | ✓ |  |  |
 | `tresorit_profile_backup` | Tresorit Encrypted Storage Profile Backup (.backup) | `application/x-tresorit-profile-backup` | `application` | `backup` |  |  | ✓ |  |  |
 | `troc_fs` | Toshiba TROC Read-Only Embedded Filesystem (.troc) | `application/x-troc-fs` | `archive` | `troc` |  |  | ✓ |  |  |
 | `trph_xpd` | TRPH Mobile Printer Configuration (.xpd) | `application/x-trph-xpd` | `application` | `xpd` |  |  | ✓ |  |  |
@@ -1880,7 +1906,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `uclinux_bflt` | uClinux Binary Flat Format Executable (bFLT) | `application/x-bflt` | `executable` | — |  |  | ✓ |  |  |
 | `ucsd_code` | UCSD Pascal p-Machine Compiled Codefile (.code, 1977) UC San Diego / SofTech Microsystems | `application/x-ucsd-code` | `executable` | `code` |  |  | ✓ |  |  |
 | `ucsd_vol` | UCSD Pascal p-System Disk Volume (.vol / .dsk, 1977) UC San Diego / SofTech Microsystems | `application/x-ucsd-volume` | `archive` | `vol`, `dsk` |  |  | ✓ |  |  |
-| `udf` | Universal Disc Format | `application/x-udf-image` | `unknown` | — |  |  | ✓ |  |  |
+| `udf` | Universal Disc Format | `application/x-udf-image` | `archive` | `udf`, `iso` |  |  | ✓ |  |  |
 | `uefi_capsule` | UEFI Update Capsule / AMI Aptio Signed Firmware Capsule (.cap / .bin) UEFI Forum | `application/x-uefi-capsule` | `application` | `cap`, `bin` |  |  | ✓ |  |  |
 | `uefi_fv` | UEFI firmware volume | `application/octet-stream` | `executable` | `fd`, `fv` |  |  | ✓ |  |  |
 | `uefi_te` | UEFI Terse Executable (TE) firmware image | `application/x-uefi-te` | `executable` | — |  |  | ✓ |  |  |
@@ -1894,11 +1920,12 @@ This reference lists the supported output content types (`output.label`) and det
 | `unique_dev_uds` | Unique Development Amiga Music Module (.uds) | `audio/x-unique-dev-uds` | `audio` | `uds` |  |  | ✓ |  |  |
 | `unity_addressables_catalog` | Unity Engine Addressables Binary Content Catalog (catalog.bin) | `application/x-unity-addressables-catalog` | `application` | `bin` |  |  | ✓ |  |  |
 | `unity_assets` | Unity Engine Serialized Asset File (.assets / globalgamemanagers / level0) | `application/x-unity-assets` | `archive` | `assets` |  |  | ✓ |  |  |
-| `unity_enlighten_caw` | Unity Engine Enlighten Precomputed GI Cluster/Albedo Workspace (.caw / .sse) | `application/x-unity-enlighten-caw` | `geometry` | `caw`, `sse` |  |  | ✓ |  |  |
-| `unity_enlighten_vis` | Unity Engine Enlighten Precomputed Scene Visibility Data (GEVS, .vis) | `application/x-unity-enlighten-vis` | `geometry` | `vis` |  |  | ✓ |  |  |
+| `unity_enlighten_caw` | Unity Engine Enlighten Precomputed GI Cluster/Albedo Workspace (.caw / .sse) | `application/x-unity-enlighten-caw` | `image` | `caw`, `sse` |  |  | ✓ |  |  |
+| `unity_enlighten_vis` | Unity Engine Enlighten Precomputed Scene Visibility Data (GEVS, .vis) | `application/x-unity-enlighten-vis` | `image` | `vis` |  |  | ✓ |  |  |
 | `unity_preview_info` | Unity Editor Library Asset Preview Descriptor (PreviewAssetData, .info) | `application/x-unity-preview-info` | `application` | `info` |  |  | ✓ |  |  |
 | `unity_webdata` | Unity Engine WebGL Data Package (.data / .unityweb, UnityWebData1.0 / TuanjieWebData1.0) | `application/x-unity-webdata` | `archive` | `data`, `unityweb` |  |  | ✓ |  |  |
-| `unixcompress` | unixcompress | `application/x-compress` | `unknown` | `z` |  |  | ✓ |  |  |
+| `unityfs` | Unity AssetBundle archive | `application/x-unity-assetbundle` | `archive` | `bundle`, `unity3d` |  |  | ✓ |  |  |
+| `unixcompress` | Unix compress archive data | `application/x-compress` | `archive` | `z` |  |  | ✓ |  |  |
 | `unixware_bfs` | SCO UnixWare Boot File System Image (.bfs) | `application/x-unixware-bfs` | `archive` | `bfs` |  |  | ✓ |  |  |
 | `unknown` | Unknown binary data | `application/octet-stream` | `unknown` | — |  | ✓ |  |  |  |
 | `unreal_gvas` | Epic Games Unreal Engine GVAS SaveGame (.sav) | `application/x-unreal-gvas` | `application` | `sav` |  |  | ✓ |  |  |
@@ -1917,33 +1944,34 @@ This reference lists the supported output content types (`output.label`) and det
 | `v129_rdt` | DMR Radio Codeplug Data (V129 / V100, .rdt) | `application/x-v129-rdt` | `application` | `rdt` |  |  | ✓ |  |  |
 | `v8_bytecode` | Google V8 JavaScript Engine Cached Bytecode (.jsc / .bin) | `application/x-v8-bytecode` | `executable` | `jsc`, `bin` |  |  | ✓ |  |  |
 | `vag` | Sony PlayStation SPU VAG Audio (.vag) | `audio/x-vag` | `audio` | `vag` |  |  | ✓ |  |  |
-| `valve_ani` | Valve Source Engine StudioMDL External Animation Data (.ani, 2004) Valve | `model/x-valve-ani` | `geometry` | `ani` |  |  | ✓ |  |  |
-| `valve_hammer_rmf` | Valve Hammer Editor / Worldcraft Rich Map Format (.rmf, 1996) Valve | `application/x-valve-rmf` | `geometry` | `rmf` |  |  | ✓ |  |  |
-| `valve_mdl` | Valve GoldSrc / Source Studio 3D Model (.mdl) | `model/x-goldsrc-mdl` | `geometry` | `mdl` |  |  | ✓ |  |  |
+| `valve_ani` | Valve Source Engine StudioMDL External Animation Data (.ani, 2004) Valve | `model/x-valve-ani` | `image` | `ani` |  |  | ✓ |  |  |
+| `valve_hammer_rmf` | Valve Hammer Editor / Worldcraft Rich Map Format (.rmf, 1996) Valve | `application/x-valve-rmf` | `image` | `rmf` |  |  | ✓ |  |  |
+| `valve_mdl` | Valve GoldSrc / Source Studio 3D Model (.mdl) | `model/x-goldsrc-mdl` | `image` | `mdl` |  |  | ✓ |  |  |
 | `valve_shader_vcs` | Valve Source Engine LZMA-Compiled Shader (.vcs, v6) | `application/x-valve-shader-vcs` | `executable` | `vcs` |  |  | ✓ |  |  |
-| `valve_tools_asset_info` | Valve Source 2 Tools Asset Info Index (tools_asset_info.bin) | `application/x-valve-tools-asset-info` | `database` | `bin` |  |  | ✓ |  |  |
-| `vam_vab` | Virt-A-Mate DynamicStore Binary Mesh (.vab, 2018) MeshedVR | `application/x-vam-vab` | `geometry` | `vab` |  |  | ✓ |  |  |
+| `valve_tools_asset_info` | Valve Source 2 Tools Asset Info Index (tools_asset_info.bin) | `application/x-valve-tools-asset-info` | `application` | `bin` |  |  | ✓ |  |  |
+| `vam_vab` | Virt-A-Mate DynamicStore Binary Mesh (.vab, 2018) MeshedVR | `application/x-vam-vab` | `image` | `vab` |  |  | ✓ |  |  |
 | `vba` | MS Visual Basic source (VBA) | `text/vbscript` | `code` | `vbs`, `vba`, `vb` | ✓ |  |  | ✓ |  |
-| `vbe` | EncryptedVBS | `application/octet-stream` | `code` | `vbe` |  |  | ✓ |  |  |
-| `vcard` | vcard | `text/vcard` | `unknown` | `vcard` |  |  | ✓ |  |  |
+| `vbe` | Encoded VBScript | `application/octet-stream` | `code` | `vbe`, `jse` |  |  | ✓ |  |  |
+| `vcard` | vCard | `text/vcard` | `application` | `vcard`, `vcf` | ✓ |  | ✓ |  |  |
+| `vcdiff` | VCDIFF binary delta patch | `application/x-vcdiff` | `application` | `vcdiff`, `xdelta`, `xdelta3` |  |  | ✓ |  |  |
 | `vcf_genomics` | Variant Call Format | `text/plain` | `application` | `vcf` | ✓ |  | ✓ |  |  |
-| `vcs` | vcs | `application/octet-stream` | `unknown` | — |  |  | ✓ |  |  |
-| `vctr_vector` | vctr Binary-Framed JSON Vector (.vctr) | `application/x-vctr-vector` | `geometry` | `vctr` |  |  | ✓ |  |  |
+| `vcs` | vCalendar | `text/x-vcalendar` | `application` | `vcs` | ✓ |  | ✓ |  |  |
+| `vctr_vector` | vctr Binary-Framed JSON Vector (.vctr) | `application/x-vctr-vector` | `image` | `vctr` |  |  | ✓ |  |  |
 | `vcxproj` | Visual Studio MSBuild project | `application/xml` | `code` | `vcxproj` | ✓ |  |  | ✓ |  |
 | `vdex` | Android Verifier DEX (VDEX) | `application/vnd.android.vdex` | `executable` | — |  |  | ✓ |  |  |
 | `vector_blf` | Vector Informatik Binary Logging Format CAN/LIN/FlexRay Bus Log (.blf) | `application/x-vector-blf` | `application` | `blf` |  |  | ✓ |  |  |
-| `vector_fwk` | VecTor Panel PV19 Finite Element Workspace (.fwk) | `application/x-vector-fwk` | `geometry` | `fwk` |  |  | ✓ |  |  |
+| `vector_fwk` | VecTor Panel PV19 Finite Element Workspace (.fwk) | `application/x-vector-fwk` | `image` | `fwk` |  |  | ✓ |  |  |
 | `verilog` | Verilog source | `text/x-verilog` | `code` | `v`, `verilog`, `vlg`, `vh` | ✓ |  |  | ✓ |  |
 | `vfb` | FontLab Studio Vector Font Binary (.vfb) | `application/x-fontlab-vfb` | `font` | `vfb` |  |  | ✓ |  |  |
 | `vfd_fdd` | NEC PC-98 Virtual98 Floppy Disk Image (.fdd) | `application/x-pc98-fdd` | `archive` | `fdd` |  |  | ✓ |  |  |
 | `vgm` | Video Game Music Sound Chip Log (.vgm) | `audio/x-vgm` | `audio` | `vgm` |  |  | ✓ |  |  |
-| `vhd` | Virtual Hard Disk | `application/x-vhd` | `unknown` | — |  |  | ✓ |  | ✓ |
+| `vhd` | Virtual Hard Disk | `application/x-vhd` | `archive` | `vhd` |  |  | ✓ |  | ✓ |
 | `vhdl` | VHDL source | `text/x-vhdl` | `code` | `vhd` | ✓ |  |  | ✓ |  |
 | `vhdx` | Microsoft Hyper-V Virtual Hard Disk v2 (.vhdx) | `application/x-vhdx` | `archive` | `vhdx` |  |  | ✓ |  |  |
 | `vib` | VMware Installation Bundle | `application/octet-stream` | `archive` | `vib` |  |  | ✓ |  | ✓ |
 | `vic20_rom` | Commodore VIC-20 Cartridge ROM / PCVIC Snapshot (.prg / .crt / .20 / .a0) | `application/x-vic20-rom` | `executable` | `prg`, `crt`, `a0` |  |  | ✓ |  |  |
 | `vic2_huffman` | Atari ST Vic2 Huffman Compressed Data (Vic2) | `application/x-atari-vic2` | `archive` | — |  |  | ✓ |  |  |
-| `vim_spell_spl` | Vim Compiled Spell Checking Dictionary (.spl, 2006) Bram Moolenaar | `application/x-vim-spell-spl` | `database` | `spl` |  |  | ✓ |  |  |
+| `vim_spell_spl` | Vim Compiled Spell Checking Dictionary (.spl, 2006) Bram Moolenaar | `application/x-vim-spell-spl` | `application` | `spl` |  |  | ✓ |  |  |
 | `vim_swap` | Vim Swap File (.swp) | `application/x-vim-swap` | `application` | `swp` |  |  | ✓ |  |  |
 | `vio2_score` | VIO v2 Music Score (.vio) | `application/x-vio2-score` | `audio` | `vio` |  |  | ✓ |  |  |
 | `vips_image_v` | libvips / VIPS Native Image (.v / .vips, PRONOM fmt/1811) | `application/x-vips-image-v` | `document` | `v`, `vips` |  |  | ✓ |  |  |
@@ -1954,7 +1982,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `vms_lib` | DEC VAX/VMS Librarian Archive (.olb / .mlb / .hlb / .nlb / .tlb, 1978) Digital Equipment | `application/x-vms-library` | `archive` | `olb`, `mlb`, `hlb`, `nlb`, `tlb` |  |  | ✓ |  |  |
 | `vmware_nvram` | VMware virtual machine NVRAM | `application/x-vmware-nvram` | `application` | — |  |  | ✓ |  |  |
 | `voodoo_vss` | Thomas Winischhofer Voodoo Supreme Synthesizer Module (.vss) | `audio/x-voodoo-vss` | `audio` | `vss` |  |  | ✓ |  |  |
-| `voxlap_kv6` | Ken Silverman Voxlap Engine KV6 Voxel Sprite (.kv6, 2000) Ken Silverman | `application/x-voxlap-kv6` | `geometry` | `kv6` |  |  | ✓ |  |  |
+| `voxlap_kv6` | Ken Silverman Voxlap Engine KV6 Voxel Sprite (.kv6, 2000) Ken Silverman | `application/x-voxlap-kv6` | `image` | `kv6` |  |  | ✓ |  |  |
 | `voyetra_patch_bank` | Voyetra PatchMaster / Sideman MIDI Synthesizer Bank (.b*, .c*, 1987) Voyetra Technologies | `audio/x-voyetra-bank` | `audio` | `b`, `c` |  |  | ✓ |  |  |
 | `vpk` | Valve Pak Source Engine Archive (.vpk) | `application/x-vpk` | `archive` | `vpk` |  |  | ✓ |  |  |
 | `vst2_fxp` | Steinberg VST 2 Plug-In Preset / Bank (.fxp / .fxb) | `application/x-vst2-preset` | `audio` | `fxp`, `fxb` |  |  | ✓ |  |  |
@@ -1964,30 +1992,30 @@ This reference lists the supported output content types (`output.label`) and det
 | `vtk` | VTK dataset | `application/octet-stream` | `image` | `vtk`, `vtp`, `vtu` |  |  | ✓ |  |  |
 | `vtt` | Web Video Text Tracks | `text/vtt` | `text` | `vtt`, `webvtt` | ✓ |  | ✓ | ✓ |  |
 | `vue` | Vue source | `application/javascript` | `code` | `vue` | ✓ |  |  | ✓ |  |
-| `vvd` | Valve Source Engine StudioMDL Vertex Data (.vvd) | `model/x-valve-vvd` | `geometry` | `vvd` |  |  | ✓ |  |  |
+| `vvd` | Valve Source Engine StudioMDL Vertex Data (.vvd) | `model/x-valve-vvd` | `image` | `vvd` |  |  | ✓ |  |  |
 | `vw_sgo` | Volkswagen / Audi ODIS / VAS-PC SGML Object ECU Flash Container (.sgo) Volkswagen | `application/x-vw-sgo` | `application` | `sgo` |  |  | ✓ |  |  |
 | `w64` | Sony Wave64 64-bit audio container (.w64) | `audio/x-w64` | `audio` | `w64` |  |  | ✓ |  |  |
 | `wad` | WAD | `application/wad` | `archive` | `wad` |  |  | ✓ |  | ✓ |
 | `wamr_aot` | Bytecode Alliance WebAssembly Micro Runtime AOT Module (.aot) | `application/x-wamr-aot` | `executable` | `aot` |  |  | ✓ |  |  |
 | `warcraft3_map` | Blizzard Entertainment Warcraft III World Editor Map (.w3m / .w3x, 2002) Blizzard Entertainment | `application/x-warcraft3-map` | `archive` | `w3m`, `w3x` |  |  | ✓ |  |  |
-| `warcraft3_mdx` | Blizzard Entertainment Warcraft III Binary 3D Model (.mdx, 2002) Blizzard Entertainment | `model/x-warcraft3-mdx` | `geometry` | `mdx` |  |  | ✓ |  |  |
+| `warcraft3_mdx` | Blizzard Entertainment Warcraft III Binary 3D Model (.mdx, 2002) Blizzard Entertainment | `model/x-warcraft3-mdx` | `image` | `mdx` |  |  | ✓ |  |  |
 | `warcraft3_replay` | Blizzard Entertainment Warcraft III Recorded Game Replay (.w3g, 2002) Blizzard Entertainment | `application/x-warcraft3-replay` | `application` | `w3g` |  |  | ✓ |  |  |
-| `warframe_toc` | Digital Extremes Evolution Engine (Warframe) Cache TOC Index (.toc) | `application/x-warframe-toc` | `database` | `toc` |  |  | ✓ |  |  |
+| `warframe_toc` | Digital Extremes Evolution Engine (Warframe) Cache TOC Index (.toc) | `application/x-warframe-toc` | `application` | `toc` |  |  | ✓ |  |  |
 | `wasm` | Web Assembly | `application/wasm` | `executable` | `wasm` |  |  | ✓ | ✓ | ✓ |
 | `watcom_wpk` | Watcom Installer WPK Archive (.wpk) | `application/x-watcom-wpk` | `archive` | `wpk` |  |  | ✓ |  |  |
 | `wav` | Waveform Audio file (WAV) | `audio/x-wav` | `audio` | `wav` |  |  | ✓ | ✓ | ✓ |
 | `wbn` | W3C / Google Chrome WebBundle & Isolated Web App (.wbn / .swbn) | `application/webbundle` | `archive` | `wbn`, `swbn` |  |  | ✓ |  |  |
-| `wcx` | Mustang Wildcat! WCX BBS screen (.wcx) | `text/x-wildcat-wcx` | `document` | `wcx` |  |  | ✓ |  |  |
+| `wcx` | Mustang Wildcat! WCX BBS screen (.wcx) | `application/x-wildcat-wcx` | `document` | `wcx` |  |  | ✓ |  |  |
 | `webm` | WebM media file | `video/webm` | `video` | `webm` |  |  | ✓ | ✓ | ✓ |
 | `webp` | WebP media file | `image/webp` | `image` | `webp` |  |  | ✓ | ✓ |  |
 | `weltenbauer_wbp` | Weltenbauer / Astragon Construction Simulator Persistence Save (.wbp) | `application/x-weltenbauer-wbp` | `archive` | `wbp` |  |  | ✓ |  |  |
 | `westwood_csf` | Westwood Studios / EA SAGE Engine Compiled String Table (.csf, 2000) Westwood Studios | `application/x-westwood-csf` | `archive` | `csf` |  |  | ✓ |  |  |
-| `westwood_vxl` | Westwood Studios Command & Conquer Voxel Animation (.vxl, 1999) Westwood Studios | `model/x-westwood-vxl` | `geometry` | `vxl` |  |  | ✓ |  |  |
+| `westwood_vxl` | Westwood Studios Command & Conquer Voxel Animation (.vxl, 1999) Westwood Studios | `model/x-westwood-vxl` | `image` | `vxl` |  |  | ✓ |  |  |
 | `wgt_font` | WordUp Graphics Toolkit Bitmap Font (.wfn) | `application/x-wgt-font` | `font` | `wfn` |  |  | ✓ |  |  |
 | `whatsapp_crypt14` | WhatsApp Encrypted Msgstore Database Backup (.crypt14, 2021) WhatsApp | `application/x-whatsapp-crypt14` | `application` | `crypt14` |  |  | ✓ |  |  |
 | `whitewater_actor_ima` | Whitewater Group Actor Object-Oriented Image (.ima, 1987) Whitewater Group | `application/x-whitewater-actor-image` | `executable` | `ima` |  |  | ✓ |  |  |
 | `wii_gecko_gct` | Nintendo Wii Gecko / Ocarina Cheat Code Table (.gct) | `application/x-wii-gecko-gct` | `application` | `gct` |  |  | ✓ |  |  |
-| `wim` | Windows Imaging Format | `application/x-ms-wim` | `unknown` | `wim`, `swm`, `esd` |  |  | ✓ |  |  |
+| `wim` | Windows Imaging Format | `application/x-ms-wim` | `archive` | `wim`, `swm`, `esd` |  |  | ✓ |  |  |
 | `win31_reg_dat` | Microsoft Windows 3.1 Registration Info Database (REG.DAT, SHCC3.10) | `application/x-win31-registry` | `application` | — |  |  | ✓ |  |  |
 | `win_cal` | Microsoft Windows 1.x-3.1 Calendar (.cal) | `application/x-ms-calendar` | `document` | `cal` |  |  | ✓ |  |  |
 | `win_grp` | Microsoft Windows 3.x Program Manager Group (.grp) | `application/x-ms-grp` | `application` | `grp` |  |  | ✓ |  |  |
@@ -1995,11 +2023,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `win_restore_rp_log` | Microsoft Windows System Restore Point Log (rp.log) | `application/x-ms-restore-point-log` | `application` | `log` |  |  | ✓ |  |  |
 | `win_superfetch` | Microsoft Windows SuperFetch / ReadyBoot Trace Database (AgGl*.db) | `application/x-ms-superfetch` | `application` | `db` |  |  | ✓ |  |  |
 | `win_task_job` | Microsoft Windows Task Scheduler Job Object (.job, 1997) Microsoft | `application/x-win-task-job` | `application` | `job` |  |  | ✓ |  |  |
-| `winbox_cdb` | MikroTik WinBox Address Book & RouterOS Configuration Database (.cdb, 2002) MikroTik | `application/x-mikrotik-winbox-cdb` | `database` | `cdb` |  |  | ✓ |  |  |
+| `winbox_cdb` | MikroTik WinBox Address Book & RouterOS Configuration Database (.cdb, 2002) MikroTik | `application/x-mikrotik-winbox-cdb` | `application` | `cdb` |  |  | ✓ |  |  |
 | `wince_b000ff` | Microsoft Windows CE ROM Binary Image Data Format (.nb0 / .bin) | `application/x-wince-rom-image` | `application` | `nb0`, `bin` |  |  | ✓ |  |  |
 | `wince_msce` | Microsoft Windows CE Installation Cabinet Header (MSCE) | `application/x-wince-cab` | `archive` | — |  |  | ✓ |  |  |
 | `windows_address_book_wab` | Microsoft Windows Address Book (.wab, PRONOM fmt/1255) | `application/x-windows-address-book-wab` | `document` | `wab` |  |  | ✓ |  |  |
-| `windows_caches_db` | Microsoft Windows Property / App Cache Database (.db) | `application/x-windows-caches-db` | `database` | `db` |  |  | ✓ |  |  |
+| `windows_caches_db` | Microsoft Windows Property / App Cache Database (.db) | `application/x-windows-caches-db` | `application` | `db` |  |  | ✓ |  |  |
 | `windows_cdf_ms` | Microsoft Windows Component-Based Servicing Compiled Form (.cdf-ms) | `application/x-windows-cdf-ms` | `application` | `cdf-ms` |  |  | ✓ |  |  |
 | `windows_codepage_nls` | Microsoft Windows National Language Support Codepage Table (C_*.NLS, 1993) Microsoft | `application/x-windows-codepage-nls` | `application` | `nls` |  |  | ✓ |  |  |
 | `windows_ime_mb` | Microsoft Windows Input Method Editor Compiled Dictionary Table (.mb) | `application/x-windows-ime-mb` | `application` | `mb` |  |  | ✓ |  |  |
@@ -2018,7 +2046,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `witcher3_bundle` | CD Projekt RED REDengine 3 / The Witcher 3 Asset Bundle (.bundle, 2015) CD Projekt RED | `application/x-witcher3-bundle` | `archive` | `bundle` |  |  | ✓ |  |  |
 | `witcher3_sav` | CD Projekt RED The Witcher 3 Saved Game (.sav, 2015) CD Projekt RED | `application/x-witcher3-sav` | `application` | `sav` |  |  | ✓ |  |  |
 | `witcher3_w3speech` | CD Projekt RED REDengine 3 / The Witcher 3 Speech Container (.w3speech / .meta, 2015) CD Projekt RED | `application/x-witcher3-w3speech` | `audio` | `w3speech`, `meta` |  |  | ✓ |  |  |
-| `witcher3_w3strings` | CD Projekt RED REDengine 3 / The Witcher 3 Localization Strings (.w3strings, 2015) CD Projekt RED | `application/x-witcher3-w3strings` | `database` | `w3strings` |  |  | ✓ |  |  |
+| `witcher3_w3strings` | CD Projekt RED REDengine 3 / The Witcher 3 Localization Strings (.w3strings, 2015) CD Projekt RED | `application/x-witcher3-w3strings` | `application` | `w3strings` |  |  | ✓ |  |  |
 | `witcher_cr2w` | CD Projekt RED REDengine CR2W Resource (.w2ent / .w2mesh / .w2scene / .xbm, 2011) CD Projekt RED | `application/x-redengine-cr2w` | `application` | `w2ent`, `w2mesh`, `w2scene`, `xbm` |  |  | ✓ |  |  |
 | `wkt` | Well-Known Text geometry | `text/plain` | `application` | `wkt` | ✓ |  | ✓ |  |  |
 | `wma` | Windows Media Audio | `audio/x-ms-wma` | `audio` | `wma` |  |  | ✓ |  |  |
@@ -2028,10 +2056,11 @@ This reference lists the supported output content types (`output.label`) and det
 | `woff2` | Web Open Font Format v2 | `font/woff2` | `font` | `woff2` |  |  | ✓ | ✓ | ✓ |
 | `wolfrpg_map_mps` | WOLF RPG Editor Map File (.mps) | `application/x-wolfrpg-map-mps` | `archive` | `mps` |  |  | ✓ |  |  |
 | `woodworks_cwb` | WoodWorks Sizer / Connections Project (.cwb) Canadian Wood Council | `application/x-woodworks-cwb` | `document` | `cwb` |  |  | ✓ |  |  |
+| `wordpro` | Lotus Word Pro document | `application/vnd.lotus-wordpro` | `document` | `lwp`, `mwp` |  |  | ✓ |  |  |
 | `wordstar_2000` | MicroPro WordStar 2000 Document (.ws2) | `application/x-wordstar2000` | `document` | `ws2` |  |  | ✓ |  |  |
 | `worldcraft_cmdseq` | Valve Hammer / Worldcraft Compile Command Sequences (CmdSeq.wc, 1997) Valve | `application/x-worldcraft-cmdseq` | `application` | `wc` |  |  | ✓ |  |  |
-| `wow_dbc` | Blizzard World of Warcraft Client Database (.dbc / .db2, 2004) Blizzard Entertainment | `application/x-wow-dbc` | `database` | `dbc`, `db2` |  |  | ✓ |  |  |
-| `wow_m2` | Blizzard World of Warcraft M2 3D Model (.m2, 2004) Blizzard Entertainment | `model/x-wow-m2` | `geometry` | `m2` |  |  | ✓ |  |  |
+| `wow_dbc` | Blizzard World of Warcraft Client Database (.dbc / .db2, 2004) Blizzard Entertainment | `application/x-wow-dbc` | `application` | `dbc`, `db2` |  |  | ✓ |  |  |
+| `wow_m2` | Blizzard World of Warcraft M2 3D Model (.m2, 2004) Blizzard Entertainment | `model/x-wow-m2` | `image` | `m2` |  |  | ✓ |  |  |
 | `woz` | Applesauce WOZ floppy bitstream image | `application/x-floppy-image` | `archive` | — |  |  | ✓ |  |  |
 | `wps_dos` | Microsoft Works for MS-DOS Word Processor Document (.wps) | `application/vnd.ms-works` | `document` | `wps` |  |  | ✓ |  |  |
 | `wpsplus` | DEC WPS-Plus Word Processing Document (.wps / .wpl / .dx) | `application/x-dec-wpsplus` | `document` | `wps`, `wpl`, `dx` |  |  | ✓ |  |  |
@@ -2072,10 +2101,10 @@ This reference lists the supported output content types (`output.label`) and det
 | `xp3` | KiriKiri2 / KiriKiriZ Visual Novel Archive (.xp3) | `application/x-kirikiri-xp3` | `archive` | `xp3` |  |  | ✓ |  |  |
 | `xpi` | Compressed installation archive (XPI) | `application/zip` | `archive` | `xpi` |  |  | ✓ | ✓ |  |
 | `xpk` | Amiga eXternal Package (XPK) Compressed File | `application/x-xpk` | `archive` | — |  |  | ✓ |  |  |
-| `xplane_acf` | Laminar Research X-Plane Binary Aircraft Model (.acf, v7) | `application/x-xplane-acf` | `geometry` | `acf` |  |  | ✓ |  |  |
-| `xplane_dsf` | Laminar Research X-Plane Distribution Scenery Format (.dsf) | `model/x-xplane-dsf` | `geometry` | `dsf` |  |  | ✓ |  |  |
+| `xplane_acf` | Laminar Research X-Plane Binary Aircraft Model (.acf, v7) | `application/x-xplane-acf` | `image` | `acf` |  |  | ✓ |  |  |
+| `xplane_dsf` | Laminar Research X-Plane Distribution Scenery Format (.dsf) | `model/x-xplane-dsf` | `image` | `dsf` |  |  | ✓ |  |  |
 | `xplapp_package` | XPLAPP Application Package (.xplapp) | `application/x-xplapp-package` | `archive` | `xplapp` |  |  | ✓ |  |  |
-| `xsd` | xsd | `application/octet-stream` | `unknown` | `xsd` |  |  | ✓ |  |  |
+| `xsd` | XML Schema | `application/xml` | `code` | `xsd` | ✓ |  | ✓ |  |  |
 | `xsm_music` | Davey Taylor eXtra Simple Music AdLib Module (.xsm, ofTAZ!) | `audio/x-xsm` | `audio` | `xsm` |  |  | ✓ |  |  |
 | `xv_thumbnail_p7` | John Bradley XV Visual Schnauzer Thumbnail (.p7, PRONOM fmt/1497) | `application/x-xv-thumbnail-p7` | `document` | `p7` |  |  | ✓ |  |  |
 | `xvag` | Sony PlayStation 3 / PS Vita / PS4 XVAG Audio Stream (.xvag) | `audio/x-xvag` | `audio` | `xvag` |  |  | ✓ |  |  |
@@ -2098,7 +2127,7 @@ This reference lists the supported output content types (`output.label`) and det
 | `zigbee_ota` | Zigbee Alliance Cluster Library Over-the-Air Upgrade Image (.ota / .zigbee) Connectivity Standards Alliance | `application/x-zigbee-ota` | `application` | `ota`, `zigbee` |  |  | ✓ |  |  |
 | `zip` | Zip archive data | `application/zip` | `archive` | `zip` |  |  | ✓ | ✓ |  |
 | `zisofs_file` | H. Peter Anvin zisofs Compressed File (.zf) | `application/x-zisofs` | `archive` | `zf` |  |  | ✓ |  |  |
-| `zlibstream` | zlib compressed data | `application/zlib` | `application` | — |  |  | ✓ | ✓ |  |
+| `zlibstream` | zlib compressed data | `application/zlib` | `archive` | — |  |  | ✓ | ✓ |  |
 | `zmf` | Zoner Callisto / Zoner Draw Vector Metafile (.zmf) | `image/x-zmf` | `image` | `zmf` |  |  | ✓ |  |  |
 | `zoo` | ZOO compressed archive | `application/x-zoo` | `archive` | — |  |  | ✓ |  |  |
 | `zoombrowser_ex_thumbnail_cache_info` | Canon ZoomBrowser EX Thumbnail Cache (.info, PRONOM fmt/1496) | `application/x-zoombrowser-ex-thumbnail-cache-info` | `document` | `info` |  |  | ✓ |  |  |

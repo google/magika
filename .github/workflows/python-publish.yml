@@ -1,0 +1,370 @@
+# Publishes verified, SLSA-attested Python wheels built by
+# `.github/workflows/python-build-and-test.yml` on `main` to PyPI (via OSS Exit
+# Gate) or TestPyPI (via Trusted Publishing).
+#
+# Triggered strictly via manual `workflow_dispatch` on `main` (zero tag
+# triggers, zero `actions/checkout`, zero local scripts/package installs, and
+# zero `contents: write` permissions).
+#
+# Two isolated jobs keep privileges strictly separated:
+#   1. `validate` (`actions: read`, `attestations: read`, no Environment):
+#      runs all input/Run-API/allowlist/attestation checks before pinging
+#      any Environment reviewer.
+#   2. `publish` (`actions: read`, `attestations: read`, `id-token: write`,
+#      `environment: pypi | testpypi`): the ONLY job with publishing access.
+#      Downloads directly from `inputs.run_id` (no artifacts from `validate`)
+#      and runs only a minimal, zero-`jq` attestation re-check before upload.
+name: Python - publish package
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Workflow run ID of a successful 'Python - build and test package' push run on main"
+        required: true
+        type: string
+      expected_version:
+        description: "Exact non-dev PEP 440 version to publish (e.g. 2.0.0 or 2.0.0rc0)"
+        required: true
+        type: string
+      target:
+        description: "Target package index"
+        required: true
+        type: choice
+        default: testpypi
+        options:
+          - testpypi
+          - pypi
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.target }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Runs before the Environment approval gate with zero publish permissions so
+  # invalid inputs, wrong runs, or failed checks abort immediately without
+  # waking up `publish` or pinging reviewers.
+  validate:
+    name: Validate build run and attestations (magika ${{ inputs.expected_version }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    permissions:
+      actions: read
+      attestations: read
+
+    outputs:
+      build_sha: ${{ steps.validate-run.outputs.build_sha }}
+
+    steps:
+      - name: Validate inputs and source build run
+        id: validate-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          set -euo pipefail
+
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Error: Publishing is only permitted from refs/heads/main (got '${GITHUB_REF}')." >&2
+            exit 1
+          fi
+
+          if [[ ! "${RUN_ID}" =~ ^[0-9]+$ ]]; then
+            echo "Error: Invalid run_id '${RUN_ID}' (must be numeric)." >&2
+            exit 1
+          fi
+
+          if [[ ! "${EXPECTED_VERSION}" =~ ^[0-9]+(\.[0-9]+)*((a|b|rc)[0-9]+)?(\.post[0-9]+)?$ ]]; then
+            echo "Error: Invalid or non-publishable expected_version '${EXPECTED_VERSION}'." >&2
+            exit 1
+          fi
+
+          RUN_JSON=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")
+          RUN_PATH=$(jq -r '.path' <<< "${RUN_JSON}")
+          RUN_EVENT=$(jq -r '.event' <<< "${RUN_JSON}")
+          RUN_BRANCH=$(jq -r '.head_branch' <<< "${RUN_JSON}")
+          RUN_REPO=$(jq -r '.head_repository.full_name' <<< "${RUN_JSON}")
+          RUN_STATUS=$(jq -r '.status' <<< "${RUN_JSON}")
+          RUN_CONCLUSION=$(jq -r '.conclusion' <<< "${RUN_JSON}")
+          BUILD_SHA=$(jq -r '.head_sha' <<< "${RUN_JSON}")
+
+          echo "Source build run ${RUN_ID}: path=${RUN_PATH} event=${RUN_EVENT} branch=${RUN_BRANCH} repo=${RUN_REPO} status=${RUN_STATUS} conclusion=${RUN_CONCLUSION} sha=${BUILD_SHA}"
+
+          if [[ "${RUN_PATH}" != ".github/workflows/python-build-and-test.yml" ]]; then
+            echo "Error: Run ${RUN_ID} is from '${RUN_PATH}', expected '.github/workflows/python-build-and-test.yml'." >&2
+            exit 1
+          fi
+          if [[ "${RUN_EVENT}" != "push" ]]; then
+            echo "Error: Run ${RUN_ID} event is '${RUN_EVENT}', expected 'push'." >&2
+            exit 1
+          fi
+          if [[ "${RUN_BRANCH}" != "main" || "${RUN_REPO}" != "${GITHUB_REPOSITORY}" ]]; then
+            echo "Error: Run ${RUN_ID} must be from ${GITHUB_REPOSITORY}@main (got ${RUN_REPO}@${RUN_BRANCH})." >&2
+            exit 1
+          fi
+          if [[ "${RUN_STATUS}" != "completed" || "${RUN_CONCLUSION}" != "success" ]]; then
+            echo "Error: Run ${RUN_ID} is not a completed successful run (status=${RUN_STATUS}, conclusion=${RUN_CONCLUSION})." >&2
+            exit 1
+          fi
+          if [[ ! "${BUILD_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Error: Unexpected head_sha '${BUILD_SHA}'." >&2
+            exit 1
+          fi
+
+          echo "build_sha=${BUILD_SHA}" >> "${GITHUB_OUTPUT}"
+          echo "version=${EXPECTED_VERSION}" >> "${GITHUB_OUTPUT}"
+
+      - name: Download wheel artifacts from build run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: wheel-*
+          path: raw-artifacts/
+
+      - name: Verify target allowlist, filenames, and SLSA attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_SHA: ${{ steps.validate-run.outputs.build_sha }}
+          EXPECTED_VERSION: ${{ steps.validate-run.outputs.version }}
+        run: |
+          set -euo pipefail
+
+          # IMPORTANT: Keep this list (and EXPECTED_WHEEL_COUNT in `publish`
+          # below) in sync with `build-wheels.strategy.matrix.platform` in
+          # `.github/workflows/python-build-and-test.yml`.
+          EXPECTED_TARGETS=(
+            x86_64-unknown-linux-gnu
+            aarch64-unknown-linux-gnu
+            armv7-unknown-linux-gnueabihf
+            riscv64gc-unknown-linux-gnu
+            x86_64-unknown-linux-musl
+            aarch64-unknown-linux-musl
+            aarch64-apple-darwin
+            x86_64-apple-darwin
+            x86_64-pc-windows-msvc
+            aarch64-pc-windows-msvc
+          )
+
+          ACTUAL_ENTRIES=$(find raw-artifacts -mindepth 1 -maxdepth 1 -printf '%f\n' | sort)
+          EXPECTED_DIRS=$(printf 'wheel-%s\n' "${EXPECTED_TARGETS[@]}" | sort)
+          if [[ "${ACTUAL_ENTRIES}" != "${EXPECTED_DIRS}" ]]; then
+            echo "Error: Downloaded wheel artifact entries do not match expected allowlist!" >&2
+            echo "Expected:" >&2
+            echo "${EXPECTED_DIRS}" >&2
+            echo "Actual:" >&2
+            echo "${ACTUAL_ENTRIES}" >&2
+            exit 1
+          fi
+
+          for target in "${EXPECTED_TARGETS[@]}"; do
+            dir="raw-artifacts/wheel-${target}"
+            mapfile -t entries < <(find "${dir}" -mindepth 1)
+            if [[ "${#entries[@]}" -ne 1 || ! -f "${entries[0]}" || -L "${entries[0]}" ]]; then
+              echo "Error: Expected exactly 1 regular file in ${dir}, found ${#entries[@]} entries." >&2
+              exit 1
+            fi
+
+            whl="${entries[0]}"
+            fname=$(basename "${whl}")
+            if [[ "${fname}" != "magika-${EXPECTED_VERSION}-cp38-abi3-"*.whl ]]; then
+              echo "Error: Unexpected wheel filename '${fname}' in ${dir} (expected magika-${EXPECTED_VERSION}-cp38-abi3-*.whl)." >&2
+              exit 1
+            fi
+
+            echo "Verifying SLSA provenance attestation for ${fname}..."
+            gh attestation verify "${whl}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/python-build-and-test.yml" \
+              --source-digest "${BUILD_SHA}" \
+              --source-ref "refs/heads/main" \
+              --deny-self-hosted-runners
+          done
+
+  # Minimal privileged job: the ONLY job with `id-token: write` and the
+  # `pypi` / `testpypi` Environment. Downloads directly from `inputs.run_id`
+  # (never accepting artifacts from `validate`) and runs only a tiny,
+  # zero-`jq` / zero-API-parsing re-verification loop before publishing.
+  publish:
+    name: Publish magika ${{ inputs.expected_version }} to ${{ inputs.target == 'pypi' && 'PyPI' || 'TestPyPI' }}
+    needs: [validate]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    # The Environment is enforced server-side by GitHub (Selected branches ->
+    # `main` only, Required reviewers, Prevent self-review). For `testpypi`,
+    # the `"environment"` claim is also validated by TestPyPI Trusted
+    # Publishing; for `pypi`, production publishing routes through OSS Exit
+    # Gate via GCP WIF.
+    environment:
+      name: ${{ inputs.target == 'pypi' && 'pypi' || 'testpypi' }}
+      url: ${{ inputs.target == 'pypi' && 'https://pypi.org/p/magika' || 'https://test.pypi.org/p/magika' }}
+
+    # Minimal permissions for this job:
+    # - `actions: read`: required by cross-run `actions/download-artifact`.
+    # - `attestations: read`: required by `gh attestation verify`.
+    # - `id-token: write`: required by `pypa/gh-action-pypi-publish` for
+    #   TestPyPI Trusted Publishing and by `google-github-actions/auth` for
+    #   OSS Exit Gate WIF (no static API tokens).
+    # - `contents` is omitted because this job never checks out the repo or
+    #   modifies git refs/releases.
+    permissions:
+      actions: read
+      attestations: read
+      id-token: write
+
+    steps:
+      - name: Download wheel artifacts from build run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: wheel-*
+          path: artifacts/
+          merge-multiple: true
+
+      - name: Re-verify wheel count, filenames, and SLSA attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_SHA: ${{ needs.validate.outputs.build_sha }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          set -euo pipefail
+
+          # Keep in sync with EXPECTED_TARGETS in `validate` above and
+          # `build-wheels` in `.github/workflows/python-build-and-test.yml`.
+          EXPECTED_WHEEL_COUNT=10
+
+          [[ "${BUILD_SHA}" =~ ^[0-9a-f]{40}$ ]] \
+            || { echo "Error: Invalid BUILD_SHA '${BUILD_SHA}'." >&2; exit 1; }
+          [[ "${EXPECTED_VERSION}" =~ ^[0-9]+(\.[0-9]+)*((a|b|rc)[0-9]+)?(\.post[0-9]+)?$ ]] \
+            || { echo "Error: Invalid or non-publishable EXPECTED_VERSION '${EXPECTED_VERSION}'." >&2; exit 1; }
+
+          mapfile -t wheels < <(find artifacts -mindepth 1)
+          [[ "${#wheels[@]}" -eq "${EXPECTED_WHEEL_COUNT}" ]] \
+            || { echo "Error: Expected ${EXPECTED_WHEEL_COUNT} wheel files in artifacts/, found ${#wheels[@]}." >&2; exit 1; }
+
+          for whl in "${wheels[@]}"; do
+            [[ -f "${whl}" && ! -L "${whl}" ]] \
+              || { echo "Error: Expected regular non-symlink file, got '${whl}'." >&2; exit 1; }
+            fname=$(basename "${whl}")
+            [[ "${fname}" == "magika-${EXPECTED_VERSION}-cp38-abi3-"*.whl ]] \
+              || { echo "Error: Unexpected wheel filename '${fname}' (expected magika-${EXPECTED_VERSION}-cp38-abi3-*.whl)." >&2; exit 1; }
+            gh attestation verify "${whl}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/python-build-and-test.yml" \
+              --source-digest "${BUILD_SHA}" \
+              --source-ref "refs/heads/main" \
+              --deny-self-hosted-runners
+          done
+          ls -al artifacts/
+
+      - name: Publish distribution to TestPyPI
+        if: inputs.target == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: artifacts/
+          repository-url: https://test.pypi.org/legacy/
+
+      - name: Authenticate to OSS Exit Gate via WIF
+        if: inputs.target == 'pypi'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: "projects/305452601764/locations/global/workloadIdentityPools/builders/providers/github"
+
+      - name: Set up gcloud CLI
+        if: inputs.target == 'pypi'
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        with:
+          version: "594.0.0"
+
+      - name: Mint masked Exit Gate token and clean existing staged version
+        if: inputs.target == 'pypi'
+        id: eg-staging
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          AR_PROJECT: oss-exit-gate-prod
+          AR_LOCATION: us
+          AR_REPO: magika--pypi
+          PACKAGE_NAME: magika
+        run: |
+          set -euo pipefail
+          umask 077
+
+          existing_pkg="$(gcloud artifacts packages list \
+            --project="${AR_PROJECT}" \
+            --location="${AR_LOCATION}" \
+            --repository="${AR_REPO}" \
+            --format=json | jq -r --arg pkg "${PACKAGE_NAME}" \
+              '.[] | select(.name == $pkg or (.name | endswith("/packages/" + $pkg)) or (.name | endswith("/packages/" + ($pkg | @uri)))) | .name')"
+
+          if [[ -n "${existing_pkg}" ]]; then
+            existing_ver="$(gcloud artifacts versions list \
+              --project="${AR_PROJECT}" \
+              --location="${AR_LOCATION}" \
+              --repository="${AR_REPO}" \
+              --package="${PACKAGE_NAME}" \
+              --format=json | jq -r --arg ver "${EXPECTED_VERSION}" \
+                '.[] | select(.name == $ver or (.name | endswith("/versions/" + $ver)) or (.name | endswith("/versions/" + ($ver | @uri)))) | .name')"
+            if [[ -n "${existing_ver}" ]]; then
+              gcloud artifacts versions delete "${EXPECTED_VERSION}" \
+                --project="${AR_PROJECT}" \
+                --location="${AR_LOCATION}" \
+                --repository="${AR_REPO}" \
+                --package="${PACKAGE_NAME}" \
+                --quiet
+            fi
+          fi
+
+          access_token="$(gcloud auth print-access-token)"
+          echo "::add-mask::${access_token}"
+          echo "token=${access_token}" >> "${GITHUB_OUTPUT}"
+
+      - name: Stage wheels to OSS Exit Gate Artifact Registry
+        if: inputs.target == 'pypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          user: oauth2accesstoken
+          password: ${{ steps.eg-staging.outputs.token }}
+          repository-url: https://us-python.pkg.dev/oss-exit-gate-prod/magika--pypi/
+          packages-dir: artifacts/
+          skip-existing: false
+          attestations: false
+
+      - name: Trigger OSS Exit Gate PyPI release
+        if: inputs.target == 'pypi'
+        shell: bash
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PACKAGE_NAME: magika
+          MANIFEST_BUCKET: gs://oss-exit-gate-prod-projects-bucket/magika/pypi/manifests
+        run: |
+          set -euo pipefail
+          umask 077
+          manifest_path="${RUNNER_TEMP}/manifest-${EXPECTED_VERSION}-${RUN_ID}-${RUN_ATTEMPT}.json"
+          trap 'rm -f "${manifest_path}"' EXIT
+
+          jq -n \
+            --arg pkg "${PACKAGE_NAME}" \
+            --arg ver "${EXPECTED_VERSION}" \
+            '{
+              publish_all: false,
+              publishing_groups: [
+                {
+                  packages: [
+                    { name: $pkg, version: $ver }
+                  ]
+                }
+              ]
+            }' > "${manifest_path}"
+
+          gcloud storage cp --if-generation-match=0 \
+            "${manifest_path}" \
+            "${MANIFEST_BUCKET}/manifest-${EXPECTED_VERSION}-${RUN_ID}-${RUN_ATTEMPT}.json"

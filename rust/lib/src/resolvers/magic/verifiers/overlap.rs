@@ -17,7 +17,7 @@
 use super::super::*;
 use crate::ContentType as Label;
 
-/// Evaluates `0xFF`-prefixed streams (`jpeg`, `jp2`, `jxl`, `mp3`).
+/// Evaluates `0xFF`-prefixed streams (`jpeg`, `jp2`, `dfm`, `jxl`, `mp2`, `mp3`).
 pub(crate) fn stream_ff(prefix: &[u8], size: u64) -> Option<Label> {
     static J2K_CODESTREAM: Subformat =
         Subformat::with_ids("JPEG 2000 codestream", "fmt/1794", Some("fdd000138"));
@@ -39,7 +39,8 @@ pub(crate) fn stream_ff(prefix: &[u8], size: u64) -> Option<Label> {
         return with_subformat(Label::Jp2, &J2K_CODESTREAM);
     }
     if b1 == JXL_SIG_LOW {
-        return verify_jxl_codestream(prefix, size);
+        return probe(|| delphi_form_rsrc16(prefix, size))
+            .or_else(|| probe(|| verify_jxl_codestream(prefix, size)));
     }
     if verify_mpeg_audio_layer2(prefix, 0) {
         return Some(Label::Mp2);
@@ -54,7 +55,38 @@ pub(crate) fn stream_ff(prefix: &[u8], size: u64) -> Option<Label> {
 /// and Sun / Oracle JVM `.class` bytecode (`javabytecode`, 1995).
 pub(crate) fn cafebabe(prefix: &[u8], size: u64) -> Option<Label> {
     static MACHO_UNIVERSAL: Subformat = Subformat::new("Mach-O Universal (Fat)");
+    static JAVA_CLASS_VERSIONS: [Subformat; 27] = [
+        Subformat::new("Java 1.0/1.1 class file"),
+        Subformat::new("Java 1.2 class file"),
+        Subformat::new("Java 1.3 class file"),
+        Subformat::new("Java 1.4 class file"),
+        Subformat::new("Java 5 class file"),
+        Subformat::new("Java 6 class file"),
+        Subformat::new("Java 7 class file"),
+        Subformat::new("Java 8 class file"),
+        Subformat::new("Java 9 class file"),
+        Subformat::new("Java 10 class file"),
+        Subformat::new("Java 11 class file"),
+        Subformat::new("Java 12 class file"),
+        Subformat::new("Java 13 class file"),
+        Subformat::new("Java 14 class file"),
+        Subformat::new("Java 15 class file"),
+        Subformat::new("Java 16 class file"),
+        Subformat::new("Java 17 class file"),
+        Subformat::new("Java 18 class file"),
+        Subformat::new("Java 19 class file"),
+        Subformat::new("Java 20 class file"),
+        Subformat::new("Java 21 class file"),
+        Subformat::new("Java 22 class file"),
+        Subformat::new("Java 23 class file"),
+        Subformat::new("Java 24 class file"),
+        Subformat::new("Java 25 class file"),
+        Subformat::new("Java 26 class file"),
+        Subformat::new("Java 27 class file"),
+    ];
     const CAFEBABE_MAGIC: &[u8] = &[0xCA, 0xFE, 0xBA, 0xBE];
+    const JAVA_MAJOR_MIN: u16 = 45; // @6: u16 BE — Java 1.0/1.1
+    const JAVA_MAJOR_MAX: u16 = 80;
     require!(size >= 10, prefix.len() >= 10, starts(prefix, CAFEBABE_MAGIC));
     let nfat_or_minor_major = be32(prefix, 4)?;
     // Mach-O Universal Fat binary: nfat_arch in 1..=32 and valid Mach-O cpu_type at @8
@@ -70,7 +102,10 @@ pub(crate) fn cafebabe(prefix: &[u8], size: u64) -> Option<Label> {
     // Java .class file: major_version in 45..=80 at @6, constant_pool_count >= 1 at @8
     let major = be16(prefix, 6)?;
     let cp_count = be16(prefix, 8)?;
-    require!((45..=80).contains(&major), cp_count >= 1);
+    require!((JAVA_MAJOR_MIN..=JAVA_MAJOR_MAX).contains(&major), cp_count >= 1);
+    if let Some(sub) = JAVA_CLASS_VERSIONS.get((major - JAVA_MAJOR_MIN) as usize) {
+        return with_subformat(Label::Javabytecode, sub);
+    }
     Some(Label::Javabytecode)
 }
 
@@ -122,10 +157,26 @@ pub(crate) fn dsstore_or_isobmff(prefix: &[u8], size: u64) -> Option<Label> {
     probe(|| dsstore(prefix)).or_else(|| probe(|| isobmff(prefix, size)))
 }
 
-/// Disambiguates `00 00 02 00` at `@0` between Windows Cursor (`ico`) and uncompressed true-color TGA (`tga`).
+/// Disambiguates `00 00 02 00` at `@0` across Lotus 1-2-3 (`123`), Quattro Pro (`quattropro`),
+/// and uncompressed true-color TGA (`tga`).
 #[inline]
-pub(crate) fn ico_or_tga(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
-    probe(|| ico(prefix)).or_else(|| probe(|| tga(prefix, ctx.size, ctx.tail)))
+pub(crate) fn lotus_quattro_or_tga(prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label> {
+    probe(|| lotus_123(prefix, ctx.size))
+        .or_else(|| probe(|| quattro_pro(prefix, ctx.size)))
+        .or_else(|| probe(|| tga(prefix, ctx.size, ctx.tail)))
+}
+
+/// Disambiguates `04 00 00 00` at `@0` between Electron ASAR (`asar`) and Chromium PAK v4 (`chromium_pak`).
+#[inline]
+pub(crate) fn asar_or_chromium_pak(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| asar(prefix, size)).or_else(|| probe(|| chromium_pak(prefix, size)))
+}
+
+/// Disambiguates `"MIME"` at `@0` between freedesktop.org Shared MIME-info (`freedesktop_mime_magic`)
+/// and RFC 2557 MHTML / RFC 2045 MIME mail (`mht` / `eml`).
+#[inline]
+pub(crate) fn mime_magic_or_mht(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| freedesktop_mime_magic(prefix, size)).or_else(|| probe(|| mht_or_eml(prefix, size)))
 }
 
 /// Disambiguates `b"----"` at `@0` between PEM / OpenPGP ASCII armor and Shapr3D Binary STL.
@@ -138,4 +189,19 @@ pub(crate) fn pem_or_stl(prefix: &[u8], size: u64) -> Option<Label> {
 #[inline]
 pub(crate) fn dxf_or_stl(prefix: &[u8], size: u64) -> Option<Label> {
     probe(|| dxf_binary(prefix, size)).or_else(|| probe(|| stl_binary(prefix, size)))
+}
+
+/// Disambiguates `b"Unit"` at `@0` between Unity AssetBundle (`unityfs`) and Unity WebGL Data Package
+/// (`unity_webdata`).
+#[inline]
+pub(crate) fn unityfs_or_webdata(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| unityfs(prefix, size)).or_else(|| probe(|| verify_unity_webdata(prefix, size)))
+}
+
+/// Disambiguates `b"NetW"` at `@0` between Novell NetWare Loadable Module (`netware_nlm`) and
+/// Novell NetWare Message Catalog (`novell_netware_message_msg`).
+#[inline]
+pub(crate) fn netware_nlm_or_message_msg(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| netware_nlm(prefix, size))
+        .or_else(|| probe(|| verify_novell_netware_message_msg(prefix, size)))
 }

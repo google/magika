@@ -19,10 +19,19 @@ use std::ptr;
 
 use crate::MagikaTypeInfo;
 
+#[rustfmt::skip] pub(crate) static _123: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"123".as_ptr(),
+    mime_type: c"application/vnd.lotus-1-2-3".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"Lotus 1-2-3 worksheet".as_ptr(),
+    extensions: [c"123".as_ptr(), c"wk1".as_ptr(), c"wk3".as_ptr(), c"wk4".as_ptr(), c"wks".as_ptr(), c"wrk".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static _1C_ENTERPRISE_1CD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"1c_enterprise_1cd".as_ptr(),
     mime_type: c"application/x-1c-enterprise-db".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"1C:Enterprise 8 Infobase Database (1Cv8.1CD)".as_ptr(),
     extensions: [c"1cd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -49,8 +58,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static _3DS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"3ds".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"Nintendo 3DS roms".as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"Nintendo 3DS ROM".as_ptr(),
     extensions: [c"3ds".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -67,7 +76,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static _3DSX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"3dsx".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"executable".as_ptr(),
     description: c"Nintendo 3DS homebrew".as_ptr(),
     extensions: [c"3dsx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -157,7 +166,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ABSOLUTE_DB_QC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"absolute_db_qc".as_ptr(),
     mime_type: c"application/x-absolute-db-qc".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ComponentAce Absolute Database File (.abs / .qc)".as_ptr(),
     extensions: [c"abs".as_ptr(), c"qc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -175,7 +184,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ACCESS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"access".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Access database".as_ptr(),
     extensions: [c"accdb".as_ptr(), c"mdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -193,7 +202,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ACR5_ICDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"acr5_icdb".as_ptr(),
     mime_type: c"application/x-acr5-icdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ACDSee ACR5 Image Catalog Database (.icdb, ACDSee)".as_ptr(),
     extensions: [c"icdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -238,7 +247,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ADEXPLORER_DAT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"adexplorer_dat".as_ptr(),
     mime_type: c"application/x-adexplorer-dat".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Sysinternals Active Directory Explorer Snapshot (.dat)".as_ptr(),
     extensions: [c"dat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -328,7 +337,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ADOBE_ASN_SIF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"adobe_asn_sif".as_ptr(),
     mime_type: c"application/x-adobe-asn-sif".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Adobe Developer Association (ASN) Search Index File (.sif, 1995) Adobe".as_ptr(),
     extensions: [c"sif".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -400,7 +409,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static AFF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"aff".as_ptr(),
     mime_type: c"text/plain".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"text".as_ptr(),
     description: c"Hunspell Affix".as_ptr(),
     extensions: [c"aff".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -409,7 +418,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static AGS_TRA: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ags_tra".as_ptr(),
     mime_type: c"application/x-ags-tra".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Adventure Game Studio Compiled Translation (.tra, 2001) Chris Jones".as_ptr(),
     extensions: [c"tra".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -445,7 +454,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static AIDL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"aidl".as_ptr(),
     mime_type: c"text/plain".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"code".as_ptr(),
     description: c"Android Interface Definition Language".as_ptr(),
     extensions: [c"aidl".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -694,6 +703,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static AMIGA_HUNK: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"amiga_hunk".as_ptr(),
+    mime_type: c"application/x-amiga-executable".as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"AmigaOS Hunk executable".as_ptr(),
+    extensions: [c"hunk".as_ptr(), c"library".as_ptr(), c"device".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static AMIGA_OKT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"amiga_okt".as_ptr(),
     mime_type: c"audio/x-mod".as_ptr(),
@@ -757,6 +775,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static AMR: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"amr".as_ptr(),
+    mime_type: c"audio/amr".as_ptr(),
+    group: c"audio".as_ptr(),
+    description: c"Adaptive Multi-Rate audio".as_ptr(),
+    extensions: [c"amr".as_ptr(), c"awb".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static AMS_EXTREME: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ams_extreme".as_ptr(),
     mime_type: c"audio/x-ams".as_ptr(),
@@ -799,6 +826,15 @@ use crate::MagikaTypeInfo;
     group: c"executable".as_ptr(),
     description: c"Android Runtime (ART) Baseline Profile (.prof / .profm)".as_ptr(),
     extensions: [c"prof".as_ptr(), c"profm".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static ANDROID_BOOT: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"android_boot".as_ptr(),
+    mime_type: c"application/x-android-bootimg".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Android boot image".as_ptr(),
+    extensions: [c"img".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -868,7 +904,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ANI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ani".as_ptr(),
     mime_type: c"application/x-navi-animation".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Animated cursor".as_ptr(),
     extensions: [c"ani".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1066,7 +1102,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static APPLE_SPOTLIGHT_STORE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"apple_spotlight_store".as_ptr(),
     mime_type: c"application/x-apple-spotlight-store".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apple Spotlight Metadata Store Database (store.db)".as_ptr(),
     extensions: [c"db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1093,7 +1129,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static APPLEDOUBLE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"appledouble".as_ptr(),
     mime_type: c"multipart/appledouble".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"AppleDouble".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -1111,7 +1147,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static APPLESINGLE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"applesingle".as_ptr(),
     mime_type: c"application/applefile".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"AppleSingle".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -1140,7 +1176,7 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/x-archive".as_ptr(),
     group: c"archive".as_ptr(),
     description: c"AR Archive".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"a".as_ptr(), c"ar".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -1148,7 +1184,7 @@ use crate::MagikaTypeInfo;
     label: c"arc".as_ptr(),
     mime_type: c"application/x-arc".as_ptr(),
     group: c"archive".as_ptr(),
-    description: c"Arc".as_ptr(),
+    description: c"ARC archive".as_ptr(),
     extensions: [c"arc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -1156,7 +1192,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ARC_CASTPART: MagikaTypeInfo = MagikaTypeInfo {
     label: c"arc_castpart".as_ptr(),
     mime_type: c"application/x-arc-castpart".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ARC CAST Airport Simulation Component (CT COBJ2, .CASTPart)".as_ptr(),
     extensions: [c"castpart".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1229,8 +1265,8 @@ use crate::MagikaTypeInfo;
     label: c"arj".as_ptr(),
     mime_type: c"application/arj".as_ptr(),
     group: c"archive".as_ptr(),
-    description: c"Arj".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    description: c"ARJ archive".as_ptr(),
+    extensions: [c"arj".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -1255,9 +1291,18 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ARROW: MagikaTypeInfo = MagikaTypeInfo {
     label: c"arrow".as_ptr(),
     mime_type: c"application/vnd.apache.arrow.file".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"arrow".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Apache Arrow".as_ptr(),
+    extensions: [c"arrow".as_ptr(), c"feather".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static ARSC: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"arsc".as_ptr(),
+    mime_type: c"application/x-android-resource-table".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Android compiled resource table".as_ptr(),
+    extensions: [c"arsc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -1279,12 +1324,21 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static ASAR: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"asar".as_ptr(),
+    mime_type: c"application/x-asar".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Electron ASAR archive".as_ptr(),
+    extensions: [c"asar".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static ASD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"asd".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"asd".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"ASD archive".as_ptr(),
+    extensions: [c"asd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -1318,7 +1372,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ASKSAM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"asksam".as_ptr(),
     mime_type: c"application/x-asksam".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"askSam Free-Form Database (.ask, PRONOM fmt/2019)".as_ptr(),
     extensions: [c"ask".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1345,7 +1399,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ASSETTO_CORSA_KN5: MagikaTypeInfo = MagikaTypeInfo {
     label: c"assetto_corsa_kn5".as_ptr(),
     mime_type: c"model/x-assetto-corsa-kn5".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Kunos Simulazioni Assetto Corsa KN5 3D Model (.kn5)".as_ptr(),
     extensions: [c"kn5".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1372,7 +1426,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ASTM_E57: MagikaTypeInfo = MagikaTypeInfo {
     label: c"astm_e57".as_ptr(),
     mime_type: c"model/e57".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ASTM E57 3D Imaging Lidar Point Cloud (.e57, ASTM-E57)".as_ptr(),
     extensions: [c"e57".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1399,7 +1453,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ATARI_CAD3D2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"atari_cad3d2".as_ptr(),
     mime_type: c"model/x-atari-cad3d2".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Antic Software Atari ST Cyber Studio CAD-3D 2.0 3D Object (.3d2, 1987) Tom Hudson / Antic Publishing".as_ptr(),
     extensions: [c"3d2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1468,6 +1522,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static ATARI_TOS: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"atari_tos".as_ptr(),
+    mime_type: c"application/x-atari-tos-executable".as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"Atari TOS executable".as_ptr(),
+    extensions: [c"prg".as_ptr(), c"tos".as_ptr(), c"ttp".as_ptr(), c"app".as_ptr(), c"acc".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static ATARI_YM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"atari_ym".as_ptr(),
     mime_type: c"audio/x-ym".as_ptr(),
@@ -1480,7 +1543,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ATLUS_GFS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"atlus_gfs".as_ptr(),
     mime_type: c"model/x-atlus-gfs".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Atlus GFS0 3D Model / Texture Container (.gmd / .gfs, 2016) Atlus / Sega".as_ptr(),
     extensions: [c"gmd".as_ptr(), c"gfs".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1590,7 +1653,7 @@ use crate::MagikaTypeInfo;
     mime_type: c"text/plain".as_ptr(),
     group: c"code".as_ptr(),
     description: c"AutoHotKey script".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"ahk".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
 };
 
@@ -1669,7 +1732,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static AVRO: MagikaTypeInfo = MagikaTypeInfo {
     label: c"avro".as_ptr(),
     mime_type: c"application/x-avro-binary".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apache Avro binary".as_ptr(),
     extensions: [c"avro".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1693,6 +1756,15 @@ use crate::MagikaTypeInfo;
     is_text: true,
 };
 
+#[rustfmt::skip] pub(crate) static AXML: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"axml".as_ptr(),
+    mime_type: c"application/x-android-binary-xml".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Android binary XML".as_ptr(),
+    extensions: [c"xml".as_ptr(), c"axml".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static BAHN_NT3: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bahn_nt3".as_ptr(),
     mime_type: c"application/x-bahn-nt3".as_ptr(),
@@ -1705,7 +1777,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BAI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bai".as_ptr(),
     mime_type: c"application/x-bai".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SAMtools BAM Index (.bai)".as_ptr(),
     extensions: [c"bai".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1714,7 +1786,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BAM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bam".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BAM alignment".as_ptr(),
     extensions: [c"bam".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1840,7 +1912,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BERKELEYDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"berkeleydb".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Berkeley DB".as_ptr(),
     extensions: [c"db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1867,7 +1939,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BETHESDA_ESP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bethesda_esp".as_ptr(),
     mime_type: c"application/x-bethesda-esp".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Bethesda Creation Engine Plugin / Master (.esp / .esm / .esl)".as_ptr(),
     extensions: [c"esp".as_ptr(), c"esm".as_ptr(), c"esl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -1903,7 +1975,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BEYONDTRUST_BRDF_RDF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"beyondtrust_brdf_rdf".as_ptr(),
     mime_type: c"application/x-beyondtrust-brdf".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BeyondTrust / Bomgar Remote Support Binary Resource Definition (BRDF, .rdf)".as_ptr(),
     extensions: [c"rdf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2020,7 +2092,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BIOWARE_FXM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bioware_fxm".as_ptr(),
     mime_type: c"application/x-bioware-fxm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"BioWare Eclipse / OC3 FaceFX Facial Animation (.fxm, 2009) BioWare Edmonton".as_ptr(),
     extensions: [c"fxm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2038,7 +2110,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BIOWARE_KEY: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bioware_key".as_ptr(),
     mime_type: c"application/x-bioware-key".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BioWare Infinity / Aurora Engine Key Index (.key, 1998) BioWare".as_ptr(),
     extensions: [c"key".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2065,7 +2137,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BIOWARE_TLK: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bioware_tlk".as_ptr(),
     mime_type: c"application/x-bioware-tlk".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BioWare Aurora / Odyssey / Eclipse Talk Table (.tlk, 2002) BioWare".as_ptr(),
     extensions: [c"tlk".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2083,7 +2155,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BITTORRENT_BTDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bittorrent_btdb".as_ptr(),
     mime_type: c"application/x-bittorrent-btdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BitTorrent Speed / uTorrent Ledger Database (BTComm format 0, .btdb)".as_ptr(),
     extensions: [c"btdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2119,7 +2191,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BLEND: MagikaTypeInfo = MagikaTypeInfo {
     label: c"blend".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Blender scene".as_ptr(),
     extensions: [c"blend".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2137,7 +2209,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BLIZZARD_M3: MagikaTypeInfo = MagikaTypeInfo {
     label: c"blizzard_m3".as_ptr(),
     mime_type: c"model/x-blizzard-m3".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Blizzard Entertainment StarCraft II M3 3D Model (.m3)".as_ptr(),
     extensions: [c"m3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2194,6 +2266,15 @@ use crate::MagikaTypeInfo;
     group: c"video".as_ptr(),
     description: c"Blu-ray Disc Clip Information (.clpi)".as_ptr(),
     extensions: [c"clpi".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static BLURAY_INDX: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"bluray_indx".as_ptr(),
+    mime_type: c"application/x-bluray-index".as_ptr(),
+    group: c"video".as_ptr(),
+    description: c"Blu-ray Disc index table".as_ptr(),
+    extensions: [c"bdmv".as_ptr(), c"bdm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -2281,7 +2362,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BODYSLIDE_OSD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bodyslide_osd".as_ptr(),
     mime_type: c"model/x-bodyslide-osd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"BodySlide Outfit Studio Morph Diff Data (.osd)".as_ptr(),
     extensions: [c"osd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2290,7 +2371,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BOHEMIA_P3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bohemia_p3d".as_ptr(),
     mime_type: c"model/x-bohemia-p3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Bohemia Interactive Real Virtuality P3D 3D Model (.p3d, 2001) Bohemia Interactive".as_ptr(),
     extensions: [c"p3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2308,7 +2389,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BOHEMIA_RTM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bohemia_rtm".as_ptr(),
     mime_type: c"application/x-bohemia-rtm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Bohemia Interactive Real Virtuality Skeletal Animation (.rtm, 2001) Bohemia Interactive".as_ptr(),
     extensions: [c"rtm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2317,7 +2398,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BOLT_DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bolt_db".as_ptr(),
     mime_type: c"application/x-bolt-db".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"BoltDB / bbolt Go Key-Value Database (.bolt / .bdb)".as_ptr(),
     extensions: [c"bolt".as_ptr(), c"bdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2344,7 +2425,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BORLAND_BDE_LOCALE_BTL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"borland_bde_locale_btl".as_ptr(),
     mime_type: c"application/x-borland-bde-locale-btl".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Borland Database Engine (BDE) Locale Driver (.btl, 1994) Borland".as_ptr(),
     extensions: [c"btl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2424,11 +2505,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static BPL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bpl".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"bpl".as_ptr(),
-    extensions: [c"bpl".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
+    mime_type: c"text/plain".as_ptr(),
+    group: c"code".as_ptr(),
+    description: c"BCPL source".as_ptr(),
+    extensions: [c"bpl".as_ptr(), c"bcpl".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static BR_AS3TRACE: MagikaTypeInfo = MagikaTypeInfo {
@@ -2479,7 +2560,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BROTHER_PES: MagikaTypeInfo = MagikaTypeInfo {
     label: c"brother_pes".as_ptr(),
     mime_type: c"application/x-brother-pes".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Brother / Babylock / Bernina PES Embroidery Design (.pes)".as_ptr(),
     extensions: [c"pes".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2550,7 +2631,7 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static BSON: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bson".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
+    mime_type: c"application/bson".as_ptr(),
     group: c"application".as_ptr(),
     description: c"BSON".as_ptr(),
     extensions: [c"bson".as_ptr(), ptr::null()].as_ptr(),
@@ -2560,7 +2641,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static BSP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"bsp".as_ptr(),
     mime_type: c"model/x-bsp".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Valve Source / Quake II / III Binary Space Partitioning Map (.bsp)".as_ptr(),
     extensions: [c"bsp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2650,7 +2731,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static C3_MAXFILE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"c3_maxfile".as_ptr(),
     mime_type: c"application/x-c3-maxfile".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"TQ Digital C3 Engine 3D Physics Mesh (.c3, 2003) NetDragon / TQ Digital".as_ptr(),
     extensions: [c"c3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2686,7 +2767,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CADCORP_SIS_NOL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cadcorp_sis_nol".as_ptr(),
     mime_type: c"application/x-cadcorp-sis-nol".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Cadcorp SIS Named Object Library (.nol)".as_ptr(),
     extensions: [c"nol".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2704,7 +2785,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CAFFEINE_CSCHEME: MagikaTypeInfo = MagikaTypeInfo {
     label: c"caffeine_cscheme".as_ptr(),
     mime_type: c"application/x-caffeine-cscheme".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Caffeine.Scheme Database Schema (.cscheme)".as_ptr(),
     extensions: [c"cscheme".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2722,7 +2803,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CAL3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cal3d".as_ptr(),
     mime_type: c"model/x-cal3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Cal3D 3D Character Skeleton / Mesh / Animation / Material (.csf / .cmf / .caf / .crf)".as_ptr(),
     extensions: [c"csf".as_ptr(), c"cmf".as_ptr(), c"caf".as_ptr(), c"crf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2749,7 +2830,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CAPCOM_MT_GMD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"capcom_mt_gmd".as_ptr(),
     mime_type: c"application/x-capcom-mt-gmd".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Capcom MT Framework Localized Text Message Database (.gmd, 2009) Capcom".as_ptr(),
     extensions: [c"gmd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2758,7 +2839,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CAPCOM_MT_MRL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"capcom_mt_mrl".as_ptr(),
     mime_type: c"model/x-capcom-mt-mrl".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Capcom MT Framework Material Library (.mrl, 2006) Capcom".as_ptr(),
     extensions: [c"mrl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2902,9 +2983,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CDF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cdf".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"archive".as_ptr(),
-    description: c"cdf".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Common Data Format".as_ptr(),
+    extensions: [c"cdf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -2920,7 +3001,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CDTREE_CD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cdtree_cd".as_ptr(),
     mime_type: c"application/x-cdtree-cd".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"cdTree Offline Media Catalog Database (.cd)".as_ptr(),
     extensions: [c"cd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2938,7 +3019,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CEDICT_UNIT_U8: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cedict_unit_u8".as_ptr(),
     mime_type: c"application/x-cedict-unit-u8".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CC-CEDICT ASCII-0x1F Unit-Delimited Chinese Dictionary (.u8)".as_ptr(),
     extensions: [c"u8".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2983,7 +3064,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CERN_ZEBRA_RZ: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cern_zebra_rz".as_ptr(),
     mime_type: c"application/x-cern-zebra-rz".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CERNLIB ZEBRA RZ Direct-Access File / HBOOK (.rz / .hbook / .dat)".as_ptr(),
     extensions: [c"rz".as_ptr(), c"hbook".as_ptr(), c"dat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -2992,7 +3073,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CESIUM_B3DM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cesium_b3dm".as_ptr(),
     mime_type: c"model/gltf-binary".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Cesium OGC 3D Tiles Batched 3D Model (.b3dm)".as_ptr(),
     extensions: [c"b3dm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3001,7 +3082,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CESIUM_GEOM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cesium_geom".as_ptr(),
     mime_type: c"application/x-cesium-geom".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Cesium 3D Tiles Geometry Tile (.geom)".as_ptr(),
     extensions: [c"geom".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3019,7 +3100,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHAPS_TIMETABLE_TT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chaps_timetable_tt".as_ptr(),
     mime_type: c"application/x-chaps-timetable-tt".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CHAPS TimeTable Version 004 Transit Schedule Database (.tt)".as_ptr(),
     extensions: [c"tt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3046,7 +3127,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHESSBASE_TREE_CTB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chessbase_tree_ctb".as_ptr(),
     mime_type: c"application/x-chessbase-tree-ctb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ChessBase Opening Book Tree Table (.ctb)".as_ptr(),
     extensions: [c"ctb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3073,7 +3154,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHROME_BDIC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chrome_bdic".as_ptr(),
     mime_type: c"application/x-chrome-bdic".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google Chrome Compiled Hunspell Spellcheck Dictionary (.bdic)".as_ptr(),
     extensions: [c"bdic".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3082,7 +3163,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHROME_CACHE_BLOCKFILE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chrome_cache_blockfile".as_ptr(),
     mime_type: c"application/x-chromium-cache-blockfile".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google Chromium Disk Cache v2 Blockfile (data_0..data_3)".as_ptr(),
     extensions: [c"data_3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3091,7 +3172,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHROME_SIMPLE_CACHE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chrome_simple_cache".as_ptr(),
     mime_type: c"application/x-chromium-simple-cache".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google Chromium Simple Cache Stream Entry (_0.._9)".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -3109,7 +3190,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHROME_V4STORE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chrome_v4store".as_ptr(),
     mime_type: c"application/x-chrome-safebrowsing-store".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google Chrome Safe Browsing V4 Store (.store, 0x600D71FE)".as_ptr(),
     extensions: [c"store".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3118,7 +3199,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CHROME_VLNK: MagikaTypeInfo = MagikaTypeInfo {
     label: c"chrome_vlnk".as_ptr(),
     mime_type: c"application/x-chrome-visited-links".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google Chrome / Chromium Visited Links History (VLnk)".as_ptr(),
     extensions: [c"vlnk".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3148,6 +3229,15 @@ use crate::MagikaTypeInfo;
     group: c"application".as_ptr(),
     description: c"Google ChromeOS Verified Boot Keyblock (CHROMEOS)".as_ptr(),
     extensions: [c"keyblock".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static CHROMIUM_PAK: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"chromium_pak".as_ptr(),
+    mime_type: c"application/x-chromium-pak".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Chromium resource pack".as_ptr(),
+    extensions: [c"pak".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -3181,7 +3271,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CINEMA4D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cinema4d".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Cinema 4D scene".as_ptr(),
     extensions: [c"c4d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3226,7 +3316,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CLARION_MEM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"clarion_mem".as_ptr(),
     mime_type: c"application/x-clarion-mem".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Barrington Systems Clarion for DOS Memo File (.mem)".as_ptr(),
     extensions: [c"mem".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3271,7 +3361,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CLIPPER_NTX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"clipper_ntx".as_ptr(),
     mime_type: c"application/x-clipper-ntx".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Nantucket / CA-Clipper NTX Database Index (.ntx, 1987) Nantucket / Computer Associates".as_ptr(),
     extensions: [c"ntx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3370,7 +3460,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static COLLADA: MagikaTypeInfo = MagikaTypeInfo {
     label: c"collada".as_ptr(),
     mime_type: c"model/vnd.collada+xml".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"COLLADA digital asset".as_ptr(),
     extensions: [c"dae".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -3415,7 +3505,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CONS_DICT_NX2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cons_dict_nx2".as_ptr(),
     mime_type: c"application/x-cons-dict-nx2".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CONS+ DICT(HUGE) Dictionary Database (.nx2)".as_ptr(),
     extensions: [c"nx2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3424,7 +3514,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CONSULTANTPLUS_DT5: MagikaTypeInfo = MagikaTypeInfo {
     label: c"consultantplus_dt5".as_ptr(),
     mime_type: c"application/x-consultantplus-dt5".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ConsultantPlus Information Bank Database (.dt5)".as_ptr(),
     extensions: [c"dt5".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3496,7 +3586,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CRAM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"cram".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CRAM alignment".as_ptr(),
     extensions: [c"cram".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3559,7 +3649,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CRT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"crt".as_ptr(),
     mime_type: c"application/x-x509-ca-cert".as_ptr(),
-    group: c"text".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Certificates (binary format)".as_ptr(),
     extensions: [c"der".as_ptr(), c"cer".as_ptr(), c"crt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3730,7 +3820,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static CTM2_MAP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ctm2_map".as_ptr(),
     mime_type: c"application/x-ctm2-map".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"CTM v2 Tile Map (.ctm)".as_ptr(),
     extensions: [c"ctm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3865,7 +3955,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static D3D_INDEX_BUFFER_IB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"d3d_index_buffer_ib".as_ptr(),
     mime_type: c"application/x-d3d-index-buffer-ib".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Direct3D 32-Bit Triangle Mesh Index Buffer (.ib)".as_ptr(),
     extensions: [c"ib".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -3955,7 +4045,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DATABENTO_DBN: MagikaTypeInfo = MagikaTypeInfo {
     label: c"databento_dbn".as_ptr(),
     mime_type: c"application/x-databento-dbn".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Databento Binary Encoding Market Data Stream (.dbn)".as_ptr(),
     extensions: [c"dbn".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4018,7 +4108,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DBASE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dbase".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"dBASE / FoxPro table".as_ptr(),
     extensions: [c"dbf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4027,7 +4117,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DBASE_LBL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dbase_lbl".as_ptr(),
     mime_type: c"application/x-dbase-lbl".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Ashton-Tate dBASE IV Label / Report Design File (.lbl)".as_ptr(),
     extensions: [c"lbl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4063,7 +4153,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DCS_WORLD_EDM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dcs_world_edm".as_ptr(),
     mime_type: c"application/x-dcs-world-edm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"DCS World / Eagle Dynamics 3D Model (.edm)".as_ptr(),
     extensions: [c"edm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4075,6 +4165,15 @@ use crate::MagikaTypeInfo;
     group: c"image".as_ptr(),
     description: c"DDI1 Uncompressed 32-Bit BGRA Bitmap (.bgra)".as_ptr(),
     extensions: [c"bgra".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static DDS: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"dds".as_ptr(),
+    mime_type: c"image/vnd.ms-dds".as_ptr(),
+    group: c"image".as_ptr(),
+    description: c"DirectDraw Surface texture".as_ptr(),
+    extensions: [c"dds".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -4153,7 +4252,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DELPHI_CDS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"delphi_cds".as_ptr(),
     mime_type: c"application/x-delphi-cds".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Borland / Embarcadero Delphi ClientDataSet Binary Packet (.cds / .rds, MIDAS)".as_ptr(),
     extensions: [c"cds".as_ptr(), c"rds".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4240,6 +4339,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static DFM: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"dfm".as_ptr(),
+    mime_type: c"application/x-delphi-form".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Delphi binary form resource".as_ptr(),
+    extensions: [c"dfm".as_ptr(), c"fmx".as_ptr(), c"xfm".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static DG_NOVA_RB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dg_nova_rb".as_ptr(),
     mime_type: c"application/x-dg-nova-rb".as_ptr(),
@@ -4270,7 +4378,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DIESEL_GAI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"diesel_gai".as_ptr(),
     mime_type: c"application/x-diesel-gai".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Grin / Overkill Diesel Engine Skeletal Animation (.gai)".as_ptr(),
     extensions: [c"gai".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4558,7 +4666,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DOSMBR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dosmbr".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"executable".as_ptr(),
     description: c"Master boot record".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -4675,7 +4783,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DSSTORE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dsstore".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Application Desktop Services Store".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -4702,7 +4810,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DTCH_CHART: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dtch_chart".as_ptr(),
     mime_type: c"application/x-dtch-chart".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"DTCH Song Chart Database (.dtc)".as_ptr(),
     extensions: [c"dtc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4720,7 +4828,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static DUCKDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"duckdb".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"DuckDB database".as_ptr(),
     extensions: [c"duckdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4780,6 +4888,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static DXBC: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"dxbc".as_ptr(),
+    mime_type: c"application/x-dxbc".as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"DirectX shader container".as_ptr(),
+    extensions: [c"dxbc".as_ptr(), c"dxil".as_ptr(), c"cso".as_ptr(), c"fxc".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static DXF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"dxf".as_ptr(),
     mime_type: c"image/vnd.dxf".as_ptr(),
@@ -4828,7 +4945,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static EA_EBO: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ea_ebo".as_ptr(),
     mime_type: c"application/x-ea-ebo".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Electronic Arts Sports EBO 3D Stadium/Player Mesh (.ebo, 2002) EA Sports".as_ptr(),
     extensions: [c"ebo".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4918,7 +5035,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static EDF_MESH: MagikaTypeInfo = MagikaTypeInfo {
     label: c"edf_mesh".as_ptr(),
     mime_type: c"application/x-edf-mesh".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"PiBoSo Engine 3D Model (.edf)".as_ptr(),
     extensions: [c"edf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -4983,7 +5100,7 @@ use crate::MagikaTypeInfo;
     mime_type: c"text/plain".as_ptr(),
     group: c"code".as_ptr(),
     description: c"Elixir script".as_ptr(),
-    extensions: [c"exs".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"ex".as_ptr(), c"exs".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
 };
 
@@ -4998,8 +5115,8 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static EMF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"emf".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"application".as_ptr(),
+    mime_type: c"image/emf".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Windows Enhanced Metafile image data".as_ptr(),
     extensions: [c"emf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5161,7 +5278,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static EPLAN_EOX_DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"eplan_eox_db".as_ptr(),
     mime_type: c"application/x-eplan-eox-db".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"EPLAN Electric P8 / EEC Engineering Object Database (.eox)".as_ptr(),
     extensions: [c"eox".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5170,7 +5287,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static EPLYBNDS_MODEL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"eplybnds_model".as_ptr(),
     mime_type: c"model/x-eplybnds".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"EPLYBNDS 3D Polygon Bounding Model (EPLYBNDS)".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -5224,8 +5341,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ESE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ese".as_ptr(),
     mime_type: c"application/x-ms-ese".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"ESE Db".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Microsoft ESE database".as_ptr(),
     extensions: [c"dat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -5242,7 +5359,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ETHEREUM_ERA1: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ethereum_era1".as_ptr(),
     mime_type: c"application/x-ethereum-era1".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Ethereum Era1 / Era / E2Store Historical Block Archive (.era1 / .era / .e2s)".as_ptr(),
     extensions: [c"era1".as_ptr(), c"era".as_ptr(), c"e2s".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5368,7 +5485,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static EZNEC_EZ: MagikaTypeInfo = MagikaTypeInfo {
     label: c"eznec_ez".as_ptr(),
     mime_type: c"application/x-eznec-ez".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"EZNEC Antenna Modeling Description (.ez, Roy Lewallen W7EL)".as_ptr(),
     extensions: [c"ez".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5386,7 +5503,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FACEGEN_TRI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"facegen_tri".as_ptr(),
     mime_type: c"application/x-facegen-tri".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Singular Inversions FaceGen / Creation Engine TRI Head Morph Mesh (.tri, 2003) Singular Inversions".as_ptr(),
     extensions: [c"tri".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5404,7 +5521,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FALCOM_MI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"falcom_mi".as_ptr(),
     mime_type: c"application/x-falcom-mi".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Nihon Falcom Trails / Kuro Engine Binary JSON Model Info (.mi)".as_ptr(),
     extensions: [c"mi".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5494,7 +5611,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FBS_TIMETABLE_FPL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fbs_timetable_fpl".as_ptr(),
     mime_type: c"application/x-fbs-timetable-fpl".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"iRFP FBS Railway Timetable (.fpl)".as_ptr(),
     extensions: [c"fpl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5503,7 +5620,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FBX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fbx".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Autodesk FBX".as_ptr(),
     extensions: [c"fbx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5566,7 +5683,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FILAMENT_FILAMAT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"filament_filamat".as_ptr(),
     mime_type: c"application/x-filament-material".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Google Filament Compiled Material Package (.filamat)".as_ptr(),
     extensions: [c"filamat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5575,7 +5692,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FILEMAKER: MagikaTypeInfo = MagikaTypeInfo {
     label: c"filemaker".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"FileMaker database".as_ptr(),
     extensions: [c"fmp12".as_ptr(), c"fp7".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5619,8 +5736,8 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static FITS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fits".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    mime_type: c"application/fits".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"FITS astronomy data".as_ptr(),
     extensions: [c"fit".as_ptr(), c"fits".as_ptr(), c"fts".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5656,7 +5773,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FLATGEOBUF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"flatgeobuf".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"FlatGeobuf".as_ptr(),
     extensions: [c"fgb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5674,7 +5791,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FLIGHTSIM_NAME_AIR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"flightsim_name_air".as_ptr(),
     mime_type: c"application/x-flightsim-name-air".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Flight Simulator Tagged Aircraft Descriptor (.air)".as_ptr(),
     extensions: [c"air".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5710,7 +5827,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FLUENT_INTERP_IP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fluent_interp_ip".as_ptr(),
     mime_type: c"application/x-fluent-interp-ip".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ANSYS Fluent Interpolation Field Data (.ip)".as_ptr(),
     extensions: [c"ip".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5827,7 +5944,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FOXPRO_FORM_SCT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"foxpro_form_sct".as_ptr(),
     mime_type: c"application/x-foxpro-form-sct".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Visual FoxPro 3.0 Form/Class Memo (.sct / .vct)".as_ptr(),
     extensions: [c"sct".as_ptr(), c"vct".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5857,6 +5974,15 @@ use crate::MagikaTypeInfo;
     group: c"document".as_ptr(),
     description: c"Borland Turbo Vision / FreeVision Compiled Help File (.hlp / .hf, 1990) Borland".as_ptr(),
     extensions: [c"hlp".as_ptr(), c"hf".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static FREEDESKTOP_MIME_MAGIC: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"freedesktop_mime_magic".as_ptr(),
+    mime_type: c"application/x-freedesktop-mime-magic".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Freedesktop shared MIME magic rules".as_ptr(),
+    extensions: [c"magic".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -5890,7 +6016,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FROMSOFT_FLVER: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fromsoft_flver".as_ptr(),
     mime_type: c"model/x-fromsoft-flver".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"FromSoftware FLVER 3D Model (.flver, 2009) FromSoftware".as_ptr(),
     extensions: [c"flver".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -5899,7 +6025,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static FROMSOFT_TAE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"fromsoft_tae".as_ptr(),
     mime_type: c"application/x-fromsoft-tae".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"FromSoftware TimeAct Animation Event Table (.tae, 2009) FromSoftware".as_ptr(),
     extensions: [c"tae".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6133,7 +6259,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GEO_GTX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"geo_gtx".as_ptr(),
     mime_type: c"application/x-geo-gtx".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"GEO 3D Voxel Chunk (.gtx)".as_ptr(),
     extensions: [c"gtx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6142,7 +6268,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GEOJSON: MagikaTypeInfo = MagikaTypeInfo {
     label: c"geojson".as_ptr(),
     mime_type: c"application/geo+json".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"GeoJSON".as_ptr(),
     extensions: [c"geojson".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -6151,7 +6277,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GEOPACKAGE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"geopackage".as_ptr(),
     mime_type: c"application/geopackage+sqlite3".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"OGC GeoPackage".as_ptr(),
     extensions: [c"gpkg".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6196,7 +6322,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GGUF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gguf".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"model".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"GGUF".as_ptr(),
     extensions: [c"gguf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6214,7 +6340,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GHIDRA_BF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ghidra_bf".as_ptr(),
     mime_type: c"application/x-ghidra-bf".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"NSA Ghidra Unpacked Indexed BufferFile Database (.bf, /01*49,+)".as_ptr(),
     extensions: [c"bf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6268,7 +6394,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GIT_PACK_REV: MagikaTypeInfo = MagikaTypeInfo {
     label: c"git_pack_rev".as_ptr(),
     mime_type: c"application/x-git-pack-rev".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Git Packfile Reverse Index (.rev, 2021) Git Project".as_ptr(),
     extensions: [c"rev".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6313,7 +6439,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GLTF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gltf".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"glTF".as_ptr(),
     extensions: [c"glb".as_ptr(), c"gltf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6349,7 +6475,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GML: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gml".as_ptr(),
     mime_type: c"application/gml+xml".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Geography Markup Language".as_ptr(),
     extensions: [c"gml".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -6466,7 +6592,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GPG_TRUSTDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gpg_trustdb".as_ptr(),
     mime_type: c"application/x-gnupg-trustdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"GNU Privacy Guard Key Trust Database (trustdb.gpg)".as_ptr(),
     extensions: [c"gpg".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6483,11 +6609,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static GPX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gpx".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"XML document".as_ptr(),
+    mime_type: c"application/gpx+xml".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"GPS Exchange Format".as_ptr(),
     extensions: [c"gpx".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static GRADLE: MagikaTypeInfo = MagikaTypeInfo {
@@ -6520,7 +6646,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GRIB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"grib".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"GRIB meteorological data".as_ptr(),
     extensions: [c"grb".as_ptr(), c"grb2".as_ptr(), c"grib".as_ptr(), c"grib2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6538,7 +6664,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GSDD_GDD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gsdd_gdd".as_ptr(),
     mime_type: c"application/x-gsdd-gdd".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"GSDD Display Descriptor Database (.gdd)".as_ptr(),
     extensions: [c"gdd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6574,7 +6700,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static GTA_IFP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"gta_ifp".as_ptr(),
     mime_type: c"application/x-gta-ifp".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Rockstar Games GTA RenderWare Animation Package (.ifp, 2001) Rockstar Games".as_ptr(),
     extensions: [c"ifp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6646,7 +6772,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static H5: MagikaTypeInfo = MagikaTypeInfo {
     label: c"h5".as_ptr(),
     mime_type: c"application/x-hdf5".as_ptr(),
-    group: c"archive".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Hierarchical Data Format v5".as_ptr(),
     extensions: [c"h5".as_ptr(), c"hdf5".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6727,7 +6853,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HAVOK_HKX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"havok_hkx".as_ptr(),
     mime_type: c"application/x-havok-hkx".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Havok Physics / Animation Binary Tagfile & Packfile (.hkx / .hkt, 2004) Havok".as_ptr(),
     extensions: [c"hkx".as_ptr(), c"hkt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6745,7 +6871,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HDF4: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hdf4".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"HDF4".as_ptr(),
     extensions: [c"h4".as_ptr(), c"hdf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6790,7 +6916,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HELPPC_INDEX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"helppc_index".as_ptr(),
     mime_type: c"application/x-helppc-index".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"David Jurgens HelpPC Quick Reference Index (.ndx, 1991)".as_ptr(),
     extensions: [c"ndx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6853,8 +6979,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HFS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hfs".as_ptr(),
     mime_type: c"application/x-hfs".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"hfs".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Apple HFS filesystem image".as_ptr(),
     extensions: [c"hfs".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -6862,7 +6988,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HFST_OL_TRANSDUCER: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hfst_ol_transducer".as_ptr(),
     mime_type: c"application/x-hfst-ol-transducer".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Helsinki Finite-State Transducer Optimized Lookup (.hfstol)".as_ptr(),
     extensions: [c"hfstol".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6979,7 +7105,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HOMEWORLD_MEX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"homeworld_mex".as_ptr(),
     mime_type: c"model/x-homeworld-mex".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Relic Entertainment Homeworld Mesh Extension Data (.mex)".as_ptr(),
     extensions: [c"mex".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -6988,7 +7114,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HOOPS_HSF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hoops_hsf".as_ptr(),
     mime_type: c"model/x-hoops-hsf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Tech Soft 3D HOOPS Stream File / SolidWorks eDrawings (.hsf / .easm)".as_ptr(),
     extensions: [c"hsf".as_ptr(), c"easm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7108,7 +7234,7 @@ use crate::MagikaTypeInfo;
     group: c"code".as_ptr(),
     description: c"HTML Application".as_ptr(),
     extensions: [c"hta".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static HTACCESS: MagikaTypeInfo = MagikaTypeInfo {
@@ -7141,9 +7267,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HVE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hve".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"hve".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Windows Registry hive".as_ptr(),
+    extensions: [c"hve".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -7177,7 +7303,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static HYPERPLANNING_HYP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"hyperplanning_hyp".as_ptr(),
     mime_type: c"application/x-hyperplanning-hyp".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Index Education HYPERPLANNING Schedule Database (.hyp)".as_ptr(),
     extensions: [c"hyp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7294,7 +7420,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IBUS_DICT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ibus_dict".as_ptr(),
     mime_type: c"application/x-ibus-dict".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Red Hat IBus GVariant Emoji Dictionary (.dict)".as_ptr(),
     extensions: [c"dict".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7303,7 +7429,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ICC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"icc".as_ptr(),
     mime_type: c"application/vnd.iccprofile".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ICC profile".as_ptr(),
     extensions: [c"icc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7366,7 +7492,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IDATIL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"idatil".as_ptr(),
     mime_type: c"application/x-ida-til".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Hex-Rays IDA Pro Type Information Library (.til)".as_ptr(),
     extensions: [c"til".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7375,7 +7501,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"idb".as_ptr(),
     mime_type: c"application/x-ida-database".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Hex-Rays IDA Pro Disassembly Database (.idb / .i64)".as_ptr(),
     extensions: [c"idb".as_ptr(), c"i64".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7384,7 +7510,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IDR_KB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"idr_kb".as_ptr(),
     mime_type: c"application/x-idr-kb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Interactive Delphi Reconstructor Knowledge Base (.kb, 2009) crypto2011".as_ptr(),
     extensions: [c"kb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7393,7 +7519,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IDSP_SPR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"idsp_spr".as_ptr(),
     mime_type: c"application/x-idsp-spr".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"id Software Quake / Valve Half-Life IDSP 2D/3D Sprite (.spr, 1996) id Software / Valve".as_ptr(),
     extensions: [c"spr".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7438,7 +7564,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IGO_POI_KNS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"igo_poi_kns".as_ptr(),
     mime_type: c"application/x-igo-poi-kns".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"NNG iGO Navigation KML POI Search Index (.kns)".as_ptr(),
     extensions: [c"kns".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7465,7 +7591,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ILLUSION_I3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"illusion_i3d".as_ptr(),
     mime_type: c"model/x-illusion-i3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Illusion Softworks LS3D Engine 3D Model (.i3d, 2002) Illusion Softworks".as_ptr(),
     extensions: [c"i3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7501,8 +7627,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IMG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"img".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"img".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"FAT disk image".as_ptr(),
     extensions: [c"img".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -7591,7 +7717,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static INFOTRIEVE_TPX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"infotrieve_tpx".as_ptr(),
     mime_type: c"application/x-infotrieve-tpx".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"INFOTrieve Technologies TPX Record (.tpx, INFOTrieve Technologies)".as_ptr(),
     extensions: [c"tpx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7609,7 +7735,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static INMAGIC_DBTEXT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"inmagic_dbtext".as_ptr(),
     mime_type: c"application/x-inmagic-dbtextworks".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Inmagic DB/TextWorks Database File (.dbs / .btx / .tba / .ixl)".as_ptr(),
     extensions: [c"dbs".as_ptr(), c"btx".as_ptr(), c"tba".as_ptr(), c"ixl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7627,7 +7753,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static INNODB_TABLESPACE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"innodb_tablespace".as_ptr(),
     mime_type: c"application/x-innodb-tablespace".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"MySQL / MariaDB InnoDB Tablespace (.ibd / ibdata1)".as_ptr(),
     extensions: [c"ibd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7798,9 +7924,18 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IOSAPP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"iosapp".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"iosapp".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"iOS app package".as_ptr(),
+    extensions: [c"ipa".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static IPS_PATCH: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"ips_patch".as_ptr(),
+    mime_type: c"application/x-ips-patch".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"International Patching System binary patch".as_ptr(),
+    extensions: [c"ips".as_ptr(), c"ebp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -7933,7 +8068,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static IX_INDEX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ix_index".as_ptr(),
     mime_type: c"application/x-ix-index".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"IX Binary Database Index (.ix)".as_ptr(),
     extensions: [c"ix".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7951,7 +8086,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static J3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"j3d".as_ptr(),
     mime_type: c"model/x-nintendo-j3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Nintendo GameCube / Wii JSystem 3D Model / Animation (.bmd / .bdl / .bck / .btk / .brk)".as_ptr(),
     extensions: [c"bmd".as_ptr(), c"bdl".as_ptr(), c"bck".as_ptr(), c"btk".as_ptr(), c"brk".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -7960,7 +8095,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static JACKHAMMER_JMF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"jackhammer_jmf".as_ptr(),
     mime_type: c"application/x-jackhammer-jmf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"J.A.C.K. / Jackhammer Binary Map (.jmf, 2006) Jackhammer team / Chain Studios".as_ptr(),
     extensions: [c"jmf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8009,6 +8144,15 @@ use crate::MagikaTypeInfo;
     description: c"Java source".as_ptr(),
     extensions: [c"java".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
+};
+
+#[rustfmt::skip] pub(crate) static JAVA_PACK200: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"java_pack200".as_ptr(),
+    mime_type: c"application/x-java-pack200".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Java Pack200 compressed JAR archive".as_ptr(),
+    extensions: [c"pack".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static JAVA_WEBSTART_IDX: MagikaTypeInfo = MagikaTypeInfo {
@@ -8077,7 +8221,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static JETBRAINS_PHM_AT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"jetbrains_phm_at".as_ptr(),
     mime_type: c"application/x-jetbrains-phm".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"JetBrains IntelliJ / Kotlin PersistentHashMap Value Storage (.values.at)".as_ptr(),
     extensions: [c"values".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8168,7 +8312,7 @@ use crate::MagikaTypeInfo;
     label: c"jp2".as_ptr(),
     mime_type: c"image/jpeg2000".as_ptr(),
     group: c"image".as_ptr(),
-    description: c"jpeg2000".as_ptr(),
+    description: c"JPEG 2000 image".as_ptr(),
     extensions: [c"jp2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -8272,6 +8416,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static JUMPLIST: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"jumplist".as_ptr(),
+    mime_type: c"application/x-windows-jump-list".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Windows Jump List".as_ptr(),
+    extensions: [c"customDestinations-ms".as_ptr(), c"automaticDestinations-ms".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static JVC_EVERIO_MOI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"jvc_everio_moi".as_ptr(),
     mime_type: c"application/x-jvc-moi".as_ptr(),
@@ -8347,7 +8500,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KEEPASS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"keepass".as_ptr(),
     mime_type: c"application/x-keepass2".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"KeePass Password Safe Encrypted Database (.kdb / .kdbx)".as_ptr(),
     extensions: [c"kdb".as_ptr(), c"kdbx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8374,7 +8527,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KERAS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"keras".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"model".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Keras model archive".as_ptr(),
     extensions: [c"keras".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8428,7 +8581,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KINDLE_DRMION: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kindle_drmion".as_ptr(),
     mime_type: c"application/vnd.amazon.kfx-drm".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Amazon Kindle KFX DRM-Protected Ion Voucher (.kfx / .azw8, \\\\xEADRMION\\\\xEE)".as_ptr(),
     extensions: [c"kfx".as_ptr(), c"azw8".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8437,7 +8590,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KINDLE_KFX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kindle_kfx".as_ptr(),
     mime_type: c"application/vnd.amazon.kfx".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Amazon Kindle Format 10 Container (.kfx, CONT)".as_ptr(),
     extensions: [c"kfx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8455,7 +8608,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KML: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kml".as_ptr(),
     mime_type: c"application/vnd.google-earth.kml+xml".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Keyhole Markup Language".as_ptr(),
     extensions: [c"kml".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -8464,7 +8617,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KMZ: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kmz".as_ptr(),
     mime_type: c"application/vnd.google-earth.kmz".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Keyhole Markup Language archive".as_ptr(),
     extensions: [c"kmz".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8545,7 +8698,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KOMPAS_3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kompas_3d".as_ptr(),
     mime_type: c"application/x-kompas-3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ASCON KOMPAS-3D CAD Drawing / Fragment / Model (.cdw / .frw / .m3d)".as_ptr(),
     extensions: [c"cdw".as_ptr(), c"frw".as_ptr(), c"m3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8617,7 +8770,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KSP_MU: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ksp_mu".as_ptr(),
     mime_type: c"model/x-ksp-mu".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Squad Kerbal Space Program Part 3D Model (.mu)".as_ptr(),
     extensions: [c"mu".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8644,7 +8797,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KUDO_CATALOG_DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kudo_catalog_db".as_ptr(),
     mime_type: c"application/x-kudo-kdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Imspace Kudo Image Browser Catalog Database (.kdb, 1992) Imspace Systems".as_ptr(),
     extensions: [c"kdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8653,7 +8806,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static KUDO_HASH_INDEX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"kudo_hash_index".as_ptr(),
     mime_type: c"application/x-kudo-hsh".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Imspace Kudo Image Browser Hash Index (.hsh, 1992) Imspace Systems".as_ptr(),
     extensions: [c"hsh".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8743,7 +8896,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LAS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"las".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"LAS point cloud".as_ptr(),
     extensions: [c"las".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8779,7 +8932,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LAYAAIR_MESH_LM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"layaair_mesh_lm".as_ptr(),
     mime_type: c"model/x-layaair-lm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"LayaAir 3D Engine Binary Mesh (.lm)".as_ptr(),
     extensions: [c"lm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8806,7 +8959,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ldb".as_ptr(),
     mime_type: c"application/x-lcf-database".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ASCII / Enterbrain RPG Maker 2000 / 2003 LCF Database / Map / Save (.ldb / .lmt / .lmu / .lsd)".as_ptr(),
     extensions: [c"ldb".as_ptr(), c"lmt".as_ptr(), c"lmu".as_ptr(), c"lsd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8905,7 +9058,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LFM2_LFMAT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lfm2_lfmat".as_ptr(),
     mime_type: c"application/x-lfm2-lfmat".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"LFM2 3D Material Definition (.lfmat)".as_ptr(),
     extensions: [c"lfmat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8923,7 +9076,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LIBGDX_G3DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"libgdx_g3db".as_ptr(),
     mime_type: c"model/x-libgdx-g3db".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"libGDX UBJSON Binary 3D Model (.g3db)".as_ptr(),
     extensions: [c"g3db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8941,7 +9094,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LIGHTWAVE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lightwave".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"LightWave object / scene".as_ptr(),
     extensions: [c"lwo".as_ptr(), c"lws".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8950,7 +9103,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LINEAGE2_UNREAL_PKG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lineage2_unreal_pkg".as_ptr(),
     mime_type: c"application/x-lineage2-unreal-pkg".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"NCSoft Lineage II Encrypted Unreal Engine Package (Lineage2Ver, .usx / .ukx / .utx)".as_ptr(),
     extensions: [c"usx".as_ptr(), c"ukx".as_ptr(), c"utx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -8959,7 +9112,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LINGEA_LLD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lingea_lld".as_ptr(),
     mime_type: c"application/x-lingea-lld".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Lingea Lexicon Bilingual Dictionary Database (.lld, 2002) Lingea s.r.o.".as_ptr(),
     extensions: [c"lld".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9040,7 +9193,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LIVE2D_CMO3: MagikaTypeInfo = MagikaTypeInfo {
     label: c"live2d_cmo3".as_ptr(),
     mime_type: c"application/x-live2d-cmo3".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Live2D Cubism 3+ Editor Model Project (.cmo3 / .can3, 2017) Live2D".as_ptr(),
     extensions: [c"cmo3".as_ptr(), c"can3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9085,7 +9238,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LMDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lmdb".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"LMDB".as_ptr(),
     extensions: [c"mdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9112,7 +9265,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LOCALE_STRNDX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"locale_strndx".as_ptr(),
     mime_type: c"application/x-locale-strndx".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Sequential Offset/Length Localization String Index (.strndx)".as_ptr(),
     extensions: [c"strndx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9175,7 +9328,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LRZ: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lrz".as_ptr(),
     mime_type: c"application/x-lrzip".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"LRZip".as_ptr(),
     extensions: [c"lrz".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9238,7 +9391,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LUCENE_SI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lucene_si".as_ptr(),
     mime_type: c"application/x-lucene-codec".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apache Lucene Codec Segment Index File (.si / .cfe / .cfs)".as_ptr(),
     extensions: [c"si".as_ptr(), c"cfe".as_ptr(), c"cfs".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9346,9 +9499,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static LZX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lzx".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"lzx".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"LZX archive".as_ptr(),
+    extensions: [c"lzx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -9427,8 +9580,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MAFF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"maff".as_ptr(),
     mime_type: c"application/x-maff".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"maff".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Mozilla Archive Format".as_ptr(),
     extensions: [c"maff".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -9436,7 +9589,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MAGICAVOXEL_VOX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"magicavoxel_vox".as_ptr(),
     mime_type: c"model/x-magicavoxel".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ephtracy MagicaVoxel 3D Voxel Model (.vox, VOX )".as_ptr(),
     extensions: [c"vox".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9472,7 +9625,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MALCAT_CSIG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"malcat_csig".as_ptr(),
     mime_type: c"application/x-malcat-csig".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Malcat Constant & Kesakode Signature Database (.csig)".as_ptr(),
     extensions: [c"csig".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9481,7 +9634,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MANDELBULB3D_M3P: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mandelbulb3d_m3p".as_ptr(),
     mime_type: c"application/x-mandelbulb3d-m3p".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Mandelbulb 3D Fractal Parameter Preset (.m3p)".as_ptr(),
     extensions: [c"m3p".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9498,11 +9651,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static MAPINFO: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mapinfo".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
+    mime_type: c"text/plain".as_ptr(),
     group: c"application".as_ptr(),
     description: c"MapInfo dataset".as_ptr(),
     extensions: [c"map".as_ptr(), c"mid".as_ptr(), c"mif".as_ptr(), c"tab".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static MAPSFORGE_BINARY_VECTOR_MAP: MagikaTypeInfo = MagikaTypeInfo {
@@ -9598,7 +9751,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MASTERCAM_V9_MC9: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mastercam_v9_mc9".as_ptr(),
     mime_type: c"application/x-mastercam-v9-mc9".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"CNC Software Mastercam v9 CAD/CAM Part (.mc9)".as_ptr(),
     extensions: [c"mc9".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9616,7 +9769,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MAT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mat".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"MATLAB MAT data".as_ptr(),
     extensions: [c"mat".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9670,7 +9823,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MBTILES: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mbtiles".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"MBTiles tile set".as_ptr(),
     extensions: [c"mbtiles".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9724,7 +9877,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MD2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"md2".as_ptr(),
     mime_type: c"model/x-md2".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"id Software Quake II 3D Model (.md2)".as_ptr(),
     extensions: [c"md2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9760,7 +9913,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MDXELM_G2P: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mdxelm_g2p".as_ptr(),
     mime_type: c"application/x-mdxelm-g2p".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"MDXELM DTPS 3D Part Element (.g2p)".as_ptr(),
     extensions: [c"g2p".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9868,7 +10021,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static METAKIT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"metakit".as_ptr(),
     mime_type: c"application/x-metakit".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Metakit v4 Database / Tcl Starkit (.mk4 / .kit, JL/LJ)".as_ptr(),
     extensions: [c"mk4".as_ptr(), c"kit".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9904,7 +10057,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static METATRADER_HC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"metatrader_hc".as_ptr(),
     mime_type: c"application/x-metatrader-hc".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"MetaQuotes MetaTrader 5 History Cache (.hc)".as_ptr(),
     extensions: [c"hc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -9967,7 +10120,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MICROMERITICS_SUBSET: MagikaTypeInfo = MagikaTypeInfo {
     label: c"micromeritics_subset".as_ptr(),
     mime_type: c"application/x-micromeritics-subset".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Micromeritics Instrument Subset Database (.smp / .mth / .anc) Micromeritics".as_ptr(),
     extensions: [c"smp".as_ptr(), c"mth".as_ptr(), c"anc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10075,7 +10228,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MLOCATE_DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mlocate_db".as_ptr(),
     mime_type: c"application/x-mlocate-db".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Linux mlocate File System Index Database (mlocate.db)".as_ptr(),
     extensions: [c"db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10102,7 +10255,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MMD_PMD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mmd_pmd".as_ptr(),
     mime_type: c"model/x-mmd-pmd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"MikuMikuDance Polygon Model Data (.pmd, 2008) Yu Higuchi".as_ptr(),
     extensions: [c"pmd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10111,7 +10264,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MMD_PMX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mmd_pmx".as_ptr(),
     mime_type: c"model/x-mmd-pmx".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"MikuMikuDance Polygon Model eXtended (.pmx, 2011) Yu Higuchi".as_ptr(),
     extensions: [c"pmx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10120,7 +10273,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MMD_VMD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mmd_vmd".as_ptr(),
     mime_type: c"application/x-mmd-vmd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"MikuMikuDance Vocaloid Motion Data (.vmd, 2008) Yu Higuchi".as_ptr(),
     extensions: [c"vmd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10245,8 +10398,8 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static MP2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mp2".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    mime_type: c"audio/mpeg".as_ptr(),
+    group: c"audio".as_ptr(),
     description: c"MP2 stream".as_ptr(),
     extensions: [c"mp2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10267,6 +10420,15 @@ use crate::MagikaTypeInfo;
     group: c"video".as_ptr(),
     description: c"MP4 media file".as_ptr(),
     extensions: [c"mp4".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static MPEGPS: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"mpegps".as_ptr(),
+    mime_type: c"video/mpeg".as_ptr(),
+    group: c"video".as_ptr(),
+    description: c"MPEG Program Stream".as_ptr(),
+    extensions: [c"mpg".as_ptr(), c"mpeg".as_ptr(), c"vob".as_ptr(), c"m2p".as_ptr(), c"m1v".as_ptr(), c"m2v".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -10327,7 +10489,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MS_ANSWER_WIZARD_AW: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ms_answer_wizard_aw".as_ptr(),
     mime_type: c"application/x-ms-answer-wizard-aw".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Office Answer Wizard Database (.aw)".as_ptr(),
     extensions: [c"aw".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10453,7 +10615,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MSFS_BGL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"msfs_bgl".as_ptr(),
     mime_type: c"application/x-msfs-bgl".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Flight Simulator BGL Scenery Database (.bgl, 2003) Microsoft".as_ptr(),
     extensions: [c"bgl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10470,7 +10632,7 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static MSGPACK: MagikaTypeInfo = MagikaTypeInfo {
     label: c"msgpack".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
+    mime_type: c"application/vnd.msgpack".as_ptr(),
     group: c"application".as_ptr(),
     description: c"MessagePack".as_ptr(),
     extensions: [c"mpk".as_ptr(), c"msgpack".as_ptr(), ptr::null()].as_ptr(),
@@ -10525,8 +10687,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MST: MagikaTypeInfo = MagikaTypeInfo {
     label: c"mst".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"mst".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Microsoft Installer transform".as_ptr(),
     extensions: [c"mst".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -10543,7 +10705,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MSTS_SIMIS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"msts_simis".as_ptr(),
     mime_type: c"application/x-msts-simis".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Train Simulator Kuju SIMIS Binary Data (.s / .ace, SIMISA@F)".as_ptr(),
     extensions: [c"s".as_ptr(), c"ace".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10561,7 +10723,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MSVC_IPDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"msvc_ipdb".as_ptr(),
     mime_type: c"application/x-msvc-ipdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Visual C++ Incremental Linker Program Database (.ipdb)".as_ptr(),
     extensions: [c"ipdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10570,7 +10732,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static MSWORKS_WDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"msworks_wdb".as_ptr(),
     mime_type: c"application/vnd.ms-works".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Works Database v1-2 (.wdb / .bdb)".as_ptr(),
     extensions: [c"wdb".as_ptr(), c"bdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10759,7 +10921,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NAMCO_HBSS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"namco_hbss".as_ptr(),
     mime_type: c"application/x-namco-hbss".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Bandai Namco Smash Bros. Ultimate NuLibrary Binary Resource (.nuanmb / .numatb / .numshb / .numdlb)".as_ptr(),
     extensions: [c"nuanmb".as_ptr(), c"numatb".as_ptr(), c"numshb".as_ptr(), c"numdlb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10866,8 +11028,8 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static NETCDF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"netcdf".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    mime_type: c"application/x-netcdf".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"NetCDF".as_ptr(),
     extensions: [c"cdf".as_ptr(), c"nc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10891,6 +11053,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static NETWARE_NLM: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"netware_nlm".as_ptr(),
+    mime_type: c"application/x-netware-nlm".as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"Novell NetWare Loadable Module".as_ptr(),
+    extensions: [c"nlm".as_ptr(), c"dsk".as_ptr(), c"lan".as_ptr(), c"nam".as_ptr(), c"ham".as_ptr(), c"cdm".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static NEWWORD_OVR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"newword_ovr".as_ptr(),
     mime_type: c"application/x-newword-ovr".as_ptr(),
@@ -10903,7 +11074,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NEXON_KARTRIDER_1S: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nexon_kartrider_1s".as_ptr(),
     mime_type: c"application/x-nexon-kartrider-1s".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Nexon Crazyracing KartRider 3D Model (.1s)".as_ptr(),
     extensions: [c"1s".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10957,7 +11128,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NIF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nif".as_ptr(),
     mime_type: c"model/x-nif".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"NetImmerse / Gamebryo 3D Model (.nif)".as_ptr(),
     extensions: [c"nif".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -10966,7 +11137,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NIFTI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nifti".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"NIfTI neuroimaging data".as_ptr(),
     extensions: [c"nii".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11002,7 +11173,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NINTENDO_BMG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nintendo_bmg".as_ptr(),
     mime_type: c"application/x-nintendo-bmg".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Nintendo JSystem Binary Message Group (.bmg, 2001) Nintendo".as_ptr(),
     extensions: [c"bmg".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11047,7 +11218,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NINTENDO_MSBT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nintendo_msbt".as_ptr(),
     mime_type: c"application/x-nintendo-msbt".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Nintendo LMS Binary Message Table / Flow / Project (.msbt / .msbf / .msbp, 2010) Nintendo".as_ptr(),
     extensions: [c"msbt".as_ptr(), c"msbf".as_ptr(), c"msbp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11209,7 +11380,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NPY: MagikaTypeInfo = MagikaTypeInfo {
     label: c"npy".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"archive".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Numpy Array".as_ptr(),
     extensions: [c"npy".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11227,7 +11398,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NRRD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nrrd".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Nearly Raw Raster Data".as_ptr(),
     extensions: [c"nhdr".as_ptr(), c"nrrd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11272,7 +11443,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static NUPKG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"nupkg".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"NuGet Package".as_ptr(),
     extensions: [c"nupkg".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11353,7 +11524,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static OCDBT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ocdbt".as_ptr(),
     mime_type: c"application/x-tensorstore-ocdbt".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Google TensorStore OCDBT B+Tree Node / Manifest (.ocdbt)".as_ptr(),
     extensions: [c"ocdbt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11361,9 +11532,9 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static ODEX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"odex".as_ptr(),
-    mime_type: c"application/x-executable-elf".as_ptr(),
+    mime_type: c"application/x-android-dey".as_ptr(),
     group: c"executable".as_ptr(),
-    description: c"ODEX ELF executable".as_ptr(),
+    description: c"Optimized Dalvik dex file".as_ptr(),
     extensions: [c"odex".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -11434,7 +11605,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static OGRE_MESH: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ogre_mesh".as_ptr(),
     mime_type: c"model/x-ogre-mesh".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"OGRE 3D Engine Binary Mesh (.mesh)".as_ptr(),
     extensions: [c"mesh".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11497,7 +11668,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ONNX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"onnx".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"archive".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Open Neural Network Exchange".as_ptr(),
     extensions: [c"onnx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11506,7 +11677,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static OPENFST: MagikaTypeInfo = MagikaTypeInfo {
     label: c"openfst".as_ptr(),
     mime_type: c"application/x-openfst".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"OpenFst Weighted Finite-State Transducer / Archive (.fst / .far)".as_ptr(),
     extensions: [c"fst".as_ptr(), c"far".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11569,7 +11740,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ORC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"orc".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apache ORC".as_ptr(),
     extensions: [c"orc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11659,7 +11830,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static OSM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"osm".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"OpenStreetMap data".as_ptr(),
     extensions: [c"osm".as_ptr(), c"pbf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11679,14 +11850,14 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/vnd.ms-outlook".as_ptr(),
     group: c"application".as_ptr(),
     description: c"MS Outlook Message".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"msg".as_ptr(), c"pst".as_ptr(), c"ost".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static OUTLOOK_NK2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"outlook_nk2".as_ptr(),
     mime_type: c"application/x-ms-outlook-nk2".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Outlook Nickname AutoComplete Cache (.nk2)".as_ptr(),
     extensions: [c"nk2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11713,7 +11884,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PADS_PCB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pads_pcb".as_ptr(),
     mime_type: c"application/x-pads-pcb".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Mentor Graphics PADS Layout Binary PCB Design (.pcb)".as_ptr(),
     extensions: [c"pcb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11722,7 +11893,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PAINT4D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"paint4d".as_ptr(),
     mime_type: c"model/x-4dpaint".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"4D Paint 3D Texture Painting Project (.4dp)".as_ptr(),
     extensions: [c"4dp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11740,16 +11911,16 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PALMOS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"palmos".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"palmos".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"Palm OS application".as_ptr(),
+    extensions: [c"prc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static PANASONIC_S3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"panasonic_s3d".as_ptr(),
     mime_type: c"application/x-panasonic-s3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Panasonic ISL_PANA_3DMAP 3D Calibration Map (.s3d) Panasonic".as_ptr(),
     extensions: [c"s3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11785,7 +11956,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PARADOX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"paradox".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Paradox database".as_ptr(),
     extensions: [c"db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11794,7 +11965,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PARADOX_MESH: MagikaTypeInfo = MagikaTypeInfo {
     label: c"paradox_mesh".as_ptr(),
     mime_type: c"model/x-paradox-mesh".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Paradox Clausewitz / Jomini Engine Binary 3D Mesh (.mesh / .anim, 2013) Paradox Interactive".as_ptr(),
     extensions: [c"mesh".as_ptr(), c"anim".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11821,7 +11992,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PARQUET: MagikaTypeInfo = MagikaTypeInfo {
     label: c"parquet".as_ptr(),
     mime_type: c"application/vnd.apache.parquet".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apache Parquet".as_ptr(),
     extensions: [c"pqt".as_ptr(), c"parquet".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -11857,7 +12028,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PASSWORDSAFE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"passwordsafe".as_ptr(),
     mime_type: c"application/x-passwordsafe".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Password Safe V3 database".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -11883,10 +12054,10 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static PBM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pbm".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"pbm".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    mime_type: c"image/x-portable-anymap".as_ptr(),
+    group: c"image".as_ptr(),
+    description: c"Netpbm image".as_ptr(),
+    extensions: [c"pbm".as_ptr(), c"pgm".as_ptr(), c"ppm".as_ptr(), c"pnm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -11896,6 +12067,15 @@ use crate::MagikaTypeInfo;
     group: c"executable".as_ptr(),
     description: c"Sony PlayStation Portable Executable Package (.pbp / EBOOT.PBP)".as_ptr(),
     extensions: [c"pbp".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static PBZX: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"pbzx".as_ptr(),
+    mime_type: c"application/x-pbzx".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Apple PBZX payload archive".as_ptr(),
+    extensions: [c"pbzx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -11913,14 +12093,14 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/vnd.tcpdump.pcap".as_ptr(),
     group: c"application".as_ptr(),
     description: c"pcap capture file".as_ptr(),
-    extensions: [c"pcap".as_ptr(), c"pcapng".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"pcap".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static PCAPNG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pcapng".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"binary".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Packet capture PCAPNG".as_ptr(),
     extensions: [c"pcapng".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12010,7 +12190,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PDI2_DICTIONARY: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pdi2_dictionary".as_ptr(),
     mime_type: c"application/x-pdi2-dictionary".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"PDI2 Bilingual Dictionary Database (.pdi)".as_ptr(),
     extensions: [c"pdi".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12084,14 +12264,14 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/x-pem-file".as_ptr(),
     group: c"application".as_ptr(),
     description: c"PEM certificate".as_ptr(),
-    extensions: [c"pem".as_ptr(), c"pub".as_ptr(), c"gpg".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"pem".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static PEPAKURA_PDI1: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pepakura_pdi1".as_ptr(),
     mime_type: c"application/x-pepakura-pdi1".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Tama Software Pepakura Designer Legacy v1 3D Papercraft Model (.pdo, 2002) Tama Software".as_ptr(),
     extensions: [c"pdo".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12121,6 +12301,15 @@ use crate::MagikaTypeInfo;
     group: c"executable".as_ptr(),
     description: c"Three Rivers PERQ POS / CMU Accent Q-Code Segment (.seg, 1980) Three Rivers Computer".as_ptr(),
     extensions: [c"seg".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static PFF2: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"pff2".as_ptr(),
+    mime_type: c"font/x-grub-pff2".as_ptr(),
+    group: c"font".as_ptr(),
+    description: c"GNU GRUB 2 PFF2 bitmap font".as_ptr(),
+    extensions: [c"pf2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -12163,8 +12352,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PGP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pgp".as_ptr(),
     mime_type: c"application/pgp-keys".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"PGP".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"OpenPGP data".as_ptr(),
     extensions: [c"gpg".as_ptr(), c"pgp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -12172,7 +12361,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PGP_LOCSTR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pgp_locstr".as_ptr(),
     mime_type: c"application/x-pgp-locstr".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"PGP Desktop Compiled Localization String Table (.str, 2005) PGP".as_ptr(),
     extensions: [c"str".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12343,7 +12532,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PLY: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ply".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Polygon File Format".as_ptr(),
     extensions: [c"ply".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12487,9 +12676,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static POSTGRES_DUMP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"postgres_dump".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"PostgreSQL dump".as_ptr(),
-    extensions: [c"backup".as_ptr(), c"dump".as_ptr(), c"sql".as_ptr(), ptr::null()].as_ptr(),
+    extensions: [c"backup".as_ptr(), c"dump".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -12592,10 +12781,19 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static PREFETCH: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"prefetch".as_ptr(),
+    mime_type: c"application/x-windows-prefetch".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Windows Prefetch / SuperFetch file".as_ptr(),
+    extensions: [c"pf".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static PREMIERE_PRMI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"premiere_prmi".as_ptr(),
     mime_type: c"application/x-premiere-prmi".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Adobe Premiere Pro Media Intelligence Sidecar Index (.prmi)".as_ptr(),
     extensions: [c"prmi".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12622,8 +12820,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PRINTFOX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"printfox".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"c64".as_ptr(),
+    group: c"image".as_ptr(),
+    description: c"Commodore 64 Printfox bitmap".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -12631,7 +12829,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PRISTON_TALE_SMD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"priston_tale_smd".as_ptr(),
     mime_type: c"model/x-priston-tale-smd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Triglow Pictures Priston Tale 3D Model / Motion (.smd / .smb)".as_ptr(),
     extensions: [c"smd".as_ptr(), c"smb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12675,7 +12873,7 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static PROTEINDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"proteindb".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
+    mime_type: c"text/plain".as_ptr(),
     group: c"application".as_ptr(),
     description: c"Protein DB".as_ptr(),
     extensions: [c"pdb".as_ptr(), ptr::null()].as_ptr(),
@@ -12685,7 +12883,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PROTEUS_ISIS_DSN: MagikaTypeInfo = MagikaTypeInfo {
     label: c"proteus_isis_dsn".as_ptr(),
     mime_type: c"application/x-proteus-isis-dsn".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Labcenter Proteus ISIS Circuit Schematic (.dsn, 1990) Labcenter Electronics".as_ptr(),
     extensions: [c"dsn".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12694,7 +12892,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PROTEUS_PDSPART: MagikaTypeInfo = MagikaTypeInfo {
     label: c"proteus_pdspart".as_ptr(),
     mime_type: c"application/x-proteus-pdspart".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Labcenter Proteus CAD Part Descriptor (.pdspart) Labcenter Electronics".as_ptr(),
     extensions: [c"pdspart".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12712,7 +12910,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PROTOBUF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"protobuf".as_ptr(),
     mime_type: c"application/protobuf".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Protocol buffers".as_ptr(),
     extensions: [c"protobuf".as_ptr(), c"pb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -12955,8 +13153,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PUB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pub".as_ptr(),
     mime_type: c"application/x-mspublisher".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"pub".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"Microsoft Publisher document".as_ptr(),
     extensions: [c"pub".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -13045,9 +13243,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static PYTHONPAR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"pythonpar".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"pythonpar".as_ptr(),
-    extensions: [c"par".as_ptr(), ptr::null()].as_ptr(),
+    group: c"executable".as_ptr(),
+    description: c"Self-executing Python archive".as_ptr(),
+    extensions: [c"par".as_ptr(), c"pyz".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -13126,7 +13324,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static QGIS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"qgis".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"QGIS project archive".as_ptr(),
     extensions: [c"qgz".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13180,7 +13378,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static QUAKE_MDL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"quake_mdl".as_ptr(),
     mime_type: c"model/x-quake-mdl".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"id Software Quake 1 3D Model (.mdl)".as_ptr(),
     extensions: [c"mdl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13276,6 +13474,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static QUATTROPRO: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"quattropro".as_ptr(),
+    mime_type: c"application/x-quattro-pro".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"Quattro Pro spreadsheet".as_ptr(),
+    extensions: [c"wb1".as_ptr(), c"wb2".as_ptr(), c"wb3".as_ptr(), c"wq1".as_ptr(), c"wq2".as_ptr(), c"wkq".as_ptr(), c"qpw".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static QUEST_CAS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"quest_cas".as_ptr(),
     mime_type: c"application/x-quest-cas".as_ptr(),
@@ -13315,7 +13522,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RACER_DOF1: MagikaTypeInfo = MagikaTypeInfo {
     label: c"racer_dof1".as_ptr(),
     mime_type: c"application/x-racer-dof1".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Racer Simulation Dynamic Object Format 3D Model (.dof, 2001) Ruud van Gaal".as_ptr(),
     extensions: [c"dof".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13423,7 +13630,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RAN_ONLINE_IMS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"ran_online_ims".as_ptr(),
     mime_type: c"application/x-ran-online-ims".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Min Communications Ran Online GLITEM_MIX Item Crafting Table (.ims)".as_ptr(),
     extensions: [c"ims".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13495,7 +13702,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RDATA: MagikaTypeInfo = MagikaTypeInfo {
     label: c"rdata".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"R serialized data".as_ptr(),
     extensions: [c"rda".as_ptr(), c"rdata".as_ptr(), c"rds".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13512,17 +13719,17 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static RDP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"rdp".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"rdp".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
-    is_text: false,
+    mime_type: c"text/plain".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"Remote Desktop configuration".as_ptr(),
+    extensions: [c"rdp".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static RE4_MDT: MagikaTypeInfo = MagikaTypeInfo {
     label: c"re4_mdt".as_ptr(),
     mime_type: c"application/x-re4-mdt".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Capcom Resident Evil 4 Event Message Table (.mdt)".as_ptr(),
     extensions: [c"mdt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13531,7 +13738,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RE_ENGINE_CHAIN: MagikaTypeInfo = MagikaTypeInfo {
     label: c"re_engine_chain".as_ptr(),
     mime_type: c"application/x-re-engine-chain".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Capcom RE Engine Physics Chain Descriptor (.chain.*)".as_ptr(),
     extensions: [c"chain".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13540,7 +13747,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RE_ENGINE_MCAMLIST: MagikaTypeInfo = MagikaTypeInfo {
     label: c"re_engine_mcamlist".as_ptr(),
     mime_type: c"application/x-re-engine-mcamlist".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Capcom RE Engine Motion Camera List (clst, .mcamlist.*)".as_ptr(),
     extensions: [c"mcamlist".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13639,7 +13846,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static REDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"redb".as_ptr(),
     mime_type: c"application/x-redb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Christopher Berner redb Embedded Rust Key-Value Database (.redb / .vectre)".as_ptr(),
     extensions: [c"redb".as_ptr(), c"vectre".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13675,7 +13882,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static REDIS_RDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"redis_rdb".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Redis snapshot".as_ptr(),
     extensions: [c"rdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13783,7 +13990,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static RHINOCEROS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"rhinoceros".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Rhino 3DM".as_ptr(),
     extensions: [c"3dm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -13856,7 +14063,7 @@ use crate::MagikaTypeInfo;
     label: c"rlib".as_ptr(),
     mime_type: c"application/x-archive".as_ptr(),
     group: c"archive".as_ptr(),
-    description: c"rust library".as_ptr(),
+    description: c"Rust library".as_ptr(),
     extensions: [c"rlib".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -13885,6 +14092,15 @@ use crate::MagikaTypeInfo;
     group: c"audio".as_ptr(),
     description: c"Rob Hubbard Atari ST Music Module (.rho)".as_ptr(),
     extensions: [c"rho".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static ROBLOX_RBXM: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"roblox_rbxm".as_ptr(),
+    mime_type: c"application/x-roblox-model".as_ptr(),
+    group: c"image".as_ptr(),
+    description: c"Roblox binary model".as_ptr(),
+    extensions: [c"rbxm".as_ptr(), c"rbxl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -14124,8 +14340,8 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static RZIP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"rzip".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
+    mime_type: c"application/x-rzip".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"Rzip".as_ptr(),
     extensions: [c"rz".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14161,7 +14377,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SAFARI_BINARYCOOKIES: MagikaTypeInfo = MagikaTypeInfo {
     label: c"safari_binarycookies".as_ptr(),
     mime_type: c"application/x-apple-binarycookies".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Apple Safari Binary Cookies Store (.binarycookies)".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -14170,7 +14386,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SAFETENSORS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"safetensors".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"model".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Safetensors".as_ptr(),
     extensions: [c"safetensors".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14233,7 +14449,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SAS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sas".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SAS dataset / transport".as_ptr(),
     extensions: [c"sas7bdat".as_ptr(), c"xpt".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14358,11 +14574,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static SCRIPTWSF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"scriptwsf".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"scriptwsf".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
-    is_text: false,
+    mime_type: c"text/xml".as_ptr(),
+    group: c"code".as_ptr(),
+    description: c"Windows Script File".as_ptr(),
+    extensions: [c"wsf".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static SCS_HASHFS: MagikaTypeInfo = MagikaTypeInfo {
@@ -14377,7 +14593,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SCS_PMD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"scs_pmd".as_ptr(),
     mime_type: c"application/x-scs-pmd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"SCS Software Prism3D 3D Model Descriptor (.pmd)".as_ptr(),
     extensions: [c"pmd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14386,7 +14602,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SCS_PMG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"scs_pmg".as_ptr(),
     mime_type: c"application/x-scs-pmg".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"SCS Software Prism3D Engine 3D Model Geometry (.pmg, 2012) SCS Software".as_ptr(),
     extensions: [c"pmg".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14404,7 +14620,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SCS_TOBJ: MagikaTypeInfo = MagikaTypeInfo {
     label: c"scs_tobj".as_ptr(),
     mime_type: c"application/x-scs-tobj".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"SCS Software Prism3D Engine Texture Object Descriptor (.tobj, 2012) SCS Software".as_ptr(),
     extensions: [c"tobj".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14458,7 +14674,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SDC_GDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sdc_gdb".as_ptr(),
     mime_type: c"application/x-sdc-gdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Esri Smart Data Compression (SDC FORMAT 1.00) Geospatial Database (.gdb, Esri)".as_ptr(),
     extensions: [c"gdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14467,7 +14683,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SDS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sds".as_ptr(),
     mime_type: c"application/x-lifetech-sds".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Applied Biosystems / Life Technologies SDS Real-Time PCR Data (.sds, PRONOM fmt/586)".as_ptr(),
     extensions: [c"sds".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14530,7 +14746,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SEGA_GSGM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sega_gsgm".as_ptr(),
     mime_type: c"model/x-sega-gsgm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Sega Ryu Ga Gotoku Dragon Engine 3D Model (.gmd, 2016) Sega".as_ptr(),
     extensions: [c"gmd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14566,7 +14782,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SEMI_OASIS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"semi_oasis".as_ptr(),
     mime_type: c"application/x-semi-oasis".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"SEMI P39 OASIS Open Artwork System Interchange Standard IC Layout (.oas)".as_ptr(),
     extensions: [c"oas".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14666,7 +14882,7 @@ use crate::MagikaTypeInfo;
     label: c"sgml".as_ptr(),
     mime_type: c"application/sgml".as_ptr(),
     group: c"text".as_ptr(),
-    description: c"sgml".as_ptr(),
+    description: c"SGML document".as_ptr(),
     extensions: [c"sgml".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
 };
@@ -14683,8 +14899,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SH3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sh3d".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"sh3d".as_ptr(),
+    group: c"image".as_ptr(),
+    description: c"Sweet Home 3D design".as_ptr(),
     extensions: [c"sh3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -14692,7 +14908,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SHAPEFILE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"shapefile".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"gis".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"ESRI Shapefile".as_ptr(),
     extensions: [c"dbf".as_ptr(), c"prj".as_ptr(), c"shp".as_ptr(), c"shx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14710,7 +14926,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SHINMERA_SF3: MagikaTypeInfo = MagikaTypeInfo {
     label: c"shinmera_sf3".as_ptr(),
     mime_type: c"application/x-sf3".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Shinmera Simple File Format 3 Container (.sf3, \\\\x81SF3\\\\x00\\\\xE0\\\\xD0\\\\r\\\\n\\\\n)".as_ptr(),
     extensions: [c"sf3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14746,7 +14962,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SHOCKWAVE_W3D: MagikaTypeInfo = MagikaTypeInfo {
     label: c"shockwave_w3d".as_ptr(),
     mime_type: c"model/x-shockwave-w3d".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Intel / Macromedia Shockwave 3D Scene (IFX, .w3d, 2001) Macromedia / Adobe".as_ptr(),
     extensions: [c"w3d".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -14932,10 +15148,28 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static SIT: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"sit".as_ptr(),
+    mime_type: c"application/x-stuffit".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"StuffIt archive".as_ptr(),
+    extensions: [c"sit".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
+#[rustfmt::skip] pub(crate) static SITX: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"sitx".as_ptr(),
+    mime_type: c"application/x-stuffitx".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"StuffIt X archive".as_ptr(),
+    extensions: [c"sitx".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static SKETCHUP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sketchup".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"SketchUp model".as_ptr(),
     extensions: [c"skp".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15160,7 +15394,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SONY_PSP_GMO: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sony_psp_gmo".as_ptr(),
     mime_type: c"model/x-sony-psp-gmo".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Sony PlayStation Portable GMO 3D Model (.gmo)".as_ptr(),
     extensions: [c"gmo".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15340,7 +15574,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SPSS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"spss".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SPSS dataset".as_ptr(),
     extensions: [c"por".as_ptr(), c"sav".as_ptr(), c"zsav".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15375,9 +15609,9 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static SQLITE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sqlite".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
+    mime_type: c"application/vnd.sqlite3".as_ptr(),
     group: c"application".as_ptr(),
-    description: c"SQLITE database".as_ptr(),
+    description: c"SQLite database".as_ptr(),
     extensions: [c"sqlite".as_ptr(), c"sqlite3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -15385,7 +15619,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SQLITE2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sqlite2".as_ptr(),
     mime_type: c"application/vnd.sqlite3".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SQLite 2.1 database".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -15394,7 +15628,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SQLITE_JOURNAL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sqlite_journal".as_ptr(),
     mime_type: c"application/x-sqlite-journal".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SQLite rollback journal".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -15403,7 +15637,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SQLITE_WAL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"sqlite_wal".as_ptr(),
     mime_type: c"application/x-sqlite-journal".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SQLite 3 Write-Ahead Log".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -15432,7 +15666,7 @@ use crate::MagikaTypeInfo;
     mime_type: c"application/octet-stream".as_ptr(),
     group: c"archive".as_ptr(),
     description: c"Squash filesystem".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"sqfs".as_ptr(), c"squashfs".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -15529,7 +15763,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STALKER_XRAY_OGF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"stalker_xray_ogf".as_ptr(),
     mime_type: c"application/x-stalker-xray-ogf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"GSC Game World X-Ray Engine Compiled 3D Mesh (.ogf, v4)".as_ptr(),
     extensions: [c"ogf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15574,7 +15808,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STATA: MagikaTypeInfo = MagikaTypeInfo {
     label: c"stata".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"scientific".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Stata dataset".as_ptr(),
     extensions: [c"dta".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15583,7 +15817,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STATISTICA_SCR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"statistica_scr".as_ptr(),
     mime_type: c"application/x-statistica-scr".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"StatSoft Statistica Scrollsheet (.scr)".as_ptr(),
     extensions: [c"scr".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15592,7 +15826,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STATISTICA_STA: MagikaTypeInfo = MagikaTypeInfo {
     label: c"statistica_sta".as_ptr(),
     mime_type: c"application/x-statistica-sta".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"StatSoft Statistica Spreadsheet (.sta)".as_ptr(),
     extensions: [c"sta".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15628,7 +15862,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STEP: MagikaTypeInfo = MagikaTypeInfo {
     label: c"step".as_ptr(),
     mime_type: c"model/step".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ISO 10303 STEP CAD model".as_ptr(),
     extensions: [c"step".as_ptr(), c"stp".as_ptr(), ptr::null()].as_ptr(),
     is_text: true,
@@ -15682,7 +15916,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static STORM_GM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"storm_gm".as_ptr(),
     mime_type: c"application/x-storm-gm".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Akella Storm Engine 2.x 3D Geometry Model (.gm, 2003) Akella".as_ptr(),
     extensions: [c"gm".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15771,11 +16005,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static SVD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"svd".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"svd".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
-    is_text: false,
+    mime_type: c"application/xml".as_ptr(),
+    group: c"code".as_ptr(),
+    description: c"CMSIS System View Description".as_ptr(),
+    extensions: [c"svd".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static SVG: MagikaTypeInfo = MagikaTypeInfo {
@@ -15880,7 +16114,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static SYSTEMD_CATALOG: MagikaTypeInfo = MagikaTypeInfo {
     label: c"systemd_catalog".as_ptr(),
     mime_type: c"application/x-systemd-catalog".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Linux systemd Binary Journal Message Catalog (.catalog, 2012) Lennart Poettering".as_ptr(),
     extensions: [c"catalog".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15934,7 +16168,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static TANGOPRO_LIB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"tangopro_lib".as_ptr(),
     mime_type: c"application/x-tangopro-lib".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"ACCEL EDA / TangoPRO Component Library V2.0 (.lib)".as_ptr(),
     extensions: [c"lib".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -15997,7 +16231,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static TDBD_DATABASE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"tdbd_database".as_ptr(),
     mime_type: c"application/x-tdbd-database".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"TDBD Binary Database (.tdbd)".as_ptr(),
     extensions: [c"tdbd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -16276,8 +16510,8 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static TMDX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"tmdx".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"tmdx".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"SoftMaker TextMaker document".as_ptr(),
     extensions: [c"tmdx".as_ptr(), c"tmvx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -16357,7 +16591,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static TOPSPEED_TPS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"topspeed_tps".as_ptr(),
     mime_type: c"application/x-topspeed-tps".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"SoftVelocity Clarion TopSpeed Database (.tps)".as_ptr(),
     extensions: [c"tps".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -16465,7 +16699,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static TRAINZ_IM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"trainz_im".as_ptr(),
     mime_type: c"model/x-trainz-im".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Auran Trainz Jet Indexed Mesh (.im)".as_ptr(),
     extensions: [c"im".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -16798,9 +17032,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static UDF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"udf".as_ptr(),
     mime_type: c"application/x-udf-image".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"Universal Disc Format".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"udf".as_ptr(), c"iso".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -16933,7 +17167,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static UNITY_ENLIGHTEN_CAW: MagikaTypeInfo = MagikaTypeInfo {
     label: c"unity_enlighten_caw".as_ptr(),
     mime_type: c"application/x-unity-enlighten-caw".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Unity Engine Enlighten Precomputed GI Cluster/Albedo Workspace (.caw / .sse)".as_ptr(),
     extensions: [c"caw".as_ptr(), c"sse".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -16942,7 +17176,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static UNITY_ENLIGHTEN_VIS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"unity_enlighten_vis".as_ptr(),
     mime_type: c"application/x-unity-enlighten-vis".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Unity Engine Enlighten Precomputed Scene Visibility Data (GEVS, .vis)".as_ptr(),
     extensions: [c"vis".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -16966,11 +17200,20 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static UNITYFS: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"unityfs".as_ptr(),
+    mime_type: c"application/x-unity-assetbundle".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Unity AssetBundle archive".as_ptr(),
+    extensions: [c"bundle".as_ptr(), c"unity3d".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static UNIXCOMPRESS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"unixcompress".as_ptr(),
     mime_type: c"application/x-compress".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"unixcompress".as_ptr(),
+    group: c"archive".as_ptr(),
+    description: c"Unix compress archive data".as_ptr(),
     extensions: [c"z".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
@@ -17140,7 +17383,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VALVE_ANI: MagikaTypeInfo = MagikaTypeInfo {
     label: c"valve_ani".as_ptr(),
     mime_type: c"model/x-valve-ani".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Valve Source Engine StudioMDL External Animation Data (.ani, 2004) Valve".as_ptr(),
     extensions: [c"ani".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17149,7 +17392,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VALVE_HAMMER_RMF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"valve_hammer_rmf".as_ptr(),
     mime_type: c"application/x-valve-rmf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Valve Hammer Editor / Worldcraft Rich Map Format (.rmf, 1996) Valve".as_ptr(),
     extensions: [c"rmf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17158,7 +17401,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VALVE_MDL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"valve_mdl".as_ptr(),
     mime_type: c"model/x-goldsrc-mdl".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Valve GoldSrc / Source Studio 3D Model (.mdl)".as_ptr(),
     extensions: [c"mdl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17176,7 +17419,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VALVE_TOOLS_ASSET_INFO: MagikaTypeInfo = MagikaTypeInfo {
     label: c"valve_tools_asset_info".as_ptr(),
     mime_type: c"application/x-valve-tools-asset-info".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Valve Source 2 Tools Asset Info Index (tools_asset_info.bin)".as_ptr(),
     extensions: [c"bin".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17185,7 +17428,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VAM_VAB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vam_vab".as_ptr(),
     mime_type: c"application/x-vam-vab".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Virt-A-Mate DynamicStore Binary Mesh (.vab, 2018) MeshedVR".as_ptr(),
     extensions: [c"vab".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17204,17 +17447,26 @@ use crate::MagikaTypeInfo;
     label: c"vbe".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
     group: c"code".as_ptr(),
-    description: c"EncryptedVBS".as_ptr(),
-    extensions: [c"vbe".as_ptr(), ptr::null()].as_ptr(),
+    description: c"Encoded VBScript".as_ptr(),
+    extensions: [c"vbe".as_ptr(), c"jse".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
 #[rustfmt::skip] pub(crate) static VCARD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vcard".as_ptr(),
     mime_type: c"text/vcard".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"vcard".as_ptr(),
-    extensions: [c"vcard".as_ptr(), ptr::null()].as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"vCard".as_ptr(),
+    extensions: [c"vcard".as_ptr(), c"vcf".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
+};
+
+#[rustfmt::skip] pub(crate) static VCDIFF: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"vcdiff".as_ptr(),
+    mime_type: c"application/x-vcdiff".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"VCDIFF binary delta patch".as_ptr(),
+    extensions: [c"vcdiff".as_ptr(), c"xdelta".as_ptr(), c"xdelta3".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -17229,17 +17481,17 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static VCS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vcs".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"vcs".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
-    is_text: false,
+    mime_type: c"text/x-vcalendar".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"vCalendar".as_ptr(),
+    extensions: [c"vcs".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static VCTR_VECTOR: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vctr_vector".as_ptr(),
     mime_type: c"application/x-vctr-vector".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"vctr Binary-Framed JSON Vector (.vctr)".as_ptr(),
     extensions: [c"vctr".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17275,7 +17527,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VECTOR_FWK: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vector_fwk".as_ptr(),
     mime_type: c"application/x-vector-fwk".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"VecTor Panel PV19 Finite Element Workspace (.fwk)".as_ptr(),
     extensions: [c"fwk".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17320,9 +17572,9 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VHD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vhd".as_ptr(),
     mime_type: c"application/x-vhd".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"Virtual Hard Disk".as_ptr(),
-    extensions: [ptr::null()].as_ptr(),
+    extensions: [c"vhd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
 };
 
@@ -17374,7 +17626,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VIM_SPELL_SPL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vim_spell_spl".as_ptr(),
     mime_type: c"application/x-vim-spell-spl".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Vim Compiled Spell Checking Dictionary (.spl, 2006) Bram Moolenaar".as_ptr(),
     extensions: [c"spl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17473,7 +17725,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VOXLAP_KV6: MagikaTypeInfo = MagikaTypeInfo {
     label: c"voxlap_kv6".as_ptr(),
     mime_type: c"application/x-voxlap-kv6".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Ken Silverman Voxlap Engine KV6 Voxel Sprite (.kv6, 2000) Ken Silverman".as_ptr(),
     extensions: [c"kv6".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17563,7 +17815,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static VVD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"vvd".as_ptr(),
     mime_type: c"model/x-valve-vvd".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Valve Source Engine StudioMDL Vertex Data (.vvd)".as_ptr(),
     extensions: [c"vvd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17617,7 +17869,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WARCRAFT3_MDX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"warcraft3_mdx".as_ptr(),
     mime_type: c"model/x-warcraft3-mdx".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Blizzard Entertainment Warcraft III Binary 3D Model (.mdx, 2002) Blizzard Entertainment".as_ptr(),
     extensions: [c"mdx".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17635,7 +17887,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WARFRAME_TOC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"warframe_toc".as_ptr(),
     mime_type: c"application/x-warframe-toc".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Digital Extremes Evolution Engine (Warframe) Cache TOC Index (.toc)".as_ptr(),
     extensions: [c"toc".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17679,7 +17931,7 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static WCX: MagikaTypeInfo = MagikaTypeInfo {
     label: c"wcx".as_ptr(),
-    mime_type: c"text/x-wildcat-wcx".as_ptr(),
+    mime_type: c"application/x-wildcat-wcx".as_ptr(),
     group: c"document".as_ptr(),
     description: c"Mustang Wildcat! WCX BBS screen (.wcx)".as_ptr(),
     extensions: [c"wcx".as_ptr(), ptr::null()].as_ptr(),
@@ -17725,7 +17977,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WESTWOOD_VXL: MagikaTypeInfo = MagikaTypeInfo {
     label: c"westwood_vxl".as_ptr(),
     mime_type: c"model/x-westwood-vxl".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Westwood Studios Command & Conquer Voxel Animation (.vxl, 1999) Westwood Studios".as_ptr(),
     extensions: [c"vxl".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17770,7 +18022,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WIM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"wim".as_ptr(),
     mime_type: c"application/x-ms-wim".as_ptr(),
-    group: c"unknown".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"Windows Imaging Format".as_ptr(),
     extensions: [c"wim".as_ptr(), c"swm".as_ptr(), c"esd".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17842,7 +18094,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WINBOX_CDB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"winbox_cdb".as_ptr(),
     mime_type: c"application/x-mikrotik-winbox-cdb".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"MikroTik WinBox Address Book & RouterOS Configuration Database (.cdb, 2002) MikroTik".as_ptr(),
     extensions: [c"cdb".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -17878,7 +18130,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WINDOWS_CACHES_DB: MagikaTypeInfo = MagikaTypeInfo {
     label: c"windows_caches_db".as_ptr(),
     mime_type: c"application/x-windows-caches-db".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Microsoft Windows Property / App Cache Database (.db)".as_ptr(),
     extensions: [c"db".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18049,7 +18301,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WITCHER3_W3STRINGS: MagikaTypeInfo = MagikaTypeInfo {
     label: c"witcher3_w3strings".as_ptr(),
     mime_type: c"application/x-witcher3-w3strings".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"CD Projekt RED REDengine 3 / The Witcher 3 Localization Strings (.w3strings, 2015) CD Projekt RED".as_ptr(),
     extensions: [c"w3strings".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18136,6 +18388,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static WORDPRO: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"wordpro".as_ptr(),
+    mime_type: c"application/vnd.lotus-wordpro".as_ptr(),
+    group: c"document".as_ptr(),
+    description: c"Lotus Word Pro document".as_ptr(),
+    extensions: [c"lwp".as_ptr(), c"mwp".as_ptr(), ptr::null()].as_ptr(),
+    is_text: false,
+};
+
 #[rustfmt::skip] pub(crate) static WORDSTAR_2000: MagikaTypeInfo = MagikaTypeInfo {
     label: c"wordstar_2000".as_ptr(),
     mime_type: c"application/x-wordstar2000".as_ptr(),
@@ -18157,7 +18418,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WOW_DBC: MagikaTypeInfo = MagikaTypeInfo {
     label: c"wow_dbc".as_ptr(),
     mime_type: c"application/x-wow-dbc".as_ptr(),
-    group: c"database".as_ptr(),
+    group: c"application".as_ptr(),
     description: c"Blizzard World of Warcraft Client Database (.dbc / .db2, 2004) Blizzard Entertainment".as_ptr(),
     extensions: [c"dbc".as_ptr(), c"db2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18166,7 +18427,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static WOW_M2: MagikaTypeInfo = MagikaTypeInfo {
     label: c"wow_m2".as_ptr(),
     mime_type: c"model/x-wow-m2".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Blizzard World of Warcraft M2 3D Model (.m2, 2004) Blizzard Entertainment".as_ptr(),
     extensions: [c"m2".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18535,7 +18796,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static XPLANE_ACF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"xplane_acf".as_ptr(),
     mime_type: c"application/x-xplane-acf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Laminar Research X-Plane Binary Aircraft Model (.acf, v7)".as_ptr(),
     extensions: [c"acf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18544,7 +18805,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static XPLANE_DSF: MagikaTypeInfo = MagikaTypeInfo {
     label: c"xplane_dsf".as_ptr(),
     mime_type: c"model/x-xplane-dsf".as_ptr(),
-    group: c"geometry".as_ptr(),
+    group: c"image".as_ptr(),
     description: c"Laminar Research X-Plane Distribution Scenery Format (.dsf)".as_ptr(),
     extensions: [c"dsf".as_ptr(), ptr::null()].as_ptr(),
     is_text: false,
@@ -18561,11 +18822,11 @@ use crate::MagikaTypeInfo;
 
 #[rustfmt::skip] pub(crate) static XSD: MagikaTypeInfo = MagikaTypeInfo {
     label: c"xsd".as_ptr(),
-    mime_type: c"application/octet-stream".as_ptr(),
-    group: c"unknown".as_ptr(),
-    description: c"xsd".as_ptr(),
+    mime_type: c"application/xml".as_ptr(),
+    group: c"code".as_ptr(),
+    description: c"XML Schema".as_ptr(),
     extensions: [c"xsd".as_ptr(), ptr::null()].as_ptr(),
-    is_text: false,
+    is_text: true,
 };
 
 #[rustfmt::skip] pub(crate) static XSM_MUSIC: MagikaTypeInfo = MagikaTypeInfo {
@@ -18769,7 +19030,7 @@ use crate::MagikaTypeInfo;
 #[rustfmt::skip] pub(crate) static ZLIBSTREAM: MagikaTypeInfo = MagikaTypeInfo {
     label: c"zlibstream".as_ptr(),
     mime_type: c"application/zlib".as_ptr(),
-    group: c"application".as_ptr(),
+    group: c"archive".as_ptr(),
     description: c"zlib compressed data".as_ptr(),
     extensions: [ptr::null()].as_ptr(),
     is_text: false,
@@ -18939,6 +19200,7 @@ use crate::MagikaTypeInfo;
 
 pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static MagikaTypeInfo {
     match content_type {
+        magika::ContentType::_123 => &_123,
         magika::ContentType::_1cEnterprise1cd => &_1C_ENTERPRISE_1CD,
         magika::ContentType::_1cEnterpriseCf => &_1C_ENTERPRISE_CF,
         magika::ContentType::_2dkgt2Demo => &_2DKGT2_DEMO,
@@ -19014,6 +19276,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::AmigaCdtvResidentTm => &AMIGA_CDTV_RESIDENT_TM,
         magika::ContentType::AmigaDbm => &AMIGA_DBM,
         magika::ContentType::AmigaFc => &AMIGA_FC,
+        magika::ContentType::AmigaHunk => &AMIGA_HUNK,
         magika::ContentType::AmigaOkt => &AMIGA_OKT,
         magika::ContentType::AmigaPackdev => &AMIGA_PACKDEV,
         magika::ContentType::AmigaSquash => &AMIGA_SQUASH,
@@ -19021,11 +19284,13 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::AmlogicMpt => &AMLOGIC_MPT,
         magika::ContentType::AmlogicUpgrade => &AMLOGIC_UPGRADE,
         magika::ContentType::AmplesoundUmsk => &AMPLESOUND_UMSK,
+        magika::ContentType::Amr => &AMR,
         magika::ContentType::AmsExtreme => &AMS_EXTREME,
         magika::ContentType::AmxSynth => &AMX_SYNTH,
         magika::ContentType::AncCruncher => &ANC_CRUNCHER,
         magika::ContentType::AndersOland => &ANDERS_OLAND,
         magika::ContentType::AndroidArtProfile => &ANDROID_ART_PROFILE,
+        magika::ContentType::AndroidBoot => &ANDROID_BOOT,
         magika::ContentType::AndroidBootloaderImg => &ANDROID_BOOTLOADER_IMG,
         magika::ContentType::AndroidDtbo => &ANDROID_DTBO,
         magika::ContentType::AndroidHyb => &ANDROID_HYB,
@@ -19077,8 +19342,10 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::ArmMaliCsffw => &ARM_MALI_CSFFW,
         magika::ContentType::ArmVectorRom => &ARM_VECTOR_ROM,
         magika::ContentType::Arrow => &ARROW,
+        magika::ContentType::Arsc => &ARSC,
         magika::ContentType::Art => &ART,
         magika::ContentType::ArtOfNoiseAon => &ART_OF_NOISE_AON,
+        magika::ContentType::Asar => &ASAR,
         magika::ContentType::Asd => &ASD,
         magika::ContentType::Asdf => &ASDF,
         magika::ContentType::Asf => &ASF,
@@ -19100,6 +19367,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::AtariSap => &ATARI_SAP,
         magika::ContentType::AtariStGuideHyp => &ATARI_ST_GUIDE_HYP,
         magika::ContentType::AtariStx => &ATARI_STX,
+        magika::ContentType::AtariTos => &ATARI_TOS,
         magika::ContentType::AtariYm => &ATARI_YM,
         magika::ContentType::AtlusGfs => &ATLUS_GFS,
         magika::ContentType::Atomik => &ATOMIK,
@@ -19125,6 +19393,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Avro => &AVRO,
         magika::ContentType::AwardBiosStf => &AWARD_BIOS_STF,
         magika::ContentType::Awk => &AWK,
+        magika::ContentType::Axml => &AXML,
         magika::ContentType::BahnNt3 => &BAHN_NT3,
         magika::ContentType::Bai => &BAI,
         magika::ContentType::Bam => &BAM,
@@ -19181,6 +19450,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::BluebyteTpwm => &BLUEBYTE_TPWM,
         magika::ContentType::BluestripeHb => &BLUESTRIPE_HB,
         magika::ContentType::BlurayClpi => &BLURAY_CLPI,
+        magika::ContentType::BlurayIndx => &BLURAY_INDX,
         magika::ContentType::BlurayMobj => &BLURAY_MOBJ,
         magika::ContentType::BlurayMpls => &BLURAY_MPLS,
         magika::ContentType::BmfFont => &BMF_FONT,
@@ -19289,6 +19559,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::ChromeosFmap => &CHROMEOS_FMAP,
         magika::ContentType::ChromeosVb21 => &CHROMEOS_VB21,
         magika::ContentType::ChromeosVboot => &CHROMEOS_VBOOT,
+        magika::ContentType::ChromiumPak => &CHROMIUM_PAK,
         magika::ContentType::ChronomasterDfa => &CHRONOMASTER_DFA,
         magika::ContentType::ChxFont => &CHX_FONT,
         magika::ContentType::CigamesDpk4 => &CIGAMES_DPK4,
@@ -19392,6 +19663,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Dca => &DCA,
         magika::ContentType::DcsWorldEdm => &DCS_WORLD_EDM,
         magika::ContentType::Ddi1Bgra => &DDI1_BGRA,
+        magika::ContentType::Dds => &DDS,
         magika::ContentType::Deb => &DEB,
         magika::ContentType::DecRt11 => &DEC_RT11,
         magika::ContentType::DecXxdp => &DEC_XXDP,
@@ -19410,6 +19682,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::DesqviewHlp => &DESQVIEW_HLP,
         magika::ContentType::DesyFpackBos => &DESY_FPACK_BOS,
         magika::ContentType::Dex => &DEX,
+        magika::ContentType::Dfm => &DFM,
         magika::ContentType::DgNovaRb => &DG_NOVA_RB,
         magika::ContentType::Diablo2D2s => &DIABLO2_D2S,
         magika::ContentType::Dicom => &DICOM,
@@ -19469,6 +19742,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Dwg => &DWG,
         magika::ContentType::DwinDgus3Icl => &DWIN_DGUS3_ICL,
         magika::ContentType::Dxa => &DXA,
+        magika::ContentType::Dxbc => &DXBC,
         magika::ContentType::Dxf => &DXF,
         magika::ContentType::DxtkSpritefont => &DXTK_SPRITEFONT,
         magika::ContentType::DynamicStudioDsm => &DYNAMIC_STUDIO_DSM,
@@ -19589,6 +19863,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Fpx => &FPX,
         magika::ContentType::Freearc => &FREEARC,
         magika::ContentType::FreebasicHf => &FREEBASIC_HF,
+        magika::ContentType::FreedesktopMimeMagic => &FREEDESKTOP_MIME_MAGIC,
         magika::ContentType::FreedomForceSav => &FREEDOM_FORCE_SAV,
         magika::ContentType::FromsoftBinder => &FROMSOFT_BINDER,
         magika::ContentType::FromsoftDcx => &FROMSOFT_DCX,
@@ -19805,6 +20080,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::InterplayAcm => &INTERPLAY_ACM,
         magika::ContentType::IonPmlDgm => &ION_PML_DGM,
         magika::ContentType::Iosapp => &IOSAPP,
+        magika::ContentType::IpsPatch => &IPS_PATCH,
         magika::ContentType::Ipynb => &IPYNB,
         magika::ContentType::Irlog1Log => &IRLOG1_LOG,
         magika::ContentType::Is3Archive => &IS3_ARCHIVE,
@@ -19828,6 +20104,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Jar => &JAR,
         magika::ContentType::JasonPageOld => &JASON_PAGE_OLD,
         magika::ContentType::Java => &JAVA,
+        magika::ContentType::JavaPack200 => &JAVA_PACK200,
         magika::ContentType::JavaWebstartIdx => &JAVA_WEBSTART_IDX,
         magika::ContentType::Javabytecode => &JAVABYTECODE,
         magika::ContentType::Javascript => &JAVASCRIPT,
@@ -19857,6 +20134,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Julia => &JULIA,
         magika::ContentType::JuliaJi => &JULIA_JI,
         magika::ContentType::JumbfC2pa => &JUMBF_C2PA,
+        magika::ContentType::Jumplist => &JUMPLIST,
         magika::ContentType::JvcEverioMoi => &JVC_EVERIO_MOI,
         magika::ContentType::JwlaunchP2 => &JWLAUNCH_P2,
         magika::ContentType::Jxl => &JXL,
@@ -20079,6 +20357,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Mp2 => &MP2,
         magika::ContentType::Mp3 => &MP3,
         magika::ContentType::Mp4 => &MP4,
+        magika::ContentType::Mpegps => &MPEGPS,
         magika::ContentType::Mpegts => &MPEGTS,
         magika::ContentType::Mpq => &MPQ,
         magika::ContentType::Mpu401Mtk => &MPU401_MTK,
@@ -20148,6 +20427,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Netcdf => &NETCDF,
         magika::ContentType::NetgearChk => &NETGEAR_CHK,
         magika::ContentType::NetronNfw => &NETRON_NFW,
+        magika::ContentType::NetwareNlm => &NETWARE_NLM,
         magika::ContentType::NewwordOvr => &NEWWORD_OVR,
         magika::ContentType::NexonKartrider1s => &NEXON_KARTRIDER_1S,
         magika::ContentType::NextstepWmd => &NEXTSTEP_WMD,
@@ -20260,6 +20540,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::PazligsawPzl => &PAZLIGSAW_PZL,
         magika::ContentType::Pbm => &PBM,
         magika::ContentType::Pbp => &PBP,
+        magika::ContentType::Pbzx => &PBZX,
         magika::ContentType::Pc88T88 => &PC88_T88,
         magika::ContentType::Pcap => &PCAP,
         magika::ContentType::Pcapng => &PCAPNG,
@@ -20285,6 +20566,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::PerfJitdump => &PERF_JITDUMP,
         magika::ContentType::Perl => &PERL,
         magika::ContentType::PerqSeg => &PERQ_SEG,
+        magika::ContentType::Pff2 => &PFF2,
         magika::ContentType::Pfm => &PFM,
         magika::ContentType::Pfpart3 => &PFPART3,
         magika::ContentType::Pfr => &PFR,
@@ -20337,6 +20619,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::PpmMpd => &PPM_MPD,
         magika::ContentType::Ppt => &PPT,
         magika::ContentType::Pptx => &PPTX,
+        magika::ContentType::Prefetch => &PREFETCH,
         magika::ContentType::PremierePrmi => &PREMIERE_PRMI,
         magika::ContentType::PresetSap => &PRESET_SAP,
         magika::ContentType::PretrackerPrt => &PRETRACKER_PRT,
@@ -20413,6 +20696,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::QuartetSt => &QUARTET_ST,
         magika::ContentType::QuartusPof => &QUARTUS_POF,
         magika::ContentType::QuattroProWb1 => &QUATTRO_PRO_WB1,
+        magika::ContentType::Quattropro => &QUATTROPRO,
         magika::ContentType::QuestCas => &QUEST_CAS,
         magika::ContentType::Quicken3DatabaseFileQst => &QUICKEN_3_DATABASE_FILE_QST,
         magika::ContentType::QuicklinkQfx => &QUICKLINK_QFX,
@@ -20481,6 +20765,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Rnc => &RNC,
         magika::ContentType::Rns => &RNS,
         magika::ContentType::RobHubbardRho => &ROB_HUBBARD_RHO,
+        magika::ContentType::RobloxRbxm => &ROBLOX_RBXM,
         magika::ContentType::RoboplayPly => &ROBOPLAY_PLY,
         magika::ContentType::RockchipRkaf => &ROCKCHIP_RKAF,
         magika::ContentType::RockchipRkfw => &ROCKCHIP_RKFW,
@@ -20597,6 +20882,8 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::SinclairQlF3 => &SINCLAIR_QL_F3,
         magika::ContentType::SingboxSrs => &SINGBOX_SRS,
         magika::ContentType::Sisx => &SISX,
+        magika::ContentType::Sit => &SIT,
+        magika::ContentType::Sitx => &SITX,
         magika::ContentType::Sketchup => &SKETCHUP,
         magika::ContentType::Skops => &SKOPS,
         magika::ContentType::Sks => &SKS,
@@ -20824,6 +21111,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::UnityEnlightenVis => &UNITY_ENLIGHTEN_VIS,
         magika::ContentType::UnityPreviewInfo => &UNITY_PREVIEW_INFO,
         magika::ContentType::UnityWebdata => &UNITY_WEBDATA,
+        magika::ContentType::Unityfs => &UNITYFS,
         magika::ContentType::Unixcompress => &UNIXCOMPRESS,
         magika::ContentType::UnixwareBfs => &UNIXWARE_BFS,
         magika::ContentType::Unknown => &UNKNOWN,
@@ -20851,6 +21139,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Vba => &VBA,
         magika::ContentType::Vbe => &VBE,
         magika::ContentType::Vcard => &VCARD,
+        magika::ContentType::Vcdiff => &VCDIFF,
         magika::ContentType::VcfGenomics => &VCF_GENOMICS,
         magika::ContentType::Vcs => &VCS,
         magika::ContentType::VctrVector => &VCTR_VECTOR,
@@ -20953,6 +21242,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Woff2 => &WOFF2,
         magika::ContentType::WolfrpgMapMps => &WOLFRPG_MAP_MPS,
         magika::ContentType::WoodworksCwb => &WOODWORKS_CWB,
+        magika::ContentType::Wordpro => &WORDPRO,
         magika::ContentType::Wordstar2000 => &WORDSTAR_2000,
         magika::ContentType::WorldcraftCmdseq => &WORLDCRAFT_CMDSEQ,
         magika::ContentType::WowDbc => &WOW_DBC,

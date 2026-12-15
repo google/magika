@@ -23,10 +23,23 @@ pub const MODEL_NAME: &str = "standard_v3_3";
 /// Model major version.
 pub const MODEL_MAJOR_VERSION: u32 = 3;
 
+pub(crate) static _123: TypeInfo = TypeInfo {
+    label: "123",
+    mime_type: "application/vnd.lotus-1-2-3",
+    group: "document",
+    description: "Lotus 1-2-3 worksheet",
+    extensions: &["123", "wk1", "wk3", "wk4", "wks", "wrk"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static _1C_ENTERPRISE_1CD: TypeInfo = TypeInfo {
     label: "1c_enterprise_1cd",
     mime_type: "application/x-1c-enterprise-db",
-    group: "database",
+    group: "application",
     description: "1C:Enterprise 8 Infobase Database (1Cv8.1CD)",
     extensions: &["1cd"],
     is_text: false,
@@ -65,8 +78,8 @@ pub(crate) static _2DKGT2_DEMO: TypeInfo = TypeInfo {
 pub(crate) static _3DS: TypeInfo = TypeInfo {
     label: "3ds",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "Nintendo 3DS roms",
+    group: "executable",
+    description: "Nintendo 3DS ROM",
     extensions: &["3ds"],
     is_text: false,
     in_heuristics: false,
@@ -91,7 +104,7 @@ pub(crate) static _3DSM: TypeInfo = TypeInfo {
 pub(crate) static _3DSX: TypeInfo = TypeInfo {
     label: "3dsx",
     mime_type: "application/octet-stream",
-    group: "unknown",
+    group: "executable",
     description: "Nintendo 3DS homebrew",
     extensions: &["3dsx"],
     is_text: false,
@@ -221,7 +234,7 @@ pub(crate) static ABLETON_ASD: TypeInfo = TypeInfo {
 pub(crate) static ABSOLUTE_DB_QC: TypeInfo = TypeInfo {
     label: "absolute_db_qc",
     mime_type: "application/x-absolute-db-qc",
-    group: "database",
+    group: "application",
     description: "ComponentAce Absolute Database File (.abs / .qc)",
     extensions: &["abs", "qc"],
     is_text: false,
@@ -247,7 +260,7 @@ pub(crate) static AC1D_PACKER: TypeInfo = TypeInfo {
 pub(crate) static ACCESS: TypeInfo = TypeInfo {
     label: "access",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "Microsoft Access database",
     extensions: &["accdb", "mdb"],
     is_text: false,
@@ -273,7 +286,7 @@ pub(crate) static ACE: TypeInfo = TypeInfo {
 pub(crate) static ACR5_ICDB: TypeInfo = TypeInfo {
     label: "acr5_icdb",
     mime_type: "application/x-acr5-icdb",
-    group: "database",
+    group: "application",
     description: "ACDSee ACR5 Image Catalog Database (.icdb, ACDSee)",
     extensions: &["icdb"],
     is_text: false,
@@ -338,7 +351,7 @@ pub(crate) static ACTIONAMICS_AST: TypeInfo = TypeInfo {
 pub(crate) static ADEXPLORER_DAT: TypeInfo = TypeInfo {
     label: "adexplorer_dat",
     mime_type: "application/x-adexplorer-dat",
-    group: "database",
+    group: "application",
     description: "Sysinternals Active Directory Explorer Snapshot (.dat)",
     extensions: &["dat"],
     is_text: false,
@@ -468,7 +481,7 @@ pub(crate) static ADLIB_SBI: TypeInfo = TypeInfo {
 pub(crate) static ADOBE_ASN_SIF: TypeInfo = TypeInfo {
     label: "adobe_asn_sif",
     mime_type: "application/x-adobe-asn-sif",
-    group: "database",
+    group: "application",
     description: "Adobe Developer Association (ASN) Search Index File (.sif, 1995) Adobe",
     extensions: &["sif"],
     is_text: false,
@@ -572,7 +585,7 @@ pub(crate) static AEROFLY_TMT: TypeInfo = TypeInfo {
 pub(crate) static AFF: TypeInfo = TypeInfo {
     label: "aff",
     mime_type: "text/plain",
-    group: "unknown",
+    group: "text",
     description: "Hunspell Affix",
     extensions: &["aff"],
     is_text: true,
@@ -585,7 +598,7 @@ pub(crate) static AFF: TypeInfo = TypeInfo {
 pub(crate) static AGS_TRA: TypeInfo = TypeInfo {
     label: "ags_tra",
     mime_type: "application/x-ags-tra",
-    group: "database",
+    group: "application",
     description: "Adventure Game Studio Compiled Translation (.tra, 2001) Chris Jones",
     extensions: &["tra"],
     is_text: false,
@@ -637,7 +650,7 @@ pub(crate) static AIDAIM_SFS: TypeInfo = TypeInfo {
 pub(crate) static AIDL: TypeInfo = TypeInfo {
     label: "aidl",
     mime_type: "text/plain",
-    group: "unknown",
+    group: "code",
     description: "Android Interface Definition Language",
     extensions: &["aidl"],
     is_text: true,
@@ -998,6 +1011,19 @@ pub(crate) static AMIGA_FC: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static AMIGA_HUNK: TypeInfo = TypeInfo {
+    label: "amiga_hunk",
+    mime_type: "application/x-amiga-executable",
+    group: "executable",
+    description: "AmigaOS Hunk executable",
+    extensions: &["hunk", "library", "device"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static AMIGA_OKT: TypeInfo = TypeInfo {
     label: "amiga_okt",
     mime_type: "audio/x-mod",
@@ -1089,6 +1115,19 @@ pub(crate) static AMPLESOUND_UMSK: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static AMR: TypeInfo = TypeInfo {
+    label: "amr",
+    mime_type: "audio/amr",
+    group: "audio",
+    description: "Adaptive Multi-Rate audio",
+    extensions: &["amr", "awb"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static AMS_EXTREME: TypeInfo = TypeInfo {
     label: "ams_extreme",
     mime_type: "audio/x-ams",
@@ -1147,6 +1186,19 @@ pub(crate) static ANDROID_ART_PROFILE: TypeInfo = TypeInfo {
     group: "executable",
     description: "Android Runtime (ART) Baseline Profile (.prof / .profm)",
     extensions: &["prof", "profm"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ANDROID_BOOT: TypeInfo = TypeInfo {
+    label: "android_boot",
+    mime_type: "application/x-android-bootimg",
+    group: "application",
+    description: "Android boot image",
+    extensions: &["img"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -1248,7 +1300,7 @@ pub(crate) static ANDROID_WINSCOPE_TRACE: TypeInfo = TypeInfo {
 pub(crate) static ANI: TypeInfo = TypeInfo {
     label: "ani",
     mime_type: "application/x-navi-animation",
-    group: "unknown",
+    group: "image",
     description: "Animated cursor",
     extensions: &["ani"],
     is_text: false,
@@ -1534,7 +1586,7 @@ pub(crate) static APPLE_SPARSEIMAGE: TypeInfo = TypeInfo {
 pub(crate) static APPLE_SPOTLIGHT_STORE: TypeInfo = TypeInfo {
     label: "apple_spotlight_store",
     mime_type: "application/x-apple-spotlight-store",
-    group: "database",
+    group: "application",
     description: "Apple Spotlight Metadata Store Database (store.db)",
     extensions: &["db"],
     is_text: false,
@@ -1573,7 +1625,7 @@ pub(crate) static APPLEBPLIST: TypeInfo = TypeInfo {
 pub(crate) static APPLEDOUBLE: TypeInfo = TypeInfo {
     label: "appledouble",
     mime_type: "multipart/appledouble",
-    group: "unknown",
+    group: "application",
     description: "AppleDouble",
     extensions: &[],
     is_text: false,
@@ -1599,7 +1651,7 @@ pub(crate) static APPLEPLIST: TypeInfo = TypeInfo {
 pub(crate) static APPLESINGLE: TypeInfo = TypeInfo {
     label: "applesingle",
     mime_type: "application/applefile",
-    group: "unknown",
+    group: "application",
     description: "AppleSingle",
     extensions: &[],
     is_text: false,
@@ -1640,7 +1692,7 @@ pub(crate) static AR: TypeInfo = TypeInfo {
     mime_type: "application/x-archive",
     group: "archive",
     description: "AR Archive",
-    extensions: &[],
+    extensions: &["a", "ar"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -1652,7 +1704,7 @@ pub(crate) static ARC: TypeInfo = TypeInfo {
     label: "arc",
     mime_type: "application/x-arc",
     group: "archive",
-    description: "Arc",
+    description: "ARC archive",
     extensions: &["arc"],
     is_text: false,
     in_heuristics: false,
@@ -1664,7 +1716,7 @@ pub(crate) static ARC: TypeInfo = TypeInfo {
 pub(crate) static ARC_CASTPART: TypeInfo = TypeInfo {
     label: "arc_castpart",
     mime_type: "application/x-arc-castpart",
-    group: "geometry",
+    group: "image",
     description: "ARC CAST Airport Simulation Component (CT COBJ2, .CASTPart)",
     extensions: &["castpart"],
     is_text: false,
@@ -1769,8 +1821,8 @@ pub(crate) static ARJ: TypeInfo = TypeInfo {
     label: "arj",
     mime_type: "application/arj",
     group: "archive",
-    description: "Arj",
-    extensions: &[],
+    description: "ARJ archive",
+    extensions: &["arj"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -1807,14 +1859,27 @@ pub(crate) static ARM_VECTOR_ROM: TypeInfo = TypeInfo {
 pub(crate) static ARROW: TypeInfo = TypeInfo {
     label: "arrow",
     mime_type: "application/vnd.apache.arrow.file",
-    group: "unknown",
-    description: "arrow",
-    extensions: &[],
+    group: "application",
+    description: "Apache Arrow",
+    extensions: &["arrow", "feather"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
     vetoed_by_resolvers: true,
+};
+
+pub(crate) static ARSC: TypeInfo = TypeInfo {
+    label: "arsc",
+    mime_type: "application/x-android-resource-table",
+    group: "application",
+    description: "Android compiled resource table",
+    extensions: &["arsc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
 };
 
 pub(crate) static ART: TypeInfo = TypeInfo {
@@ -1843,12 +1908,25 @@ pub(crate) static ART_OF_NOISE_AON: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static ASAR: TypeInfo = TypeInfo {
+    label: "asar",
+    mime_type: "application/x-asar",
+    group: "archive",
+    description: "Electron ASAR archive",
+    extensions: &["asar"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static ASD: TypeInfo = TypeInfo {
     label: "asd",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "asd",
-    extensions: &[],
+    group: "archive",
+    description: "ASD archive",
+    extensions: &["asd"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -1898,7 +1976,7 @@ pub(crate) static ASHAMPOO_ASHLANG: TypeInfo = TypeInfo {
 pub(crate) static ASKSAM: TypeInfo = TypeInfo {
     label: "asksam",
     mime_type: "application/x-asksam",
-    group: "database",
+    group: "application",
     description: "askSam Free-Form Database (.ask, PRONOM fmt/2019)",
     extensions: &["ask"],
     is_text: false,
@@ -1937,7 +2015,7 @@ pub(crate) static ASP: TypeInfo = TypeInfo {
 pub(crate) static ASSETTO_CORSA_KN5: TypeInfo = TypeInfo {
     label: "assetto_corsa_kn5",
     mime_type: "model/x-assetto-corsa-kn5",
-    group: "geometry",
+    group: "image",
     description: "Kunos Simulazioni Assetto Corsa KN5 3D Model (.kn5)",
     extensions: &["kn5"],
     is_text: false,
@@ -1976,7 +2054,7 @@ pub(crate) static ASTC: TypeInfo = TypeInfo {
 pub(crate) static ASTM_E57: TypeInfo = TypeInfo {
     label: "astm_e57",
     mime_type: "model/e57",
-    group: "geometry",
+    group: "image",
     description: "ASTM E57 3D Imaging Lidar Point Cloud (.e57, ASTM-E57)",
     extensions: &["e57"],
     is_text: false,
@@ -2015,7 +2093,7 @@ pub(crate) static ASZ_PACKAGE: TypeInfo = TypeInfo {
 pub(crate) static ATARI_CAD3D2: TypeInfo = TypeInfo {
     label: "atari_cad3d2",
     mime_type: "model/x-atari-cad3d2",
-    group: "geometry",
+    group: "image",
     description: "Antic Software Atari ST Cyber Studio CAD-3D 2.0 3D Object (.3d2, 1987) Tom Hudson / Antic Publishing",
     extensions: &["3d2"],
     is_text: false,
@@ -2116,6 +2194,19 @@ pub(crate) static ATARI_STX: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static ATARI_TOS: TypeInfo = TypeInfo {
+    label: "atari_tos",
+    mime_type: "application/x-atari-tos-executable",
+    group: "executable",
+    description: "Atari TOS executable",
+    extensions: &["prg", "tos", "ttp", "app", "acc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static ATARI_YM: TypeInfo = TypeInfo {
     label: "atari_ym",
     mime_type: "audio/x-ym",
@@ -2132,7 +2223,7 @@ pub(crate) static ATARI_YM: TypeInfo = TypeInfo {
 pub(crate) static ATLUS_GFS: TypeInfo = TypeInfo {
     label: "atlus_gfs",
     mime_type: "model/x-atlus-gfs",
-    group: "geometry",
+    group: "image",
     description: "Atlus GFS0 3D Model / Texture Container (.gmd / .gfs, 2016) Atlus / Sega",
     extensions: &["gmd", "gfs"],
     is_text: false,
@@ -2290,7 +2381,7 @@ pub(crate) static AUTOHOTKEY: TypeInfo = TypeInfo {
     mime_type: "text/plain",
     group: "code",
     description: "AutoHotKey script",
-    extensions: &[],
+    extensions: &["ahk"],
     is_text: true,
     in_heuristics: false,
     in_resolvers: false,
@@ -2405,7 +2496,7 @@ pub(crate) static AVR_AUDIO: TypeInfo = TypeInfo {
 pub(crate) static AVRO: TypeInfo = TypeInfo {
     label: "avro",
     mime_type: "application/x-avro-binary",
-    group: "unknown",
+    group: "application",
     description: "Apache Avro binary",
     extensions: &["avro"],
     is_text: false,
@@ -2441,6 +2532,19 @@ pub(crate) static AWK: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static AXML: TypeInfo = TypeInfo {
+    label: "axml",
+    mime_type: "application/x-android-binary-xml",
+    group: "application",
+    description: "Android binary XML",
+    extensions: &["xml", "axml"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static BAHN_NT3: TypeInfo = TypeInfo {
     label: "bahn_nt3",
     mime_type: "application/x-bahn-nt3",
@@ -2457,7 +2561,7 @@ pub(crate) static BAHN_NT3: TypeInfo = TypeInfo {
 pub(crate) static BAI: TypeInfo = TypeInfo {
     label: "bai",
     mime_type: "application/x-bai",
-    group: "database",
+    group: "application",
     description: "SAMtools BAM Index (.bai)",
     extensions: &["bai"],
     is_text: false,
@@ -2470,7 +2574,7 @@ pub(crate) static BAI: TypeInfo = TypeInfo {
 pub(crate) static BAM: TypeInfo = TypeInfo {
     label: "bam",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "BAM alignment",
     extensions: &["bam"],
     is_text: false,
@@ -2652,7 +2756,7 @@ pub(crate) static BERKELEY_VFONT: TypeInfo = TypeInfo {
 pub(crate) static BERKELEYDB: TypeInfo = TypeInfo {
     label: "berkeleydb",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "Berkeley DB",
     extensions: &["db"],
     is_text: false,
@@ -2691,7 +2795,7 @@ pub(crate) static BETHESDA_BGSM: TypeInfo = TypeInfo {
 pub(crate) static BETHESDA_ESP: TypeInfo = TypeInfo {
     label: "bethesda_esp",
     mime_type: "application/x-bethesda-esp",
-    group: "database",
+    group: "application",
     description: "Bethesda Creation Engine Plugin / Master (.esp / .esm / .esl)",
     extensions: &["esp", "esm", "esl"],
     is_text: false,
@@ -2743,7 +2847,7 @@ pub(crate) static BETHESDA_VID: TypeInfo = TypeInfo {
 pub(crate) static BEYONDTRUST_BRDF_RDF: TypeInfo = TypeInfo {
     label: "beyondtrust_brdf_rdf",
     mime_type: "application/x-beyondtrust-brdf",
-    group: "database",
+    group: "application",
     description: "BeyondTrust / Bomgar Remote Support Binary Resource Definition (BRDF, .rdf)",
     extensions: &["rdf"],
     is_text: false,
@@ -2912,7 +3016,7 @@ pub(crate) static BIOSEMI_24_BIT_BDF: TypeInfo = TypeInfo {
 pub(crate) static BIOWARE_FXM: TypeInfo = TypeInfo {
     label: "bioware_fxm",
     mime_type: "application/x-bioware-fxm",
-    group: "geometry",
+    group: "image",
     description: "BioWare Eclipse / OC3 FaceFX Facial Animation (.fxm, 2009) BioWare Edmonton",
     extensions: &["fxm"],
     is_text: false,
@@ -2938,7 +3042,7 @@ pub(crate) static BIOWARE_GFF: TypeInfo = TypeInfo {
 pub(crate) static BIOWARE_KEY: TypeInfo = TypeInfo {
     label: "bioware_key",
     mime_type: "application/x-bioware-key",
-    group: "database",
+    group: "application",
     description: "BioWare Infinity / Aurora Engine Key Index (.key, 1998) BioWare",
     extensions: &["key"],
     is_text: false,
@@ -2977,7 +3081,7 @@ pub(crate) static BIOWARE_RIM: TypeInfo = TypeInfo {
 pub(crate) static BIOWARE_TLK: TypeInfo = TypeInfo {
     label: "bioware_tlk",
     mime_type: "application/x-bioware-tlk",
-    group: "database",
+    group: "application",
     description: "BioWare Aurora / Odyssey / Eclipse Talk Table (.tlk, 2002) BioWare",
     extensions: &["tlk"],
     is_text: false,
@@ -3003,7 +3107,7 @@ pub(crate) static BITDEFENDER_AVXS: TypeInfo = TypeInfo {
 pub(crate) static BITTORRENT_BTDB: TypeInfo = TypeInfo {
     label: "bittorrent_btdb",
     mime_type: "application/x-bittorrent-btdb",
-    group: "database",
+    group: "application",
     description: "BitTorrent Speed / uTorrent Ledger Database (BTComm format 0, .btdb)",
     extensions: &["btdb"],
     is_text: false,
@@ -3055,7 +3159,7 @@ pub(crate) static BLACKDRAGON_ZL: TypeInfo = TypeInfo {
 pub(crate) static BLEND: TypeInfo = TypeInfo {
     label: "blend",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "Blender scene",
     extensions: &["blend"],
     is_text: false,
@@ -3081,7 +3185,7 @@ pub(crate) static BLITZ3D_FILE_FORMAT_B3D: TypeInfo = TypeInfo {
 pub(crate) static BLIZZARD_M3: TypeInfo = TypeInfo {
     label: "blizzard_m3",
     mime_type: "model/x-blizzard-m3",
-    group: "geometry",
+    group: "image",
     description: "Blizzard Entertainment StarCraft II M3 3D Model (.m3)",
     extensions: &["m3"],
     is_text: false,
@@ -3162,6 +3266,19 @@ pub(crate) static BLURAY_CLPI: TypeInfo = TypeInfo {
     group: "video",
     description: "Blu-ray Disc Clip Information (.clpi)",
     extensions: &["clpi"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static BLURAY_INDX: TypeInfo = TypeInfo {
+    label: "bluray_indx",
+    mime_type: "application/x-bluray-index",
+    group: "video",
+    description: "Blu-ray Disc index table",
+    extensions: &["bdmv", "bdm"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -3289,7 +3406,7 @@ pub(crate) static BOCHS_DISK: TypeInfo = TypeInfo {
 pub(crate) static BODYSLIDE_OSD: TypeInfo = TypeInfo {
     label: "bodyslide_osd",
     mime_type: "model/x-bodyslide-osd",
-    group: "geometry",
+    group: "image",
     description: "BodySlide Outfit Studio Morph Diff Data (.osd)",
     extensions: &["osd"],
     is_text: false,
@@ -3302,7 +3419,7 @@ pub(crate) static BODYSLIDE_OSD: TypeInfo = TypeInfo {
 pub(crate) static BOHEMIA_P3D: TypeInfo = TypeInfo {
     label: "bohemia_p3d",
     mime_type: "model/x-bohemia-p3d",
-    group: "geometry",
+    group: "image",
     description: "Bohemia Interactive Real Virtuality P3D 3D Model (.p3d, 2001) Bohemia Interactive",
     extensions: &["p3d"],
     is_text: false,
@@ -3328,7 +3445,7 @@ pub(crate) static BOHEMIA_PAA: TypeInfo = TypeInfo {
 pub(crate) static BOHEMIA_RTM: TypeInfo = TypeInfo {
     label: "bohemia_rtm",
     mime_type: "application/x-bohemia-rtm",
-    group: "geometry",
+    group: "image",
     description: "Bohemia Interactive Real Virtuality Skeletal Animation (.rtm, 2001) Bohemia Interactive",
     extensions: &["rtm"],
     is_text: false,
@@ -3341,7 +3458,7 @@ pub(crate) static BOHEMIA_RTM: TypeInfo = TypeInfo {
 pub(crate) static BOLT_DB: TypeInfo = TypeInfo {
     label: "bolt_db",
     mime_type: "application/x-bolt-db",
-    group: "database",
+    group: "application",
     description: "BoltDB / bbolt Go Key-Value Database (.bolt / .bdb)",
     extensions: &["bolt", "bdb"],
     is_text: false,
@@ -3380,7 +3497,7 @@ pub(crate) static BOOMTRACKER_CFF: TypeInfo = TypeInfo {
 pub(crate) static BORLAND_BDE_LOCALE_BTL: TypeInfo = TypeInfo {
     label: "borland_bde_locale_btl",
     mime_type: "application/x-borland-bde-locale-btl",
-    group: "database",
+    group: "application",
     description: "Borland Database Engine (BDE) Locale Driver (.btl, 1994) Borland",
     extensions: &["btl"],
     is_text: false,
@@ -3496,11 +3613,11 @@ pub(crate) static BPG: TypeInfo = TypeInfo {
 
 pub(crate) static BPL: TypeInfo = TypeInfo {
     label: "bpl",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "bpl",
-    extensions: &["bpl"],
-    is_text: false,
+    mime_type: "text/plain",
+    group: "code",
+    description: "BCPL source",
+    extensions: &["bpl", "bcpl"],
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -3575,7 +3692,7 @@ pub(crate) static BROADCOM_TRX: TypeInfo = TypeInfo {
 pub(crate) static BROTHER_PES: TypeInfo = TypeInfo {
     label: "brother_pes",
     mime_type: "application/x-brother-pes",
-    group: "geometry",
+    group: "image",
     description: "Brother / Babylock / Bernina PES Embroidery Design (.pes)",
     extensions: &["pes"],
     is_text: false,
@@ -3678,7 +3795,7 @@ pub(crate) static BSDIFF: TypeInfo = TypeInfo {
 
 pub(crate) static BSON: TypeInfo = TypeInfo {
     label: "bson",
-    mime_type: "application/octet-stream",
+    mime_type: "application/bson",
     group: "application",
     description: "BSON",
     extensions: &["bson"],
@@ -3692,7 +3809,7 @@ pub(crate) static BSON: TypeInfo = TypeInfo {
 pub(crate) static BSP: TypeInfo = TypeInfo {
     label: "bsp",
     mime_type: "model/x-bsp",
-    group: "geometry",
+    group: "image",
     description: "Valve Source / Quake II / III Binary Space Partitioning Map (.bsp)",
     extensions: &["bsp"],
     is_text: false,
@@ -3822,7 +3939,7 @@ pub(crate) static C1581_D81: TypeInfo = TypeInfo {
 pub(crate) static C3_MAXFILE: TypeInfo = TypeInfo {
     label: "c3_maxfile",
     mime_type: "application/x-c3-maxfile",
-    group: "geometry",
+    group: "image",
     description: "TQ Digital C3 Engine 3D Physics Mesh (.c3, 2003) NetDragon / TQ Digital",
     extensions: &["c3"],
     is_text: false,
@@ -3874,7 +3991,7 @@ pub(crate) static CAB: TypeInfo = TypeInfo {
 pub(crate) static CADCORP_SIS_NOL: TypeInfo = TypeInfo {
     label: "cadcorp_sis_nol",
     mime_type: "application/x-cadcorp-sis-nol",
-    group: "database",
+    group: "application",
     description: "Cadcorp SIS Named Object Library (.nol)",
     extensions: &["nol"],
     is_text: false,
@@ -3900,7 +4017,7 @@ pub(crate) static CAF: TypeInfo = TypeInfo {
 pub(crate) static CAFFEINE_CSCHEME: TypeInfo = TypeInfo {
     label: "caffeine_cscheme",
     mime_type: "application/x-caffeine-cscheme",
-    group: "database",
+    group: "application",
     description: "Caffeine.Scheme Database Schema (.cscheme)",
     extensions: &["cscheme"],
     is_text: false,
@@ -3926,7 +4043,7 @@ pub(crate) static CAKEWALK_WRK: TypeInfo = TypeInfo {
 pub(crate) static CAL3D: TypeInfo = TypeInfo {
     label: "cal3d",
     mime_type: "model/x-cal3d",
-    group: "geometry",
+    group: "image",
     description: "Cal3D 3D Character Skeleton / Mesh / Animation / Material (.csf / .cmf / .caf / .crf)",
     extensions: &["csf", "cmf", "caf", "crf"],
     is_text: false,
@@ -3965,7 +4082,7 @@ pub(crate) static CANON_VRD: TypeInfo = TypeInfo {
 pub(crate) static CAPCOM_MT_GMD: TypeInfo = TypeInfo {
     label: "capcom_mt_gmd",
     mime_type: "application/x-capcom-mt-gmd",
-    group: "database",
+    group: "application",
     description: "Capcom MT Framework Localized Text Message Database (.gmd, 2009) Capcom",
     extensions: &["gmd"],
     is_text: false,
@@ -3978,7 +4095,7 @@ pub(crate) static CAPCOM_MT_GMD: TypeInfo = TypeInfo {
 pub(crate) static CAPCOM_MT_MRL: TypeInfo = TypeInfo {
     label: "capcom_mt_mrl",
     mime_type: "model/x-capcom-mt-mrl",
-    group: "geometry",
+    group: "image",
     description: "Capcom MT Framework Material Library (.mrl, 2006) Capcom",
     extensions: &["mrl"],
     is_text: false,
@@ -4186,9 +4303,9 @@ pub(crate) static CDES_ENCRYPTED_ENC: TypeInfo = TypeInfo {
 pub(crate) static CDF: TypeInfo = TypeInfo {
     label: "cdf",
     mime_type: "application/octet-stream",
-    group: "archive",
-    description: "cdf",
-    extensions: &[],
+    group: "application",
+    description: "Common Data Format",
+    extensions: &["cdf"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -4212,7 +4329,7 @@ pub(crate) static CDFM_670: TypeInfo = TypeInfo {
 pub(crate) static CDTREE_CD: TypeInfo = TypeInfo {
     label: "cdtree_cd",
     mime_type: "application/x-cdtree-cd",
-    group: "database",
+    group: "application",
     description: "cdTree Offline Media Catalog Database (.cd)",
     extensions: &["cd"],
     is_text: false,
@@ -4238,7 +4355,7 @@ pub(crate) static CDX: TypeInfo = TypeInfo {
 pub(crate) static CEDICT_UNIT_U8: TypeInfo = TypeInfo {
     label: "cedict_unit_u8",
     mime_type: "application/x-cedict-unit-u8",
-    group: "database",
+    group: "application",
     description: "CC-CEDICT ASCII-0x1F Unit-Delimited Chinese Dictionary (.u8)",
     extensions: &["u8"],
     is_text: false,
@@ -4303,7 +4420,7 @@ pub(crate) static CERN_ZEBRA_FZ: TypeInfo = TypeInfo {
 pub(crate) static CERN_ZEBRA_RZ: TypeInfo = TypeInfo {
     label: "cern_zebra_rz",
     mime_type: "application/x-cern-zebra-rz",
-    group: "database",
+    group: "application",
     description: "CERNLIB ZEBRA RZ Direct-Access File / HBOOK (.rz / .hbook / .dat)",
     extensions: &["rz", "hbook", "dat"],
     is_text: false,
@@ -4316,7 +4433,7 @@ pub(crate) static CERN_ZEBRA_RZ: TypeInfo = TypeInfo {
 pub(crate) static CESIUM_B3DM: TypeInfo = TypeInfo {
     label: "cesium_b3dm",
     mime_type: "model/gltf-binary",
-    group: "geometry",
+    group: "image",
     description: "Cesium OGC 3D Tiles Batched 3D Model (.b3dm)",
     extensions: &["b3dm"],
     is_text: false,
@@ -4329,7 +4446,7 @@ pub(crate) static CESIUM_B3DM: TypeInfo = TypeInfo {
 pub(crate) static CESIUM_GEOM: TypeInfo = TypeInfo {
     label: "cesium_geom",
     mime_type: "application/x-cesium-geom",
-    group: "geometry",
+    group: "image",
     description: "Cesium 3D Tiles Geometry Tile (.geom)",
     extensions: &["geom"],
     is_text: false,
@@ -4355,7 +4472,7 @@ pub(crate) static CFL3: TypeInfo = TypeInfo {
 pub(crate) static CHAPS_TIMETABLE_TT: TypeInfo = TypeInfo {
     label: "chaps_timetable_tt",
     mime_type: "application/x-chaps-timetable-tt",
-    group: "database",
+    group: "application",
     description: "CHAPS TimeTable Version 004 Transit Schedule Database (.tt)",
     extensions: &["tt"],
     is_text: false,
@@ -4394,7 +4511,7 @@ pub(crate) static CHEMSTATION_GAS_CHROMATOGRAPHY_MASS_MS: TypeInfo = TypeInfo {
 pub(crate) static CHESSBASE_TREE_CTB: TypeInfo = TypeInfo {
     label: "chessbase_tree_ctb",
     mime_type: "application/x-chessbase-tree-ctb",
-    group: "database",
+    group: "application",
     description: "ChessBase Opening Book Tree Table (.ctb)",
     extensions: &["ctb"],
     is_text: false,
@@ -4433,7 +4550,7 @@ pub(crate) static CHM: TypeInfo = TypeInfo {
 pub(crate) static CHROME_BDIC: TypeInfo = TypeInfo {
     label: "chrome_bdic",
     mime_type: "application/x-chrome-bdic",
-    group: "database",
+    group: "application",
     description: "Google Chrome Compiled Hunspell Spellcheck Dictionary (.bdic)",
     extensions: &["bdic"],
     is_text: false,
@@ -4446,7 +4563,7 @@ pub(crate) static CHROME_BDIC: TypeInfo = TypeInfo {
 pub(crate) static CHROME_CACHE_BLOCKFILE: TypeInfo = TypeInfo {
     label: "chrome_cache_blockfile",
     mime_type: "application/x-chromium-cache-blockfile",
-    group: "database",
+    group: "application",
     description: "Google Chromium Disk Cache v2 Blockfile (data_0..data_3)",
     extensions: &["data_3"],
     is_text: false,
@@ -4459,7 +4576,7 @@ pub(crate) static CHROME_CACHE_BLOCKFILE: TypeInfo = TypeInfo {
 pub(crate) static CHROME_SIMPLE_CACHE: TypeInfo = TypeInfo {
     label: "chrome_simple_cache",
     mime_type: "application/x-chromium-simple-cache",
-    group: "database",
+    group: "application",
     description: "Google Chromium Simple Cache Stream Entry (_0.._9)",
     extensions: &[],
     is_text: false,
@@ -4485,7 +4602,7 @@ pub(crate) static CHROME_SNSS: TypeInfo = TypeInfo {
 pub(crate) static CHROME_V4STORE: TypeInfo = TypeInfo {
     label: "chrome_v4store",
     mime_type: "application/x-chrome-safebrowsing-store",
-    group: "database",
+    group: "application",
     description: "Google Chrome Safe Browsing V4 Store (.store, 0x600D71FE)",
     extensions: &["store"],
     is_text: false,
@@ -4498,7 +4615,7 @@ pub(crate) static CHROME_V4STORE: TypeInfo = TypeInfo {
 pub(crate) static CHROME_VLNK: TypeInfo = TypeInfo {
     label: "chrome_vlnk",
     mime_type: "application/x-chrome-visited-links",
-    group: "database",
+    group: "application",
     description: "Google Chrome / Chromium Visited Links History (VLnk)",
     extensions: &["vlnk"],
     is_text: false,
@@ -4540,6 +4657,19 @@ pub(crate) static CHROMEOS_VBOOT: TypeInfo = TypeInfo {
     group: "application",
     description: "Google ChromeOS Verified Boot Keyblock (CHROMEOS)",
     extensions: &["keyblock"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static CHROMIUM_PAK: TypeInfo = TypeInfo {
+    label: "chromium_pak",
+    mime_type: "application/x-chromium-pak",
+    group: "application",
+    description: "Chromium resource pack",
+    extensions: &["pak"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -4589,7 +4719,7 @@ pub(crate) static CIGAMES_DPK4: TypeInfo = TypeInfo {
 pub(crate) static CINEMA4D: TypeInfo = TypeInfo {
     label: "cinema4d",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "Cinema 4D scene",
     extensions: &["c4d"],
     is_text: false,
@@ -4654,7 +4784,7 @@ pub(crate) static CLARION_HLP: TypeInfo = TypeInfo {
 pub(crate) static CLARION_MEM: TypeInfo = TypeInfo {
     label: "clarion_mem",
     mime_type: "application/x-clarion-mem",
-    group: "database",
+    group: "application",
     description: "Barrington Systems Clarion for DOS Memo File (.mem)",
     extensions: &["mem"],
     is_text: false,
@@ -4719,7 +4849,7 @@ pub(crate) static CLIP_STUDIO_PAINT: TypeInfo = TypeInfo {
 pub(crate) static CLIPPER_NTX: TypeInfo = TypeInfo {
     label: "clipper_ntx",
     mime_type: "application/x-clipper-ntx",
-    group: "database",
+    group: "application",
     description: "Nantucket / CA-Clipper NTX Database Index (.ntx, 1987) Nantucket / Computer Associates",
     extensions: &["ntx"],
     is_text: false,
@@ -4862,7 +4992,7 @@ pub(crate) static COKTEL_STK2: TypeInfo = TypeInfo {
 pub(crate) static COLLADA: TypeInfo = TypeInfo {
     label: "collada",
     mime_type: "model/vnd.collada+xml",
-    group: "geometry",
+    group: "image",
     description: "COLLADA digital asset",
     extensions: &["dae"],
     is_text: true,
@@ -4927,7 +5057,7 @@ pub(crate) static COMPOSER_667: TypeInfo = TypeInfo {
 pub(crate) static CONS_DICT_NX2: TypeInfo = TypeInfo {
     label: "cons_dict_nx2",
     mime_type: "application/x-cons-dict-nx2",
-    group: "database",
+    group: "application",
     description: "CONS+ DICT(HUGE) Dictionary Database (.nx2)",
     extensions: &["nx2"],
     is_text: false,
@@ -4940,7 +5070,7 @@ pub(crate) static CONS_DICT_NX2: TypeInfo = TypeInfo {
 pub(crate) static CONSULTANTPLUS_DT5: TypeInfo = TypeInfo {
     label: "consultantplus_dt5",
     mime_type: "application/x-consultantplus-dt5",
-    group: "database",
+    group: "application",
     description: "ConsultantPlus Information Bank Database (.dt5)",
     extensions: &["dt5"],
     is_text: false,
@@ -5044,7 +5174,7 @@ pub(crate) static CPX: TypeInfo = TypeInfo {
 pub(crate) static CRAM: TypeInfo = TypeInfo {
     label: "cram",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "CRAM alignment",
     extensions: &["cram"],
     is_text: false,
@@ -5135,7 +5265,7 @@ pub(crate) static CRIWARE_AWB: TypeInfo = TypeInfo {
 pub(crate) static CRT: TypeInfo = TypeInfo {
     label: "crt",
     mime_type: "application/x-x509-ca-cert",
-    group: "text",
+    group: "application",
     description: "Certificates (binary format)",
     extensions: &["der", "cer", "crt"],
     is_text: false,
@@ -5382,7 +5512,7 @@ pub(crate) static CSV: TypeInfo = TypeInfo {
 pub(crate) static CTM2_MAP: TypeInfo = TypeInfo {
     label: "ctm2_map",
     mime_type: "application/x-ctm2-map",
-    group: "geometry",
+    group: "image",
     description: "CTM v2 Tile Map (.ctm)",
     extensions: &["ctm"],
     is_text: false,
@@ -5577,7 +5707,7 @@ pub(crate) static CZ_HELP: TypeInfo = TypeInfo {
 pub(crate) static D3D_INDEX_BUFFER_IB: TypeInfo = TypeInfo {
     label: "d3d_index_buffer_ib",
     mime_type: "application/x-d3d-index-buffer-ib",
-    group: "geometry",
+    group: "image",
     description: "Direct3D 32-Bit Triangle Mesh Index Buffer (.ib)",
     extensions: &["ib"],
     is_text: false,
@@ -5707,7 +5837,7 @@ pub(crate) static DART_DSK: TypeInfo = TypeInfo {
 pub(crate) static DATABENTO_DBN: TypeInfo = TypeInfo {
     label: "databento_dbn",
     mime_type: "application/x-databento-dbn",
-    group: "database",
+    group: "application",
     description: "Databento Binary Encoding Market Data Stream (.dbn)",
     extensions: &["dbn"],
     is_text: false,
@@ -5798,7 +5928,7 @@ pub(crate) static DB2: TypeInfo = TypeInfo {
 pub(crate) static DBASE: TypeInfo = TypeInfo {
     label: "dbase",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "dBASE / FoxPro table",
     extensions: &["dbf"],
     is_text: false,
@@ -5811,7 +5941,7 @@ pub(crate) static DBASE: TypeInfo = TypeInfo {
 pub(crate) static DBASE_LBL: TypeInfo = TypeInfo {
     label: "dbase_lbl",
     mime_type: "application/x-dbase-lbl",
-    group: "database",
+    group: "application",
     description: "Ashton-Tate dBASE IV Label / Report Design File (.lbl)",
     extensions: &["lbl"],
     is_text: false,
@@ -5863,7 +5993,7 @@ pub(crate) static DCA: TypeInfo = TypeInfo {
 pub(crate) static DCS_WORLD_EDM: TypeInfo = TypeInfo {
     label: "dcs_world_edm",
     mime_type: "application/x-dcs-world-edm",
-    group: "geometry",
+    group: "image",
     description: "DCS World / Eagle Dynamics 3D Model (.edm)",
     extensions: &["edm"],
     is_text: false,
@@ -5879,6 +6009,19 @@ pub(crate) static DDI1_BGRA: TypeInfo = TypeInfo {
     group: "image",
     description: "DDI1 Uncompressed 32-Bit BGRA Bitmap (.bgra)",
     extensions: &["bgra"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static DDS: TypeInfo = TypeInfo {
+    label: "dds",
+    mime_type: "image/vnd.ms-dds",
+    group: "image",
+    description: "DirectDraw Surface texture",
+    extensions: &["dds"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -5993,7 +6136,7 @@ pub(crate) static DELPHI_CARD_PUBLISHER_LCP: TypeInfo = TypeInfo {
 pub(crate) static DELPHI_CDS: TypeInfo = TypeInfo {
     label: "delphi_cds",
     mime_type: "application/x-delphi-cds",
-    group: "database",
+    group: "application",
     description: "Borland / Embarcadero Delphi ClientDataSet Binary Packet (.cds / .rds, MIDAS)",
     extensions: &["cds", "rds"],
     is_text: false,
@@ -6120,6 +6263,19 @@ pub(crate) static DEX: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
+pub(crate) static DFM: TypeInfo = TypeInfo {
+    label: "dfm",
+    mime_type: "application/x-delphi-form",
+    group: "application",
+    description: "Delphi binary form resource",
+    extensions: &["dfm", "fmx", "xfm"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static DG_NOVA_RB: TypeInfo = TypeInfo {
     label: "dg_nova_rb",
     mime_type: "application/x-dg-nova-rb",
@@ -6162,7 +6318,7 @@ pub(crate) static DICOM: TypeInfo = TypeInfo {
 pub(crate) static DIESEL_GAI: TypeInfo = TypeInfo {
     label: "diesel_gai",
     mime_type: "application/x-diesel-gai",
-    group: "geometry",
+    group: "image",
     description: "Grin / Overkill Diesel Engine Skeletal Animation (.gai)",
     extensions: &["gai"],
     is_text: false,
@@ -6578,7 +6734,7 @@ pub(crate) static DOS_HAYES_MDM: TypeInfo = TypeInfo {
 pub(crate) static DOSMBR: TypeInfo = TypeInfo {
     label: "dosmbr",
     mime_type: "application/octet-stream",
-    group: "unknown",
+    group: "executable",
     description: "Master boot record",
     extensions: &[],
     is_text: false,
@@ -6747,7 +6903,7 @@ pub(crate) static DSS_DREAMSTATION: TypeInfo = TypeInfo {
 pub(crate) static DSSTORE: TypeInfo = TypeInfo {
     label: "dsstore",
     mime_type: "application/octet-stream",
-    group: "unknown",
+    group: "application",
     description: "Application Desktop Services Store",
     extensions: &[],
     is_text: false,
@@ -6786,7 +6942,7 @@ pub(crate) static DTB: TypeInfo = TypeInfo {
 pub(crate) static DTCH_CHART: TypeInfo = TypeInfo {
     label: "dtch_chart",
     mime_type: "application/x-dtch-chart",
-    group: "database",
+    group: "application",
     description: "DTCH Song Chart Database (.dtc)",
     extensions: &["dtc"],
     is_text: false,
@@ -6812,7 +6968,7 @@ pub(crate) static DTM: TypeInfo = TypeInfo {
 pub(crate) static DUCKDB: TypeInfo = TypeInfo {
     label: "duckdb",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "DuckDB database",
     extensions: &["duckdb"],
     is_text: false,
@@ -6900,6 +7056,19 @@ pub(crate) static DXA: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static DXBC: TypeInfo = TypeInfo {
+    label: "dxbc",
+    mime_type: "application/x-dxbc",
+    group: "executable",
+    description: "DirectX shader container",
+    extensions: &["dxbc", "dxil", "cso", "fxc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static DXF: TypeInfo = TypeInfo {
     label: "dxf",
     mime_type: "image/vnd.dxf",
@@ -6968,7 +7137,7 @@ pub(crate) static EA_BNK: TypeInfo = TypeInfo {
 pub(crate) static EA_EBO: TypeInfo = TypeInfo {
     label: "ea_ebo",
     mime_type: "application/x-ea-ebo",
-    group: "geometry",
+    group: "image",
     description: "Electronic Arts Sports EBO 3D Stadium/Player Mesh (.ebo, 2002) EA Sports",
     extensions: &["ebo"],
     is_text: false,
@@ -7098,7 +7267,7 @@ pub(crate) static ECW: TypeInfo = TypeInfo {
 pub(crate) static EDF_MESH: TypeInfo = TypeInfo {
     label: "edf_mesh",
     mime_type: "application/x-edf-mesh",
-    group: "geometry",
+    group: "image",
     description: "PiBoSo Engine 3D Model (.edf)",
     extensions: &["edf"],
     is_text: false,
@@ -7191,7 +7360,7 @@ pub(crate) static ELIXIR: TypeInfo = TypeInfo {
     mime_type: "text/plain",
     group: "code",
     description: "Elixir script",
-    extensions: &["exs"],
+    extensions: &["ex", "exs"],
     is_text: true,
     in_heuristics: false,
     in_resolvers: false,
@@ -7214,8 +7383,8 @@ pub(crate) static EMD: TypeInfo = TypeInfo {
 
 pub(crate) static EMF: TypeInfo = TypeInfo {
     label: "emf",
-    mime_type: "application/octet-stream",
-    group: "application",
+    mime_type: "image/emf",
+    group: "image",
     description: "Windows Enhanced Metafile image data",
     extensions: &["emf"],
     is_text: false,
@@ -7449,7 +7618,7 @@ pub(crate) static EPD: TypeInfo = TypeInfo {
 pub(crate) static EPLAN_EOX_DB: TypeInfo = TypeInfo {
     label: "eplan_eox_db",
     mime_type: "application/x-eplan-eox-db",
-    group: "database",
+    group: "application",
     description: "EPLAN Electric P8 / EEC Engineering Object Database (.eox)",
     extensions: &["eox"],
     is_text: false,
@@ -7462,7 +7631,7 @@ pub(crate) static EPLAN_EOX_DB: TypeInfo = TypeInfo {
 pub(crate) static EPLYBNDS_MODEL: TypeInfo = TypeInfo {
     label: "eplybnds_model",
     mime_type: "model/x-eplybnds",
-    group: "geometry",
+    group: "image",
     description: "EPLYBNDS 3D Polygon Bounding Model (EPLYBNDS)",
     extensions: &[],
     is_text: false,
@@ -7540,8 +7709,8 @@ pub(crate) static ERLANG: TypeInfo = TypeInfo {
 pub(crate) static ESE: TypeInfo = TypeInfo {
     label: "ese",
     mime_type: "application/x-ms-ese",
-    group: "unknown",
-    description: "ESE Db",
+    group: "application",
+    description: "Microsoft ESE database",
     extensions: &["dat"],
     is_text: false,
     in_heuristics: false,
@@ -7566,7 +7735,7 @@ pub(crate) static ESP_PARTTABLE: TypeInfo = TypeInfo {
 pub(crate) static ETHEREUM_ERA1: TypeInfo = TypeInfo {
     label: "ethereum_era1",
     mime_type: "application/x-ethereum-era1",
-    group: "database",
+    group: "application",
     description: "Ethereum Era1 / Era / E2Store Historical Block Archive (.era1 / .era / .e2s)",
     extensions: &["era1", "era", "e2s"],
     is_text: false,
@@ -7748,7 +7917,7 @@ pub(crate) static EZART: TypeInfo = TypeInfo {
 pub(crate) static EZNEC_EZ: TypeInfo = TypeInfo {
     label: "eznec_ez",
     mime_type: "application/x-eznec-ez",
-    group: "geometry",
+    group: "image",
     description: "EZNEC Antenna Modeling Description (.ez, Roy Lewallen W7EL)",
     extensions: &["ez"],
     is_text: false,
@@ -7774,7 +7943,7 @@ pub(crate) static FABYLON: TypeInfo = TypeInfo {
 pub(crate) static FACEGEN_TRI: TypeInfo = TypeInfo {
     label: "facegen_tri",
     mime_type: "application/x-facegen-tri",
-    group: "geometry",
+    group: "image",
     description: "Singular Inversions FaceGen / Creation Engine TRI Head Morph Mesh (.tri, 2003) Singular Inversions",
     extensions: &["tri"],
     is_text: false,
@@ -7800,7 +7969,7 @@ pub(crate) static FAIRYGUI_FUI: TypeInfo = TypeInfo {
 pub(crate) static FALCOM_MI: TypeInfo = TypeInfo {
     label: "falcom_mi",
     mime_type: "application/x-falcom-mi",
-    group: "geometry",
+    group: "image",
     description: "Nihon Falcom Trails / Kuro Engine Binary JSON Model Info (.mi)",
     extensions: &["mi"],
     is_text: false,
@@ -7930,7 +8099,7 @@ pub(crate) static FBCHUNKS_NGP: TypeInfo = TypeInfo {
 pub(crate) static FBS_TIMETABLE_FPL: TypeInfo = TypeInfo {
     label: "fbs_timetable_fpl",
     mime_type: "application/x-fbs-timetable-fpl",
-    group: "database",
+    group: "application",
     description: "iRFP FBS Railway Timetable (.fpl)",
     extensions: &["fpl"],
     is_text: false,
@@ -7943,7 +8112,7 @@ pub(crate) static FBS_TIMETABLE_FPL: TypeInfo = TypeInfo {
 pub(crate) static FBX: TypeInfo = TypeInfo {
     label: "fbx",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "Autodesk FBX",
     extensions: &["fbx"],
     is_text: false,
@@ -8034,7 +8203,7 @@ pub(crate) static FIGMA_FIG: TypeInfo = TypeInfo {
 pub(crate) static FILAMENT_FILAMAT: TypeInfo = TypeInfo {
     label: "filament_filamat",
     mime_type: "application/x-filament-material",
-    group: "geometry",
+    group: "image",
     description: "Google Filament Compiled Material Package (.filamat)",
     extensions: &["filamat"],
     is_text: false,
@@ -8047,7 +8216,7 @@ pub(crate) static FILAMENT_FILAMAT: TypeInfo = TypeInfo {
 pub(crate) static FILEMAKER: TypeInfo = TypeInfo {
     label: "filemaker",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "FileMaker database",
     extensions: &["fmp12", "fp7"],
     is_text: false,
@@ -8111,8 +8280,8 @@ pub(crate) static FIT: TypeInfo = TypeInfo {
 
 pub(crate) static FITS: TypeInfo = TypeInfo {
     label: "fits",
-    mime_type: "application/octet-stream",
-    group: "scientific",
+    mime_type: "application/fits",
+    group: "application",
     description: "FITS astronomy data",
     extensions: &["fit", "fits", "fts"],
     is_text: false,
@@ -8164,7 +8333,7 @@ pub(crate) static FLASH_SOL: TypeInfo = TypeInfo {
 pub(crate) static FLATGEOBUF: TypeInfo = TypeInfo {
     label: "flatgeobuf",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "FlatGeobuf",
     extensions: &["fgb"],
     is_text: false,
@@ -8190,7 +8359,7 @@ pub(crate) static FLATPAK_BUNDLE: TypeInfo = TypeInfo {
 pub(crate) static FLIGHTSIM_NAME_AIR: TypeInfo = TypeInfo {
     label: "flightsim_name_air",
     mime_type: "application/x-flightsim-name-air",
-    group: "geometry",
+    group: "image",
     description: "Flight Simulator Tagged Aircraft Descriptor (.air)",
     extensions: &["air"],
     is_text: false,
@@ -8242,7 +8411,7 @@ pub(crate) static FLOG: TypeInfo = TypeInfo {
 pub(crate) static FLUENT_INTERP_IP: TypeInfo = TypeInfo {
     label: "fluent_interp_ip",
     mime_type: "application/x-fluent-interp-ip",
-    group: "geometry",
+    group: "image",
     description: "ANSYS Fluent Interpolation Field Data (.ip)",
     extensions: &["ip"],
     is_text: false,
@@ -8411,7 +8580,7 @@ pub(crate) static FOURDOS_HELP: TypeInfo = TypeInfo {
 pub(crate) static FOXPRO_FORM_SCT: TypeInfo = TypeInfo {
     label: "foxpro_form_sct",
     mime_type: "application/x-foxpro-form-sct",
-    group: "database",
+    group: "application",
     description: "Microsoft Visual FoxPro 3.0 Form/Class Memo (.sct / .vct)",
     extensions: &["sct", "vct"],
     is_text: false,
@@ -8453,6 +8622,19 @@ pub(crate) static FREEBASIC_HF: TypeInfo = TypeInfo {
     group: "document",
     description: "Borland Turbo Vision / FreeVision Compiled Help File (.hlp / .hf, 1990) Borland",
     extensions: &["hlp", "hf"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static FREEDESKTOP_MIME_MAGIC: TypeInfo = TypeInfo {
+    label: "freedesktop_mime_magic",
+    mime_type: "application/x-freedesktop-mime-magic",
+    group: "application",
+    description: "Freedesktop shared MIME magic rules",
+    extensions: &["magic"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -8502,7 +8684,7 @@ pub(crate) static FROMSOFT_DCX: TypeInfo = TypeInfo {
 pub(crate) static FROMSOFT_FLVER: TypeInfo = TypeInfo {
     label: "fromsoft_flver",
     mime_type: "model/x-fromsoft-flver",
-    group: "geometry",
+    group: "image",
     description: "FromSoftware FLVER 3D Model (.flver, 2009) FromSoftware",
     extensions: &["flver"],
     is_text: false,
@@ -8515,7 +8697,7 @@ pub(crate) static FROMSOFT_FLVER: TypeInfo = TypeInfo {
 pub(crate) static FROMSOFT_TAE: TypeInfo = TypeInfo {
     label: "fromsoft_tae",
     mime_type: "application/x-fromsoft-tae",
-    group: "geometry",
+    group: "image",
     description: "FromSoftware TimeAct Animation Event Table (.tae, 2009) FromSoftware",
     extensions: &["tae"],
     is_text: false,
@@ -8853,7 +9035,7 @@ pub(crate) static GENH: TypeInfo = TypeInfo {
 pub(crate) static GEO_GTX: TypeInfo = TypeInfo {
     label: "geo_gtx",
     mime_type: "application/x-geo-gtx",
-    group: "geometry",
+    group: "image",
     description: "GEO 3D Voxel Chunk (.gtx)",
     extensions: &["gtx"],
     is_text: false,
@@ -8866,7 +9048,7 @@ pub(crate) static GEO_GTX: TypeInfo = TypeInfo {
 pub(crate) static GEOJSON: TypeInfo = TypeInfo {
     label: "geojson",
     mime_type: "application/geo+json",
-    group: "gis",
+    group: "application",
     description: "GeoJSON",
     extensions: &["geojson"],
     is_text: true,
@@ -8879,7 +9061,7 @@ pub(crate) static GEOJSON: TypeInfo = TypeInfo {
 pub(crate) static GEOPACKAGE: TypeInfo = TypeInfo {
     label: "geopackage",
     mime_type: "application/geopackage+sqlite3",
-    group: "gis",
+    group: "application",
     description: "OGC GeoPackage",
     extensions: &["gpkg"],
     is_text: false,
@@ -8944,7 +9126,7 @@ pub(crate) static GGML: TypeInfo = TypeInfo {
 pub(crate) static GGUF: TypeInfo = TypeInfo {
     label: "gguf",
     mime_type: "application/octet-stream",
-    group: "model",
+    group: "application",
     description: "GGUF",
     extensions: &["gguf"],
     is_text: false,
@@ -8970,7 +9152,7 @@ pub(crate) static GHC_HI: TypeInfo = TypeInfo {
 pub(crate) static GHIDRA_BF: TypeInfo = TypeInfo {
     label: "ghidra_bf",
     mime_type: "application/x-ghidra-bf",
-    group: "database",
+    group: "application",
     description: "NSA Ghidra Unpacked Indexed BufferFile Database (.bf, /01*49,+)",
     extensions: &["bf"],
     is_text: false,
@@ -9048,7 +9230,7 @@ pub(crate) static GIT_PACK_IDX: TypeInfo = TypeInfo {
 pub(crate) static GIT_PACK_REV: TypeInfo = TypeInfo {
     label: "git_pack_rev",
     mime_type: "application/x-git-pack-rev",
-    group: "database",
+    group: "application",
     description: "Git Packfile Reverse Index (.rev, 2021) Git Project",
     extensions: &["rev"],
     is_text: false,
@@ -9113,7 +9295,7 @@ pub(crate) static GLIDE_3DF: TypeInfo = TypeInfo {
 pub(crate) static GLTF: TypeInfo = TypeInfo {
     label: "gltf",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "glTF",
     extensions: &["glb", "gltf"],
     is_text: false,
@@ -9165,7 +9347,7 @@ pub(crate) static GMA: TypeInfo = TypeInfo {
 pub(crate) static GML: TypeInfo = TypeInfo {
     label: "gml",
     mime_type: "application/gml+xml",
-    group: "gis",
+    group: "application",
     description: "Geography Markup Language",
     extensions: &["gml"],
     is_text: true,
@@ -9334,7 +9516,7 @@ pub(crate) static GOLDSRC_WAD3: TypeInfo = TypeInfo {
 pub(crate) static GPG_TRUSTDB: TypeInfo = TypeInfo {
     label: "gpg_trustdb",
     mime_type: "application/x-gnupg-trustdb",
-    group: "database",
+    group: "application",
     description: "GNU Privacy Guard Key Trust Database (trustdb.gpg)",
     extensions: &["gpg"],
     is_text: false,
@@ -9359,11 +9541,11 @@ pub(crate) static GPO_REGISTRY_POL: TypeInfo = TypeInfo {
 
 pub(crate) static GPX: TypeInfo = TypeInfo {
     label: "gpx",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "XML document",
+    mime_type: "application/gpx+xml",
+    group: "application",
+    description: "GPS Exchange Format",
     extensions: &["gpx"],
-    is_text: false,
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -9412,7 +9594,7 @@ pub(crate) static GRAOUMF_GT2: TypeInfo = TypeInfo {
 pub(crate) static GRIB: TypeInfo = TypeInfo {
     label: "grib",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "GRIB meteorological data",
     extensions: &["grb", "grb2", "grib", "grib2"],
     is_text: false,
@@ -9438,7 +9620,7 @@ pub(crate) static GROOVY: TypeInfo = TypeInfo {
 pub(crate) static GSDD_GDD: TypeInfo = TypeInfo {
     label: "gsdd_gdd",
     mime_type: "application/x-gsdd-gdd",
-    group: "database",
+    group: "application",
     description: "GSDD Display Descriptor Database (.gdd)",
     extensions: &["gdd"],
     is_text: false,
@@ -9490,7 +9672,7 @@ pub(crate) static GT_GAME_SYSTEMS_DUX: TypeInfo = TypeInfo {
 pub(crate) static GTA_IFP: TypeInfo = TypeInfo {
     label: "gta_ifp",
     mime_type: "application/x-gta-ifp",
-    group: "geometry",
+    group: "image",
     description: "Rockstar Games GTA RenderWare Animation Package (.ifp, 2001) Rockstar Games",
     extensions: &["ifp"],
     is_text: false,
@@ -9594,7 +9776,7 @@ pub(crate) static H2: TypeInfo = TypeInfo {
 pub(crate) static H5: TypeInfo = TypeInfo {
     label: "h5",
     mime_type: "application/x-hdf5",
-    group: "archive",
+    group: "application",
     description: "Hierarchical Data Format v5",
     extensions: &["h5", "hdf5"],
     is_text: false,
@@ -9711,7 +9893,7 @@ pub(crate) static HASKELL: TypeInfo = TypeInfo {
 pub(crate) static HAVOK_HKX: TypeInfo = TypeInfo {
     label: "havok_hkx",
     mime_type: "application/x-havok-hkx",
-    group: "geometry",
+    group: "image",
     description: "Havok Physics / Animation Binary Tagfile & Packfile (.hkx / .hkt, 2004) Havok",
     extensions: &["hkx", "hkt"],
     is_text: false,
@@ -9737,7 +9919,7 @@ pub(crate) static HCL: TypeInfo = TypeInfo {
 pub(crate) static HDF4: TypeInfo = TypeInfo {
     label: "hdf4",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "HDF4",
     extensions: &["h4", "hdf"],
     is_text: false,
@@ -9802,7 +9984,7 @@ pub(crate) static HELIOS_SAVE: TypeInfo = TypeInfo {
 pub(crate) static HELPPC_INDEX: TypeInfo = TypeInfo {
     label: "helppc_index",
     mime_type: "application/x-helppc-index",
-    group: "database",
+    group: "application",
     description: "David Jurgens HelpPC Quick Reference Index (.ndx, 1991)",
     extensions: &["ndx"],
     is_text: false,
@@ -9893,8 +10075,8 @@ pub(crate) static HFE: TypeInfo = TypeInfo {
 pub(crate) static HFS: TypeInfo = TypeInfo {
     label: "hfs",
     mime_type: "application/x-hfs",
-    group: "unknown",
-    description: "hfs",
+    group: "archive",
+    description: "Apple HFS filesystem image",
     extensions: &["hfs"],
     is_text: false,
     in_heuristics: false,
@@ -9906,7 +10088,7 @@ pub(crate) static HFS: TypeInfo = TypeInfo {
 pub(crate) static HFST_OL_TRANSDUCER: TypeInfo = TypeInfo {
     label: "hfst_ol_transducer",
     mime_type: "application/x-hfst-ol-transducer",
-    group: "database",
+    group: "application",
     description: "Helsinki Finite-State Transducer Optimized Lookup (.hfstol)",
     extensions: &["hfstol"],
     is_text: false,
@@ -10075,7 +10257,7 @@ pub(crate) static HOMEWORLD_LIF: TypeInfo = TypeInfo {
 pub(crate) static HOMEWORLD_MEX: TypeInfo = TypeInfo {
     label: "homeworld_mex",
     mime_type: "model/x-homeworld-mex",
-    group: "geometry",
+    group: "image",
     description: "Relic Entertainment Homeworld Mesh Extension Data (.mex)",
     extensions: &["mex"],
     is_text: false,
@@ -10088,7 +10270,7 @@ pub(crate) static HOMEWORLD_MEX: TypeInfo = TypeInfo {
 pub(crate) static HOOPS_HSF: TypeInfo = TypeInfo {
     label: "hoops_hsf",
     mime_type: "model/x-hoops-hsf",
-    group: "geometry",
+    group: "image",
     description: "Tech Soft 3D HOOPS Stream File / SolidWorks eDrawings (.hsf / .easm)",
     extensions: &["hsf", "easm"],
     is_text: false,
@@ -10260,7 +10442,7 @@ pub(crate) static HTA: TypeInfo = TypeInfo {
     group: "code",
     description: "HTML Application",
     extensions: &["hta"],
-    is_text: false,
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -10309,9 +10491,9 @@ pub(crate) static HUAWEI_UPDATE_APP: TypeInfo = TypeInfo {
 pub(crate) static HVE: TypeInfo = TypeInfo {
     label: "hve",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "hve",
-    extensions: &[],
+    group: "application",
+    description: "Windows Registry hive",
+    extensions: &["hve"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -10361,7 +10543,7 @@ pub(crate) static HYPER_ARCHIVE: TypeInfo = TypeInfo {
 pub(crate) static HYPERPLANNING_HYP: TypeInfo = TypeInfo {
     label: "hyperplanning_hyp",
     mime_type: "application/x-hyperplanning-hyp",
-    group: "database",
+    group: "application",
     description: "Index Education HYPERPLANNING Schedule Database (.hyp)",
     extensions: &["hyp"],
     is_text: false,
@@ -10530,7 +10712,7 @@ pub(crate) static IBMPC_OVL: TypeInfo = TypeInfo {
 pub(crate) static IBUS_DICT: TypeInfo = TypeInfo {
     label: "ibus_dict",
     mime_type: "application/x-ibus-dict",
-    group: "database",
+    group: "application",
     description: "Red Hat IBus GVariant Emoji Dictionary (.dict)",
     extensions: &["dict"],
     is_text: false,
@@ -10543,7 +10725,7 @@ pub(crate) static IBUS_DICT: TypeInfo = TypeInfo {
 pub(crate) static ICC: TypeInfo = TypeInfo {
     label: "icc",
     mime_type: "application/vnd.iccprofile",
-    group: "unknown",
+    group: "application",
     description: "ICC profile",
     extensions: &["icc"],
     is_text: false,
@@ -10634,7 +10816,7 @@ pub(crate) static ID_TED5: TypeInfo = TypeInfo {
 pub(crate) static IDATIL: TypeInfo = TypeInfo {
     label: "idatil",
     mime_type: "application/x-ida-til",
-    group: "database",
+    group: "application",
     description: "Hex-Rays IDA Pro Type Information Library (.til)",
     extensions: &["til"],
     is_text: false,
@@ -10647,7 +10829,7 @@ pub(crate) static IDATIL: TypeInfo = TypeInfo {
 pub(crate) static IDB: TypeInfo = TypeInfo {
     label: "idb",
     mime_type: "application/x-ida-database",
-    group: "database",
+    group: "application",
     description: "Hex-Rays IDA Pro Disassembly Database (.idb / .i64)",
     extensions: &["idb", "i64"],
     is_text: false,
@@ -10660,7 +10842,7 @@ pub(crate) static IDB: TypeInfo = TypeInfo {
 pub(crate) static IDR_KB: TypeInfo = TypeInfo {
     label: "idr_kb",
     mime_type: "application/x-idr-kb",
-    group: "database",
+    group: "application",
     description: "Interactive Delphi Reconstructor Knowledge Base (.kb, 2009) crypto2011",
     extensions: &["kb"],
     is_text: false,
@@ -10673,7 +10855,7 @@ pub(crate) static IDR_KB: TypeInfo = TypeInfo {
 pub(crate) static IDSP_SPR: TypeInfo = TypeInfo {
     label: "idsp_spr",
     mime_type: "application/x-idsp-spr",
-    group: "geometry",
+    group: "image",
     description: "id Software Quake / Valve Half-Life IDSP 2D/3D Sprite (.spr, 1996) id Software / Valve",
     extensions: &["spr"],
     is_text: false,
@@ -10738,7 +10920,7 @@ pub(crate) static IGNOREFILE: TypeInfo = TypeInfo {
 pub(crate) static IGO_POI_KNS: TypeInfo = TypeInfo {
     label: "igo_poi_kns",
     mime_type: "application/x-igo-poi-kns",
-    group: "database",
+    group: "application",
     description: "NNG iGO Navigation KML POI Search Index (.kns)",
     extensions: &["kns"],
     is_text: false,
@@ -10777,7 +10959,7 @@ pub(crate) static ILBM: TypeInfo = TypeInfo {
 pub(crate) static ILLUSION_I3D: TypeInfo = TypeInfo {
     label: "illusion_i3d",
     mime_type: "model/x-illusion-i3d",
-    group: "geometry",
+    group: "image",
     description: "Illusion Softworks LS3D Engine 3D Model (.i3d, 2002) Illusion Softworks",
     extensions: &["i3d"],
     is_text: false,
@@ -10829,8 +11011,8 @@ pub(crate) static IMD: TypeInfo = TypeInfo {
 pub(crate) static IMG: TypeInfo = TypeInfo {
     label: "img",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "img",
+    group: "archive",
+    description: "FAT disk image",
     extensions: &["img"],
     is_text: false,
     in_heuristics: false,
@@ -10959,7 +11141,7 @@ pub(crate) static INFOGRAMES_INS: TypeInfo = TypeInfo {
 pub(crate) static INFOTRIEVE_TPX: TypeInfo = TypeInfo {
     label: "infotrieve_tpx",
     mime_type: "application/x-infotrieve-tpx",
-    group: "database",
+    group: "application",
     description: "INFOTrieve Technologies TPX Record (.tpx, INFOTrieve Technologies)",
     extensions: &["tpx"],
     is_text: false,
@@ -10985,7 +11167,7 @@ pub(crate) static INI: TypeInfo = TypeInfo {
 pub(crate) static INMAGIC_DBTEXT: TypeInfo = TypeInfo {
     label: "inmagic_dbtext",
     mime_type: "application/x-inmagic-dbtextworks",
-    group: "database",
+    group: "application",
     description: "Inmagic DB/TextWorks Database File (.dbs / .btx / .tba / .ixl)",
     extensions: &["dbs", "btx", "tba", "ixl"],
     is_text: false,
@@ -11011,7 +11193,7 @@ pub(crate) static INNO_SETUP: TypeInfo = TypeInfo {
 pub(crate) static INNODB_TABLESPACE: TypeInfo = TypeInfo {
     label: "innodb_tablespace",
     mime_type: "application/x-innodb-tablespace",
-    group: "database",
+    group: "application",
     description: "MySQL / MariaDB InnoDB Tablespace (.ibd / ibdata1)",
     extensions: &["ibd"],
     is_text: false,
@@ -11258,9 +11440,22 @@ pub(crate) static ION_PML_DGM: TypeInfo = TypeInfo {
 pub(crate) static IOSAPP: TypeInfo = TypeInfo {
     label: "iosapp",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "iosapp",
-    extensions: &[],
+    group: "executable",
+    description: "iOS app package",
+    extensions: &["ipa"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static IPS_PATCH: TypeInfo = TypeInfo {
+    label: "ips_patch",
+    mime_type: "application/x-ips-patch",
+    group: "application",
+    description: "International Patching System binary patch",
+    extensions: &["ips", "ebp"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -11453,7 +11648,7 @@ pub(crate) static IWLWIFI_UCODE: TypeInfo = TypeInfo {
 pub(crate) static IX_INDEX: TypeInfo = TypeInfo {
     label: "ix_index",
     mime_type: "application/x-ix-index",
-    group: "database",
+    group: "application",
     description: "IX Binary Database Index (.ix)",
     extensions: &["ix"],
     is_text: false,
@@ -11479,7 +11674,7 @@ pub(crate) static IXALANCE_IXS: TypeInfo = TypeInfo {
 pub(crate) static J3D: TypeInfo = TypeInfo {
     label: "j3d",
     mime_type: "model/x-nintendo-j3d",
-    group: "geometry",
+    group: "image",
     description: "Nintendo GameCube / Wii JSystem 3D Model / Animation (.bmd / .bdl / .bck / .btk / .brk)",
     extensions: &["bmd", "bdl", "bck", "btk", "brk"],
     is_text: false,
@@ -11492,7 +11687,7 @@ pub(crate) static J3D: TypeInfo = TypeInfo {
 pub(crate) static JACKHAMMER_JMF: TypeInfo = TypeInfo {
     label: "jackhammer_jmf",
     mime_type: "application/x-jackhammer-jmf",
-    group: "geometry",
+    group: "image",
     description: "J.A.C.K. / Jackhammer Binary Map (.jmf, 2006) Jackhammer team / Chain Studios",
     extensions: &["jmf"],
     is_text: false,
@@ -11564,6 +11759,19 @@ pub(crate) static JAVA: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static JAVA_PACK200: TypeInfo = TypeInfo {
+    label: "java_pack200",
+    mime_type: "application/x-java-pack200",
+    group: "archive",
+    description: "Java Pack200 compressed JAR archive",
+    extensions: &["pack"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -11661,7 +11869,7 @@ pub(crate) static JEROEN_TEL_JT: TypeInfo = TypeInfo {
 pub(crate) static JETBRAINS_PHM_AT: TypeInfo = TypeInfo {
     label: "jetbrains_phm_at",
     mime_type: "application/x-jetbrains-phm",
-    group: "database",
+    group: "application",
     description: "JetBrains IntelliJ / Kotlin PersistentHashMap Value Storage (.values.at)",
     extensions: &["values"],
     is_text: false,
@@ -11792,7 +12000,7 @@ pub(crate) static JP2: TypeInfo = TypeInfo {
     label: "jp2",
     mime_type: "image/jpeg2000",
     group: "image",
-    description: "jpeg2000",
+    description: "JPEG 2000 image",
     extensions: &["jp2"],
     is_text: false,
     in_heuristics: false,
@@ -11944,6 +12152,19 @@ pub(crate) static JUMBF_C2PA: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static JUMPLIST: TypeInfo = TypeInfo {
+    label: "jumplist",
+    mime_type: "application/x-windows-jump-list",
+    group: "application",
+    description: "Windows Jump List",
+    extensions: &["customDestinations-ms", "automaticDestinations-ms"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static JVC_EVERIO_MOI: TypeInfo = TypeInfo {
     label: "jvc_everio_moi",
     mime_type: "application/x-jvc-moi",
@@ -12051,7 +12272,7 @@ pub(crate) static KDE_KWALLET: TypeInfo = TypeInfo {
 pub(crate) static KEEPASS: TypeInfo = TypeInfo {
     label: "keepass",
     mime_type: "application/x-keepass2",
-    group: "database",
+    group: "application",
     description: "KeePass Password Safe Encrypted Database (.kdb / .kdbx)",
     extensions: &["kdb", "kdbx"],
     is_text: false,
@@ -12090,7 +12311,7 @@ pub(crate) static KENS_DIGITAL_KDM: TypeInfo = TypeInfo {
 pub(crate) static KERAS: TypeInfo = TypeInfo {
     label: "keras",
     mime_type: "application/octet-stream",
-    group: "model",
+    group: "application",
     description: "Keras model archive",
     extensions: &["keras"],
     is_text: false,
@@ -12168,7 +12389,7 @@ pub(crate) static KILL_LA_KILL_DGKP: TypeInfo = TypeInfo {
 pub(crate) static KINDLE_DRMION: TypeInfo = TypeInfo {
     label: "kindle_drmion",
     mime_type: "application/vnd.amazon.kfx-drm",
-    group: "database",
+    group: "application",
     description: "Amazon Kindle KFX DRM-Protected Ion Voucher (.kfx / .azw8, \\\\xEADRMION\\\\xEE)",
     extensions: &["kfx", "azw8"],
     is_text: false,
@@ -12181,7 +12402,7 @@ pub(crate) static KINDLE_DRMION: TypeInfo = TypeInfo {
 pub(crate) static KINDLE_KFX: TypeInfo = TypeInfo {
     label: "kindle_kfx",
     mime_type: "application/vnd.amazon.kfx",
-    group: "database",
+    group: "application",
     description: "Amazon Kindle Format 10 Container (.kfx, CONT)",
     extensions: &["kfx"],
     is_text: false,
@@ -12207,7 +12428,7 @@ pub(crate) static KLEI_KTEX: TypeInfo = TypeInfo {
 pub(crate) static KML: TypeInfo = TypeInfo {
     label: "kml",
     mime_type: "application/vnd.google-earth.kml+xml",
-    group: "gis",
+    group: "application",
     description: "Keyhole Markup Language",
     extensions: &["kml"],
     is_text: true,
@@ -12220,7 +12441,7 @@ pub(crate) static KML: TypeInfo = TypeInfo {
 pub(crate) static KMZ: TypeInfo = TypeInfo {
     label: "kmz",
     mime_type: "application/vnd.google-earth.kmz",
-    group: "gis",
+    group: "application",
     description: "Keyhole Markup Language archive",
     extensions: &["kmz"],
     is_text: false,
@@ -12337,7 +12558,7 @@ pub(crate) static KOHAN_SND: TypeInfo = TypeInfo {
 pub(crate) static KOMPAS_3D: TypeInfo = TypeInfo {
     label: "kompas_3d",
     mime_type: "application/x-kompas-3d",
-    group: "geometry",
+    group: "image",
     description: "ASCON KOMPAS-3D CAD Drawing / Fragment / Model (.cdw / .frw / .m3d)",
     extensions: &["cdw", "frw", "m3d"],
     is_text: false,
@@ -12441,7 +12662,7 @@ pub(crate) static KRYOFLUX_RAW: TypeInfo = TypeInfo {
 pub(crate) static KSP_MU: TypeInfo = TypeInfo {
     label: "ksp_mu",
     mime_type: "model/x-ksp-mu",
-    group: "geometry",
+    group: "image",
     description: "Squad Kerbal Space Program Part 3D Model (.mu)",
     extensions: &["mu"],
     is_text: false,
@@ -12480,7 +12701,7 @@ pub(crate) static KT: TypeInfo = TypeInfo {
 pub(crate) static KUDO_CATALOG_DB: TypeInfo = TypeInfo {
     label: "kudo_catalog_db",
     mime_type: "application/x-kudo-kdb",
-    group: "database",
+    group: "application",
     description: "Imspace Kudo Image Browser Catalog Database (.kdb, 1992) Imspace Systems",
     extensions: &["kdb"],
     is_text: false,
@@ -12493,7 +12714,7 @@ pub(crate) static KUDO_CATALOG_DB: TypeInfo = TypeInfo {
 pub(crate) static KUDO_HASH_INDEX: TypeInfo = TypeInfo {
     label: "kudo_hash_index",
     mime_type: "application/x-kudo-hsh",
-    group: "database",
+    group: "application",
     description: "Imspace Kudo Image Browser Hash Index (.hsh, 1992) Imspace Systems",
     extensions: &["hsh"],
     is_text: false,
@@ -12623,7 +12844,7 @@ pub(crate) static LARIAN_LSPK: TypeInfo = TypeInfo {
 pub(crate) static LAS: TypeInfo = TypeInfo {
     label: "las",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "LAS point cloud",
     extensions: &["las"],
     is_text: false,
@@ -12675,7 +12896,7 @@ pub(crate) static LAXITY_PT: TypeInfo = TypeInfo {
 pub(crate) static LAYAAIR_MESH_LM: TypeInfo = TypeInfo {
     label: "layaair_mesh_lm",
     mime_type: "model/x-layaair-lm",
-    group: "geometry",
+    group: "image",
     description: "LayaAir 3D Engine Binary Mesh (.lm)",
     extensions: &["lm"],
     is_text: false,
@@ -12714,7 +12935,7 @@ pub(crate) static LCIO_SIO: TypeInfo = TypeInfo {
 pub(crate) static LDB: TypeInfo = TypeInfo {
     label: "ldb",
     mime_type: "application/x-lcf-database",
-    group: "database",
+    group: "application",
     description: "ASCII / Enterbrain RPG Maker 2000 / 2003 LCF Database / Map / Save (.ldb / .lmt / .lmu / .lsd)",
     extensions: &["ldb", "lmt", "lmu", "lsd"],
     is_text: false,
@@ -12857,7 +13078,7 @@ pub(crate) static LEVELDB: TypeInfo = TypeInfo {
 pub(crate) static LFM2_LFMAT: TypeInfo = TypeInfo {
     label: "lfm2_lfmat",
     mime_type: "application/x-lfm2-lfmat",
-    group: "geometry",
+    group: "image",
     description: "LFM2 3D Material Definition (.lfmat)",
     extensions: &["lfmat"],
     is_text: false,
@@ -12883,7 +13104,7 @@ pub(crate) static LHA: TypeInfo = TypeInfo {
 pub(crate) static LIBGDX_G3DB: TypeInfo = TypeInfo {
     label: "libgdx_g3db",
     mime_type: "model/x-libgdx-g3db",
-    group: "geometry",
+    group: "image",
     description: "libGDX UBJSON Binary 3D Model (.g3db)",
     extensions: &["g3db"],
     is_text: false,
@@ -12909,7 +13130,7 @@ pub(crate) static LIBLZG: TypeInfo = TypeInfo {
 pub(crate) static LIGHTWAVE: TypeInfo = TypeInfo {
     label: "lightwave",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "LightWave object / scene",
     extensions: &["lwo", "lws"],
     is_text: false,
@@ -12922,7 +13143,7 @@ pub(crate) static LIGHTWAVE: TypeInfo = TypeInfo {
 pub(crate) static LINEAGE2_UNREAL_PKG: TypeInfo = TypeInfo {
     label: "lineage2_unreal_pkg",
     mime_type: "application/x-lineage2-unreal-pkg",
-    group: "geometry",
+    group: "image",
     description: "NCSoft Lineage II Encrypted Unreal Engine Package (Lineage2Ver, .usx / .ukx / .utx)",
     extensions: &["usx", "ukx", "utx"],
     is_text: false,
@@ -12935,7 +13156,7 @@ pub(crate) static LINEAGE2_UNREAL_PKG: TypeInfo = TypeInfo {
 pub(crate) static LINGEA_LLD: TypeInfo = TypeInfo {
     label: "lingea_lld",
     mime_type: "application/x-lingea-lld",
-    group: "database",
+    group: "application",
     description: "Lingea Lexicon Bilingual Dictionary Database (.lld, 2002) Lingea s.r.o.",
     extensions: &["lld"],
     is_text: false,
@@ -13052,7 +13273,7 @@ pub(crate) static LITTLEFS: TypeInfo = TypeInfo {
 pub(crate) static LIVE2D_CMO3: TypeInfo = TypeInfo {
     label: "live2d_cmo3",
     mime_type: "application/x-live2d-cmo3",
-    group: "geometry",
+    group: "image",
     description: "Live2D Cubism 3+ Editor Model Project (.cmo3 / .can3, 2017) Live2D",
     extensions: &["cmo3", "can3"],
     is_text: false,
@@ -13117,7 +13338,7 @@ pub(crate) static LLVM_PROFDATA: TypeInfo = TypeInfo {
 pub(crate) static LMDB: TypeInfo = TypeInfo {
     label: "lmdb",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "LMDB",
     extensions: &["mdb"],
     is_text: false,
@@ -13156,7 +13377,7 @@ pub(crate) static LOB_MULTIPAK: TypeInfo = TypeInfo {
 pub(crate) static LOCALE_STRNDX: TypeInfo = TypeInfo {
     label: "locale_strndx",
     mime_type: "application/x-locale-strndx",
-    group: "database",
+    group: "application",
     description: "Sequential Offset/Length Localization String Index (.strndx)",
     extensions: &["strndx"],
     is_text: false,
@@ -13247,7 +13468,7 @@ pub(crate) static LPAC: TypeInfo = TypeInfo {
 pub(crate) static LRZ: TypeInfo = TypeInfo {
     label: "lrz",
     mime_type: "application/x-lrzip",
-    group: "unknown",
+    group: "archive",
     description: "LRZip",
     extensions: &["lrz"],
     is_text: false,
@@ -13338,7 +13559,7 @@ pub(crate) static LUCASARTS_SOU: TypeInfo = TypeInfo {
 pub(crate) static LUCENE_SI: TypeInfo = TypeInfo {
     label: "lucene_si",
     mime_type: "application/x-lucene-codec",
-    group: "database",
+    group: "application",
     description: "Apache Lucene Codec Segment Index File (.si / .cfe / .cfs)",
     extensions: &["si", "cfe", "cfs"],
     is_text: false,
@@ -13494,9 +13715,9 @@ pub(crate) static LZSA: TypeInfo = TypeInfo {
 pub(crate) static LZX: TypeInfo = TypeInfo {
     label: "lzx",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "lzx",
-    extensions: &[],
+    group: "archive",
+    description: "LZX archive",
+    extensions: &["lzx"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -13611,8 +13832,8 @@ pub(crate) static MACWRITE2: TypeInfo = TypeInfo {
 pub(crate) static MAFF: TypeInfo = TypeInfo {
     label: "maff",
     mime_type: "application/x-maff",
-    group: "unknown",
-    description: "maff",
+    group: "archive",
+    description: "Mozilla Archive Format",
     extensions: &["maff"],
     is_text: false,
     in_heuristics: false,
@@ -13624,7 +13845,7 @@ pub(crate) static MAFF: TypeInfo = TypeInfo {
 pub(crate) static MAGICAVOXEL_VOX: TypeInfo = TypeInfo {
     label: "magicavoxel_vox",
     mime_type: "model/x-magicavoxel",
-    group: "geometry",
+    group: "image",
     description: "ephtracy MagicaVoxel 3D Voxel Model (.vox, VOX )",
     extensions: &["vox"],
     is_text: false,
@@ -13676,7 +13897,7 @@ pub(crate) static MAKEFILE: TypeInfo = TypeInfo {
 pub(crate) static MALCAT_CSIG: TypeInfo = TypeInfo {
     label: "malcat_csig",
     mime_type: "application/x-malcat-csig",
-    group: "database",
+    group: "application",
     description: "Malcat Constant & Kesakode Signature Database (.csig)",
     extensions: &["csig"],
     is_text: false,
@@ -13689,7 +13910,7 @@ pub(crate) static MALCAT_CSIG: TypeInfo = TypeInfo {
 pub(crate) static MANDELBULB3D_M3P: TypeInfo = TypeInfo {
     label: "mandelbulb3d_m3p",
     mime_type: "application/x-mandelbulb3d-m3p",
-    group: "geometry",
+    group: "image",
     description: "Mandelbulb 3D Fractal Parameter Preset (.m3p)",
     extensions: &["m3p"],
     is_text: false,
@@ -13714,11 +13935,11 @@ pub(crate) static MANUSCRIPT: TypeInfo = TypeInfo {
 
 pub(crate) static MAPINFO: TypeInfo = TypeInfo {
     label: "mapinfo",
-    mime_type: "application/octet-stream",
+    mime_type: "text/plain",
     group: "application",
     description: "MapInfo dataset",
     extensions: &["map", "mid", "mif", "tab"],
-    is_text: false,
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -13858,7 +14079,7 @@ pub(crate) static MASTER_TRACKS_MTS: TypeInfo = TypeInfo {
 pub(crate) static MASTERCAM_V9_MC9: TypeInfo = TypeInfo {
     label: "mastercam_v9_mc9",
     mime_type: "application/x-mastercam-v9-mc9",
-    group: "geometry",
+    group: "image",
     description: "CNC Software Mastercam v9 CAD/CAM Part (.mc9)",
     extensions: &["mc9"],
     is_text: false,
@@ -13884,7 +14105,7 @@ pub(crate) static MASTERTRACKER_MTR: TypeInfo = TypeInfo {
 pub(crate) static MAT: TypeInfo = TypeInfo {
     label: "mat",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "MATLAB MAT data",
     extensions: &["mat"],
     is_text: false,
@@ -13962,7 +14183,7 @@ pub(crate) static MBMS: TypeInfo = TypeInfo {
 pub(crate) static MBTILES: TypeInfo = TypeInfo {
     label: "mbtiles",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "MBTiles tile set",
     extensions: &["mbtiles"],
     is_text: false,
@@ -14040,7 +14261,7 @@ pub(crate) static MCUBOOT_IMG: TypeInfo = TypeInfo {
 pub(crate) static MD2: TypeInfo = TypeInfo {
     label: "md2",
     mime_type: "model/x-md2",
-    group: "geometry",
+    group: "image",
     description: "id Software Quake II 3D Model (.md2)",
     extensions: &["md2"],
     is_text: false,
@@ -14092,7 +14313,7 @@ pub(crate) static MDS: TypeInfo = TypeInfo {
 pub(crate) static MDXELM_G2P: TypeInfo = TypeInfo {
     label: "mdxelm_g2p",
     mime_type: "application/x-mdxelm-g2p",
-    group: "geometry",
+    group: "image",
     description: "MDXELM DTPS 3D Part Element (.g2p)",
     extensions: &["g2p"],
     is_text: false,
@@ -14248,7 +14469,7 @@ pub(crate) static MERCEDES_CFF: TypeInfo = TypeInfo {
 pub(crate) static METAKIT: TypeInfo = TypeInfo {
     label: "metakit",
     mime_type: "application/x-metakit",
-    group: "database",
+    group: "application",
     description: "Metakit v4 Database / Tcl Starkit (.mk4 / .kit, JL/LJ)",
     extensions: &["mk4", "kit"],
     is_text: false,
@@ -14300,7 +14521,7 @@ pub(crate) static METATRADER_EX5: TypeInfo = TypeInfo {
 pub(crate) static METATRADER_HC: TypeInfo = TypeInfo {
     label: "metatrader_hc",
     mime_type: "application/x-metatrader-hc",
-    group: "database",
+    group: "application",
     description: "MetaQuotes MetaTrader 5 History Cache (.hc)",
     extensions: &["hc"],
     is_text: false,
@@ -14391,7 +14612,7 @@ pub(crate) static MICROHOUSE_PROSEC_BIN: TypeInfo = TypeInfo {
 pub(crate) static MICROMERITICS_SUBSET: TypeInfo = TypeInfo {
     label: "micromeritics_subset",
     mime_type: "application/x-micromeritics-subset",
-    group: "database",
+    group: "application",
     description: "Micromeritics Instrument Subset Database (.smp / .mth / .anc) Micromeritics",
     extensions: &["smp", "mth", "anc"],
     is_text: false,
@@ -14547,7 +14768,7 @@ pub(crate) static MLAT_MAD: TypeInfo = TypeInfo {
 pub(crate) static MLOCATE_DB: TypeInfo = TypeInfo {
     label: "mlocate_db",
     mime_type: "application/x-mlocate-db",
-    group: "database",
+    group: "application",
     description: "Linux mlocate File System Index Database (mlocate.db)",
     extensions: &["db"],
     is_text: false,
@@ -14586,7 +14807,7 @@ pub(crate) static MMCMP: TypeInfo = TypeInfo {
 pub(crate) static MMD_PMD: TypeInfo = TypeInfo {
     label: "mmd_pmd",
     mime_type: "model/x-mmd-pmd",
-    group: "geometry",
+    group: "image",
     description: "MikuMikuDance Polygon Model Data (.pmd, 2008) Yu Higuchi",
     extensions: &["pmd"],
     is_text: false,
@@ -14599,7 +14820,7 @@ pub(crate) static MMD_PMD: TypeInfo = TypeInfo {
 pub(crate) static MMD_PMX: TypeInfo = TypeInfo {
     label: "mmd_pmx",
     mime_type: "model/x-mmd-pmx",
-    group: "geometry",
+    group: "image",
     description: "MikuMikuDance Polygon Model eXtended (.pmx, 2011) Yu Higuchi",
     extensions: &["pmx"],
     is_text: false,
@@ -14612,7 +14833,7 @@ pub(crate) static MMD_PMX: TypeInfo = TypeInfo {
 pub(crate) static MMD_VMD: TypeInfo = TypeInfo {
     label: "mmd_vmd",
     mime_type: "application/x-mmd-vmd",
-    group: "geometry",
+    group: "image",
     description: "MikuMikuDance Vocaloid Motion Data (.vmd, 2008) Yu Higuchi",
     extensions: &["vmd"],
     is_text: false,
@@ -14793,8 +15014,8 @@ pub(crate) static MOZLZ4: TypeInfo = TypeInfo {
 
 pub(crate) static MP2: TypeInfo = TypeInfo {
     label: "mp2",
-    mime_type: "application/octet-stream",
-    group: "unknown",
+    mime_type: "audio/mpeg",
+    group: "audio",
     description: "MP2 stream",
     extensions: &["mp2"],
     is_text: false,
@@ -14827,6 +15048,19 @@ pub(crate) static MP4: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static MPEGPS: TypeInfo = TypeInfo {
+    label: "mpegps",
+    mime_type: "video/mpeg",
+    group: "video",
+    description: "MPEG Program Stream",
+    extensions: &["mpg", "mpeg", "vob", "m2p", "m1v", "m2v"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -14911,7 +15145,7 @@ pub(crate) static MS_ADVISOR_HLP: TypeInfo = TypeInfo {
 pub(crate) static MS_ANSWER_WIZARD_AW: TypeInfo = TypeInfo {
     label: "ms_answer_wizard_aw",
     mime_type: "application/x-ms-answer-wizard-aw",
-    group: "database",
+    group: "application",
     description: "Microsoft Office Answer Wizard Database (.aw)",
     extensions: &["aw"],
     is_text: false,
@@ -15093,7 +15327,7 @@ pub(crate) static MSDOS_KEYBOARD_SYS: TypeInfo = TypeInfo {
 pub(crate) static MSFS_BGL: TypeInfo = TypeInfo {
     label: "msfs_bgl",
     mime_type: "application/x-msfs-bgl",
-    group: "database",
+    group: "application",
     description: "Microsoft Flight Simulator BGL Scenery Database (.bgl, 2003) Microsoft",
     extensions: &["bgl"],
     is_text: false,
@@ -15118,7 +15352,7 @@ pub(crate) static MSFS_SPB: TypeInfo = TypeInfo {
 
 pub(crate) static MSGPACK: TypeInfo = TypeInfo {
     label: "msgpack",
-    mime_type: "application/octet-stream",
+    mime_type: "application/vnd.msgpack",
     group: "application",
     description: "MessagePack",
     extensions: &["mpk", "msgpack"],
@@ -15197,8 +15431,8 @@ pub(crate) static MSSSCARD_AX_LOG: TypeInfo = TypeInfo {
 pub(crate) static MST: TypeInfo = TypeInfo {
     label: "mst",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "mst",
+    group: "archive",
+    description: "Microsoft Installer transform",
     extensions: &["mst"],
     is_text: false,
     in_heuristics: false,
@@ -15223,7 +15457,7 @@ pub(crate) static MSTOR_IBX: TypeInfo = TypeInfo {
 pub(crate) static MSTS_SIMIS: TypeInfo = TypeInfo {
     label: "msts_simis",
     mime_type: "application/x-msts-simis",
-    group: "database",
+    group: "application",
     description: "Microsoft Train Simulator Kuju SIMIS Binary Data (.s / .ace, SIMISA@F)",
     extensions: &["s", "ace"],
     is_text: false,
@@ -15249,7 +15483,7 @@ pub(crate) static MSVC_IFC: TypeInfo = TypeInfo {
 pub(crate) static MSVC_IPDB: TypeInfo = TypeInfo {
     label: "msvc_ipdb",
     mime_type: "application/x-msvc-ipdb",
-    group: "database",
+    group: "application",
     description: "Microsoft Visual C++ Incremental Linker Program Database (.ipdb)",
     extensions: &["ipdb"],
     is_text: false,
@@ -15262,7 +15496,7 @@ pub(crate) static MSVC_IPDB: TypeInfo = TypeInfo {
 pub(crate) static MSWORKS_WDB: TypeInfo = TypeInfo {
     label: "msworks_wdb",
     mime_type: "application/vnd.ms-works",
-    group: "database",
+    group: "application",
     description: "Microsoft Works Database v1-2 (.wdb / .bdb)",
     extensions: &["wdb", "bdb"],
     is_text: false,
@@ -15535,7 +15769,7 @@ pub(crate) static NAF_BIO: TypeInfo = TypeInfo {
 pub(crate) static NAMCO_HBSS: TypeInfo = TypeInfo {
     label: "namco_hbss",
     mime_type: "application/x-namco-hbss",
-    group: "geometry",
+    group: "image",
     description: "Bandai Namco Smash Bros. Ultimate NuLibrary Binary Resource (.nuanmb / .numatb / .numshb / .numdlb)",
     extensions: &["nuanmb", "numatb", "numshb", "numdlb"],
     is_text: false,
@@ -15690,8 +15924,8 @@ pub(crate) static NES_ROM: TypeInfo = TypeInfo {
 
 pub(crate) static NETCDF: TypeInfo = TypeInfo {
     label: "netcdf",
-    mime_type: "application/octet-stream",
-    group: "scientific",
+    mime_type: "application/x-netcdf",
+    group: "application",
     description: "NetCDF",
     extensions: &["cdf", "nc"],
     is_text: false,
@@ -15727,6 +15961,19 @@ pub(crate) static NETRON_NFW: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static NETWARE_NLM: TypeInfo = TypeInfo {
+    label: "netware_nlm",
+    mime_type: "application/x-netware-nlm",
+    group: "executable",
+    description: "Novell NetWare Loadable Module",
+    extensions: &["nlm", "dsk", "lan", "nam", "ham", "cdm"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static NEWWORD_OVR: TypeInfo = TypeInfo {
     label: "newword_ovr",
     mime_type: "application/x-newword-ovr",
@@ -15743,7 +15990,7 @@ pub(crate) static NEWWORD_OVR: TypeInfo = TypeInfo {
 pub(crate) static NEXON_KARTRIDER_1S: TypeInfo = TypeInfo {
     label: "nexon_kartrider_1s",
     mime_type: "application/x-nexon-kartrider-1s",
-    group: "geometry",
+    group: "image",
     description: "Nexon Crazyracing KartRider 3D Model (.1s)",
     extensions: &["1s"],
     is_text: false,
@@ -15821,7 +16068,7 @@ pub(crate) static NIBTOOLS_NIB: TypeInfo = TypeInfo {
 pub(crate) static NIF: TypeInfo = TypeInfo {
     label: "nif",
     mime_type: "model/x-nif",
-    group: "geometry",
+    group: "image",
     description: "NetImmerse / Gamebryo 3D Model (.nif)",
     extensions: &["nif"],
     is_text: false,
@@ -15834,7 +16081,7 @@ pub(crate) static NIF: TypeInfo = TypeInfo {
 pub(crate) static NIFTI: TypeInfo = TypeInfo {
     label: "nifti",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "NIfTI neuroimaging data",
     extensions: &["nii"],
     is_text: false,
@@ -15886,7 +16133,7 @@ pub(crate) static NINTENDO_AST: TypeInfo = TypeInfo {
 pub(crate) static NINTENDO_BMG: TypeInfo = TypeInfo {
     label: "nintendo_bmg",
     mime_type: "application/x-nintendo-bmg",
-    group: "database",
+    group: "application",
     description: "Nintendo JSystem Binary Message Group (.bmg, 2001) Nintendo",
     extensions: &["bmg"],
     is_text: false,
@@ -15951,7 +16198,7 @@ pub(crate) static NINTENDO_FONT: TypeInfo = TypeInfo {
 pub(crate) static NINTENDO_MSBT: TypeInfo = TypeInfo {
     label: "nintendo_msbt",
     mime_type: "application/x-nintendo-msbt",
-    group: "database",
+    group: "application",
     description: "Nintendo LMS Binary Message Table / Flow / Project (.msbt / .msbf / .msbp, 2010) Nintendo",
     extensions: &["msbt", "msbf", "msbp"],
     is_text: false,
@@ -16185,7 +16432,7 @@ pub(crate) static NOVELL_SYS_HELP_HEP: TypeInfo = TypeInfo {
 pub(crate) static NPY: TypeInfo = TypeInfo {
     label: "npy",
     mime_type: "application/octet-stream",
-    group: "archive",
+    group: "application",
     description: "Numpy Array",
     extensions: &["npy"],
     is_text: false,
@@ -16211,7 +16458,7 @@ pub(crate) static NPZ: TypeInfo = TypeInfo {
 pub(crate) static NRRD: TypeInfo = TypeInfo {
     label: "nrrd",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "Nearly Raw Raster Data",
     extensions: &["nhdr", "nrrd"],
     is_text: false,
@@ -16276,7 +16523,7 @@ pub(crate) static NTSP_SYSTEM: TypeInfo = TypeInfo {
 pub(crate) static NUPKG: TypeInfo = TypeInfo {
     label: "nupkg",
     mime_type: "application/octet-stream",
-    group: "unknown",
+    group: "archive",
     description: "NuGet Package",
     extensions: &["nupkg"],
     is_text: false,
@@ -16393,7 +16640,7 @@ pub(crate) static OCAML_CMI: TypeInfo = TypeInfo {
 pub(crate) static OCDBT: TypeInfo = TypeInfo {
     label: "ocdbt",
     mime_type: "application/x-tensorstore-ocdbt",
-    group: "database",
+    group: "application",
     description: "Google TensorStore OCDBT B+Tree Node / Manifest (.ocdbt)",
     extensions: &["ocdbt"],
     is_text: false,
@@ -16405,9 +16652,9 @@ pub(crate) static OCDBT: TypeInfo = TypeInfo {
 
 pub(crate) static ODEX: TypeInfo = TypeInfo {
     label: "odex",
-    mime_type: "application/x-executable-elf",
+    mime_type: "application/x-android-dey",
     group: "executable",
-    description: "ODEX ELF executable",
+    description: "Optimized Dalvik dex file",
     extensions: &["odex"],
     is_text: false,
     in_heuristics: false,
@@ -16510,7 +16757,7 @@ pub(crate) static OGL: TypeInfo = TypeInfo {
 pub(crate) static OGRE_MESH: TypeInfo = TypeInfo {
     label: "ogre_mesh",
     mime_type: "model/x-ogre-mesh",
-    group: "geometry",
+    group: "image",
     description: "OGRE 3D Engine Binary Mesh (.mesh)",
     extensions: &["mesh"],
     is_text: false,
@@ -16601,7 +16848,7 @@ pub(crate) static ONETOC2: TypeInfo = TypeInfo {
 pub(crate) static ONNX: TypeInfo = TypeInfo {
     label: "onnx",
     mime_type: "application/octet-stream",
-    group: "archive",
+    group: "application",
     description: "Open Neural Network Exchange",
     extensions: &["onnx"],
     is_text: false,
@@ -16614,7 +16861,7 @@ pub(crate) static ONNX: TypeInfo = TypeInfo {
 pub(crate) static OPENFST: TypeInfo = TypeInfo {
     label: "openfst",
     mime_type: "application/x-openfst",
-    group: "database",
+    group: "application",
     description: "OpenFst Weighted Finite-State Transducer / Archive (.fst / .far)",
     extensions: &["fst", "far"],
     is_text: false,
@@ -16705,7 +16952,7 @@ pub(crate) static ORACLE_DB: TypeInfo = TypeInfo {
 pub(crate) static ORC: TypeInfo = TypeInfo {
     label: "orc",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "Apache ORC",
     extensions: &["orc"],
     is_text: false,
@@ -16835,7 +17082,7 @@ pub(crate) static OSL_OSO_BINARY: TypeInfo = TypeInfo {
 pub(crate) static OSM: TypeInfo = TypeInfo {
     label: "osm",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "OpenStreetMap data",
     extensions: &["osm", "pbf"],
     is_text: false,
@@ -16863,7 +17110,7 @@ pub(crate) static OUTLOOK: TypeInfo = TypeInfo {
     mime_type: "application/vnd.ms-outlook",
     group: "application",
     description: "MS Outlook Message",
-    extensions: &[],
+    extensions: &["msg", "pst", "ost"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -16874,7 +17121,7 @@ pub(crate) static OUTLOOK: TypeInfo = TypeInfo {
 pub(crate) static OUTLOOK_NK2: TypeInfo = TypeInfo {
     label: "outlook_nk2",
     mime_type: "application/x-ms-outlook-nk2",
-    group: "database",
+    group: "application",
     description: "Microsoft Outlook Nickname AutoComplete Cache (.nk2)",
     extensions: &["nk2"],
     is_text: false,
@@ -16913,7 +17160,7 @@ pub(crate) static PACK_ICE: TypeInfo = TypeInfo {
 pub(crate) static PADS_PCB: TypeInfo = TypeInfo {
     label: "pads_pcb",
     mime_type: "application/x-pads-pcb",
-    group: "geometry",
+    group: "image",
     description: "Mentor Graphics PADS Layout Binary PCB Design (.pcb)",
     extensions: &["pcb"],
     is_text: false,
@@ -16926,7 +17173,7 @@ pub(crate) static PADS_PCB: TypeInfo = TypeInfo {
 pub(crate) static PAINT4D: TypeInfo = TypeInfo {
     label: "paint4d",
     mime_type: "model/x-4dpaint",
-    group: "geometry",
+    group: "image",
     description: "4D Paint 3D Texture Painting Project (.4dp)",
     extensions: &["4dp"],
     is_text: false,
@@ -16952,9 +17199,9 @@ pub(crate) static PALLADIX_PCS: TypeInfo = TypeInfo {
 pub(crate) static PALMOS: TypeInfo = TypeInfo {
     label: "palmos",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "palmos",
-    extensions: &[],
+    group: "executable",
+    description: "Palm OS application",
+    extensions: &["prc"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -16965,7 +17212,7 @@ pub(crate) static PALMOS: TypeInfo = TypeInfo {
 pub(crate) static PANASONIC_S3D: TypeInfo = TypeInfo {
     label: "panasonic_s3d",
     mime_type: "application/x-panasonic-s3d",
-    group: "geometry",
+    group: "image",
     description: "Panasonic ISL_PANA_3DMAP 3D Calibration Map (.s3d) Panasonic",
     extensions: &["s3d"],
     is_text: false,
@@ -17017,7 +17264,7 @@ pub(crate) static PAQ_ARCHIVE: TypeInfo = TypeInfo {
 pub(crate) static PARADOX: TypeInfo = TypeInfo {
     label: "paradox",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "Paradox database",
     extensions: &["db"],
     is_text: false,
@@ -17030,7 +17277,7 @@ pub(crate) static PARADOX: TypeInfo = TypeInfo {
 pub(crate) static PARADOX_MESH: TypeInfo = TypeInfo {
     label: "paradox_mesh",
     mime_type: "model/x-paradox-mesh",
-    group: "geometry",
+    group: "image",
     description: "Paradox Clausewitz / Jomini Engine Binary 3D Mesh (.mesh / .anim, 2013) Paradox Interactive",
     extensions: &["mesh", "anim"],
     is_text: false,
@@ -17069,7 +17316,7 @@ pub(crate) static PARCHIVE: TypeInfo = TypeInfo {
 pub(crate) static PARQUET: TypeInfo = TypeInfo {
     label: "parquet",
     mime_type: "application/vnd.apache.parquet",
-    group: "unknown",
+    group: "application",
     description: "Apache Parquet",
     extensions: &["pqt", "parquet"],
     is_text: false,
@@ -17121,7 +17368,7 @@ pub(crate) static PASSMARK_PT: TypeInfo = TypeInfo {
 pub(crate) static PASSWORDSAFE: TypeInfo = TypeInfo {
     label: "passwordsafe",
     mime_type: "application/x-passwordsafe",
-    group: "database",
+    group: "application",
     description: "Password Safe V3 database",
     extensions: &[],
     is_text: false,
@@ -17159,10 +17406,10 @@ pub(crate) static PAZLIGSAW_PZL: TypeInfo = TypeInfo {
 
 pub(crate) static PBM: TypeInfo = TypeInfo {
     label: "pbm",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "pbm",
-    extensions: &[],
+    mime_type: "image/x-portable-anymap",
+    group: "image",
+    description: "Netpbm image",
+    extensions: &["pbm", "pgm", "ppm", "pnm"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -17176,6 +17423,19 @@ pub(crate) static PBP: TypeInfo = TypeInfo {
     group: "executable",
     description: "Sony PlayStation Portable Executable Package (.pbp / EBOOT.PBP)",
     extensions: &["pbp"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static PBZX: TypeInfo = TypeInfo {
+    label: "pbzx",
+    mime_type: "application/x-pbzx",
+    group: "archive",
+    description: "Apple PBZX payload archive",
+    extensions: &["pbzx"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -17201,7 +17461,7 @@ pub(crate) static PCAP: TypeInfo = TypeInfo {
     mime_type: "application/vnd.tcpdump.pcap",
     group: "application",
     description: "pcap capture file",
-    extensions: &["pcap", "pcapng"],
+    extensions: &["pcap"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -17212,7 +17472,7 @@ pub(crate) static PCAP: TypeInfo = TypeInfo {
 pub(crate) static PCAPNG: TypeInfo = TypeInfo {
     label: "pcapng",
     mime_type: "application/octet-stream",
-    group: "binary",
+    group: "application",
     description: "Packet capture PCAPNG",
     extensions: &["pcapng"],
     is_text: false,
@@ -17342,7 +17602,7 @@ pub(crate) static PDFANNOTATOR_SIL: TypeInfo = TypeInfo {
 pub(crate) static PDI2_DICTIONARY: TypeInfo = TypeInfo {
     label: "pdi2_dictionary",
     mime_type: "application/x-pdi2-dictionary",
-    group: "database",
+    group: "application",
     description: "PDI2 Bilingual Dictionary Database (.pdi)",
     extensions: &["pdi"],
     is_text: false,
@@ -17448,7 +17708,7 @@ pub(crate) static PEM: TypeInfo = TypeInfo {
     mime_type: "application/x-pem-file",
     group: "application",
     description: "PEM certificate",
-    extensions: &["pem", "pub", "gpg"],
+    extensions: &["pem"],
     is_text: true,
     in_heuristics: false,
     in_resolvers: true,
@@ -17459,7 +17719,7 @@ pub(crate) static PEM: TypeInfo = TypeInfo {
 pub(crate) static PEPAKURA_PDI1: TypeInfo = TypeInfo {
     label: "pepakura_pdi1",
     mime_type: "application/x-pepakura-pdi1",
-    group: "geometry",
+    group: "image",
     description: "Tama Software Pepakura Designer Legacy v1 3D Papercraft Model (.pdo, 2002) Tama Software",
     extensions: &["pdo"],
     is_text: false,
@@ -17501,6 +17761,19 @@ pub(crate) static PERQ_SEG: TypeInfo = TypeInfo {
     group: "executable",
     description: "Three Rivers PERQ POS / CMU Accent Q-Code Segment (.seg, 1980) Three Rivers Computer",
     extensions: &["seg"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static PFF2: TypeInfo = TypeInfo {
+    label: "pff2",
+    mime_type: "font/x-grub-pff2",
+    group: "font",
+    description: "GNU GRUB 2 PFF2 bitmap font",
+    extensions: &["pf2"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -17563,8 +17836,8 @@ pub(crate) static PGF: TypeInfo = TypeInfo {
 pub(crate) static PGP: TypeInfo = TypeInfo {
     label: "pgp",
     mime_type: "application/pgp-keys",
-    group: "unknown",
-    description: "PGP",
+    group: "application",
+    description: "OpenPGP data",
     extensions: &["gpg", "pgp"],
     is_text: false,
     in_heuristics: false,
@@ -17576,7 +17849,7 @@ pub(crate) static PGP: TypeInfo = TypeInfo {
 pub(crate) static PGP_LOCSTR: TypeInfo = TypeInfo {
     label: "pgp_locstr",
     mime_type: "application/x-pgp-locstr",
-    group: "database",
+    group: "application",
     description: "PGP Desktop Compiled Localization String Table (.str, 2005) PGP",
     extensions: &["str"],
     is_text: false,
@@ -17823,7 +18096,7 @@ pub(crate) static PLM: TypeInfo = TypeInfo {
 pub(crate) static PLY: TypeInfo = TypeInfo {
     label: "ply",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "Polygon File Format",
     extensions: &["ply"],
     is_text: false,
@@ -18031,9 +18304,9 @@ pub(crate) static PORTABLE_FORM_FILE_PFF: TypeInfo = TypeInfo {
 pub(crate) static POSTGRES_DUMP: TypeInfo = TypeInfo {
     label: "postgres_dump",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "PostgreSQL dump",
-    extensions: &["backup", "dump", "sql"],
+    extensions: &["backup", "dump"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -18184,10 +18457,23 @@ pub(crate) static PPTX: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static PREFETCH: TypeInfo = TypeInfo {
+    label: "prefetch",
+    mime_type: "application/x-windows-prefetch",
+    group: "application",
+    description: "Windows Prefetch / SuperFetch file",
+    extensions: &["pf"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static PREMIERE_PRMI: TypeInfo = TypeInfo {
     label: "premiere_prmi",
     mime_type: "application/x-premiere-prmi",
-    group: "database",
+    group: "application",
     description: "Adobe Premiere Pro Media Intelligence Sidecar Index (.prmi)",
     extensions: &["prmi"],
     is_text: false,
@@ -18226,8 +18512,8 @@ pub(crate) static PRETRACKER_PRT: TypeInfo = TypeInfo {
 pub(crate) static PRINTFOX: TypeInfo = TypeInfo {
     label: "printfox",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "c64",
+    group: "image",
+    description: "Commodore 64 Printfox bitmap",
     extensions: &[],
     is_text: false,
     in_heuristics: false,
@@ -18239,7 +18525,7 @@ pub(crate) static PRINTFOX: TypeInfo = TypeInfo {
 pub(crate) static PRISTON_TALE_SMD: TypeInfo = TypeInfo {
     label: "priston_tale_smd",
     mime_type: "model/x-priston-tale-smd",
-    group: "geometry",
+    group: "image",
     description: "Triglow Pictures Priston Tale 3D Model / Motion (.smd / .smb)",
     extensions: &["smd", "smb"],
     is_text: false,
@@ -18303,7 +18589,7 @@ pub(crate) static PROSHAPE: TypeInfo = TypeInfo {
 
 pub(crate) static PROTEINDB: TypeInfo = TypeInfo {
     label: "proteindb",
-    mime_type: "application/octet-stream",
+    mime_type: "text/plain",
     group: "application",
     description: "Protein DB",
     extensions: &["pdb"],
@@ -18317,7 +18603,7 @@ pub(crate) static PROTEINDB: TypeInfo = TypeInfo {
 pub(crate) static PROTEUS_ISIS_DSN: TypeInfo = TypeInfo {
     label: "proteus_isis_dsn",
     mime_type: "application/x-proteus-isis-dsn",
-    group: "geometry",
+    group: "image",
     description: "Labcenter Proteus ISIS Circuit Schematic (.dsn, 1990) Labcenter Electronics",
     extensions: &["dsn"],
     is_text: false,
@@ -18330,7 +18616,7 @@ pub(crate) static PROTEUS_ISIS_DSN: TypeInfo = TypeInfo {
 pub(crate) static PROTEUS_PDSPART: TypeInfo = TypeInfo {
     label: "proteus_pdspart",
     mime_type: "application/x-proteus-pdspart",
-    group: "geometry",
+    group: "image",
     description: "Labcenter Proteus CAD Part Descriptor (.pdspart) Labcenter Electronics",
     extensions: &["pdspart"],
     is_text: false,
@@ -18356,7 +18642,7 @@ pub(crate) static PROTO: TypeInfo = TypeInfo {
 pub(crate) static PROTOBUF: TypeInfo = TypeInfo {
     label: "protobuf",
     mime_type: "application/protobuf",
-    group: "unknown",
+    group: "application",
     description: "Protocol buffers",
     extensions: &["protobuf", "pb"],
     is_text: false,
@@ -18707,8 +18993,8 @@ pub(crate) static PTM: TypeInfo = TypeInfo {
 pub(crate) static PUB: TypeInfo = TypeInfo {
     label: "pub",
     mime_type: "application/x-mspublisher",
-    group: "unknown",
-    description: "pub",
+    group: "document",
+    description: "Microsoft Publisher document",
     extensions: &["pub"],
     is_text: false,
     in_heuristics: false,
@@ -18837,9 +19123,9 @@ pub(crate) static PYTHONBYTECODE: TypeInfo = TypeInfo {
 pub(crate) static PYTHONPAR: TypeInfo = TypeInfo {
     label: "pythonpar",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "pythonpar",
-    extensions: &["par"],
+    group: "executable",
+    description: "Self-executing Python archive",
+    extensions: &["par", "pyz"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -18954,7 +19240,7 @@ pub(crate) static QEMU_QED: TypeInfo = TypeInfo {
 pub(crate) static QGIS: TypeInfo = TypeInfo {
     label: "qgis",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "QGIS project archive",
     extensions: &["qgz"],
     is_text: false,
@@ -19032,7 +19318,7 @@ pub(crate) static QUAKE3_QVM: TypeInfo = TypeInfo {
 pub(crate) static QUAKE_MDL: TypeInfo = TypeInfo {
     label: "quake_mdl",
     mime_type: "model/x-quake-mdl",
-    group: "geometry",
+    group: "image",
     description: "id Software Quake 1 3D Model (.mdl)",
     extensions: &["mdl"],
     is_text: false,
@@ -19172,6 +19458,19 @@ pub(crate) static QUATTRO_PRO_WB1: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static QUATTROPRO: TypeInfo = TypeInfo {
+    label: "quattropro",
+    mime_type: "application/x-quattro-pro",
+    group: "document",
+    description: "Quattro Pro spreadsheet",
+    extensions: &["wb1", "wb2", "wb3", "wq1", "wq2", "wkq", "qpw"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static QUEST_CAS: TypeInfo = TypeInfo {
     label: "quest_cas",
     mime_type: "application/x-quest-cas",
@@ -19227,7 +19526,7 @@ pub(crate) static R: TypeInfo = TypeInfo {
 pub(crate) static RACER_DOF1: TypeInfo = TypeInfo {
     label: "racer_dof1",
     mime_type: "application/x-racer-dof1",
-    group: "geometry",
+    group: "image",
     description: "Racer Simulation Dynamic Object Format 3D Model (.dof, 2001) Ruud van Gaal",
     extensions: &["dof"],
     is_text: false,
@@ -19383,7 +19682,7 @@ pub(crate) static RAMTRACKER_TRK: TypeInfo = TypeInfo {
 pub(crate) static RAN_ONLINE_IMS: TypeInfo = TypeInfo {
     label: "ran_online_ims",
     mime_type: "application/x-ran-online-ims",
-    group: "database",
+    group: "application",
     description: "Min Communications Ran Online GLITEM_MIX Item Crafting Table (.ims)",
     extensions: &["ims"],
     is_text: false,
@@ -19487,7 +19786,7 @@ pub(crate) static RCBOT_RCW: TypeInfo = TypeInfo {
 pub(crate) static RDATA: TypeInfo = TypeInfo {
     label: "rdata",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "R serialized data",
     extensions: &["rda", "rdata", "rds"],
     is_text: false,
@@ -19512,11 +19811,11 @@ pub(crate) static RDF: TypeInfo = TypeInfo {
 
 pub(crate) static RDP: TypeInfo = TypeInfo {
     label: "rdp",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "rdp",
-    extensions: &[],
-    is_text: false,
+    mime_type: "text/plain",
+    group: "application",
+    description: "Remote Desktop configuration",
+    extensions: &["rdp"],
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -19526,7 +19825,7 @@ pub(crate) static RDP: TypeInfo = TypeInfo {
 pub(crate) static RE4_MDT: TypeInfo = TypeInfo {
     label: "re4_mdt",
     mime_type: "application/x-re4-mdt",
-    group: "database",
+    group: "application",
     description: "Capcom Resident Evil 4 Event Message Table (.mdt)",
     extensions: &["mdt"],
     is_text: false,
@@ -19539,7 +19838,7 @@ pub(crate) static RE4_MDT: TypeInfo = TypeInfo {
 pub(crate) static RE_ENGINE_CHAIN: TypeInfo = TypeInfo {
     label: "re_engine_chain",
     mime_type: "application/x-re-engine-chain",
-    group: "geometry",
+    group: "image",
     description: "Capcom RE Engine Physics Chain Descriptor (.chain.*)",
     extensions: &["chain"],
     is_text: false,
@@ -19552,7 +19851,7 @@ pub(crate) static RE_ENGINE_CHAIN: TypeInfo = TypeInfo {
 pub(crate) static RE_ENGINE_MCAMLIST: TypeInfo = TypeInfo {
     label: "re_engine_mcamlist",
     mime_type: "application/x-re-engine-mcamlist",
-    group: "geometry",
+    group: "image",
     description: "Capcom RE Engine Motion Camera List (clst, .mcamlist.*)",
     extensions: &["mcamlist"],
     is_text: false,
@@ -19695,7 +19994,7 @@ pub(crate) static RECOMPOSER_RCP: TypeInfo = TypeInfo {
 pub(crate) static REDB: TypeInfo = TypeInfo {
     label: "redb",
     mime_type: "application/x-redb",
-    group: "database",
+    group: "application",
     description: "Christopher Berner redb Embedded Rust Key-Value Database (.redb / .vectre)",
     extensions: &["redb", "vectre"],
     is_text: false,
@@ -19747,7 +20046,7 @@ pub(crate) static REDIS_AOF: TypeInfo = TypeInfo {
 pub(crate) static REDIS_RDB: TypeInfo = TypeInfo {
     label: "redis_rdb",
     mime_type: "application/octet-stream",
-    group: "database",
+    group: "application",
     description: "Redis snapshot",
     extensions: &["rdb"],
     is_text: false,
@@ -19903,7 +20202,7 @@ pub(crate) static RHIDE_GDT: TypeInfo = TypeInfo {
 pub(crate) static RHINOCEROS: TypeInfo = TypeInfo {
     label: "rhinoceros",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "Rhino 3DM",
     extensions: &["3dm"],
     is_text: false,
@@ -20008,7 +20307,7 @@ pub(crate) static RLIB: TypeInfo = TypeInfo {
     label: "rlib",
     mime_type: "application/x-archive",
     group: "archive",
-    description: "rust library",
+    description: "Rust library",
     extensions: &["rlib"],
     is_text: false,
     in_heuristics: false,
@@ -20049,6 +20348,19 @@ pub(crate) static ROB_HUBBARD_RHO: TypeInfo = TypeInfo {
     group: "audio",
     description: "Rob Hubbard Atari ST Music Module (.rho)",
     extensions: &["rho"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ROBLOX_RBXM: TypeInfo = TypeInfo {
+    label: "roblox_rbxm",
+    mime_type: "application/x-roblox-model",
+    group: "image",
+    description: "Roblox binary model",
+    extensions: &["rbxm", "rbxl"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -20396,8 +20708,8 @@ pub(crate) static RUST: TypeInfo = TypeInfo {
 
 pub(crate) static RZIP: TypeInfo = TypeInfo {
     label: "rzip",
-    mime_type: "application/octet-stream",
-    group: "unknown",
+    mime_type: "application/x-rzip",
+    group: "archive",
     description: "Rzip",
     extensions: &["rz"],
     is_text: false,
@@ -20449,7 +20761,7 @@ pub(crate) static SABDU: TypeInfo = TypeInfo {
 pub(crate) static SAFARI_BINARYCOOKIES: TypeInfo = TypeInfo {
     label: "safari_binarycookies",
     mime_type: "application/x-apple-binarycookies",
-    group: "database",
+    group: "application",
     description: "Apple Safari Binary Cookies Store (.binarycookies)",
     extensions: &[],
     is_text: false,
@@ -20462,7 +20774,7 @@ pub(crate) static SAFARI_BINARYCOOKIES: TypeInfo = TypeInfo {
 pub(crate) static SAFETENSORS: TypeInfo = TypeInfo {
     label: "safetensors",
     mime_type: "application/octet-stream",
-    group: "model",
+    group: "application",
     description: "Safetensors",
     extensions: &["safetensors"],
     is_text: false,
@@ -20553,7 +20865,7 @@ pub(crate) static SARC: TypeInfo = TypeInfo {
 pub(crate) static SAS: TypeInfo = TypeInfo {
     label: "sas",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "SAS dataset / transport",
     extensions: &["sas7bdat", "xpt"],
     is_text: false,
@@ -20734,11 +21046,11 @@ pub(crate) static SCREENCAM: TypeInfo = TypeInfo {
 
 pub(crate) static SCRIPTWSF: TypeInfo = TypeInfo {
     label: "scriptwsf",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "scriptwsf",
-    extensions: &[],
-    is_text: false,
+    mime_type: "text/xml",
+    group: "code",
+    description: "Windows Script File",
+    extensions: &["wsf"],
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -20761,7 +21073,7 @@ pub(crate) static SCS_HASHFS: TypeInfo = TypeInfo {
 pub(crate) static SCS_PMD: TypeInfo = TypeInfo {
     label: "scs_pmd",
     mime_type: "application/x-scs-pmd",
-    group: "geometry",
+    group: "image",
     description: "SCS Software Prism3D 3D Model Descriptor (.pmd)",
     extensions: &["pmd"],
     is_text: false,
@@ -20774,7 +21086,7 @@ pub(crate) static SCS_PMD: TypeInfo = TypeInfo {
 pub(crate) static SCS_PMG: TypeInfo = TypeInfo {
     label: "scs_pmg",
     mime_type: "application/x-scs-pmg",
-    group: "geometry",
+    group: "image",
     description: "SCS Software Prism3D Engine 3D Model Geometry (.pmg, 2012) SCS Software",
     extensions: &["pmg"],
     is_text: false,
@@ -20800,7 +21112,7 @@ pub(crate) static SCS_SII_ENC: TypeInfo = TypeInfo {
 pub(crate) static SCS_TOBJ: TypeInfo = TypeInfo {
     label: "scs_tobj",
     mime_type: "application/x-scs-tobj",
-    group: "geometry",
+    group: "image",
     description: "SCS Software Prism3D Engine Texture Object Descriptor (.tobj, 2012) SCS Software",
     extensions: &["tobj"],
     is_text: false,
@@ -20878,7 +21190,7 @@ pub(crate) static SCW: TypeInfo = TypeInfo {
 pub(crate) static SDC_GDB: TypeInfo = TypeInfo {
     label: "sdc_gdb",
     mime_type: "application/x-sdc-gdb",
-    group: "database",
+    group: "application",
     description: "Esri Smart Data Compression (SDC FORMAT 1.00) Geospatial Database (.gdb, Esri)",
     extensions: &["gdb"],
     is_text: false,
@@ -20891,7 +21203,7 @@ pub(crate) static SDC_GDB: TypeInfo = TypeInfo {
 pub(crate) static SDS: TypeInfo = TypeInfo {
     label: "sds",
     mime_type: "application/x-lifetech-sds",
-    group: "database",
+    group: "application",
     description: "Applied Biosystems / Life Technologies SDS Real-Time PCR Data (.sds, PRONOM fmt/586)",
     extensions: &["sds"],
     is_text: false,
@@ -20982,7 +21294,7 @@ pub(crate) static SEGA_FILM: TypeInfo = TypeInfo {
 pub(crate) static SEGA_GSGM: TypeInfo = TypeInfo {
     label: "sega_gsgm",
     mime_type: "model/x-sega-gsgm",
-    group: "geometry",
+    group: "image",
     description: "Sega Ryu Ga Gotoku Dragon Engine 3D Model (.gmd, 2016) Sega",
     extensions: &["gmd"],
     is_text: false,
@@ -21034,7 +21346,7 @@ pub(crate) static SELINUX_PP: TypeInfo = TypeInfo {
 pub(crate) static SEMI_OASIS: TypeInfo = TypeInfo {
     label: "semi_oasis",
     mime_type: "application/x-semi-oasis",
-    group: "geometry",
+    group: "image",
     description: "SEMI P39 OASIS Open Artwork System Interchange Standard IC Layout (.oas)",
     extensions: &["oas"],
     is_text: false,
@@ -21178,7 +21490,7 @@ pub(crate) static SGML: TypeInfo = TypeInfo {
     label: "sgml",
     mime_type: "application/sgml",
     group: "text",
-    description: "sgml",
+    description: "SGML document",
     extensions: &["sgml"],
     is_text: true,
     in_heuristics: false,
@@ -21203,8 +21515,8 @@ pub(crate) static SH3_SMART: TypeInfo = TypeInfo {
 pub(crate) static SH3D: TypeInfo = TypeInfo {
     label: "sh3d",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "sh3d",
+    group: "image",
+    description: "Sweet Home 3D design",
     extensions: &["sh3d"],
     is_text: false,
     in_heuristics: false,
@@ -21216,7 +21528,7 @@ pub(crate) static SH3D: TypeInfo = TypeInfo {
 pub(crate) static SHAPEFILE: TypeInfo = TypeInfo {
     label: "shapefile",
     mime_type: "application/octet-stream",
-    group: "gis",
+    group: "application",
     description: "ESRI Shapefile",
     extensions: &["dbf", "prj", "shp", "shx"],
     is_text: false,
@@ -21242,7 +21554,7 @@ pub(crate) static SHELL: TypeInfo = TypeInfo {
 pub(crate) static SHINMERA_SF3: TypeInfo = TypeInfo {
     label: "shinmera_sf3",
     mime_type: "application/x-sf3",
-    group: "database",
+    group: "application",
     description: "Shinmera Simple File Format 3 Container (.sf3, \\\\x81SF3\\\\x00\\\\xE0\\\\xD0\\\\r\\\\n\\\\n)",
     extensions: &["sf3"],
     is_text: false,
@@ -21294,7 +21606,7 @@ pub(crate) static SHO: TypeInfo = TypeInfo {
 pub(crate) static SHOCKWAVE_W3D: TypeInfo = TypeInfo {
     label: "shockwave_w3d",
     mime_type: "model/x-shockwave-w3d",
-    group: "geometry",
+    group: "image",
     description: "Intel / Macromedia Shockwave 3D Scene (IFX, .w3d, 2001) Macromedia / Adobe",
     extensions: &["w3d"],
     is_text: false,
@@ -21564,10 +21876,36 @@ pub(crate) static SISX: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static SIT: TypeInfo = TypeInfo {
+    label: "sit",
+    mime_type: "application/x-stuffit",
+    group: "archive",
+    description: "StuffIt archive",
+    extensions: &["sit"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static SITX: TypeInfo = TypeInfo {
+    label: "sitx",
+    mime_type: "application/x-stuffitx",
+    group: "archive",
+    description: "StuffIt X archive",
+    extensions: &["sitx"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static SKETCHUP: TypeInfo = TypeInfo {
     label: "sketchup",
     mime_type: "application/octet-stream",
-    group: "geometry",
+    group: "image",
     description: "SketchUp model",
     extensions: &["skp"],
     is_text: false,
@@ -21892,7 +22230,7 @@ pub(crate) static SONY_PSP_GIM: TypeInfo = TypeInfo {
 pub(crate) static SONY_PSP_GMO: TypeInfo = TypeInfo {
     label: "sony_psp_gmo",
     mime_type: "model/x-sony-psp-gmo",
-    group: "geometry",
+    group: "image",
     description: "Sony PlayStation Portable GMO 3D Model (.gmo)",
     extensions: &["gmo"],
     is_text: false,
@@ -22152,7 +22490,7 @@ pub(crate) static SPRITEPAD_SPD: TypeInfo = TypeInfo {
 pub(crate) static SPSS: TypeInfo = TypeInfo {
     label: "spss",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "SPSS dataset",
     extensions: &["por", "sav", "zsav"],
     is_text: false,
@@ -22203,9 +22541,9 @@ pub(crate) static SQL: TypeInfo = TypeInfo {
 
 pub(crate) static SQLITE: TypeInfo = TypeInfo {
     label: "sqlite",
-    mime_type: "application/octet-stream",
+    mime_type: "application/vnd.sqlite3",
     group: "application",
-    description: "SQLITE database",
+    description: "SQLite database",
     extensions: &["sqlite", "sqlite3"],
     is_text: false,
     in_heuristics: false,
@@ -22217,7 +22555,7 @@ pub(crate) static SQLITE: TypeInfo = TypeInfo {
 pub(crate) static SQLITE2: TypeInfo = TypeInfo {
     label: "sqlite2",
     mime_type: "application/vnd.sqlite3",
-    group: "database",
+    group: "application",
     description: "SQLite 2.1 database",
     extensions: &[],
     is_text: false,
@@ -22230,7 +22568,7 @@ pub(crate) static SQLITE2: TypeInfo = TypeInfo {
 pub(crate) static SQLITE_JOURNAL: TypeInfo = TypeInfo {
     label: "sqlite_journal",
     mime_type: "application/x-sqlite-journal",
-    group: "database",
+    group: "application",
     description: "SQLite rollback journal",
     extensions: &[],
     is_text: false,
@@ -22243,7 +22581,7 @@ pub(crate) static SQLITE_JOURNAL: TypeInfo = TypeInfo {
 pub(crate) static SQLITE_WAL: TypeInfo = TypeInfo {
     label: "sqlite_wal",
     mime_type: "application/x-sqlite-journal",
-    group: "database",
+    group: "application",
     description: "SQLite 3 Write-Ahead Log",
     extensions: &[],
     is_text: false,
@@ -22284,7 +22622,7 @@ pub(crate) static SQUASHFS: TypeInfo = TypeInfo {
     mime_type: "application/octet-stream",
     group: "archive",
     description: "Squash filesystem",
-    extensions: &[],
+    extensions: &["sqfs", "squashfs"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -22425,7 +22763,7 @@ pub(crate) static STAD_PAC: TypeInfo = TypeInfo {
 pub(crate) static STALKER_XRAY_OGF: TypeInfo = TypeInfo {
     label: "stalker_xray_ogf",
     mime_type: "application/x-stalker-xray-ogf",
-    group: "geometry",
+    group: "image",
     description: "GSC Game World X-Ray Engine Compiled 3D Mesh (.ogf, v4)",
     extensions: &["ogf"],
     is_text: false,
@@ -22490,7 +22828,7 @@ pub(crate) static STARWRITER_LEGACY_VOR: TypeInfo = TypeInfo {
 pub(crate) static STATA: TypeInfo = TypeInfo {
     label: "stata",
     mime_type: "application/octet-stream",
-    group: "scientific",
+    group: "application",
     description: "Stata dataset",
     extensions: &["dta"],
     is_text: false,
@@ -22503,7 +22841,7 @@ pub(crate) static STATA: TypeInfo = TypeInfo {
 pub(crate) static STATISTICA_SCR: TypeInfo = TypeInfo {
     label: "statistica_scr",
     mime_type: "application/x-statistica-scr",
-    group: "database",
+    group: "application",
     description: "StatSoft Statistica Scrollsheet (.scr)",
     extensions: &["scr"],
     is_text: false,
@@ -22516,7 +22854,7 @@ pub(crate) static STATISTICA_SCR: TypeInfo = TypeInfo {
 pub(crate) static STATISTICA_STA: TypeInfo = TypeInfo {
     label: "statistica_sta",
     mime_type: "application/x-statistica-sta",
-    group: "database",
+    group: "application",
     description: "StatSoft Statistica Spreadsheet (.sta)",
     extensions: &["sta"],
     is_text: false,
@@ -22568,7 +22906,7 @@ pub(crate) static STEELMC_STLR_SRG: TypeInfo = TypeInfo {
 pub(crate) static STEP: TypeInfo = TypeInfo {
     label: "step",
     mime_type: "model/step",
-    group: "geometry",
+    group: "image",
     description: "ISO 10303 STEP CAD model",
     extensions: &["step", "stp"],
     is_text: true,
@@ -22646,7 +22984,7 @@ pub(crate) static STORM_ENGINE_TX: TypeInfo = TypeInfo {
 pub(crate) static STORM_GM: TypeInfo = TypeInfo {
     label: "storm_gm",
     mime_type: "application/x-storm-gm",
-    group: "geometry",
+    group: "image",
     description: "Akella Storm Engine 2.x 3D Geometry Model (.gm, 2003) Akella",
     extensions: &["gm"],
     is_text: false,
@@ -22775,11 +23113,11 @@ pub(crate) static SUPERSCAPE_VIRTUAL_REALITY_FORMAT_SVR: TypeInfo = TypeInfo {
 
 pub(crate) static SVD: TypeInfo = TypeInfo {
     label: "svd",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "svd",
-    extensions: &[],
-    is_text: false,
+    mime_type: "application/xml",
+    group: "code",
+    description: "CMSIS System View Description",
+    extensions: &["svd"],
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -22932,7 +23270,7 @@ pub(crate) static SYNTH_DREAM_SDR: TypeInfo = TypeInfo {
 pub(crate) static SYSTEMD_CATALOG: TypeInfo = TypeInfo {
     label: "systemd_catalog",
     mime_type: "application/x-systemd-catalog",
-    group: "database",
+    group: "application",
     description: "Linux systemd Binary Journal Message Catalog (.catalog, 2012) Lennart Poettering",
     extensions: &["catalog"],
     is_text: false,
@@ -23010,7 +23348,7 @@ pub(crate) static TALLY_TCP: TypeInfo = TypeInfo {
 pub(crate) static TANGOPRO_LIB: TypeInfo = TypeInfo {
     label: "tangopro_lib",
     mime_type: "application/x-tangopro-lib",
-    group: "geometry",
+    group: "image",
     description: "ACCEL EDA / TangoPRO Component Library V2.0 (.lib)",
     extensions: &["lib"],
     is_text: false,
@@ -23101,7 +23439,7 @@ pub(crate) static TD0: TypeInfo = TypeInfo {
 pub(crate) static TDBD_DATABASE: TypeInfo = TypeInfo {
     label: "tdbd_database",
     mime_type: "application/x-tdbd-database",
-    group: "database",
+    group: "application",
     description: "TDBD Binary Database (.tdbd)",
     extensions: &["tdbd"],
     is_text: false,
@@ -23504,8 +23842,8 @@ pub(crate) static TLS_SESSION_NET443: TypeInfo = TypeInfo {
 pub(crate) static TMDX: TypeInfo = TypeInfo {
     label: "tmdx",
     mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "tmdx",
+    group: "document",
+    description: "SoftMaker TextMaker document",
     extensions: &["tmdx", "tmvx"],
     is_text: false,
     in_heuristics: false,
@@ -23621,7 +23959,7 @@ pub(crate) static TOPSOLID_RCF: TypeInfo = TypeInfo {
 pub(crate) static TOPSPEED_TPS: TypeInfo = TypeInfo {
     label: "topspeed_tps",
     mime_type: "application/x-topspeed-tps",
-    group: "database",
+    group: "application",
     description: "SoftVelocity Clarion TopSpeed Database (.tps)",
     extensions: &["tps"],
     is_text: false,
@@ -23777,7 +24115,7 @@ pub(crate) static TRAINZ_CDP: TypeInfo = TypeInfo {
 pub(crate) static TRAINZ_IM: TypeInfo = TypeInfo {
     label: "trainz_im",
     mime_type: "model/x-trainz-im",
-    group: "geometry",
+    group: "image",
     description: "Auran Trainz Jet Indexed Mesh (.im)",
     extensions: &["im"],
     is_text: false,
@@ -24258,9 +24596,9 @@ pub(crate) static UCSD_VOL: TypeInfo = TypeInfo {
 pub(crate) static UDF: TypeInfo = TypeInfo {
     label: "udf",
     mime_type: "application/x-udf-image",
-    group: "unknown",
+    group: "archive",
     description: "Universal Disc Format",
-    extensions: &[],
+    extensions: &["udf", "iso"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -24453,7 +24791,7 @@ pub(crate) static UNITY_ASSETS: TypeInfo = TypeInfo {
 pub(crate) static UNITY_ENLIGHTEN_CAW: TypeInfo = TypeInfo {
     label: "unity_enlighten_caw",
     mime_type: "application/x-unity-enlighten-caw",
-    group: "geometry",
+    group: "image",
     description: "Unity Engine Enlighten Precomputed GI Cluster/Albedo Workspace (.caw / .sse)",
     extensions: &["caw", "sse"],
     is_text: false,
@@ -24466,7 +24804,7 @@ pub(crate) static UNITY_ENLIGHTEN_CAW: TypeInfo = TypeInfo {
 pub(crate) static UNITY_ENLIGHTEN_VIS: TypeInfo = TypeInfo {
     label: "unity_enlighten_vis",
     mime_type: "application/x-unity-enlighten-vis",
-    group: "geometry",
+    group: "image",
     description: "Unity Engine Enlighten Precomputed Scene Visibility Data (GEVS, .vis)",
     extensions: &["vis"],
     is_text: false,
@@ -24502,11 +24840,24 @@ pub(crate) static UNITY_WEBDATA: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static UNITYFS: TypeInfo = TypeInfo {
+    label: "unityfs",
+    mime_type: "application/x-unity-assetbundle",
+    group: "archive",
+    description: "Unity AssetBundle archive",
+    extensions: &["bundle", "unity3d"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static UNIXCOMPRESS: TypeInfo = TypeInfo {
     label: "unixcompress",
     mime_type: "application/x-compress",
-    group: "unknown",
-    description: "unixcompress",
+    group: "archive",
+    description: "Unix compress archive data",
     extensions: &["z"],
     is_text: false,
     in_heuristics: false,
@@ -24752,7 +25103,7 @@ pub(crate) static VAG: TypeInfo = TypeInfo {
 pub(crate) static VALVE_ANI: TypeInfo = TypeInfo {
     label: "valve_ani",
     mime_type: "model/x-valve-ani",
-    group: "geometry",
+    group: "image",
     description: "Valve Source Engine StudioMDL External Animation Data (.ani, 2004) Valve",
     extensions: &["ani"],
     is_text: false,
@@ -24765,7 +25116,7 @@ pub(crate) static VALVE_ANI: TypeInfo = TypeInfo {
 pub(crate) static VALVE_HAMMER_RMF: TypeInfo = TypeInfo {
     label: "valve_hammer_rmf",
     mime_type: "application/x-valve-rmf",
-    group: "geometry",
+    group: "image",
     description: "Valve Hammer Editor / Worldcraft Rich Map Format (.rmf, 1996) Valve",
     extensions: &["rmf"],
     is_text: false,
@@ -24778,7 +25129,7 @@ pub(crate) static VALVE_HAMMER_RMF: TypeInfo = TypeInfo {
 pub(crate) static VALVE_MDL: TypeInfo = TypeInfo {
     label: "valve_mdl",
     mime_type: "model/x-goldsrc-mdl",
-    group: "geometry",
+    group: "image",
     description: "Valve GoldSrc / Source Studio 3D Model (.mdl)",
     extensions: &["mdl"],
     is_text: false,
@@ -24804,7 +25155,7 @@ pub(crate) static VALVE_SHADER_VCS: TypeInfo = TypeInfo {
 pub(crate) static VALVE_TOOLS_ASSET_INFO: TypeInfo = TypeInfo {
     label: "valve_tools_asset_info",
     mime_type: "application/x-valve-tools-asset-info",
-    group: "database",
+    group: "application",
     description: "Valve Source 2 Tools Asset Info Index (tools_asset_info.bin)",
     extensions: &["bin"],
     is_text: false,
@@ -24817,7 +25168,7 @@ pub(crate) static VALVE_TOOLS_ASSET_INFO: TypeInfo = TypeInfo {
 pub(crate) static VAM_VAB: TypeInfo = TypeInfo {
     label: "vam_vab",
     mime_type: "application/x-vam-vab",
-    group: "geometry",
+    group: "image",
     description: "Virt-A-Mate DynamicStore Binary Mesh (.vab, 2018) MeshedVR",
     extensions: &["vab"],
     is_text: false,
@@ -24844,8 +25195,8 @@ pub(crate) static VBE: TypeInfo = TypeInfo {
     label: "vbe",
     mime_type: "application/octet-stream",
     group: "code",
-    description: "EncryptedVBS",
-    extensions: &["vbe"],
+    description: "Encoded VBScript",
+    extensions: &["vbe", "jse"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -24856,9 +25207,22 @@ pub(crate) static VBE: TypeInfo = TypeInfo {
 pub(crate) static VCARD: TypeInfo = TypeInfo {
     label: "vcard",
     mime_type: "text/vcard",
-    group: "unknown",
-    description: "vcard",
-    extensions: &["vcard"],
+    group: "application",
+    description: "vCard",
+    extensions: &["vcard", "vcf"],
+    is_text: true,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static VCDIFF: TypeInfo = TypeInfo {
+    label: "vcdiff",
+    mime_type: "application/x-vcdiff",
+    group: "application",
+    description: "VCDIFF binary delta patch",
+    extensions: &["vcdiff", "xdelta", "xdelta3"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -24881,11 +25245,11 @@ pub(crate) static VCF_GENOMICS: TypeInfo = TypeInfo {
 
 pub(crate) static VCS: TypeInfo = TypeInfo {
     label: "vcs",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "vcs",
-    extensions: &[],
-    is_text: false,
+    mime_type: "text/x-vcalendar",
+    group: "application",
+    description: "vCalendar",
+    extensions: &["vcs"],
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -24895,7 +25259,7 @@ pub(crate) static VCS: TypeInfo = TypeInfo {
 pub(crate) static VCTR_VECTOR: TypeInfo = TypeInfo {
     label: "vctr_vector",
     mime_type: "application/x-vctr-vector",
-    group: "geometry",
+    group: "image",
     description: "vctr Binary-Framed JSON Vector (.vctr)",
     extensions: &["vctr"],
     is_text: false,
@@ -24947,7 +25311,7 @@ pub(crate) static VECTOR_BLF: TypeInfo = TypeInfo {
 pub(crate) static VECTOR_FWK: TypeInfo = TypeInfo {
     label: "vector_fwk",
     mime_type: "application/x-vector-fwk",
-    group: "geometry",
+    group: "image",
     description: "VecTor Panel PV19 Finite Element Workspace (.fwk)",
     extensions: &["fwk"],
     is_text: false,
@@ -25012,9 +25376,9 @@ pub(crate) static VGM: TypeInfo = TypeInfo {
 pub(crate) static VHD: TypeInfo = TypeInfo {
     label: "vhd",
     mime_type: "application/x-vhd",
-    group: "unknown",
+    group: "archive",
     description: "Virtual Hard Disk",
-    extensions: &[],
+    extensions: &["vhd"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -25090,7 +25454,7 @@ pub(crate) static VIC2_HUFFMAN: TypeInfo = TypeInfo {
 pub(crate) static VIM_SPELL_SPL: TypeInfo = TypeInfo {
     label: "vim_spell_spl",
     mime_type: "application/x-vim-spell-spl",
-    group: "database",
+    group: "application",
     description: "Vim Compiled Spell Checking Dictionary (.spl, 2006) Bram Moolenaar",
     extensions: &["spl"],
     is_text: false,
@@ -25233,7 +25597,7 @@ pub(crate) static VOODOO_VSS: TypeInfo = TypeInfo {
 pub(crate) static VOXLAP_KV6: TypeInfo = TypeInfo {
     label: "voxlap_kv6",
     mime_type: "application/x-voxlap-kv6",
-    group: "geometry",
+    group: "image",
     description: "Ken Silverman Voxlap Engine KV6 Voxel Sprite (.kv6, 2000) Ken Silverman",
     extensions: &["kv6"],
     is_text: false,
@@ -25363,7 +25727,7 @@ pub(crate) static VUE: TypeInfo = TypeInfo {
 pub(crate) static VVD: TypeInfo = TypeInfo {
     label: "vvd",
     mime_type: "model/x-valve-vvd",
-    group: "geometry",
+    group: "image",
     description: "Valve Source Engine StudioMDL Vertex Data (.vvd)",
     extensions: &["vvd"],
     is_text: false,
@@ -25441,7 +25805,7 @@ pub(crate) static WARCRAFT3_MAP: TypeInfo = TypeInfo {
 pub(crate) static WARCRAFT3_MDX: TypeInfo = TypeInfo {
     label: "warcraft3_mdx",
     mime_type: "model/x-warcraft3-mdx",
-    group: "geometry",
+    group: "image",
     description: "Blizzard Entertainment Warcraft III Binary 3D Model (.mdx, 2002) Blizzard Entertainment",
     extensions: &["mdx"],
     is_text: false,
@@ -25467,7 +25831,7 @@ pub(crate) static WARCRAFT3_REPLAY: TypeInfo = TypeInfo {
 pub(crate) static WARFRAME_TOC: TypeInfo = TypeInfo {
     label: "warframe_toc",
     mime_type: "application/x-warframe-toc",
-    group: "database",
+    group: "application",
     description: "Digital Extremes Evolution Engine (Warframe) Cache TOC Index (.toc)",
     extensions: &["toc"],
     is_text: false,
@@ -25531,7 +25895,7 @@ pub(crate) static WBN: TypeInfo = TypeInfo {
 
 pub(crate) static WCX: TypeInfo = TypeInfo {
     label: "wcx",
-    mime_type: "text/x-wildcat-wcx",
+    mime_type: "application/x-wildcat-wcx",
     group: "document",
     description: "Mustang Wildcat! WCX BBS screen (.wcx)",
     extensions: &["wcx"],
@@ -25597,7 +25961,7 @@ pub(crate) static WESTWOOD_CSF: TypeInfo = TypeInfo {
 pub(crate) static WESTWOOD_VXL: TypeInfo = TypeInfo {
     label: "westwood_vxl",
     mime_type: "model/x-westwood-vxl",
-    group: "geometry",
+    group: "image",
     description: "Westwood Studios Command & Conquer Voxel Animation (.vxl, 1999) Westwood Studios",
     extensions: &["vxl"],
     is_text: false,
@@ -25662,7 +26026,7 @@ pub(crate) static WII_GECKO_GCT: TypeInfo = TypeInfo {
 pub(crate) static WIM: TypeInfo = TypeInfo {
     label: "wim",
     mime_type: "application/x-ms-wim",
-    group: "unknown",
+    group: "archive",
     description: "Windows Imaging Format",
     extensions: &["wim", "swm", "esd"],
     is_text: false,
@@ -25766,7 +26130,7 @@ pub(crate) static WIN_TASK_JOB: TypeInfo = TypeInfo {
 pub(crate) static WINBOX_CDB: TypeInfo = TypeInfo {
     label: "winbox_cdb",
     mime_type: "application/x-mikrotik-winbox-cdb",
-    group: "database",
+    group: "application",
     description: "MikroTik WinBox Address Book & RouterOS Configuration Database (.cdb, 2002) MikroTik",
     extensions: &["cdb"],
     is_text: false,
@@ -25818,7 +26182,7 @@ pub(crate) static WINDOWS_ADDRESS_BOOK_WAB: TypeInfo = TypeInfo {
 pub(crate) static WINDOWS_CACHES_DB: TypeInfo = TypeInfo {
     label: "windows_caches_db",
     mime_type: "application/x-windows-caches-db",
-    group: "database",
+    group: "application",
     description: "Microsoft Windows Property / App Cache Database (.db)",
     extensions: &["db"],
     is_text: false,
@@ -26065,7 +26429,7 @@ pub(crate) static WITCHER3_W3SPEECH: TypeInfo = TypeInfo {
 pub(crate) static WITCHER3_W3STRINGS: TypeInfo = TypeInfo {
     label: "witcher3_w3strings",
     mime_type: "application/x-witcher3-w3strings",
-    group: "database",
+    group: "application",
     description: "CD Projekt RED REDengine 3 / The Witcher 3 Localization Strings (.w3strings, 2015) CD Projekt RED",
     extensions: &["w3strings"],
     is_text: false,
@@ -26192,6 +26556,19 @@ pub(crate) static WOODWORKS_CWB: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static WORDPRO: TypeInfo = TypeInfo {
+    label: "wordpro",
+    mime_type: "application/vnd.lotus-wordpro",
+    group: "document",
+    description: "Lotus Word Pro document",
+    extensions: &["lwp", "mwp"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static WORDSTAR_2000: TypeInfo = TypeInfo {
     label: "wordstar_2000",
     mime_type: "application/x-wordstar2000",
@@ -26221,7 +26598,7 @@ pub(crate) static WORLDCRAFT_CMDSEQ: TypeInfo = TypeInfo {
 pub(crate) static WOW_DBC: TypeInfo = TypeInfo {
     label: "wow_dbc",
     mime_type: "application/x-wow-dbc",
-    group: "database",
+    group: "application",
     description: "Blizzard World of Warcraft Client Database (.dbc / .db2, 2004) Blizzard Entertainment",
     extensions: &["dbc", "db2"],
     is_text: false,
@@ -26234,7 +26611,7 @@ pub(crate) static WOW_DBC: TypeInfo = TypeInfo {
 pub(crate) static WOW_M2: TypeInfo = TypeInfo {
     label: "wow_m2",
     mime_type: "model/x-wow-m2",
-    group: "geometry",
+    group: "image",
     description: "Blizzard World of Warcraft M2 3D Model (.m2, 2004) Blizzard Entertainment",
     extensions: &["m2"],
     is_text: false,
@@ -26767,7 +27144,7 @@ pub(crate) static XPK: TypeInfo = TypeInfo {
 pub(crate) static XPLANE_ACF: TypeInfo = TypeInfo {
     label: "xplane_acf",
     mime_type: "application/x-xplane-acf",
-    group: "geometry",
+    group: "image",
     description: "Laminar Research X-Plane Binary Aircraft Model (.acf, v7)",
     extensions: &["acf"],
     is_text: false,
@@ -26780,7 +27157,7 @@ pub(crate) static XPLANE_ACF: TypeInfo = TypeInfo {
 pub(crate) static XPLANE_DSF: TypeInfo = TypeInfo {
     label: "xplane_dsf",
     mime_type: "model/x-xplane-dsf",
-    group: "geometry",
+    group: "image",
     description: "Laminar Research X-Plane Distribution Scenery Format (.dsf)",
     extensions: &["dsf"],
     is_text: false,
@@ -26805,11 +27182,11 @@ pub(crate) static XPLAPP_PACKAGE: TypeInfo = TypeInfo {
 
 pub(crate) static XSD: TypeInfo = TypeInfo {
     label: "xsd",
-    mime_type: "application/octet-stream",
-    group: "unknown",
-    description: "xsd",
+    mime_type: "application/xml",
+    group: "code",
+    description: "XML Schema",
     extensions: &["xsd"],
-    is_text: false,
+    is_text: true,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -27105,7 +27482,7 @@ pub(crate) static ZISOFS_FILE: TypeInfo = TypeInfo {
 pub(crate) static ZLIBSTREAM: TypeInfo = TypeInfo {
     label: "zlibstream",
     mime_type: "application/zlib",
-    group: "application",
+    group: "archive",
     description: "zlib compressed data",
     extensions: &[],
     is_text: false,
@@ -27351,7 +27728,8 @@ pub(crate) static ZYXEL_BIX: TypeInfo = TypeInfo {
 
 impl TypeInfo {
     /// All file type information ordered by label.
-    pub const ALL: [&'static Self; 2102] = [
+    pub const ALL: [&'static Self; 2131] = [
+        &_123,
         &_1C_ENTERPRISE_1CD,
         &_1C_ENTERPRISE_CF,
         &_2DKGT2_DEMO,
@@ -27427,6 +27805,7 @@ impl TypeInfo {
         &AMIGA_CDTV_RESIDENT_TM,
         &AMIGA_DBM,
         &AMIGA_FC,
+        &AMIGA_HUNK,
         &AMIGA_OKT,
         &AMIGA_PACKDEV,
         &AMIGA_SQUASH,
@@ -27434,11 +27813,13 @@ impl TypeInfo {
         &AMLOGIC_MPT,
         &AMLOGIC_UPGRADE,
         &AMPLESOUND_UMSK,
+        &AMR,
         &AMS_EXTREME,
         &AMX_SYNTH,
         &ANC_CRUNCHER,
         &ANDERS_OLAND,
         &ANDROID_ART_PROFILE,
+        &ANDROID_BOOT,
         &ANDROID_BOOTLOADER_IMG,
         &ANDROID_DTBO,
         &ANDROID_HYB,
@@ -27490,8 +27871,10 @@ impl TypeInfo {
         &ARM_MALI_CSFFW,
         &ARM_VECTOR_ROM,
         &ARROW,
+        &ARSC,
         &ART,
         &ART_OF_NOISE_AON,
+        &ASAR,
         &ASD,
         &ASDF,
         &ASF,
@@ -27513,6 +27896,7 @@ impl TypeInfo {
         &ATARI_SAP,
         &ATARI_ST_GUIDE_HYP,
         &ATARI_STX,
+        &ATARI_TOS,
         &ATARI_YM,
         &ATLUS_GFS,
         &ATOMIK,
@@ -27538,6 +27922,7 @@ impl TypeInfo {
         &AVRO,
         &AWARD_BIOS_STF,
         &AWK,
+        &AXML,
         &BAHN_NT3,
         &BAI,
         &BAM,
@@ -27594,6 +27979,7 @@ impl TypeInfo {
         &BLUEBYTE_TPWM,
         &BLUESTRIPE_HB,
         &BLURAY_CLPI,
+        &BLURAY_INDX,
         &BLURAY_MOBJ,
         &BLURAY_MPLS,
         &BMF_FONT,
@@ -27700,6 +28086,7 @@ impl TypeInfo {
         &CHROMEOS_FMAP,
         &CHROMEOS_VB21,
         &CHROMEOS_VBOOT,
+        &CHROMIUM_PAK,
         &CHRONOMASTER_DFA,
         &CHX_FONT,
         &CIGAMES_DPK4,
@@ -27803,6 +28190,7 @@ impl TypeInfo {
         &DCA,
         &DCS_WORLD_EDM,
         &DDI1_BGRA,
+        &DDS,
         &DEB,
         &DEC_RT11,
         &DEC_XXDP,
@@ -27821,6 +28209,7 @@ impl TypeInfo {
         &DESQVIEW_HLP,
         &DESY_FPACK_BOS,
         &DEX,
+        &DFM,
         &DG_NOVA_RB,
         &DIABLO2_D2S,
         &DICOM,
@@ -27881,6 +28270,7 @@ impl TypeInfo {
         &DWG,
         &DWIN_DGUS3_ICL,
         &DXA,
+        &DXBC,
         &DXF,
         &DXTK_SPRITEFONT,
         &DYNAMIC_STUDIO_DSM,
@@ -28001,6 +28391,7 @@ impl TypeInfo {
         &FPX,
         &FREEARC,
         &FREEBASIC_HF,
+        &FREEDESKTOP_MIME_MAGIC,
         &FREEDOM_FORCE_SAV,
         &FROMSOFT_BINDER,
         &FROMSOFT_DCX,
@@ -28217,6 +28608,7 @@ impl TypeInfo {
         &INTERPLAY_ACM,
         &ION_PML_DGM,
         &IOSAPP,
+        &IPS_PATCH,
         &IPYNB,
         &IRLOG1_LOG,
         &IS3_ARCHIVE,
@@ -28240,6 +28632,7 @@ impl TypeInfo {
         &JAR,
         &JASON_PAGE_OLD,
         &JAVA,
+        &JAVA_PACK200,
         &JAVA_WEBSTART_IDX,
         &JAVABYTECODE,
         &JAVASCRIPT,
@@ -28269,6 +28662,7 @@ impl TypeInfo {
         &JULIA,
         &JULIA_JI,
         &JUMBF_C2PA,
+        &JUMPLIST,
         &JVC_EVERIO_MOI,
         &JWLAUNCH_P2,
         &JXL,
@@ -28491,6 +28885,7 @@ impl TypeInfo {
         &MP2,
         &MP3,
         &MP4,
+        &MPEGPS,
         &MPEGTS,
         &MPQ,
         &MPU401_MTK,
@@ -28560,6 +28955,7 @@ impl TypeInfo {
         &NETCDF,
         &NETGEAR_CHK,
         &NETRON_NFW,
+        &NETWARE_NLM,
         &NEWWORD_OVR,
         &NEXON_KARTRIDER_1S,
         &NEXTSTEP_WMD,
@@ -28672,6 +29068,7 @@ impl TypeInfo {
         &PAZLIGSAW_PZL,
         &PBM,
         &PBP,
+        &PBZX,
         &PC88_T88,
         &PCAP,
         &PCAPNG,
@@ -28697,6 +29094,7 @@ impl TypeInfo {
         &PERF_JITDUMP,
         &PERL,
         &PERQ_SEG,
+        &PFF2,
         &PFM,
         &PFPART3,
         &PFR,
@@ -28749,6 +29147,7 @@ impl TypeInfo {
         &PPM_MPD,
         &PPT,
         &PPTX,
+        &PREFETCH,
         &PREMIERE_PRMI,
         &PRESET_SAP,
         &PRETRACKER_PRT,
@@ -28825,6 +29224,7 @@ impl TypeInfo {
         &QUARTET_ST,
         &QUARTUS_POF,
         &QUATTRO_PRO_WB1,
+        &QUATTROPRO,
         &QUEST_CAS,
         &QUICKEN_3_DATABASE_FILE_QST,
         &QUICKLINK_QFX,
@@ -28893,6 +29293,7 @@ impl TypeInfo {
         &RNC,
         &RNS,
         &ROB_HUBBARD_RHO,
+        &ROBLOX_RBXM,
         &ROBOPLAY_PLY,
         &ROCKCHIP_RKAF,
         &ROCKCHIP_RKFW,
@@ -29009,6 +29410,8 @@ impl TypeInfo {
         &SINCLAIR_QL_F3,
         &SINGBOX_SRS,
         &SISX,
+        &SIT,
+        &SITX,
         &SKETCHUP,
         &SKOPS,
         &SKS,
@@ -29235,6 +29638,7 @@ impl TypeInfo {
         &UNITY_ENLIGHTEN_VIS,
         &UNITY_PREVIEW_INFO,
         &UNITY_WEBDATA,
+        &UNITYFS,
         &UNIXCOMPRESS,
         &UNIXWARE_BFS,
         &UNKNOWN,
@@ -29263,6 +29667,7 @@ impl TypeInfo {
         &VBA,
         &VBE,
         &VCARD,
+        &VCDIFF,
         &VCF_GENOMICS,
         &VCS,
         &VCTR_VECTOR,
@@ -29365,6 +29770,7 @@ impl TypeInfo {
         &WOFF2,
         &WOLFRPG_MAP_MPS,
         &WOODWORKS_CWB,
+        &WORDPRO,
         &WORDSTAR_2000,
         &WORLDCRAFT_CMDSEQ,
         &WOW_DBC,
@@ -29461,13 +29867,15 @@ impl TypeInfo {
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum ContentType {
+    /// Lotus 1-2-3 worksheet
+    _123,
     /// 1C:Enterprise 8 Infobase Database (1Cv8.1CD)
     _1cEnterprise1cd,
     /// 1C:Enterprise 8 Configuration Container (.cf)
     _1cEnterpriseCf,
     /// 2D Fighter Maker 2nd (2DKGT2) Replay Demo (.demo, 2002) Enterbrain
     _2dkgt2Demo,
-    /// Nintendo 3DS roms
+    /// Nintendo 3DS ROM
     _3ds,
     /// 3D studio Max
     _3dsm,
@@ -29611,6 +30019,8 @@ pub enum ContentType {
     AmigaDbm,
     /// Amiga Future Composer v1.0-v1.4 Synth Module (.fc / .fc13 / .fc14 / .smod)
     AmigaFc,
+    /// AmigaOS Hunk executable
+    AmigaHunk,
     /// Amiga Oktalyzer 8-Channel Tracker Module (.okt)
     AmigaOkt,
     /// Amiga PackDev Device Archive (.pkd / .dsq)
@@ -29625,6 +30035,8 @@ pub enum ContentType {
     AmlogicUpgrade,
     /// Ample Sound Guitar/Bass Keyswitch Articulation Map (.umsk) Ample Sound
     AmplesoundUmsk,
+    /// Adaptive Multi-Rate audio
+    Amr,
     /// Velvet Development Extreme's Tracker Module (.ams)
     AmsExtreme,
     /// And X Synth Module (.amx)
@@ -29635,6 +30047,8 @@ pub enum ContentType {
     AndersOland,
     /// Android Runtime (ART) Baseline Profile (.prof / .profm)
     AndroidArtProfile,
+    /// Android boot image
+    AndroidBoot,
     /// Android Bootloader Signed Image Wrapper (BOOTAND)
     AndroidBootloaderImg,
     /// Android Device Tree Blob Overlay Partition Image (.dtbo, 0x1EABB7D7)
@@ -29711,7 +30125,7 @@ pub enum ContentType {
     ApsN64Patch,
     /// AR Archive
     Ar,
-    /// Arc
+    /// ARC archive
     Arc,
     /// ARC CAST Airport Simulation Component (CT COBJ2, .CASTPart)
     ArcCastpart,
@@ -29729,19 +30143,23 @@ pub enum ContentType {
     ArgonautAsf,
     /// Argonaut Games BRPP Full-Motion Video (.brp)
     ArgonautBrp,
-    /// Arj
+    /// ARJ archive
     Arj,
     /// ARM Mali GPU Command Stream Frontend MCU Firmware (mali_csffw.bin)
     ArmMaliCsffw,
     /// ARM32 Exception Vector Firmware ROM Image (.rom)
     ArmVectorRom,
-    /// arrow
+    /// Apache Arrow
     Arrow,
+    /// Android compiled resource table
+    Arsc,
     /// Android Runtime Image (ART)
     Art,
     /// Bastian Spiegel Art Of Noise 4/8-Channel Amiga Tracker (.aon, AON4/AON8)
     ArtOfNoiseAon,
-    /// asd
+    /// Electron ASAR archive
+    Asar,
+    /// ASD archive
     Asd,
     /// Advanced Scientific Data Format (ASDF, YAML + binary blocks)
     Asdf,
@@ -29783,6 +30201,8 @@ pub enum ContentType {
     AtariStGuideHyp,
     /// Atari ST Pasti Copy-Protected Floppy Disk Image (.stx)
     AtariStx,
+    /// Atari TOS executable
+    AtariTos,
     /// Atari ST / Amstrad CPC YM2149 Sound Chip Music (.ym)
     AtariYm,
     /// Atlus GFS0 3D Model / Texture Container (.gmd / .gfs, 2016) Atlus / Sega
@@ -29833,6 +30253,8 @@ pub enum ContentType {
     AwardBiosStf,
     /// Awk
     Awk,
+    /// Android binary XML
+    Axml,
     /// JB Software BAHN 3.2 Railway Simulation Network Layout (.nt3, 1995) Jan Bochmann
     BahnNt3,
     /// SAMtools BAM Index (.bai)
@@ -29945,6 +30367,8 @@ pub enum ContentType {
     BluestripeHb,
     /// Blu-ray Disc Clip Information (.clpi)
     BlurayClpi,
+    /// Blu-ray Disc index table
+    BlurayIndx,
     /// Blu-ray Disc MovieObject Navigation Commands (MovieObject.bdmv)
     BlurayMobj,
     /// Blu-ray Disc Movie PlayList (.mpls)
@@ -29995,7 +30419,7 @@ pub enum ContentType {
     BoyscoutBsf,
     /// BPG
     Bpg,
-    /// bpl
+    /// BCPL source
     Bpl,
     /// B&R Industrial Automation Studio 3 Trace Capture (.as3trace) B&R Industrial Automation
     BrAs3trace,
@@ -30101,7 +30525,7 @@ pub enum ContentType {
     Ccz,
     /// CDES Encrypted File Container (.enc)
     CdesEncryptedEnc,
-    /// cdf
+    /// Common Data Format
     Cdf,
     /// Renaissance CDFM / Composer 670 Packed Module (.670)
     Cdfm670,
@@ -30157,6 +30581,8 @@ pub enum ContentType {
     ChromeosVb21,
     /// Google ChromeOS Verified Boot Keyblock (CHROMEOS)
     ChromeosVboot,
+    /// Chromium resource pack
+    ChromiumPak,
     /// DreamForge Chronomaster DFIA Animation Video (.dfa)
     ChronomasterDfa,
     /// CHX Big Font (.chx)
@@ -30363,6 +30789,8 @@ pub enum ContentType {
     DcsWorldEdm,
     /// DDI1 Uncompressed 32-Bit BGRA Bitmap (.bgra)
     Ddi1Bgra,
+    /// DirectDraw Surface texture
+    Dds,
     /// Debian binary package
     Deb,
     /// DEC PDP-11 RT-11 Disk Filesystem Image (.dsk)
@@ -30399,6 +30827,8 @@ pub enum ContentType {
     DesyFpackBos,
     /// Dalvik dex file
     Dex,
+    /// Delphi binary form resource
+    Dfm,
     /// Data General Nova Relocatable Binary (.rb, 1969) Data General
     DgNovaRb,
     /// Blizzard North Diablo II Character Save (.d2s, 2000) Blizzard Entertainment
@@ -30517,6 +30947,8 @@ pub enum ContentType {
     DwinDgus3Icl,
     /// Adventure Soft / ScummVM DXA Compressed Video (.dxa)
     Dxa,
+    /// DirectX shader container
+    Dxbc,
     /// Autocad Drawing Exchange Format
     Dxf,
     /// Microsoft DirectX Tool Kit SpriteFont (DXTKfont .spritefont)
@@ -30615,7 +31047,7 @@ pub enum ContentType {
     Erdas,
     /// Erlang source
     Erlang,
-    /// ESE Db
+    /// Microsoft ESE database
     Ese,
     /// Espressif ESP-IDF Flash Partition Table Binary
     EspParttable,
@@ -30757,6 +31189,8 @@ pub enum ContentType {
     Freearc,
     /// Borland Turbo Vision / FreeVision Compiled Help File (.hlp / .hf, 1990) Borland
     FreebasicHf,
+    /// Freedesktop shared MIME magic rules
+    FreedesktopMimeMagic,
     /// Irrational Games Freedom Force Save Game (.dat)
     FreedomForceSav,
     /// FromSoftware Binder Archive / Header (.bnd / .bhf / .tpf, 2009) FromSoftware
@@ -30895,7 +31329,7 @@ pub enum ContentType {
     GpgTrustdb,
     /// Windows Group Policy Administrative Template Policy (registry.pol, PReg)
     GpoRegistryPol,
-    /// XML document
+    /// GPS Exchange Format
     Gpx,
     /// Gradle source
     Gradle,
@@ -30977,7 +31411,7 @@ pub enum ContentType {
     Hes,
     /// HxC Floppy Emulator disk image (.hfe)
     Hfe,
-    /// hfs
+    /// Apple HFS filesystem image
     Hfs,
     /// Helsinki Finite-State Transducer Optimized Lookup (.hfstol)
     HfstOlTransducer,
@@ -31041,7 +31475,7 @@ pub enum ContentType {
     Html,
     /// Huawei / HiSilicon Firmware Update Package (UPDATE.APP) Huawei
     HuaweiUpdateApp,
-    /// hve
+    /// Windows Registry hive
     Hve,
     /// Hangul Word Processor
     Hwp,
@@ -31121,7 +31555,7 @@ pub enum ContentType {
     ImagoImf,
     /// Dave Dunfield ImageDisk image (.imd)
     Imd,
-    /// img
+    /// FAT disk image
     Img,
     /// Technelysium IMP Compressed Archive (.imp)
     ImpArchive,
@@ -31187,8 +31621,10 @@ pub enum ContentType {
     InterplayAcm,
     /// Power Measurement / Schneider Electric ION Enterprise PML User Diagram (.dgm) Power Measurement
     IonPmlDgm,
-    /// iosapp
+    /// iOS app package
     Iosapp,
+    /// International Patching System binary patch
+    IpsPatch,
     /// Jupyter notebook
     Ipynb,
     /// IRLOG1 ECDSA-Signed Incident Response Log (.irlog)
@@ -31235,6 +31671,8 @@ pub enum ContentType {
     JasonPageOld,
     /// Java source
     Java,
+    /// Java Pack200 compressed JAR archive
+    JavaPack200,
     /// Oracle Java Web Start Deployment Cache Index (.idx)
     JavaWebstartIdx,
     /// Java compiled bytecode
@@ -31269,7 +31707,7 @@ pub enum ContentType {
     Jnlp,
     /// Joda-Time Compiled Time Zone (DateTimeZone)
     JodaTz,
-    /// jpeg2000
+    /// JPEG 2000 image
     Jp2,
     /// ISO/IEC 15444-4 JPEG 2000 PGX Verification Component Image (.pgx)
     Jp2Pgx,
@@ -31293,6 +31731,8 @@ pub enum ContentType {
     JuliaJi,
     /// ISO/IEC 19566-5 JUMBF / C2PA Content Credentials Manifest (.jumbf / .c2pa, 2019) JPEG / C2PA
     JumbfC2pa,
+    /// Windows Jump List
+    Jumplist,
     /// JVC Everio Camcorder Media Object Information Sidecar (.moi)
     JvcEverioMoi,
     /// Java Web Start Standalone Launcher Bundle (.p2)
@@ -31531,7 +31971,7 @@ pub enum ContentType {
     Lzp1,
     /// Emmanuel Marty LZSA Compressed Stream (.lzsa)
     Lzsa,
-    /// lzx
+    /// LZX archive
     Lzx,
     /// M3U playlist
     M3u,
@@ -31549,7 +31989,7 @@ pub enum ContentType {
     MacroExpressMex,
     /// Claris MacWrite II Document (.mw2)
     Macwrite2,
-    /// maff
+    /// Mozilla Archive Format
     Maff,
     /// ephtracy MagicaVoxel 3D Voxel Model (.vox, VOX )
     MagicavoxelVox,
@@ -31737,6 +32177,8 @@ pub enum ContentType {
     Mp3,
     /// MP4 media file
     Mp4,
+    /// MPEG Program Stream
+    Mpegps,
     /// MPEG Transport stream
     Mpegts,
     /// Blizzard MoPaQ Archive (.mpq)
@@ -31793,7 +32235,7 @@ pub enum ContentType {
     MspPaint,
     /// Microsoft SmartCard Provider Trace Record (.ax)
     MssscardAxLog,
-    /// mst
+    /// Microsoft Installer transform
     Mst,
     /// mstor Indexed Mailbox Archive (.ibx)
     MstorIbx,
@@ -31875,6 +32317,8 @@ pub enum ContentType {
     NetgearChk,
     /// Obsidian Control Systems Netron DMX Node Firmware Image (.nfw) Obsidian Control Systems
     NetronNfw,
+    /// Novell NetWare Loadable Module
+    NetwareNlm,
     /// NewStar NewWord 2 Messages Overlay (.ovr)
     NewwordOvr,
     /// Nexon Crazyracing KartRider 3D Model (.1s)
@@ -31979,7 +32423,7 @@ pub enum ContentType {
     OcamlCmi,
     /// Google TensorStore OCDBT B+Tree Node / Manifest (.ocdbt)
     Ocdbt,
-    /// ODEX ELF executable
+    /// Optimized Dalvik dex file
     Odex,
     /// OpenDocument Presentation
     Odp,
@@ -32063,7 +32507,7 @@ pub enum ContentType {
     Paint4d,
     /// Palladix Amiga Audio Module (.pcs)
     PalladixPcs,
-    /// palmos
+    /// Palm OS application
     Palmos,
     /// Panasonic ISL_PANA_3DMAP 3D Calibration Map (.s3d) Panasonic
     PanasonicS3d,
@@ -32095,10 +32539,12 @@ pub enum ContentType {
     PaulRobothamDat,
     /// Pazligsaw Jigsaw Puzzle Package (BOX1, .pzl)
     PazligsawPzl,
-    /// pbm
+    /// Netpbm image
     Pbm,
     /// Sony PlayStation Portable Executable Package (.pbp / EBOOT.PBP)
     Pbp,
+    /// Apple PBZX payload archive
+    Pbzx,
     /// NEC PC-8801 T88 Cassette Tape Image (.t88, 1999)
     Pc88T88,
     /// pcap capture file
@@ -32149,6 +32595,8 @@ pub enum ContentType {
     Perl,
     /// Three Rivers PERQ POS / CMU Accent Q-Code Segment (.seg, 1980) Three Rivers Computer
     PerqSeg,
+    /// GNU GRUB 2 PFF2 bitmap font
+    Pff2,
     /// Portable FloatMap HDR Raster Image (.pfm)
     Pfm,
     /// PFPART3 Partial Download Container (.pfpart)
@@ -32157,7 +32605,7 @@ pub enum ContentType {
     Pfr,
     /// libPGF Progressive Graphics File Wavelet Image (.pgf)
     Pgf,
-    /// PGP
+    /// OpenPGP data
     Pgp,
     /// PGP Desktop Compiled Localization String Table (.str, 2005) PGP
     PgpLocstr,
@@ -32253,13 +32701,15 @@ pub enum ContentType {
     Ppt,
     /// Microsoft PowerPoint 2007+ document
     Pptx,
+    /// Windows Prefetch / SuperFetch file
+    Prefetch,
     /// Adobe Premiere Pro Media Intelligence Sidecar Index (.prmi)
     PremierePrmi,
     /// Sound Particles / Audio Plugin Preset Data Tree (.sap / .afx)
     PresetSap,
     /// Pink / Abyss preTracker Amiga Chiptune Module (.prt)
     PretrackerPrt,
-    /// c64
+    /// Commodore 64 Printfox bitmap
     Printfox,
     /// Triglow Pictures Priston Tale 3D Model / Motion (.smd / .smb)
     PristonTaleSmd,
@@ -32333,7 +32783,7 @@ pub enum ContentType {
     Ptf,
     /// Lone Ranger / Acme PolyTracker Module (.ptm)
     Ptm,
-    /// pub
+    /// Microsoft Publisher document
     Pub,
     /// Google ChromeOS / Android Puffin Deterministic Deflate Patch (PUF1)
     PuffinPatch,
@@ -32353,7 +32803,7 @@ pub enum ContentType {
     Python,
     /// Python compiled bytecode
     Pythonbytecode,
-    /// pythonpar
+    /// Self-executing Python archive
     Pythonpar,
     /// Pytorch storage file
     Pytorch,
@@ -32405,6 +32855,8 @@ pub enum ContentType {
     QuartusPof,
     /// Borland Quattro Pro for Windows Encrypted/Packed Notebook (.wb1) Borland
     QuattroProWb1,
+    /// Quattro Pro spreadsheet
+    Quattropro,
     /// Quest 3/4 Compiled Game (.cas)
     QuestCas,
     /// Intuit Quicken 3 Database File (.qst, PRONOM fmt/1861)
@@ -32457,7 +32909,7 @@ pub enum ContentType {
     Rdata,
     /// Resource Description Framework document (RDF)
     Rdf,
-    /// rdp
+    /// Remote Desktop configuration
     Rdp,
     /// Capcom Resident Evil 4 Event Message Table (.mdt)
     Re4Mdt,
@@ -32533,7 +32985,7 @@ pub enum ContentType {
     RkaAudio,
     /// RealWorld Paint Layered Image (.rli)
     Rli,
-    /// rust library
+    /// Rust library
     Rlib,
     /// Rob Northen Computing ProPack Compressed File (RNC)
     Rnc,
@@ -32541,6 +32993,8 @@ pub enum ContentType {
     Rns,
     /// Rob Hubbard Atari ST Music Module (.rho)
     RobHubbardRho,
+    /// Roblox binary model
+    RobloxRbxm,
     /// ROBOPLAY AdLib OPL2 Chiptune Module (.ply)
     RoboplayPly,
     /// Rockchip RKAF Update Archive Image (.img)
@@ -32645,7 +33099,7 @@ pub enum ContentType {
     ScratchSb,
     /// Lotus ScreenCam Movie File (.scm, PRONOM fmt/1938)
     Screencam,
-    /// scriptwsf
+    /// Windows Script File
     Scriptwsf,
     /// SCS Software HashFS Game Archive (.scs, 2012) SCS Software
     ScsHashfs,
@@ -32713,11 +33167,11 @@ pub enum ContentType {
     SgiMovie,
     /// Silicon Graphics IRIS RGB Image (.sgi / .rgb / .bw)
     SgiRgb,
-    /// sgml
+    /// SGML document
     Sgml,
     /// SH3 R02.04 Smart Configuration Profile (.smart)
     Sh3Smart,
-    /// sh3d
+    /// Sweet Home 3D design
     Sh3d,
     /// ESRI Shapefile
     Shapefile,
@@ -32773,6 +33227,10 @@ pub enum ContentType {
     SingboxSrs,
     /// Symbian OS v9 SISX Installation Package (.sis / .sisx)
     Sisx,
+    /// StuffIt archive
+    Sit,
+    /// StuffIt X archive
+    Sitx,
     /// SketchUp model
     Sketchup,
     /// skops model
@@ -32871,7 +33329,7 @@ pub enum ContentType {
     SqexAkb,
     /// SQL source
     Sql,
-    /// SQLITE database
+    /// SQLite database
     Sqlite,
     /// SQLite 2.1 database
     Sqlite2,
@@ -32959,7 +33417,7 @@ pub enum ContentType {
     SunxiPackage,
     /// Superscape Virtual Reality Format (.svr, PRONOM fmt/734)
     SuperscapeVirtualRealityFormatSvr,
-    /// svd
+    /// CMSIS System View Description
     Svd,
     /// SVG Scalable Vector Graphics image data
     Svg,
@@ -33069,7 +33527,7 @@ pub enum ContentType {
     TimeOfWarD3e,
     /// ASN.1 DER SSL/TLS Session Cache Entry (.net_443, OpenSSL SSL_SESSION)
     TlsSessionNet443,
-    /// tmdx
+    /// SoftMaker TextMaker document
     Tmdx,
     /// Microsoft Transport Neutral Encapsulation Format (winmail.dat / .tnef)
     Tnef,
@@ -33223,7 +33681,9 @@ pub enum ContentType {
     UnityPreviewInfo,
     /// Unity Engine WebGL Data Package (.data / .unityweb, UnityWebData1.0 / TuanjieWebData1.0)
     UnityWebdata,
-    /// unixcompress
+    /// Unity AssetBundle archive
+    Unityfs,
+    /// Unix compress archive data
     Unixcompress,
     /// SCO UnixWare Boot File System Image (.bfs)
     UnixwareBfs,
@@ -33273,13 +33733,15 @@ pub enum ContentType {
     VamVab,
     /// MS Visual Basic source (VBA)
     Vba,
-    /// EncryptedVBS
+    /// Encoded VBScript
     Vbe,
-    /// vcard
+    /// vCard
     Vcard,
+    /// VCDIFF binary delta patch
+    Vcdiff,
     /// Variant Call Format
     VcfGenomics,
-    /// vcs
+    /// vCalendar
     Vcs,
     /// vctr Binary-Framed JSON Vector (.vctr)
     VctrVector,
@@ -33481,6 +33943,8 @@ pub enum ContentType {
     WolfrpgMapMps,
     /// WoodWorks Sizer / Connections Project (.cwb) Canadian Wood Council
     WoodworksCwb,
+    /// Lotus Word Pro document
+    Wordpro,
     /// MicroPro WordStar 2000 Document (.ws2)
     Wordstar2000,
     /// Valve Hammer / Worldcraft Compile Command Sequences (CmdSeq.wc, 1997) Valve
@@ -33575,7 +34039,7 @@ pub enum ContentType {
     XplaneDsf,
     /// XPLAPP Application Package (.xplapp)
     XplappPackage,
-    /// xsd
+    /// XML Schema
     Xsd,
     /// Davey Taylor eXtra Simple Music AdLib Module (.xsm, ofTAZ!)
     XsmMusic,
@@ -33665,6 +34129,7 @@ impl ContentType {
     /// Returns a content type from its label.
     pub fn from_label(label: &str) -> Option<Self> {
         Some(match label {
+            "123" => Self::_123,
             "1c_enterprise_1cd" => Self::_1cEnterprise1cd,
             "1c_enterprise_cf" => Self::_1cEnterpriseCf,
             "2dkgt2_demo" => Self::_2dkgt2Demo,
@@ -33740,6 +34205,7 @@ impl ContentType {
             "amiga_cdtv_resident_tm" => Self::AmigaCdtvResidentTm,
             "amiga_dbm" => Self::AmigaDbm,
             "amiga_fc" => Self::AmigaFc,
+            "amiga_hunk" => Self::AmigaHunk,
             "amiga_okt" => Self::AmigaOkt,
             "amiga_packdev" => Self::AmigaPackdev,
             "amiga_squash" => Self::AmigaSquash,
@@ -33747,11 +34213,13 @@ impl ContentType {
             "amlogic_mpt" => Self::AmlogicMpt,
             "amlogic_upgrade" => Self::AmlogicUpgrade,
             "amplesound_umsk" => Self::AmplesoundUmsk,
+            "amr" => Self::Amr,
             "ams_extreme" => Self::AmsExtreme,
             "amx_synth" => Self::AmxSynth,
             "anc_cruncher" => Self::AncCruncher,
             "anders_oland" => Self::AndersOland,
             "android_art_profile" => Self::AndroidArtProfile,
+            "android_boot" => Self::AndroidBoot,
             "android_bootloader_img" => Self::AndroidBootloaderImg,
             "android_dtbo" => Self::AndroidDtbo,
             "android_hyb" => Self::AndroidHyb,
@@ -33803,8 +34271,10 @@ impl ContentType {
             "arm_mali_csffw" => Self::ArmMaliCsffw,
             "arm_vector_rom" => Self::ArmVectorRom,
             "arrow" => Self::Arrow,
+            "arsc" => Self::Arsc,
             "art" => Self::Art,
             "art_of_noise_aon" => Self::ArtOfNoiseAon,
+            "asar" => Self::Asar,
             "asd" => Self::Asd,
             "asdf" => Self::Asdf,
             "asf" => Self::Asf,
@@ -33826,6 +34296,7 @@ impl ContentType {
             "atari_sap" => Self::AtariSap,
             "atari_st_guide_hyp" => Self::AtariStGuideHyp,
             "atari_stx" => Self::AtariStx,
+            "atari_tos" => Self::AtariTos,
             "atari_ym" => Self::AtariYm,
             "atlus_gfs" => Self::AtlusGfs,
             "atomik" => Self::Atomik,
@@ -33851,6 +34322,7 @@ impl ContentType {
             "avro" => Self::Avro,
             "award_bios_stf" => Self::AwardBiosStf,
             "awk" => Self::Awk,
+            "axml" => Self::Axml,
             "bahn_nt3" => Self::BahnNt3,
             "bai" => Self::Bai,
             "bam" => Self::Bam,
@@ -33907,6 +34379,7 @@ impl ContentType {
             "bluebyte_tpwm" => Self::BluebyteTpwm,
             "bluestripe_hb" => Self::BluestripeHb,
             "bluray_clpi" => Self::BlurayClpi,
+            "bluray_indx" => Self::BlurayIndx,
             "bluray_mobj" => Self::BlurayMobj,
             "bluray_mpls" => Self::BlurayMpls,
             "bmf_font" => Self::BmfFont,
@@ -34013,6 +34486,7 @@ impl ContentType {
             "chromeos_fmap" => Self::ChromeosFmap,
             "chromeos_vb21" => Self::ChromeosVb21,
             "chromeos_vboot" => Self::ChromeosVboot,
+            "chromium_pak" => Self::ChromiumPak,
             "chronomaster_dfa" => Self::ChronomasterDfa,
             "chx_font" => Self::ChxFont,
             "cigames_dpk4" => Self::CigamesDpk4,
@@ -34116,6 +34590,7 @@ impl ContentType {
             "dca" => Self::Dca,
             "dcs_world_edm" => Self::DcsWorldEdm,
             "ddi1_bgra" => Self::Ddi1Bgra,
+            "dds" => Self::Dds,
             "deb" => Self::Deb,
             "dec_rt11" => Self::DecRt11,
             "dec_xxdp" => Self::DecXxdp,
@@ -34134,6 +34609,7 @@ impl ContentType {
             "desqview_hlp" => Self::DesqviewHlp,
             "desy_fpack_bos" => Self::DesyFpackBos,
             "dex" => Self::Dex,
+            "dfm" => Self::Dfm,
             "dg_nova_rb" => Self::DgNovaRb,
             "diablo2_d2s" => Self::Diablo2D2s,
             "dicom" => Self::Dicom,
@@ -34193,6 +34669,7 @@ impl ContentType {
             "dwg" => Self::Dwg,
             "dwin_dgus3_icl" => Self::DwinDgus3Icl,
             "dxa" => Self::Dxa,
+            "dxbc" => Self::Dxbc,
             "dxf" => Self::Dxf,
             "dxtk_spritefont" => Self::DxtkSpritefont,
             "dynamic_studio_dsm" => Self::DynamicStudioDsm,
@@ -34313,6 +34790,7 @@ impl ContentType {
             "fpx" => Self::Fpx,
             "freearc" => Self::Freearc,
             "freebasic_hf" => Self::FreebasicHf,
+            "freedesktop_mime_magic" => Self::FreedesktopMimeMagic,
             "freedom_force_sav" => Self::FreedomForceSav,
             "fromsoft_binder" => Self::FromsoftBinder,
             "fromsoft_dcx" => Self::FromsoftDcx,
@@ -34529,6 +35007,7 @@ impl ContentType {
             "interplay_acm" => Self::InterplayAcm,
             "ion_pml_dgm" => Self::IonPmlDgm,
             "iosapp" => Self::Iosapp,
+            "ips_patch" => Self::IpsPatch,
             "ipynb" => Self::Ipynb,
             "irlog1_log" => Self::Irlog1Log,
             "is3_archive" => Self::Is3Archive,
@@ -34552,6 +35031,7 @@ impl ContentType {
             "jar" => Self::Jar,
             "jason_page_old" => Self::JasonPageOld,
             "java" => Self::Java,
+            "java_pack200" => Self::JavaPack200,
             "java_webstart_idx" => Self::JavaWebstartIdx,
             "javabytecode" => Self::Javabytecode,
             "javascript" => Self::Javascript,
@@ -34581,6 +35061,7 @@ impl ContentType {
             "julia" => Self::Julia,
             "julia_ji" => Self::JuliaJi,
             "jumbf_c2pa" => Self::JumbfC2pa,
+            "jumplist" => Self::Jumplist,
             "jvc_everio_moi" => Self::JvcEverioMoi,
             "jwlaunch_p2" => Self::JwlaunchP2,
             "jxl" => Self::Jxl,
@@ -34803,6 +35284,7 @@ impl ContentType {
             "mp2" => Self::Mp2,
             "mp3" => Self::Mp3,
             "mp4" => Self::Mp4,
+            "mpegps" => Self::Mpegps,
             "mpegts" => Self::Mpegts,
             "mpq" => Self::Mpq,
             "mpu401_mtk" => Self::Mpu401Mtk,
@@ -34872,6 +35354,7 @@ impl ContentType {
             "netcdf" => Self::Netcdf,
             "netgear_chk" => Self::NetgearChk,
             "netron_nfw" => Self::NetronNfw,
+            "netware_nlm" => Self::NetwareNlm,
             "newword_ovr" => Self::NewwordOvr,
             "nexon_kartrider_1s" => Self::NexonKartrider1s,
             "nextstep_wmd" => Self::NextstepWmd,
@@ -34984,6 +35467,7 @@ impl ContentType {
             "pazligsaw_pzl" => Self::PazligsawPzl,
             "pbm" => Self::Pbm,
             "pbp" => Self::Pbp,
+            "pbzx" => Self::Pbzx,
             "pc88_t88" => Self::Pc88T88,
             "pcap" => Self::Pcap,
             "pcapng" => Self::Pcapng,
@@ -35009,6 +35493,7 @@ impl ContentType {
             "perf_jitdump" => Self::PerfJitdump,
             "perl" => Self::Perl,
             "perq_seg" => Self::PerqSeg,
+            "pff2" => Self::Pff2,
             "pfm" => Self::Pfm,
             "pfpart3" => Self::Pfpart3,
             "pfr" => Self::Pfr,
@@ -35061,6 +35546,7 @@ impl ContentType {
             "ppm_mpd" => Self::PpmMpd,
             "ppt" => Self::Ppt,
             "pptx" => Self::Pptx,
+            "prefetch" => Self::Prefetch,
             "premiere_prmi" => Self::PremierePrmi,
             "preset_sap" => Self::PresetSap,
             "pretracker_prt" => Self::PretrackerPrt,
@@ -35137,6 +35623,7 @@ impl ContentType {
             "quartet_st" => Self::QuartetSt,
             "quartus_pof" => Self::QuartusPof,
             "quattro_pro_wb1" => Self::QuattroProWb1,
+            "quattropro" => Self::Quattropro,
             "quest_cas" => Self::QuestCas,
             "quicken_3_database_file_qst" => Self::Quicken3DatabaseFileQst,
             "quicklink_qfx" => Self::QuicklinkQfx,
@@ -35205,6 +35692,7 @@ impl ContentType {
             "rnc" => Self::Rnc,
             "rns" => Self::Rns,
             "rob_hubbard_rho" => Self::RobHubbardRho,
+            "roblox_rbxm" => Self::RobloxRbxm,
             "roboplay_ply" => Self::RoboplayPly,
             "rockchip_rkaf" => Self::RockchipRkaf,
             "rockchip_rkfw" => Self::RockchipRkfw,
@@ -35321,6 +35809,8 @@ impl ContentType {
             "sinclair_ql_f3" => Self::SinclairQlF3,
             "singbox_srs" => Self::SingboxSrs,
             "sisx" => Self::Sisx,
+            "sit" => Self::Sit,
+            "sitx" => Self::Sitx,
             "sketchup" => Self::Sketchup,
             "skops" => Self::Skops,
             "sks" => Self::Sks,
@@ -35546,6 +36036,7 @@ impl ContentType {
             "unity_enlighten_vis" => Self::UnityEnlightenVis,
             "unity_preview_info" => Self::UnityPreviewInfo,
             "unity_webdata" => Self::UnityWebdata,
+            "unityfs" => Self::Unityfs,
             "unixcompress" => Self::Unixcompress,
             "unixware_bfs" => Self::UnixwareBfs,
             "unknown" => Self::Unknown,
@@ -35573,6 +36064,7 @@ impl ContentType {
             "vba" => Self::Vba,
             "vbe" => Self::Vbe,
             "vcard" => Self::Vcard,
+            "vcdiff" => Self::Vcdiff,
             "vcf_genomics" => Self::VcfGenomics,
             "vcs" => Self::Vcs,
             "vctr_vector" => Self::VctrVector,
@@ -35675,6 +36167,7 @@ impl ContentType {
             "woff2" => Self::Woff2,
             "wolfrpg_map_mps" => Self::WolfrpgMapMps,
             "woodworks_cwb" => Self::WoodworksCwb,
+            "wordpro" => Self::Wordpro,
             "wordstar_2000" => Self::Wordstar2000,
             "worldcraft_cmdseq" => Self::WorldcraftCmdseq,
             "wow_dbc" => Self::WowDbc,
@@ -35771,6 +36264,7 @@ impl ContentType {
     /// Returns the content type information.
     pub fn info(self) -> &'static TypeInfo {
         match self {
+            ContentType::_123 => &_123,
             ContentType::_1cEnterprise1cd => &_1C_ENTERPRISE_1CD,
             ContentType::_1cEnterpriseCf => &_1C_ENTERPRISE_CF,
             ContentType::_2dkgt2Demo => &_2DKGT2_DEMO,
@@ -35846,6 +36340,7 @@ impl ContentType {
             ContentType::AmigaCdtvResidentTm => &AMIGA_CDTV_RESIDENT_TM,
             ContentType::AmigaDbm => &AMIGA_DBM,
             ContentType::AmigaFc => &AMIGA_FC,
+            ContentType::AmigaHunk => &AMIGA_HUNK,
             ContentType::AmigaOkt => &AMIGA_OKT,
             ContentType::AmigaPackdev => &AMIGA_PACKDEV,
             ContentType::AmigaSquash => &AMIGA_SQUASH,
@@ -35853,11 +36348,13 @@ impl ContentType {
             ContentType::AmlogicMpt => &AMLOGIC_MPT,
             ContentType::AmlogicUpgrade => &AMLOGIC_UPGRADE,
             ContentType::AmplesoundUmsk => &AMPLESOUND_UMSK,
+            ContentType::Amr => &AMR,
             ContentType::AmsExtreme => &AMS_EXTREME,
             ContentType::AmxSynth => &AMX_SYNTH,
             ContentType::AncCruncher => &ANC_CRUNCHER,
             ContentType::AndersOland => &ANDERS_OLAND,
             ContentType::AndroidArtProfile => &ANDROID_ART_PROFILE,
+            ContentType::AndroidBoot => &ANDROID_BOOT,
             ContentType::AndroidBootloaderImg => &ANDROID_BOOTLOADER_IMG,
             ContentType::AndroidDtbo => &ANDROID_DTBO,
             ContentType::AndroidHyb => &ANDROID_HYB,
@@ -35909,8 +36406,10 @@ impl ContentType {
             ContentType::ArmMaliCsffw => &ARM_MALI_CSFFW,
             ContentType::ArmVectorRom => &ARM_VECTOR_ROM,
             ContentType::Arrow => &ARROW,
+            ContentType::Arsc => &ARSC,
             ContentType::Art => &ART,
             ContentType::ArtOfNoiseAon => &ART_OF_NOISE_AON,
+            ContentType::Asar => &ASAR,
             ContentType::Asd => &ASD,
             ContentType::Asdf => &ASDF,
             ContentType::Asf => &ASF,
@@ -35932,6 +36431,7 @@ impl ContentType {
             ContentType::AtariSap => &ATARI_SAP,
             ContentType::AtariStGuideHyp => &ATARI_ST_GUIDE_HYP,
             ContentType::AtariStx => &ATARI_STX,
+            ContentType::AtariTos => &ATARI_TOS,
             ContentType::AtariYm => &ATARI_YM,
             ContentType::AtlusGfs => &ATLUS_GFS,
             ContentType::Atomik => &ATOMIK,
@@ -35957,6 +36457,7 @@ impl ContentType {
             ContentType::Avro => &AVRO,
             ContentType::AwardBiosStf => &AWARD_BIOS_STF,
             ContentType::Awk => &AWK,
+            ContentType::Axml => &AXML,
             ContentType::BahnNt3 => &BAHN_NT3,
             ContentType::Bai => &BAI,
             ContentType::Bam => &BAM,
@@ -36013,6 +36514,7 @@ impl ContentType {
             ContentType::BluebyteTpwm => &BLUEBYTE_TPWM,
             ContentType::BluestripeHb => &BLUESTRIPE_HB,
             ContentType::BlurayClpi => &BLURAY_CLPI,
+            ContentType::BlurayIndx => &BLURAY_INDX,
             ContentType::BlurayMobj => &BLURAY_MOBJ,
             ContentType::BlurayMpls => &BLURAY_MPLS,
             ContentType::BmfFont => &BMF_FONT,
@@ -36121,6 +36623,7 @@ impl ContentType {
             ContentType::ChromeosFmap => &CHROMEOS_FMAP,
             ContentType::ChromeosVb21 => &CHROMEOS_VB21,
             ContentType::ChromeosVboot => &CHROMEOS_VBOOT,
+            ContentType::ChromiumPak => &CHROMIUM_PAK,
             ContentType::ChronomasterDfa => &CHRONOMASTER_DFA,
             ContentType::ChxFont => &CHX_FONT,
             ContentType::CigamesDpk4 => &CIGAMES_DPK4,
@@ -36224,6 +36727,7 @@ impl ContentType {
             ContentType::Dca => &DCA,
             ContentType::DcsWorldEdm => &DCS_WORLD_EDM,
             ContentType::Ddi1Bgra => &DDI1_BGRA,
+            ContentType::Dds => &DDS,
             ContentType::Deb => &DEB,
             ContentType::DecRt11 => &DEC_RT11,
             ContentType::DecXxdp => &DEC_XXDP,
@@ -36242,6 +36746,7 @@ impl ContentType {
             ContentType::DesqviewHlp => &DESQVIEW_HLP,
             ContentType::DesyFpackBos => &DESY_FPACK_BOS,
             ContentType::Dex => &DEX,
+            ContentType::Dfm => &DFM,
             ContentType::DgNovaRb => &DG_NOVA_RB,
             ContentType::Diablo2D2s => &DIABLO2_D2S,
             ContentType::Dicom => &DICOM,
@@ -36301,6 +36806,7 @@ impl ContentType {
             ContentType::Dwg => &DWG,
             ContentType::DwinDgus3Icl => &DWIN_DGUS3_ICL,
             ContentType::Dxa => &DXA,
+            ContentType::Dxbc => &DXBC,
             ContentType::Dxf => &DXF,
             ContentType::DxtkSpritefont => &DXTK_SPRITEFONT,
             ContentType::DynamicStudioDsm => &DYNAMIC_STUDIO_DSM,
@@ -36421,6 +36927,7 @@ impl ContentType {
             ContentType::Fpx => &FPX,
             ContentType::Freearc => &FREEARC,
             ContentType::FreebasicHf => &FREEBASIC_HF,
+            ContentType::FreedesktopMimeMagic => &FREEDESKTOP_MIME_MAGIC,
             ContentType::FreedomForceSav => &FREEDOM_FORCE_SAV,
             ContentType::FromsoftBinder => &FROMSOFT_BINDER,
             ContentType::FromsoftDcx => &FROMSOFT_DCX,
@@ -36637,6 +37144,7 @@ impl ContentType {
             ContentType::InterplayAcm => &INTERPLAY_ACM,
             ContentType::IonPmlDgm => &ION_PML_DGM,
             ContentType::Iosapp => &IOSAPP,
+            ContentType::IpsPatch => &IPS_PATCH,
             ContentType::Ipynb => &IPYNB,
             ContentType::Irlog1Log => &IRLOG1_LOG,
             ContentType::Is3Archive => &IS3_ARCHIVE,
@@ -36660,6 +37168,7 @@ impl ContentType {
             ContentType::Jar => &JAR,
             ContentType::JasonPageOld => &JASON_PAGE_OLD,
             ContentType::Java => &JAVA,
+            ContentType::JavaPack200 => &JAVA_PACK200,
             ContentType::JavaWebstartIdx => &JAVA_WEBSTART_IDX,
             ContentType::Javabytecode => &JAVABYTECODE,
             ContentType::Javascript => &JAVASCRIPT,
@@ -36689,6 +37198,7 @@ impl ContentType {
             ContentType::Julia => &JULIA,
             ContentType::JuliaJi => &JULIA_JI,
             ContentType::JumbfC2pa => &JUMBF_C2PA,
+            ContentType::Jumplist => &JUMPLIST,
             ContentType::JvcEverioMoi => &JVC_EVERIO_MOI,
             ContentType::JwlaunchP2 => &JWLAUNCH_P2,
             ContentType::Jxl => &JXL,
@@ -36911,6 +37421,7 @@ impl ContentType {
             ContentType::Mp2 => &MP2,
             ContentType::Mp3 => &MP3,
             ContentType::Mp4 => &MP4,
+            ContentType::Mpegps => &MPEGPS,
             ContentType::Mpegts => &MPEGTS,
             ContentType::Mpq => &MPQ,
             ContentType::Mpu401Mtk => &MPU401_MTK,
@@ -36980,6 +37491,7 @@ impl ContentType {
             ContentType::Netcdf => &NETCDF,
             ContentType::NetgearChk => &NETGEAR_CHK,
             ContentType::NetronNfw => &NETRON_NFW,
+            ContentType::NetwareNlm => &NETWARE_NLM,
             ContentType::NewwordOvr => &NEWWORD_OVR,
             ContentType::NexonKartrider1s => &NEXON_KARTRIDER_1S,
             ContentType::NextstepWmd => &NEXTSTEP_WMD,
@@ -37092,6 +37604,7 @@ impl ContentType {
             ContentType::PazligsawPzl => &PAZLIGSAW_PZL,
             ContentType::Pbm => &PBM,
             ContentType::Pbp => &PBP,
+            ContentType::Pbzx => &PBZX,
             ContentType::Pc88T88 => &PC88_T88,
             ContentType::Pcap => &PCAP,
             ContentType::Pcapng => &PCAPNG,
@@ -37117,6 +37630,7 @@ impl ContentType {
             ContentType::PerfJitdump => &PERF_JITDUMP,
             ContentType::Perl => &PERL,
             ContentType::PerqSeg => &PERQ_SEG,
+            ContentType::Pff2 => &PFF2,
             ContentType::Pfm => &PFM,
             ContentType::Pfpart3 => &PFPART3,
             ContentType::Pfr => &PFR,
@@ -37169,6 +37683,7 @@ impl ContentType {
             ContentType::PpmMpd => &PPM_MPD,
             ContentType::Ppt => &PPT,
             ContentType::Pptx => &PPTX,
+            ContentType::Prefetch => &PREFETCH,
             ContentType::PremierePrmi => &PREMIERE_PRMI,
             ContentType::PresetSap => &PRESET_SAP,
             ContentType::PretrackerPrt => &PRETRACKER_PRT,
@@ -37245,6 +37760,7 @@ impl ContentType {
             ContentType::QuartetSt => &QUARTET_ST,
             ContentType::QuartusPof => &QUARTUS_POF,
             ContentType::QuattroProWb1 => &QUATTRO_PRO_WB1,
+            ContentType::Quattropro => &QUATTROPRO,
             ContentType::QuestCas => &QUEST_CAS,
             ContentType::Quicken3DatabaseFileQst => &QUICKEN_3_DATABASE_FILE_QST,
             ContentType::QuicklinkQfx => &QUICKLINK_QFX,
@@ -37313,6 +37829,7 @@ impl ContentType {
             ContentType::Rnc => &RNC,
             ContentType::Rns => &RNS,
             ContentType::RobHubbardRho => &ROB_HUBBARD_RHO,
+            ContentType::RobloxRbxm => &ROBLOX_RBXM,
             ContentType::RoboplayPly => &ROBOPLAY_PLY,
             ContentType::RockchipRkaf => &ROCKCHIP_RKAF,
             ContentType::RockchipRkfw => &ROCKCHIP_RKFW,
@@ -37429,6 +37946,8 @@ impl ContentType {
             ContentType::SinclairQlF3 => &SINCLAIR_QL_F3,
             ContentType::SingboxSrs => &SINGBOX_SRS,
             ContentType::Sisx => &SISX,
+            ContentType::Sit => &SIT,
+            ContentType::Sitx => &SITX,
             ContentType::Sketchup => &SKETCHUP,
             ContentType::Skops => &SKOPS,
             ContentType::Sks => &SKS,
@@ -37656,6 +38175,7 @@ impl ContentType {
             ContentType::UnityEnlightenVis => &UNITY_ENLIGHTEN_VIS,
             ContentType::UnityPreviewInfo => &UNITY_PREVIEW_INFO,
             ContentType::UnityWebdata => &UNITY_WEBDATA,
+            ContentType::Unityfs => &UNITYFS,
             ContentType::Unixcompress => &UNIXCOMPRESS,
             ContentType::UnixwareBfs => &UNIXWARE_BFS,
             ContentType::Unknown => &UNKNOWN,
@@ -37683,6 +38203,7 @@ impl ContentType {
             ContentType::Vba => &VBA,
             ContentType::Vbe => &VBE,
             ContentType::Vcard => &VCARD,
+            ContentType::Vcdiff => &VCDIFF,
             ContentType::VcfGenomics => &VCF_GENOMICS,
             ContentType::Vcs => &VCS,
             ContentType::VctrVector => &VCTR_VECTOR,
@@ -37785,6 +38306,7 @@ impl ContentType {
             ContentType::Woff2 => &WOFF2,
             ContentType::WolfrpgMapMps => &WOLFRPG_MAP_MPS,
             ContentType::WoodworksCwb => &WOODWORKS_CWB,
+            ContentType::Wordpro => &WORDPRO,
             ContentType::Wordstar2000 => &WORDSTAR_2000,
             ContentType::WorldcraftCmdseq => &WORLDCRAFT_CMDSEQ,
             ContentType::WowDbc => &WOW_DBC,

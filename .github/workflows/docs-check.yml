@@ -16,15 +16,13 @@ on:
       - "rust/**/*.md"
       - "website-ng/**/*.md"
       - "scripts/check_documentation.py"
+      - ".github/actions/setup-uv/**"
       - ".github/workflows/docs-check.yml"
   schedule:
     - cron: "42 7 * * 4" # Run weekly
 
 permissions:
   contents: read
-
-env:
-  UV_VERSION: "0.13.4"
 
 jobs:
   run-check-docs:
@@ -35,7 +33,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
+        uses: ./.github/actions/setup-uv
 
       - name: "Run check_documentation.py script"
         run: uv run ./scripts/check_documentation.py

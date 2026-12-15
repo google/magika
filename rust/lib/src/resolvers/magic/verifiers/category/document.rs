@@ -389,6 +389,141 @@ pub(crate) fn latex(prefix: &[u8], size: u64) -> Option<Label> {
     Some(Label::Latex)
 }
 
+/// Lotus Word Pro document (`.lwp`): `"WordPro\r\xFB"` (Word Pro 96) or 20-byte
+/// NUL-padded `"WordPro\0...\0LWP7"` (Word Pro 97/Millennium).
+pub(crate) fn wordpro(prefix: &[u8], size: u64) -> Option<Label> {
+    static WORDPRO_96: Subformat = Subformat::with_ids("Lotus Word Pro 96", "x-fmt/340", None);
+    static WORDPRO_97: Subformat =
+        Subformat::with_ids("Lotus Word Pro 97/Millennium", "fmt/340", None);
+    const STD_MAGIC: &[u8; 9] = b"WordPro\r\xFB"; // @0..9: Word Pro 96 header
+    const PADDED_MAGIC: &[u8; 20] = b"WordPro\0\0\0\0\0\0\0\0\0LWP7"; // @0..20: Word Pro 97/Millennium header
+    const MIN_LEN: usize = 20;
+
+    require!(size >= MIN_LEN as u64, prefix.len() >= MIN_LEN);
+    if starts(prefix, PADDED_MAGIC) {
+        return with_subformat(Label::Wordpro, &WORDPRO_97);
+    }
+    if starts(prefix, STD_MAGIC) {
+        return with_subformat(Label::Wordpro, &WORDPRO_96);
+    }
+    None
+}
+
+/// Walks Lotus 1-2-3 / Quattro Pro `(opcode: u16 LE, length: u16 LE)` records starting right
+/// after the BOF record, requiring either a valid `EOF` (`0x0001`, length `0`) aligned to file
+/// end or at least four valid bounded records (leaving room for a trailing 4-byte `EOF` record)
+/// extending to the prefix limit.
+fn has_valid_biff_records(prefix: &[u8], size: u64, start: usize) -> bool {
+    const EOF_OPCODE: u16 = 0x0001;
+    const MAX_OPCODE: u16 = 0x0FFF;
+    const MIN_PREFIX_RECORDS: usize = 4;
+    const MAX_RECORDS: usize = 64;
+
+    let mut pos = start;
+    let mut records = 0usize;
+    while records < MAX_RECORDS {
+        if pos + 4 > prefix.len() {
+            break;
+        }
+        let Some(op) = le16(prefix, pos) else {
+            return false;
+        };
+        let Some(rec_len) = le16(prefix, pos + 2).map(usize::from) else {
+            return false;
+        };
+        if op == 0 || op > MAX_OPCODE {
+            return false;
+        }
+        if op == EOF_OPCODE {
+            return rec_len == 0 && (pos + 4) as u64 == size;
+        }
+        let Some(next) = pos.checked_add(4).and_then(|p| p.checked_add(rec_len)) else {
+            return false;
+        };
+        if (next as u64).saturating_add(4) > size {
+            return false;
+        }
+        pos = next;
+        records += 1;
+    }
+    records >= MIN_PREFIX_RECORDS
+        && (records == MAX_RECORDS || (size > prefix.len() as u64 && pos + 4 > prefix.len()))
+}
+
+/// Lotus 1-2-3 / Symphony binary worksheet (`.wks`, `.wrk`, `.wk1`, `.wk3`, `.wk4`, `.123`):
+/// 2D BOF record (`00 00 02 00` + version code) or 3D BOF record (`00 00 1A 00` + version/subcode)
+/// followed by a valid Lotus BIFF record chain.
+pub(crate) fn lotus_123(prefix: &[u8], size: u64) -> Option<Label> {
+    static LOTUS_V1: Subformat = Subformat::with_ids("Lotus 1-2-3 v1 (.wks)", "x-fmt/117", None);
+    static LOTUS_V2: Subformat = Subformat::with_ids("Lotus 1-2-3 v2 (.wk1)", "x-fmt/114", None);
+    static LOTUS_V3: Subformat = Subformat::with_ids("Lotus 1-2-3 v3 (.wk3)", "x-fmt/115", None);
+    static LOTUS_V4: Subformat = Subformat::with_ids("Lotus 1-2-3 v4-5 (.wk4)", "x-fmt/116", None);
+    static LOTUS_97: Subformat = Subformat::with_ids("Lotus 1-2-3 97 (.123)", "fmt/1452", None);
+    static LOTUS_MILLENNIUM: Subformat = Subformat::new("Lotus 1-2-3 Millennium (.123)");
+    const BOF_2D: &[u8; 4] = hex2bin!("00 00 02 00"); // @0..4: 2D BOF opcode 0, length 2
+    const BOF_3D: &[u8; 4] = hex2bin!("00 00 1A 00"); // @0..4: 3D BOF opcode 0, length 26
+    const VER_OFF: usize = 4; // @4..6: u16 LE format version
+    const SUB_OFF: usize = 6; // @6..8: u16 LE 3D BOF subcode (0x0004)
+
+    require!(prefix.len() >= 10);
+    if starts(prefix, BOF_2D) && size >= 10 {
+        let ver = le16(prefix, VER_OFF)?;
+        if matches!(ver, 0x0404 | 0x0405 | 0x0406 | 0x0600 | 0x0602 | 0x8001 | 0x8006)
+            && has_valid_biff_records(prefix, size, 6)
+        {
+            return match ver {
+                0x0404 => with_subformat(Label::_123, &LOTUS_V1),
+                0x0406 => with_subformat(Label::_123, &LOTUS_V2),
+                _ => Some(Label::_123),
+            };
+        }
+    }
+    if starts(prefix, BOF_3D) && size >= 34 && prefix.len() >= 34 {
+        let ver = le16(prefix, VER_OFF)?;
+        let sub = le16(prefix, SUB_OFF)?;
+        if matches!((ver, sub), (0x1000 | 0x1002 | 0x1003 | 0x1005, 0x0004) | (0x8007, _))
+            && has_valid_biff_records(prefix, size, 30)
+        {
+            return match (ver, sub) {
+                (0x1000, 0x0004) => with_subformat(Label::_123, &LOTUS_V3),
+                (0x1002, 0x0004) => with_subformat(Label::_123, &LOTUS_V4),
+                (0x1003, 0x0004) => with_subformat(Label::_123, &LOTUS_97),
+                (0x1005, 0x0004) => with_subformat(Label::_123, &LOTUS_MILLENNIUM),
+                _ => Some(Label::_123),
+            };
+        }
+    }
+    None
+}
+
+/// Borland / Corel Quattro Pro binary spreadsheet (`quattropro`): umbrella label for the Quattro
+/// Pro family. This verifier handles legacy non-OLE2 BIFF files (`.wkq`, `.wq1`, `.wq2`, `.wb1`,
+/// `.wb2`) starting with BOF (`00 00 02 00`) + version code at `@4..6` followed by a valid BIFF
+/// record chain; OLE2-wrapped `.wb3` / `.qpw` notebooks belong in `verifiers/meta/ole2.rs`.
+pub(crate) fn quattro_pro(prefix: &[u8], size: u64) -> Option<Label> {
+    static QUATTRO_WQ1: Subformat =
+        Subformat::with_ids("Quattro Pro for DOS (WQ1)", "x-fmt/121", None);
+    static QUATTRO_WQ2: Subformat = Subformat::new("Quattro Pro for DOS (WQ2)");
+    static QUATTRO_WB1: Subformat = Subformat::new("Quattro Pro (WB1)");
+    static QUATTRO_WB2: Subformat = Subformat::new("Quattro Pro (WB2)");
+    const BOF_MAGIC: &[u8; 4] = hex2bin!("00 00 02 00"); // @0..4: BOF opcode 0, length 2
+    const VER_OFF: usize = 4; // @4..6: u16 LE Quattro Pro version code
+
+    require!(size >= 10, prefix.len() >= 10, starts(prefix, BOF_MAGIC));
+    let ver = le16(prefix, VER_OFF)?;
+    require!(
+        matches!(ver, 0x0A0B | 0x1000 | 0x1001 | 0x1002 | 0x1006 | 0x1007 | 0x5120 | 0x5121),
+        has_valid_biff_records(prefix, size, 6),
+    );
+    match ver {
+        0x5120 => with_subformat(Label::Quattropro, &QUATTRO_WQ1),
+        0x5121 => with_subformat(Label::Quattropro, &QUATTRO_WQ2),
+        0x1000 | 0x1001 => with_subformat(Label::Quattropro, &QUATTRO_WB1),
+        0x1002 => with_subformat(Label::Quattropro, &QUATTRO_WB2),
+        _ => Some(Label::Quattropro),
+    }
+}
+
 // =============================================================================
 // Additional Standalone Format Verifiers
 // =============================================================================

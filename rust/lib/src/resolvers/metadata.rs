@@ -20,7 +20,7 @@ use crate::resolvers::magic::Subformat;
 /// Populates the metadata of a content type identified by the resolvers.
 ///
 /// Keys (no SemVer guarantees, see [`crate::RegularFileType::metadata`]):
-/// - `subformat`: finer-grained variant already told apart by the verifiers;
+/// - `subformat`: finer-grained variant identified by the resolvers;
 /// - `pronom_puid`: UK National Archives PRONOM persistent unique identifier;
 /// - `loc_fdd`: US Library of Congress format description document identifier.
 ///
@@ -76,6 +76,7 @@ pub(crate) const fn standard_ids(
         ContentType::Chm => (Some("fmt/634"), None),
         ContentType::Collada => (Some("fmt/1209"), None),
         ContentType::Dbase => (None, Some("fdd000325")),
+        ContentType::Dds => (Some("fmt/1040"), None),
         ContentType::Dex => (Some("fmt/694"), None),
         ContentType::Dicom => (Some("fmt/574"), None),
         ContentType::Docx => (Some("fmt/412"), Some("fdd000397")),
@@ -131,6 +132,7 @@ pub(crate) const fn standard_ids(
         ContentType::Mp4 => (Some("fmt/199"), Some("fdd000155")),
         ContentType::Mscompress => (Some("fmt/462"), None),
         ContentType::Mtl => (Some("fmt/1211"), Some("fdd000508")),
+        ContentType::NetwareNlm => (Some("fmt/1551"), None),
         ContentType::Nifti => (Some("fmt/798"), None),
         ContentType::Npy => (Some("fmt/2112"), None),
         ContentType::Obj => (Some("fmt/1210"), Some("fdd000507")),
@@ -164,6 +166,7 @@ pub(crate) const fn standard_ids(
         ContentType::Segy => (Some("fmt/363"), None),
         ContentType::Sevenzip => (Some("fmt/484"), Some("fdd000539")),
         ContentType::Shapefile => (Some("x-fmt/235"), Some("fdd000280")),
+        ContentType::Sitx => (Some("fmt/399"), None),
         ContentType::Sketchup => (Some("x-fmt/451"), None),
         ContentType::Spirv => (Some("fmt/1996"), None),
         ContentType::Spss => (Some("fmt/638"), Some("fdd000469")),

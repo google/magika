@@ -564,3 +564,19 @@ pub(crate) fn obj(prefix: &[u8], size: u64) -> Option<Label> {
     );
     Some(Label::Obj)
 }
+
+/// Roblox Binary Model / Place (`roblox_rbxm`, 2013): 16-byte header
+/// `"<roblox!\x89\xff\r\n\x1a\n\x00\x00"` and 8 reserved zero bytes at `@24..32`.
+pub(crate) fn roblox_rbxm(prefix: &[u8], size: u64) -> Option<Label> {
+    const MAGIC: &[u8; 16] = b"<roblox!\x89\xff\r\n\x1a\n\x00\x00"; // @0..16: RBXM/RBXL signature + version 0
+    const RESERVED: usize = 24; // @24: u64 LE — reserved zero bytes
+    const MIN_LEN: usize = 32;
+
+    require!(
+        size >= MIN_LEN as u64,
+        prefix.len() >= MIN_LEN,
+        starts(prefix, MAGIC),
+        le64(prefix, RESERVED)? == 0,
+    );
+    Some(Label::RobloxRbxm)
+}

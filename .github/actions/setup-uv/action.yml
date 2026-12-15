@@ -74,7 +74,17 @@ runs:
           tar -xzf "${TMP_DIR}/${ARCHIVE}" --strip-components=1 -C "${INSTALL_DIR}"
           test -x "${INSTALL_DIR}/uv"
         else
-          unzip -qoj "${TMP_DIR}/${ARCHIVE}" -d "${INSTALL_DIR}"
+          # Newer Windows runner images no longer provide `unzip` in Git Bash;
+          # use PowerShell's built-in Expand-Archive instead.
+          if command -v pwsh >/dev/null 2>&1; then
+            PS_BIN="pwsh"
+          else
+            PS_BIN="powershell.exe"
+          fi
+          UV_ARCHIVE_WIN=$(cygpath -w "${TMP_DIR}/${ARCHIVE}") \
+          UV_INSTALL_WIN=$(cygpath -w "${INSTALL_DIR}") \
+          "${PS_BIN}" -NoProfile -NonInteractive -Command \
+            '$ErrorActionPreference = "Stop"; Expand-Archive -LiteralPath $env:UV_ARCHIVE_WIN -DestinationPath $env:UV_INSTALL_WIN -Force'
           test -f "${INSTALL_DIR}/uv.exe"
         fi
 

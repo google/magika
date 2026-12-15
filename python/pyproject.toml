@@ -52,6 +52,7 @@ ci-pip = [
 ci-wheel-test = [
     "click>=8.1.7",
     "pytest>=8.3.2",
+    "tomli>=2.0.1 ; python_version < '3.11'",
 ]
 dev = [
     {include-group = "ci-wheel-test"},

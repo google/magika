@@ -176,6 +176,88 @@ macro_rules! hex2bin {
     }};
 }
 
+/// Compile-time 2-byte big-endian byte array reference (`&[u8; 2]`) from a `u16` value.
+macro_rules! be16_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 2] = ($val as u16).to_be_bytes();
+        &ARR
+    }};
+}
+
+/// Compile-time 2-byte little-endian byte array reference (`&[u8; 2]`) from a `u16` value.
+macro_rules! le16_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 2] = ($val as u16).to_le_bytes();
+        &ARR
+    }};
+}
+
+/// Compile-time 4-byte big-endian byte array reference (`&[u8; 4]`) from a `u32` value.
+macro_rules! be32_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 4] = ($val as u32).to_be_bytes();
+        &ARR
+    }};
+}
+
+/// Compile-time 4-byte little-endian byte array reference (`&[u8; 4]`) from a `u32` value.
+macro_rules! le32_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 4] = ($val as u32).to_le_bytes();
+        &ARR
+    }};
+}
+
+/// Compile-time 8-byte big-endian byte array reference (`&[u8; 8]`) from a `u64` value.
+macro_rules! be64_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 8] = ($val as u64).to_be_bytes();
+        &ARR
+    }};
+}
+
+/// Compile-time 8-byte little-endian byte array reference (`&[u8; 8]`) from a `u64` value.
+macro_rules! le64_bytes {
+    ($val:expr) => {{
+        const ARR: [u8; 8] = ($val as u64).to_le_bytes();
+        &ARR
+    }};
+}
+
+/// Converts a single ASCII byte into its IBM EBCDIC CP037 equivalent at compile time.
+pub(crate) const fn ascii_to_ebcdic_byte(b: u8) -> u8 {
+    match b {
+        b' ' => 0x40,
+        b'A'..=b'I' => 0xC1 + (b - b'A'),
+        b'J'..=b'R' => 0xD1 + (b - b'J'),
+        b'S'..=b'Z' => 0xE2 + (b - b'S'),
+        b'a'..=b'i' => 0x81 + (b - b'a'),
+        b'j'..=b'r' => 0x91 + (b - b'j'),
+        b's'..=b'z' => 0xA2 + (b - b's'),
+        b'0'..=b'9' => 0xF0 + (b - b'0'),
+        _ => panic!("unsupported ASCII byte in ebcdic_bytes!"),
+    }
+}
+
+/// Converts an ASCII string literal into an N-byte IBM EBCDIC CP037 byte array reference
+/// (`&[u8; LEN]`) at compile time.
+macro_rules! ebcdic_bytes {
+    ($s:expr) => {{
+        const SRC: &[u8] = $s.as_bytes();
+        const LEN: usize = SRC.len();
+        const ARR: [u8; LEN] = {
+            let mut out = [0u8; LEN];
+            let mut i = 0usize;
+            while i < LEN {
+                out[i] = $crate::resolvers::magic::ascii_to_ebcdic_byte(SRC[i]);
+                i += 1;
+            }
+            out
+        };
+        &ARR
+    }};
+}
+
 /// Early-return `None` on the first false precondition.
 macro_rules! require {
     ($($cond:expr),+ $(,)?) => {
@@ -185,9 +267,16 @@ macro_rules! require {
     };
 }
 
+pub(crate) use be16_bytes;
+pub(crate) use be32_bytes;
+pub(crate) use be64_bytes;
 pub(crate) use bytes;
+pub(crate) use ebcdic_bytes;
 pub(crate) use guid;
 pub(crate) use hex2bin;
+pub(crate) use le16_bytes;
+pub(crate) use le32_bytes;
+pub(crate) use le64_bytes;
 pub(crate) use require;
 
 /// Big-endian `u32` representation of a 4-byte ASCII tag.

@@ -190,3 +190,18 @@ pub(crate) fn pem_or_stl(prefix: &[u8], size: u64) -> Option<Label> {
 pub(crate) fn dxf_or_stl(prefix: &[u8], size: u64) -> Option<Label> {
     probe(|| dxf_binary(prefix, size)).or_else(|| probe(|| stl_binary(prefix, size)))
 }
+
+/// Disambiguates `b"Unit"` at `@0` between Unity AssetBundle (`unityfs`) and Unity WebGL Data Package
+/// (`unity_webdata`).
+#[inline]
+pub(crate) fn unityfs_or_webdata(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| unityfs(prefix, size)).or_else(|| probe(|| verify_unity_webdata(prefix, size)))
+}
+
+/// Disambiguates `b"NetW"` at `@0` between Novell NetWare Loadable Module (`netware_nlm`) and
+/// Novell NetWare Message Catalog (`novell_netware_message_msg`).
+#[inline]
+pub(crate) fn netware_nlm_or_message_msg(prefix: &[u8], size: u64) -> Option<Label> {
+    probe(|| netware_nlm(prefix, size))
+        .or_else(|| probe(|| verify_novell_netware_message_msg(prefix, size)))
+}

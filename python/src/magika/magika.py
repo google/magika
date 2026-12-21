@@ -247,8 +247,8 @@ class Magika:
             raise TypeError("Input stream must have seek, read, and tell methods.")
 
         block_size = 4096
+        current_position = stream.tell()
         try:
-            current_position = stream.tell()
             stream.seek(0, os.SEEK_END)
             stream_size = stream.tell()
             if stream_size <= 2 * block_size:

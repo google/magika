@@ -100,7 +100,7 @@ All `identify_*` methods return a `MagikaResult` object. This object acts as a w
 ...     print(f"File is a {result.output.description}")
 ...     print(f"MIME Type: {result.output.mime_type}")
 ... else:
-...     print(f"Error: {result.status.message}")
+...     print(f"Error: {result.status}")
 ```
 
 
@@ -187,7 +187,7 @@ The `Magika` class also exposes a few helper methods:
 - `get_output_content_types()`: Returns a list of all possible content type labels that Magika can return in the `output.label` field. This is the recommended way to get a definitive list of Magika's possible outputs.
 - `get_model_content_types()`: Returns a list of all possible content type labels the _deep learning model_ can return (i.e., the possible values for `dl.label`, in addition to `undefined`). This is useful for debugging.
 - `get_module_version()`: Returns the `magika` Python package version as a string.
-- `get_model_version()`: Returns the name of the model being used as a string.
+- `get_model_name()`: Returns the name of the model being used as a string.
 
 
 ## Development setup

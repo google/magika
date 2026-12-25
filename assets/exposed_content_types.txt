@@ -194,6 +194,7 @@ las
 latex
 leveldb
 lha
+lightgbm
 lightwave
 lisp
 llvm_bitcode

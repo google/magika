@@ -230,6 +230,7 @@ const COMPACT_CONTENT_TYPES_INFOS: readonly CompactContentTypeInfo[] = [
   ["latex", "text/x-tex", "", "LaTeX document", ["tex", "sty"], 13],
   ["leveldb", "", "", "LevelDB", ["ldb", "log"], 4],
   ["lha", "application/x-lha", "archive", "LHarc archive", ["lha", "lzh"], 28],
+  ["lightgbm", "", "application", "LightGBM model", ["txt"], 5],
   ["lightwave", "", "image", "LightWave object / scene", ["lwo", "lws"], 4],
   ["lisp", "text/x-lisp", "code", "Lisp source", ["lisp", "lsp", "l", "cl"], 9],
   ["llvm_bitcode", "", "executable", "LLVM bitcode", ["bc"], 20],

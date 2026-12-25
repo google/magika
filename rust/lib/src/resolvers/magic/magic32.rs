@@ -139,6 +139,7 @@ pub(crate) fn probe(key: &[u8; 4], prefix: &[u8], ctx: &Ctx<'_>) -> Option<Label
         b"ASD0" => asd(prefix, size), // Microsoft Word AutoRecovery Save (.asd) (1995) Microsoft
         b"BZ3v" => bzip3(prefix, size), // BZip3 Compressed Stream (2022) Kamila Szewczyk
         b"CBM1" => catboost(prefix, size), // CatBoost Gradient Boosting Model (2017) Yandex
+        b"tree" => lightgbm(prefix), // LightGBM Gradient Boosting Text Model (2016) Microsoft
         b"DB2B" // IBM DB2 Database Backup Image (1993) IBM
         | b"BIND" // IBM DB2 Bind File v2 (1993) IBM
         | b"SQLO" => db2(prefix, size), // IBM DB2 Conversion Table (1993) IBM

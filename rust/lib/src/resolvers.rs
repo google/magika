@@ -4250,6 +4250,35 @@ mod tests {
     }
 
     #[test]
+    fn resolvers_identify_lightgbm_text_models() {
+        let positives: [&[u8]; 3] = [
+            // 4.7.0
+            b"tree\nversion=v4\nnum_class=1\nnum_tree_per_iteration=1\nlabel_index=0\n",
+            // 2.0.11 and older have no version line, and use CRLF when written on Windows.
+            b"tree\nnum_class=3\nnum_tree_per_iteration=3\nlabel_index=0\n",
+            b"tree\r\nnum_class=1\r\nnum_tree_per_iteration=1\r\nlabel_index=0\r\n",
+        ];
+        for model in positives {
+            assert_eq!(resolve_slice(model), vec![ContentType::Lightgbm]);
+        }
+
+        let negatives: [&[u8]; 6] = [
+            // Raw git commit object
+            b"tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904\nauthor A <a@b.c> 0 +0000\n",
+            // INI-like and YAML-like text
+            b"tree\nversion=v4\nname=oak\nheight=12\n",
+            b"tree:\n  num_class=1\n  num_tree_per_iteration=1\n",
+            // Lines out of order, not on the first line, or cut short
+            b"tree\nnum_tree_per_iteration=1\nnum_class=1\n",
+            b"# notes\ntree\nversion=v4\nnum_class=1\nnum_tree_per_iteration=1\n",
+            b"tree\nversion=v4\nnum_class=1\n",
+        ];
+        for text in negatives {
+            assert!(!resolve_slice(text).contains(&ContentType::Lightgbm));
+        }
+    }
+
+    #[test]
     fn extension_fast_path_and_masqueraded_extensions() {
         use std::path::Path;
 

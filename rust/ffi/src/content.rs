@@ -1783,6 +1783,15 @@ use crate::MagikaTypeInfo;
     is_text: false,
 };
 
+#[rustfmt::skip] pub(crate) static LIGHTGBM: MagikaTypeInfo = MagikaTypeInfo {
+    label: c"lightgbm".as_ptr(),
+    mime_type: c"text/plain".as_ptr(),
+    group: c"application".as_ptr(),
+    description: c"LightGBM model".as_ptr(),
+    extensions: [c"txt".as_ptr(), ptr::null()].as_ptr(),
+    is_text: true,
+};
+
 #[rustfmt::skip] pub(crate) static LIGHTWAVE: MagikaTypeInfo = MagikaTypeInfo {
     label: c"lightwave".as_ptr(),
     mime_type: c"application/octet-stream".as_ptr(),
@@ -4113,6 +4122,7 @@ pub(crate) fn content_type_info(content_type: magika::ContentType) -> &'static M
         magika::ContentType::Latex => &LATEX,
         magika::ContentType::Leveldb => &LEVELDB,
         magika::ContentType::Lha => &LHA,
+        magika::ContentType::Lightgbm => &LIGHTGBM,
         magika::ContentType::Lightwave => &LIGHTWAVE,
         magika::ContentType::Lisp => &LISP,
         magika::ContentType::LlvmBitcode => &LLVM_BITCODE,

@@ -341,6 +341,21 @@ pub(crate) fn catboost(prefix: &[u8], size: u64) -> Option<Label> {
     Some(Label::Catboost)
 }
 
+/// Microsoft LightGBM text model (`.txt`, `lightgbm`, 2016): `"tree"` line, optional `"version=v"`
+/// line (absent before 2.0.12), then `"num_class="` and `"num_tree_per_iteration="` lines. Lines
+/// end with CRLF when written by old Windows builds.
+pub(crate) fn lightgbm(prefix: &[u8]) -> Option<Label> {
+    let mut lines = prefix.split(|&b| b == b'\n').map(|l| l.strip_suffix(b"\r").unwrap_or(l));
+
+    require!(lines.next()? == b"tree");
+    let mut line = lines.next()?;
+    if starts(line, b"version=v") {
+        line = lines.next()?;
+    }
+    require!(starts(line, b"num_class="), starts(lines.next()?, b"num_tree_per_iteration="));
+    Some(Label::Lightgbm)
+}
+
 /// Georgi Gerganov GGML / GGMF / GGJT tensor model (`ggml`, 2022): `"ggml"`/`"lmgg"` with bounded
 /// vocabulary size at `@4..8`, or `"ggmf"`/`"ggjt"`/`"fmgg"`/`"tjgg"` with format version `1..=3` at `@4..8`.
 pub(crate) fn ggml(prefix: &[u8], size: u64) -> Option<Label> {

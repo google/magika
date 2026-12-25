@@ -222,6 +222,7 @@ class ContentTypeLabel(StrEnum):
     LATEX = "latex"
     LEVELDB = "leveldb"
     LHA = "lha"
+    LIGHTGBM = "lightgbm"
     LIGHTWAVE = "lightwave"
     LISP = "lisp"
     LLVM_BITCODE = "llvm_bitcode"

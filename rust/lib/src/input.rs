@@ -189,6 +189,42 @@ impl Input<'_> {
         &content[content.len() - len..]
     }
 
+    /// Reads up to `buffer.len()` bytes starting at `offset`, returning the number of bytes read.
+    ///
+    /// Serves directly from already-cached memory when possible and falls back to positioned
+    /// file reads for uncached ranges of large files. Returns `0` when `offset >= self.length()`
+    /// or on I/O error.
+    pub(crate) fn read_chunk_at(&mut self, offset: u64, buffer: &mut [u8]) -> usize {
+        let total = self.length();
+        if buffer.is_empty() || offset >= total {
+            return 0;
+        }
+        let avail = (total - offset).min(buffer.len() as u64) as usize;
+        let dst = &mut buffer[..avail];
+        match &mut self.content {
+            Content::Full(content) => {
+                let start = offset as usize;
+                dst.copy_from_slice(&content[start..start + avail]);
+                avail
+            }
+            Content::Partial { file, length, prefix, suffix } => {
+                let end = offset + avail as u64;
+                if end <= prefix.len() as u64 {
+                    let start = offset as usize;
+                    dst.copy_from_slice(&prefix[start..start + avail]);
+                    return avail;
+                }
+                let suffix_start = *length - suffix.len() as u64;
+                if offset >= suffix_start {
+                    let start = (offset - suffix_start) as usize;
+                    dst.copy_from_slice(&suffix[start..start + avail]);
+                    return avail;
+                }
+                if read_at(file, dst, offset).is_ok() { avail } else { 0 }
+            }
+        }
+    }
+
     fn make_full(&mut self) -> Result<()> {
         let Content::Partial { file, length, prefix, suffix } = &mut self.content else {
             unreachable!()
@@ -464,5 +500,65 @@ mod tests {
             let actual: Vec<_> = actual.unwrap().into_iter().map(|x| x as usize).collect();
             assert_eq!(actual, expected, "{test:?}");
         }
+    }
+
+    #[test]
+    fn read_chunk_at_covers_full_and_partial_branches() {
+        struct TempFileGuard(std::path::PathBuf);
+        impl Drop for TempFileGuard {
+            fn drop(&mut self) {
+                let _ = std::fs::remove_file(&self.0);
+            }
+        }
+
+        // Content::Full: normal slice, EOF truncation, out-of-bounds offset, empty buffer.
+        let full_data: Vec<u8> = (0..128u8).collect();
+        let mut full = Input::from_slice(&full_data);
+        let mut buf = [0u8; 16];
+        assert_eq!(full.read_chunk_at(10, &mut buf), 16);
+        assert_eq!(&buf, &full_data[10..26]);
+        assert_eq!(full.read_chunk_at(120, &mut buf), 8);
+        assert_eq!(&buf[..8], &full_data[120..128]);
+        assert_eq!(full.read_chunk_at(128, &mut buf), 0);
+        assert_eq!(full.read_chunk_at(0, &mut []), 0);
+
+        // Content::Partial (> SMALL_FILE_MAX): prefix cache, suffix cache, uncached mid-file,
+        // prefix-straddling, suffix-straddling, EOF truncation, and out-of-bounds offset.
+        let total = SMALL_FILE_MAX + 16_384;
+        let partial_data: Vec<u8> = (0..total).map(|i| ((i * 31 + 7) & 0xFF) as u8).collect();
+        let guard = TempFileGuard(std::env::temp_dir().join(format!(
+            "magika_input_read_chunk_at_{}_{:?}.bin",
+            std::process::id(),
+            std::thread::current().id()
+        )));
+        std::fs::write(&guard.0, &partial_data).unwrap();
+        let mut partial = Input::from_file(File::open(&guard.0).unwrap()).unwrap();
+        assert_eq!(partial.ensure_prefix(4096).unwrap(), 4096);
+        assert_eq!(partial.ensure_suffix(4096).unwrap(), 4096);
+        assert!(matches!(partial.content, Content::Partial { .. }));
+
+        let mut chunk = [0u8; 64];
+        // Cached prefix hit.
+        assert_eq!(partial.read_chunk_at(100, &mut chunk), 64);
+        assert_eq!(&chunk, &partial_data[100..164]);
+        // Straddling prefix boundary -> falls back to positioned file read.
+        assert_eq!(partial.read_chunk_at(4080, &mut chunk), 64);
+        assert_eq!(&chunk, &partial_data[4080..4144]);
+        // Uncached middle range -> positioned file read.
+        let mid = SMALL_FILE_MAX / 2;
+        assert_eq!(partial.read_chunk_at(mid as u64, &mut chunk), 64);
+        assert_eq!(&chunk, &partial_data[mid..mid + 64]);
+        // Straddling suffix boundary -> falls back to positioned file read.
+        let suffix_start = total - 4096;
+        assert_eq!(partial.read_chunk_at((suffix_start - 16) as u64, &mut chunk), 64);
+        assert_eq!(&chunk, &partial_data[suffix_start - 16..suffix_start + 48]);
+        // Cached suffix hit.
+        assert_eq!(partial.read_chunk_at((suffix_start + 32) as u64, &mut chunk), 64);
+        assert_eq!(&chunk, &partial_data[suffix_start + 32..suffix_start + 96]);
+        // Truncated read at EOF & out-of-bounds offset.
+        assert_eq!(partial.read_chunk_at((total - 10) as u64, &mut chunk), 10);
+        assert_eq!(&chunk[..10], &partial_data[total - 10..]);
+        assert_eq!(partial.read_chunk_at(total as u64, &mut chunk), 0);
+        assert_eq!(partial.read_chunk_at(0, &mut []), 0);
     }
 }

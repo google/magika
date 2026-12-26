@@ -23,7 +23,7 @@ use flate2::{Compression, GzBuilder};
 use tract_core::internal::DimLike as _;
 use tract_core::ops::binary::TypedBinOp;
 use tract_core::ops::element_wise::ElementWiseOp;
-use tract_core::ops::math::{Add, Mul, Pow, Tanh, add, erf, mul};
+use tract_core::ops::math::{Add, Mul, Tanh, add, erf, mul};
 use tract_core::ops::nn::GeluExact;
 use tract_core::runtime::{DefaultRuntime, Runtime as _};
 use tract_hir::infer::{Factoid, InferenceModelPatch};
@@ -506,9 +506,9 @@ fn fuse_gelu_approximations(model: &mut TypedModel) -> TractResult<()> {
     loop {
         let mut patch = None;
         for node in model.nodes() {
-            if let Some(pow) = node.op_as::<TypedBinOp>().and_then(|op| op.0.downcast_ref::<Pow>())
+            if is_tanh(node)
                 && let Some(candidate) =
-                    tract_core::ops::nn::gelu_approximate::detect_gelu_approx(pow, model, node)?
+                    tract_core::ops::nn::gelu_approximate::detect_gelu_approx(model, node)?
             {
                 patch = Some(candidate);
                 break;

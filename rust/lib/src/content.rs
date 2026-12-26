@@ -2571,6 +2571,19 @@ pub(crate) static LHA: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
+pub(crate) static LIGHTGBM: TypeInfo = TypeInfo {
+    label: "lightgbm",
+    mime_type: "text/plain",
+    group: "application",
+    description: "LightGBM model",
+    extensions: &["txt"],
+    is_text: true,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static LIGHTWAVE: TypeInfo = TypeInfo {
     label: "lightwave",
     mime_type: "application/octet-stream",
@@ -5654,7 +5667,7 @@ pub(crate) static ZST: TypeInfo = TypeInfo {
 
 impl TypeInfo {
     /// All file type information ordered by label.
-    pub const ALL: [&'static Self; 433] = [
+    pub const ALL: [&'static Self; 434] = [
         &_123,
         &_3DS,
         &_3DSM,
@@ -5851,6 +5864,7 @@ impl TypeInfo {
         &LATEX,
         &LEVELDB,
         &LHA,
+        &LIGHTGBM,
         &LIGHTWAVE,
         &LISP,
         &LLVM_BITCODE,
@@ -6485,6 +6499,8 @@ pub enum ContentType {
     Leveldb,
     /// LHarc archive
     Lha,
+    /// LightGBM model
+    Lightgbm,
     /// LightWave object / scene
     Lightwave,
     /// Lisp source
@@ -7156,6 +7172,7 @@ impl ContentType {
             "latex" => Self::Latex,
             "leveldb" => Self::Leveldb,
             "lha" => Self::Lha,
+            "lightgbm" => Self::Lightgbm,
             "lightwave" => Self::Lightwave,
             "lisp" => Self::Lisp,
             "llvm_bitcode" => Self::LlvmBitcode,
@@ -7593,6 +7610,7 @@ impl ContentType {
             ContentType::Latex => &LATEX,
             ContentType::Leveldb => &LEVELDB,
             ContentType::Lha => &LHA,
+            ContentType::Lightgbm => &LIGHTGBM,
             ContentType::Lightwave => &LIGHTWAVE,
             ContentType::Lisp => &LISP,
             ContentType::LlvmBitcode => &LLVM_BITCODE,

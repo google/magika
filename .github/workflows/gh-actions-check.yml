@@ -16,9 +16,6 @@ on:
 permissions:
   contents: read
 
-env:
-  UV_VERSION: "0.13.4"
-
 jobs:
   check-gh-actions:
     runs-on: ubuntu-26.04
@@ -29,7 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/${{ env.UV_VERSION }}/install.sh | sh
+        uses: ./.github/actions/setup-uv
 
       - name: Run check_gh_actions.py self-tests
         run: uv run scripts/check_gh_actions.py --self-test

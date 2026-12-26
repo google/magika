@@ -17,6 +17,7 @@
 # dependencies = ["click", "pyyaml"]
 #
 # [tool.uv]
+# exclude-newer = "2 weeks"
 # required-version = ">=0.13.4"
 # ///
 """Synchronize the content types KB, language bindings, and generated docs.

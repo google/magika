@@ -23,6 +23,19 @@ pub const MODEL_NAME: &str = "standard_v3_3";
 /// Model major version.
 pub const MODEL_MAJOR_VERSION: u32 = 3;
 
+pub(crate) static _123: TypeInfo = TypeInfo {
+    label: "123",
+    mime_type: "application/vnd.lotus-1-2-3",
+    group: "document",
+    description: "Lotus 1-2-3 worksheet",
+    extensions: &["123", "wk1", "wk3", "wk4", "wks", "wrk"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static _3DS: TypeInfo = TypeInfo {
     label: "3ds",
     mime_type: "application/octet-stream",
@@ -159,6 +172,45 @@ pub(crate) static ALEMBIC: TypeInfo = TypeInfo {
     group: "image",
     description: "Alembic geometry cache",
     extensions: &["abc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static AMIGA_HUNK: TypeInfo = TypeInfo {
+    label: "amiga_hunk",
+    mime_type: "application/x-amiga-executable",
+    group: "executable",
+    description: "AmigaOS Hunk executable",
+    extensions: &["hunk", "library", "device"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static AMR: TypeInfo = TypeInfo {
+    label: "amr",
+    mime_type: "audio/amr",
+    group: "audio",
+    description: "Adaptive Multi-Rate audio",
+    extensions: &["amr", "awb"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ANDROID_BOOT: TypeInfo = TypeInfo {
+    label: "android_boot",
+    mime_type: "application/x-android-bootimg",
+    group: "application",
+    description: "Android boot image",
+    extensions: &["img"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -322,6 +374,32 @@ pub(crate) static ARROW: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
+pub(crate) static ARSC: TypeInfo = TypeInfo {
+    label: "arsc",
+    mime_type: "application/x-android-resource-table",
+    group: "application",
+    description: "Android compiled resource table",
+    extensions: &["arsc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ASAR: TypeInfo = TypeInfo {
+    label: "asar",
+    mime_type: "application/x-asar",
+    group: "archive",
+    description: "Electron ASAR archive",
+    extensions: &["asar"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static ASD: TypeInfo = TypeInfo {
     label: "asd",
     mime_type: "application/octet-stream",
@@ -371,6 +449,19 @@ pub(crate) static ASP: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ATARI_TOS: TypeInfo = TypeInfo {
+    label: "atari_tos",
+    mime_type: "application/x-atari-tos-executable",
+    group: "executable",
+    description: "Atari TOS executable",
+    extensions: &["prg", "tos", "ttp", "app", "acc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -465,6 +556,19 @@ pub(crate) static AWK: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static AXML: TypeInfo = TypeInfo {
+    label: "axml",
+    mime_type: "application/x-android-binary-xml",
+    group: "application",
+    description: "Android binary XML",
+    extensions: &["xml", "axml"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static BAM: TypeInfo = TypeInfo {
     label: "bam",
     mime_type: "application/octet-stream",
@@ -554,6 +658,19 @@ pub(crate) static BLEND: TypeInfo = TypeInfo {
     in_resolvers: true,
     in_ml_model: false,
     vetoed_by_resolvers: true,
+};
+
+pub(crate) static BLURAY_INDX: TypeInfo = TypeInfo {
+    label: "bluray_indx",
+    mime_type: "application/x-bluray-index",
+    group: "video",
+    description: "Blu-ray Disc index table",
+    extensions: &["bdmv", "bdm"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
 };
 
 pub(crate) static BMP: TypeInfo = TypeInfo {
@@ -735,6 +852,19 @@ pub(crate) static CHM: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static CHROMIUM_PAK: TypeInfo = TypeInfo {
+    label: "chromium_pak",
+    mime_type: "application/x-chromium-pak",
+    group: "application",
+    description: "Chromium resource pack",
+    extensions: &["pak"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -985,6 +1115,19 @@ pub(crate) static DBASE: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static DDS: TypeInfo = TypeInfo {
+    label: "dds",
+    mime_type: "image/vnd.ms-dds",
+    group: "image",
+    description: "DirectDraw Surface texture",
+    extensions: &["dds"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static DEB: TypeInfo = TypeInfo {
     label: "deb",
     mime_type: "application/vnd.debian.binary-package",
@@ -1022,6 +1165,19 @@ pub(crate) static DEX: TypeInfo = TypeInfo {
     in_resolvers: true,
     in_ml_model: true,
     vetoed_by_resolvers: true,
+};
+
+pub(crate) static DFM: TypeInfo = TypeInfo {
+    label: "dfm",
+    mime_type: "application/x-delphi-form",
+    group: "application",
+    description: "Delphi binary form resource",
+    extensions: &["dfm", "fmx", "xfm"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
 };
 
 pub(crate) static DICOM: TypeInfo = TypeInfo {
@@ -1191,6 +1347,19 @@ pub(crate) static DWG: TypeInfo = TypeInfo {
     in_resolvers: true,
     in_ml_model: true,
     vetoed_by_resolvers: true,
+};
+
+pub(crate) static DXBC: TypeInfo = TypeInfo {
+    label: "dxbc",
+    mime_type: "application/x-dxbc",
+    group: "executable",
+    description: "DirectX shader container",
+    extensions: &["dxbc", "dxil", "cso", "fxc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
 };
 
 pub(crate) static DXF: TypeInfo = TypeInfo {
@@ -1472,6 +1641,19 @@ pub(crate) static FPX: TypeInfo = TypeInfo {
     group: "image",
     description: "Flashpix",
     extensions: &["fpx"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static FREEDESKTOP_MIME_MAGIC: TypeInfo = TypeInfo {
+    label: "freedesktop_mime_magic",
+    mime_type: "application/x-freedesktop-mime-magic",
+    group: "application",
+    description: "Freedesktop shared MIME magic rules",
+    extensions: &["magic"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -2038,6 +2220,19 @@ pub(crate) static IOSAPP: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static IPS_PATCH: TypeInfo = TypeInfo {
+    label: "ips_patch",
+    mime_type: "application/x-ips-patch",
+    group: "application",
+    description: "International Patching System binary patch",
+    extensions: &["ips", "ebp"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static IPYNB: TypeInfo = TypeInfo {
     label: "ipynb",
     mime_type: "application/json",
@@ -2087,6 +2282,19 @@ pub(crate) static JAVA: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static JAVA_PACK200: TypeInfo = TypeInfo {
+    label: "java_pack200",
+    mime_type: "application/x-java-pack200",
+    group: "archive",
+    description: "Java Pack200 compressed JAR archive",
+    extensions: &["pack"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -2217,6 +2425,19 @@ pub(crate) static JULIA: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static JUMPLIST: TypeInfo = TypeInfo {
+    label: "jumplist",
+    mime_type: "application/x-windows-jump-list",
+    group: "application",
+    description: "Windows Jump List",
+    extensions: &["customDestinations-ms", "automaticDestinations-ms"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -2753,6 +2974,19 @@ pub(crate) static MP4: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static MPEGPS: TypeInfo = TypeInfo {
+    label: "mpegps",
+    mime_type: "video/mpeg",
+    group: "video",
+    description: "MPEG Program Stream",
+    extensions: &["mpg", "mpeg", "vob", "m2p", "m1v", "m2v"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static MPEGTS: TypeInfo = TypeInfo {
     label: "mpegts",
     mime_type: "video/MP2T",
@@ -2876,6 +3110,19 @@ pub(crate) static NETCDF: TypeInfo = TypeInfo {
     group: "application",
     description: "NetCDF",
     extensions: &["cdf", "nc"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static NETWARE_NLM: TypeInfo = TypeInfo {
+    label: "netware_nlm",
+    mime_type: "application/x-netware-nlm",
+    group: "executable",
+    description: "Novell NetWare Loadable Module",
+    extensions: &["nlm", "dsk", "lan", "nam", "ham", "cdm"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -3234,6 +3481,19 @@ pub(crate) static PBM: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
+pub(crate) static PBZX: TypeInfo = TypeInfo {
+    label: "pbzx",
+    mime_type: "application/x-pbzx",
+    group: "archive",
+    description: "Apple PBZX payload archive",
+    extensions: &["pbzx"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static PCAP: TypeInfo = TypeInfo {
     label: "pcap",
     mime_type: "application/vnd.tcpdump.pcap",
@@ -3335,6 +3595,19 @@ pub(crate) static PERL: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static PFF2: TypeInfo = TypeInfo {
+    label: "pff2",
+    mime_type: "font/x-grub-pff2",
+    group: "font",
+    description: "GNU GRUB 2 PFF2 bitmap font",
+    extensions: &["pf2"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -3491,6 +3764,19 @@ pub(crate) static PPTX: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static PREFETCH: TypeInfo = TypeInfo {
+    label: "prefetch",
+    mime_type: "application/x-windows-prefetch",
+    group: "application",
+    description: "Windows Prefetch / SuperFetch file",
+    extensions: &["pf"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -3689,6 +3975,19 @@ pub(crate) static QT: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static QUATTROPRO: TypeInfo = TypeInfo {
+    label: "quattropro",
+    mime_type: "application/x-quattro-pro",
+    group: "document",
+    description: "Quattro Pro spreadsheet",
+    extensions: &["wb1", "wb2", "wb3", "wq1", "wq2", "wkq", "qpw"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static R: TypeInfo = TypeInfo {
     label: "r",
     mime_type: "text/x-R",
@@ -3838,6 +4137,19 @@ pub(crate) static RLIB: TypeInfo = TypeInfo {
     group: "archive",
     description: "Rust library",
     extensions: &["rlib"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static ROBLOX_RBXM: TypeInfo = TypeInfo {
+    label: "roblox_rbxm",
+    mime_type: "application/x-roblox-model",
+    group: "image",
+    description: "Roblox binary model",
+    extensions: &["rbxm", "rbxl"],
     is_text: false,
     in_heuristics: false,
     in_resolvers: true,
@@ -4076,6 +4388,32 @@ pub(crate) static SHELL: TypeInfo = TypeInfo {
     in_heuristics: false,
     in_resolvers: false,
     in_ml_model: true,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static SIT: TypeInfo = TypeInfo {
+    label: "sit",
+    mime_type: "application/x-stuffit",
+    group: "archive",
+    description: "StuffIt archive",
+    extensions: &["sit"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static SITX: TypeInfo = TypeInfo {
+    label: "sitx",
+    mime_type: "application/x-stuffitx",
+    group: "archive",
+    description: "StuffIt X archive",
+    extensions: &["sitx"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
     vetoed_by_resolvers: false,
 };
 
@@ -4638,6 +4976,19 @@ pub(crate) static UNDEFINED: TypeInfo = TypeInfo {
     vetoed_by_resolvers: false,
 };
 
+pub(crate) static UNITYFS: TypeInfo = TypeInfo {
+    label: "unityfs",
+    mime_type: "application/x-unity-assetbundle",
+    group: "archive",
+    description: "Unity AssetBundle archive",
+    extensions: &["bundle", "unity3d"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static UNIXCOMPRESS: TypeInfo = TypeInfo {
     label: "unixcompress",
     mime_type: "application/x-compress",
@@ -4723,6 +5074,19 @@ pub(crate) static VCARD: TypeInfo = TypeInfo {
     description: "vCard",
     extensions: &["vcard", "vcf"],
     is_text: true,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
+pub(crate) static VCDIFF: TypeInfo = TypeInfo {
+    label: "vcdiff",
+    mime_type: "application/x-vcdiff",
+    group: "application",
+    description: "VCDIFF binary delta patch",
+    extensions: &["vcdiff", "xdelta", "xdelta3"],
+    is_text: false,
     in_heuristics: false,
     in_resolvers: true,
     in_ml_model: false,
@@ -5054,6 +5418,19 @@ pub(crate) static WOFF2: TypeInfo = TypeInfo {
     vetoed_by_resolvers: true,
 };
 
+pub(crate) static WORDPRO: TypeInfo = TypeInfo {
+    label: "wordpro",
+    mime_type: "application/vnd.lotus-wordpro",
+    group: "document",
+    description: "Lotus Word Pro document",
+    extensions: &["lwp", "mwp"],
+    is_text: false,
+    in_heuristics: false,
+    in_resolvers: true,
+    in_ml_model: false,
+    vetoed_by_resolvers: false,
+};
+
 pub(crate) static XAR: TypeInfo = TypeInfo {
     label: "xar",
     mime_type: "application/x-xar",
@@ -5277,7 +5654,8 @@ pub(crate) static ZST: TypeInfo = TypeInfo {
 
 impl TypeInfo {
     /// All file type information ordered by label.
-    pub const ALL: [&'static Self; 404] = [
+    pub const ALL: [&'static Self; 433] = [
+        &_123,
         &_3DS,
         &_3DSM,
         &_3DSX,
@@ -5289,6 +5667,9 @@ impl TypeInfo {
         &AI,
         &AIDL,
         &ALEMBIC,
+        &AMIGA_HUNK,
+        &AMR,
+        &ANDROID_BOOT,
         &ANI,
         &AOUT,
         &APK,
@@ -5301,10 +5682,13 @@ impl TypeInfo {
         &ARCGRID,
         &ARJ,
         &ARROW,
+        &ARSC,
+        &ASAR,
         &ASD,
         &ASF,
         &ASM,
         &ASP,
+        &ATARI_TOS,
         &AU,
         &AUTOHOTKEY,
         &AUTOIT,
@@ -5312,6 +5696,7 @@ impl TypeInfo {
         &AVIF,
         &AVRO,
         &AWK,
+        &AXML,
         &BAM,
         &BATCH,
         &BAZEL,
@@ -5319,6 +5704,7 @@ impl TypeInfo {
         &BERKELEYDB,
         &BIB,
         &BLEND,
+        &BLURAY_INDX,
         &BMP,
         &BPG,
         &BPL,
@@ -5333,6 +5719,7 @@ impl TypeInfo {
         &CBOR,
         &CDF,
         &CHM,
+        &CHROMIUM_PAK,
         &CINEMA4D,
         &CLOJURE,
         &CMAKE,
@@ -5352,9 +5739,11 @@ impl TypeInfo {
         &DART,
         &DB2,
         &DBASE,
+        &DDS,
         &DEB,
         &DEGAS,
         &DEX,
+        &DFM,
         &DICOM,
         &DIFF,
         &DIRECTORY,
@@ -5368,6 +5757,7 @@ impl TypeInfo {
         &DSSTORE,
         &DUCKDB,
         &DWG,
+        &DXBC,
         &DXF,
         &ELF,
         &ELIXIR,
@@ -5390,6 +5780,7 @@ impl TypeInfo {
         &FLV,
         &FORTRAN,
         &FPX,
+        &FREEDESKTOP_MIME_MAGIC,
         &GEMFILE,
         &GEMSPEC,
         &GEOJSON,
@@ -5433,10 +5824,12 @@ impl TypeInfo {
         &INTELHEX,
         &INTERNETSHORTCUT,
         &IOSAPP,
+        &IPS_PATCH,
         &IPYNB,
         &ISO,
         &JAR,
         &JAVA,
+        &JAVA_PACK200,
         &JAVABYTECODE,
         &JAVASCRIPT,
         &JINJA,
@@ -5447,6 +5840,7 @@ impl TypeInfo {
         &JSON,
         &JSONL,
         &JULIA,
+        &JUMPLIST,
         &JXL,
         &KERAS,
         &KML,
@@ -5488,6 +5882,7 @@ impl TypeInfo {
         &MP2,
         &MP3,
         &MP4,
+        &MPEGPS,
         &MPEGTS,
         &MSCOMPRESS,
         &MSGPACK,
@@ -5498,6 +5893,7 @@ impl TypeInfo {
         &MUM,
         &MYSQL_STORAGE,
         &NETCDF,
+        &NETWARE_NLM,
         &NIFTI,
         &NPY,
         &NPZ,
@@ -5525,6 +5921,7 @@ impl TypeInfo {
         &PARQUET,
         &PASCAL,
         &PBM,
+        &PBZX,
         &PCAP,
         &PCAPNG,
         &PCD,
@@ -5533,6 +5930,7 @@ impl TypeInfo {
         &PEBIN,
         &PEM,
         &PERL,
+        &PFF2,
         &PGP,
         &PHP,
         &PICKLE,
@@ -5545,6 +5943,7 @@ impl TypeInfo {
         &POWERSHELL,
         &PPT,
         &PPTX,
+        &PREFETCH,
         &PRINTFOX,
         &PROLOG,
         &PROTEINDB,
@@ -5560,6 +5959,7 @@ impl TypeInfo {
         &QGIS,
         &QOI,
         &QT,
+        &QUATTROPRO,
         &R,
         &RANDOMBYTES,
         &RANDOMTXT,
@@ -5572,6 +5972,7 @@ impl TypeInfo {
         &REDIS_RDB,
         &RHINOCEROS,
         &RLIB,
+        &ROBLOX_RBXM,
         &ROCKSDB,
         &RPM,
         &RST,
@@ -5590,6 +5991,8 @@ impl TypeInfo {
         &SH3D,
         &SHAPEFILE,
         &SHELL,
+        &SIT,
+        &SITX,
         &SKETCHUP,
         &SKOPS,
         &SMALI,
@@ -5633,6 +6036,7 @@ impl TypeInfo {
         &UEFI_FV,
         &UF2,
         &UNDEFINED,
+        &UNITYFS,
         &UNIXCOMPRESS,
         &UNKNOWN,
         &UNSUPPORTED,
@@ -5640,6 +6044,7 @@ impl TypeInfo {
         &VBA,
         &VBE,
         &VCARD,
+        &VCDIFF,
         &VCF_GENOMICS,
         &VCS,
         &VCXPROJ,
@@ -5665,6 +6070,7 @@ impl TypeInfo {
         &WMV,
         &WOFF,
         &WOFF2,
+        &WORDPRO,
         &XAR,
         &XCF,
         &XCOFF,
@@ -5689,6 +6095,8 @@ impl TypeInfo {
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum ContentType {
+    /// Lotus 1-2-3 worksheet
+    _123,
     /// Nintendo 3DS ROM
     _3ds,
     /// 3D studio Max
@@ -5711,6 +6119,12 @@ pub enum ContentType {
     Aidl,
     /// Alembic geometry cache
     Alembic,
+    /// AmigaOS Hunk executable
+    AmigaHunk,
+    /// Adaptive Multi-Rate audio
+    Amr,
+    /// Android boot image
+    AndroidBoot,
     /// Animated cursor
     Ani,
     /// a.out object / executable
@@ -5735,6 +6149,10 @@ pub enum ContentType {
     Arj,
     /// Apache Arrow
     Arrow,
+    /// Android compiled resource table
+    Arsc,
+    /// Electron ASAR archive
+    Asar,
     /// ASD archive
     Asd,
     /// Microsoft Advanced Systems Format
@@ -5743,6 +6161,8 @@ pub enum ContentType {
     Asm,
     /// ASP source
     Asp,
+    /// Atari TOS executable
+    AtariTos,
     /// NeXT/Sun AU
     Au,
     /// AutoHotKey script
@@ -5757,6 +6177,8 @@ pub enum ContentType {
     Avro,
     /// Awk
     Awk,
+    /// Android binary XML
+    Axml,
     /// BAM alignment
     Bam,
     /// DOS batch file
@@ -5771,6 +6193,8 @@ pub enum ContentType {
     Bib,
     /// Blender scene
     Blend,
+    /// Blu-ray Disc index table
+    BlurayIndx,
     /// BMP image data
     Bmp,
     /// BPG
@@ -5799,6 +6223,8 @@ pub enum ContentType {
     Cdf,
     /// MS Windows HtmlHelp Data
     Chm,
+    /// Chromium resource pack
+    ChromiumPak,
     /// Cinema 4D scene
     Cinema4d,
     /// Clojure
@@ -5837,12 +6263,16 @@ pub enum ContentType {
     Db2,
     /// dBASE / FoxPro table
     Dbase,
+    /// DirectDraw Surface texture
+    Dds,
     /// Debian binary package
     Deb,
     /// Atari ST DEGAS image
     Degas,
     /// Dalvik dex file
     Dex,
+    /// Delphi binary form resource
+    Dfm,
     /// DICOM
     Dicom,
     /// Diff file
@@ -5867,6 +6297,8 @@ pub enum ContentType {
     Duckdb,
     /// Autocad Drawing
     Dwg,
+    /// DirectX shader container
+    Dxbc,
     /// Autocad Drawing Exchange Format
     Dxf,
     /// ELF executable
@@ -5911,6 +6343,8 @@ pub enum ContentType {
     Fortran,
     /// Flashpix
     Fpx,
+    /// Freedesktop shared MIME magic rules
+    FreedesktopMimeMagic,
     /// Gemfile file
     Gemfile,
     /// Gemspec file
@@ -5997,6 +6431,8 @@ pub enum ContentType {
     Internetshortcut,
     /// iOS app package
     Iosapp,
+    /// International Patching System binary patch
+    IpsPatch,
     /// Jupyter notebook
     Ipynb,
     /// ISO 9660 CD-ROM filesystem data
@@ -6005,6 +6441,8 @@ pub enum ContentType {
     Jar,
     /// Java source
     Java,
+    /// Java Pack200 compressed JAR archive
+    JavaPack200,
     /// Java compiled bytecode
     Javabytecode,
     /// JavaScript source
@@ -6025,6 +6463,8 @@ pub enum ContentType {
     Jsonl,
     /// Julia source
     Julia,
+    /// Windows Jump List
+    Jumplist,
     /// JPEG XL
     Jxl,
     /// Keras model archive
@@ -6107,6 +6547,8 @@ pub enum ContentType {
     Mp3,
     /// MP4 media file
     Mp4,
+    /// MPEG Program Stream
+    Mpegps,
     /// MPEG Transport stream
     Mpegts,
     /// MS Compress archive data
@@ -6127,6 +6569,8 @@ pub enum ContentType {
     MysqlStorage,
     /// NetCDF
     Netcdf,
+    /// Novell NetWare Loadable Module
+    NetwareNlm,
     /// NIfTI neuroimaging data
     Nifti,
     /// Numpy Array
@@ -6181,6 +6625,8 @@ pub enum ContentType {
     Pascal,
     /// Netpbm image
     Pbm,
+    /// Apple PBZX payload archive
+    Pbzx,
     /// pcap capture file
     Pcap,
     /// Packet capture PCAPNG
@@ -6197,6 +6643,8 @@ pub enum ContentType {
     Pem,
     /// Perl source
     Perl,
+    /// GNU GRUB 2 PFF2 bitmap font
+    Pff2,
     /// OpenPGP data
     Pgp,
     /// PHP source
@@ -6221,6 +6669,8 @@ pub enum ContentType {
     Ppt,
     /// Microsoft PowerPoint 2007+ document
     Pptx,
+    /// Windows Prefetch / SuperFetch file
+    Prefetch,
     /// Commodore 64 Printfox bitmap
     Printfox,
     /// Prolog source
@@ -6251,6 +6701,8 @@ pub enum ContentType {
     Qoi,
     /// QuickTime
     Qt,
+    /// Quattro Pro spreadsheet
+    Quattropro,
     /// R (language)
     R,
     /// Random bytes
@@ -6275,6 +6727,8 @@ pub enum ContentType {
     Rhinoceros,
     /// Rust library
     Rlib,
+    /// Roblox binary model
+    RobloxRbxm,
     /// RocksDB
     Rocksdb,
     /// RedHat Package Manager archive (RPM)
@@ -6311,6 +6765,10 @@ pub enum ContentType {
     Shapefile,
     /// Shell script
     Shell,
+    /// StuffIt archive
+    Sit,
+    /// StuffIt X archive
+    Sitx,
     /// SketchUp model
     Sketchup,
     /// skops model
@@ -6395,6 +6853,8 @@ pub enum ContentType {
     Uf2,
     /// Undefined
     Undefined,
+    /// Unity AssetBundle archive
+    Unityfs,
     /// Unix compress archive data
     Unixcompress,
     /// Unknown binary data
@@ -6407,6 +6867,8 @@ pub enum ContentType {
     Vbe,
     /// vCard
     Vcard,
+    /// VCDIFF binary delta patch
+    Vcdiff,
     /// Variant Call Format
     VcfGenomics,
     /// vCalendar
@@ -6457,6 +6919,8 @@ pub enum ContentType {
     Woff,
     /// Web Open Font Format v2
     Woff2,
+    /// Lotus Word Pro document
+    Wordpro,
     /// XAR archive compressed data
     Xar,
     /// Gimp image
@@ -6497,6 +6961,7 @@ impl ContentType {
     /// Returns a content type from its label.
     pub fn from_label(label: &str) -> Option<Self> {
         Some(match label {
+            "123" => Self::_123,
             "3ds" => Self::_3ds,
             "3dsm" => Self::_3dsm,
             "3dsx" => Self::_3dsx,
@@ -6508,6 +6973,9 @@ impl ContentType {
             "ai" => Self::Ai,
             "aidl" => Self::Aidl,
             "alembic" => Self::Alembic,
+            "amiga_hunk" => Self::AmigaHunk,
+            "amr" => Self::Amr,
+            "android_boot" => Self::AndroidBoot,
             "ani" => Self::Ani,
             "aout" => Self::Aout,
             "apk" => Self::Apk,
@@ -6520,10 +6988,13 @@ impl ContentType {
             "arcgrid" => Self::Arcgrid,
             "arj" => Self::Arj,
             "arrow" => Self::Arrow,
+            "arsc" => Self::Arsc,
+            "asar" => Self::Asar,
             "asd" => Self::Asd,
             "asf" => Self::Asf,
             "asm" => Self::Asm,
             "asp" => Self::Asp,
+            "atari_tos" => Self::AtariTos,
             "au" => Self::Au,
             "autohotkey" => Self::Autohotkey,
             "autoit" => Self::Autoit,
@@ -6531,6 +7002,7 @@ impl ContentType {
             "avif" => Self::Avif,
             "avro" => Self::Avro,
             "awk" => Self::Awk,
+            "axml" => Self::Axml,
             "bam" => Self::Bam,
             "batch" => Self::Batch,
             "bazel" => Self::Bazel,
@@ -6538,6 +7010,7 @@ impl ContentType {
             "berkeleydb" => Self::Berkeleydb,
             "bib" => Self::Bib,
             "blend" => Self::Blend,
+            "bluray_indx" => Self::BlurayIndx,
             "bmp" => Self::Bmp,
             "bpg" => Self::Bpg,
             "bpl" => Self::Bpl,
@@ -6552,6 +7025,7 @@ impl ContentType {
             "cbor" => Self::Cbor,
             "cdf" => Self::Cdf,
             "chm" => Self::Chm,
+            "chromium_pak" => Self::ChromiumPak,
             "cinema4d" => Self::Cinema4d,
             "clojure" => Self::Clojure,
             "cmake" => Self::Cmake,
@@ -6571,9 +7045,11 @@ impl ContentType {
             "dart" => Self::Dart,
             "db2" => Self::Db2,
             "dbase" => Self::Dbase,
+            "dds" => Self::Dds,
             "deb" => Self::Deb,
             "degas" => Self::Degas,
             "dex" => Self::Dex,
+            "dfm" => Self::Dfm,
             "dicom" => Self::Dicom,
             "diff" => Self::Diff,
             "dm" => Self::Dm,
@@ -6586,6 +7062,7 @@ impl ContentType {
             "dsstore" => Self::Dsstore,
             "duckdb" => Self::Duckdb,
             "dwg" => Self::Dwg,
+            "dxbc" => Self::Dxbc,
             "dxf" => Self::Dxf,
             "elf" => Self::Elf,
             "elixir" => Self::Elixir,
@@ -6608,6 +7085,7 @@ impl ContentType {
             "flv" => Self::Flv,
             "fortran" => Self::Fortran,
             "fpx" => Self::Fpx,
+            "freedesktop_mime_magic" => Self::FreedesktopMimeMagic,
             "gemfile" => Self::Gemfile,
             "gemspec" => Self::Gemspec,
             "geojson" => Self::Geojson,
@@ -6651,10 +7129,12 @@ impl ContentType {
             "intelhex" => Self::Intelhex,
             "internetshortcut" => Self::Internetshortcut,
             "iosapp" => Self::Iosapp,
+            "ips_patch" => Self::IpsPatch,
             "ipynb" => Self::Ipynb,
             "iso" => Self::Iso,
             "jar" => Self::Jar,
             "java" => Self::Java,
+            "java_pack200" => Self::JavaPack200,
             "javabytecode" => Self::Javabytecode,
             "javascript" => Self::Javascript,
             "jinja" => Self::Jinja,
@@ -6665,6 +7145,7 @@ impl ContentType {
             "json" => Self::Json,
             "jsonl" => Self::Jsonl,
             "julia" => Self::Julia,
+            "jumplist" => Self::Jumplist,
             "jxl" => Self::Jxl,
             "keras" => Self::Keras,
             "kml" => Self::Kml,
@@ -6706,6 +7187,7 @@ impl ContentType {
             "mp2" => Self::Mp2,
             "mp3" => Self::Mp3,
             "mp4" => Self::Mp4,
+            "mpegps" => Self::Mpegps,
             "mpegts" => Self::Mpegts,
             "mscompress" => Self::Mscompress,
             "msgpack" => Self::Msgpack,
@@ -6716,6 +7198,7 @@ impl ContentType {
             "mum" => Self::Mum,
             "mysql_storage" => Self::MysqlStorage,
             "netcdf" => Self::Netcdf,
+            "netware_nlm" => Self::NetwareNlm,
             "nifti" => Self::Nifti,
             "npy" => Self::Npy,
             "npz" => Self::Npz,
@@ -6743,6 +7226,7 @@ impl ContentType {
             "parquet" => Self::Parquet,
             "pascal" => Self::Pascal,
             "pbm" => Self::Pbm,
+            "pbzx" => Self::Pbzx,
             "pcap" => Self::Pcap,
             "pcapng" => Self::Pcapng,
             "pcd" => Self::Pcd,
@@ -6751,6 +7235,7 @@ impl ContentType {
             "pebin" => Self::Pebin,
             "pem" => Self::Pem,
             "perl" => Self::Perl,
+            "pff2" => Self::Pff2,
             "pgp" => Self::Pgp,
             "php" => Self::Php,
             "pickle" => Self::Pickle,
@@ -6763,6 +7248,7 @@ impl ContentType {
             "powershell" => Self::Powershell,
             "ppt" => Self::Ppt,
             "pptx" => Self::Pptx,
+            "prefetch" => Self::Prefetch,
             "printfox" => Self::Printfox,
             "prolog" => Self::Prolog,
             "proteindb" => Self::Proteindb,
@@ -6778,6 +7264,7 @@ impl ContentType {
             "qgis" => Self::Qgis,
             "qoi" => Self::Qoi,
             "qt" => Self::Qt,
+            "quattropro" => Self::Quattropro,
             "r" => Self::R,
             "randombytes" => Self::Randombytes,
             "randomtxt" => Self::Randomtxt,
@@ -6790,6 +7277,7 @@ impl ContentType {
             "redis_rdb" => Self::RedisRdb,
             "rhinoceros" => Self::Rhinoceros,
             "rlib" => Self::Rlib,
+            "roblox_rbxm" => Self::RobloxRbxm,
             "rocksdb" => Self::Rocksdb,
             "rpm" => Self::Rpm,
             "rst" => Self::Rst,
@@ -6808,6 +7296,8 @@ impl ContentType {
             "sh3d" => Self::Sh3d,
             "shapefile" => Self::Shapefile,
             "shell" => Self::Shell,
+            "sit" => Self::Sit,
+            "sitx" => Self::Sitx,
             "sketchup" => Self::Sketchup,
             "skops" => Self::Skops,
             "smali" => Self::Smali,
@@ -6850,12 +7340,14 @@ impl ContentType {
             "uefi_fv" => Self::UefiFv,
             "uf2" => Self::Uf2,
             "undefined" => Self::Undefined,
+            "unityfs" => Self::Unityfs,
             "unixcompress" => Self::Unixcompress,
             "unknown" => Self::Unknown,
             "usd" => Self::Usd,
             "vba" => Self::Vba,
             "vbe" => Self::Vbe,
             "vcard" => Self::Vcard,
+            "vcdiff" => Self::Vcdiff,
             "vcf_genomics" => Self::VcfGenomics,
             "vcs" => Self::Vcs,
             "vcxproj" => Self::Vcxproj,
@@ -6881,6 +7373,7 @@ impl ContentType {
             "wmv" => Self::Wmv,
             "woff" => Self::Woff,
             "woff2" => Self::Woff2,
+            "wordpro" => Self::Wordpro,
             "xar" => Self::Xar,
             "xcf" => Self::Xcf,
             "xcoff" => Self::Xcoff,
@@ -6905,6 +7398,7 @@ impl ContentType {
     /// Returns the content type information.
     pub fn info(self) -> &'static TypeInfo {
         match self {
+            ContentType::_123 => &_123,
             ContentType::_3ds => &_3DS,
             ContentType::_3dsm => &_3DSM,
             ContentType::_3dsx => &_3DSX,
@@ -6916,6 +7410,9 @@ impl ContentType {
             ContentType::Ai => &AI,
             ContentType::Aidl => &AIDL,
             ContentType::Alembic => &ALEMBIC,
+            ContentType::AmigaHunk => &AMIGA_HUNK,
+            ContentType::Amr => &AMR,
+            ContentType::AndroidBoot => &ANDROID_BOOT,
             ContentType::Ani => &ANI,
             ContentType::Aout => &AOUT,
             ContentType::Apk => &APK,
@@ -6928,10 +7425,13 @@ impl ContentType {
             ContentType::Arcgrid => &ARCGRID,
             ContentType::Arj => &ARJ,
             ContentType::Arrow => &ARROW,
+            ContentType::Arsc => &ARSC,
+            ContentType::Asar => &ASAR,
             ContentType::Asd => &ASD,
             ContentType::Asf => &ASF,
             ContentType::Asm => &ASM,
             ContentType::Asp => &ASP,
+            ContentType::AtariTos => &ATARI_TOS,
             ContentType::Au => &AU,
             ContentType::Autohotkey => &AUTOHOTKEY,
             ContentType::Autoit => &AUTOIT,
@@ -6939,6 +7439,7 @@ impl ContentType {
             ContentType::Avif => &AVIF,
             ContentType::Avro => &AVRO,
             ContentType::Awk => &AWK,
+            ContentType::Axml => &AXML,
             ContentType::Bam => &BAM,
             ContentType::Batch => &BATCH,
             ContentType::Bazel => &BAZEL,
@@ -6946,6 +7447,7 @@ impl ContentType {
             ContentType::Berkeleydb => &BERKELEYDB,
             ContentType::Bib => &BIB,
             ContentType::Blend => &BLEND,
+            ContentType::BlurayIndx => &BLURAY_INDX,
             ContentType::Bmp => &BMP,
             ContentType::Bpg => &BPG,
             ContentType::Bpl => &BPL,
@@ -6960,6 +7462,7 @@ impl ContentType {
             ContentType::Cbor => &CBOR,
             ContentType::Cdf => &CDF,
             ContentType::Chm => &CHM,
+            ContentType::ChromiumPak => &CHROMIUM_PAK,
             ContentType::Cinema4d => &CINEMA4D,
             ContentType::Clojure => &CLOJURE,
             ContentType::Cmake => &CMAKE,
@@ -6979,9 +7482,11 @@ impl ContentType {
             ContentType::Dart => &DART,
             ContentType::Db2 => &DB2,
             ContentType::Dbase => &DBASE,
+            ContentType::Dds => &DDS,
             ContentType::Deb => &DEB,
             ContentType::Degas => &DEGAS,
             ContentType::Dex => &DEX,
+            ContentType::Dfm => &DFM,
             ContentType::Dicom => &DICOM,
             ContentType::Diff => &DIFF,
             ContentType::Dm => &DM,
@@ -6994,6 +7499,7 @@ impl ContentType {
             ContentType::Dsstore => &DSSTORE,
             ContentType::Duckdb => &DUCKDB,
             ContentType::Dwg => &DWG,
+            ContentType::Dxbc => &DXBC,
             ContentType::Dxf => &DXF,
             ContentType::Elf => &ELF,
             ContentType::Elixir => &ELIXIR,
@@ -7016,6 +7522,7 @@ impl ContentType {
             ContentType::Flv => &FLV,
             ContentType::Fortran => &FORTRAN,
             ContentType::Fpx => &FPX,
+            ContentType::FreedesktopMimeMagic => &FREEDESKTOP_MIME_MAGIC,
             ContentType::Gemfile => &GEMFILE,
             ContentType::Gemspec => &GEMSPEC,
             ContentType::Geojson => &GEOJSON,
@@ -7059,10 +7566,12 @@ impl ContentType {
             ContentType::Intelhex => &INTELHEX,
             ContentType::Internetshortcut => &INTERNETSHORTCUT,
             ContentType::Iosapp => &IOSAPP,
+            ContentType::IpsPatch => &IPS_PATCH,
             ContentType::Ipynb => &IPYNB,
             ContentType::Iso => &ISO,
             ContentType::Jar => &JAR,
             ContentType::Java => &JAVA,
+            ContentType::JavaPack200 => &JAVA_PACK200,
             ContentType::Javabytecode => &JAVABYTECODE,
             ContentType::Javascript => &JAVASCRIPT,
             ContentType::Jinja => &JINJA,
@@ -7073,6 +7582,7 @@ impl ContentType {
             ContentType::Json => &JSON,
             ContentType::Jsonl => &JSONL,
             ContentType::Julia => &JULIA,
+            ContentType::Jumplist => &JUMPLIST,
             ContentType::Jxl => &JXL,
             ContentType::Keras => &KERAS,
             ContentType::Kml => &KML,
@@ -7114,6 +7624,7 @@ impl ContentType {
             ContentType::Mp2 => &MP2,
             ContentType::Mp3 => &MP3,
             ContentType::Mp4 => &MP4,
+            ContentType::Mpegps => &MPEGPS,
             ContentType::Mpegts => &MPEGTS,
             ContentType::Mscompress => &MSCOMPRESS,
             ContentType::Msgpack => &MSGPACK,
@@ -7124,6 +7635,7 @@ impl ContentType {
             ContentType::Mum => &MUM,
             ContentType::MysqlStorage => &MYSQL_STORAGE,
             ContentType::Netcdf => &NETCDF,
+            ContentType::NetwareNlm => &NETWARE_NLM,
             ContentType::Nifti => &NIFTI,
             ContentType::Npy => &NPY,
             ContentType::Npz => &NPZ,
@@ -7151,6 +7663,7 @@ impl ContentType {
             ContentType::Parquet => &PARQUET,
             ContentType::Pascal => &PASCAL,
             ContentType::Pbm => &PBM,
+            ContentType::Pbzx => &PBZX,
             ContentType::Pcap => &PCAP,
             ContentType::Pcapng => &PCAPNG,
             ContentType::Pcd => &PCD,
@@ -7159,6 +7672,7 @@ impl ContentType {
             ContentType::Pebin => &PEBIN,
             ContentType::Pem => &PEM,
             ContentType::Perl => &PERL,
+            ContentType::Pff2 => &PFF2,
             ContentType::Pgp => &PGP,
             ContentType::Php => &PHP,
             ContentType::Pickle => &PICKLE,
@@ -7171,6 +7685,7 @@ impl ContentType {
             ContentType::Powershell => &POWERSHELL,
             ContentType::Ppt => &PPT,
             ContentType::Pptx => &PPTX,
+            ContentType::Prefetch => &PREFETCH,
             ContentType::Printfox => &PRINTFOX,
             ContentType::Prolog => &PROLOG,
             ContentType::Proteindb => &PROTEINDB,
@@ -7186,6 +7701,7 @@ impl ContentType {
             ContentType::Qgis => &QGIS,
             ContentType::Qoi => &QOI,
             ContentType::Qt => &QT,
+            ContentType::Quattropro => &QUATTROPRO,
             ContentType::R => &R,
             ContentType::Randombytes => &RANDOMBYTES,
             ContentType::Randomtxt => &RANDOMTXT,
@@ -7198,6 +7714,7 @@ impl ContentType {
             ContentType::RedisRdb => &REDIS_RDB,
             ContentType::Rhinoceros => &RHINOCEROS,
             ContentType::Rlib => &RLIB,
+            ContentType::RobloxRbxm => &ROBLOX_RBXM,
             ContentType::Rocksdb => &ROCKSDB,
             ContentType::Rpm => &RPM,
             ContentType::Rst => &RST,
@@ -7216,6 +7733,8 @@ impl ContentType {
             ContentType::Sh3d => &SH3D,
             ContentType::Shapefile => &SHAPEFILE,
             ContentType::Shell => &SHELL,
+            ContentType::Sit => &SIT,
+            ContentType::Sitx => &SITX,
             ContentType::Sketchup => &SKETCHUP,
             ContentType::Skops => &SKOPS,
             ContentType::Smali => &SMALI,
@@ -7258,12 +7777,14 @@ impl ContentType {
             ContentType::UefiFv => &UEFI_FV,
             ContentType::Uf2 => &UF2,
             ContentType::Undefined => &UNDEFINED,
+            ContentType::Unityfs => &UNITYFS,
             ContentType::Unixcompress => &UNIXCOMPRESS,
             ContentType::Unknown => &UNKNOWN,
             ContentType::Usd => &USD,
             ContentType::Vba => &VBA,
             ContentType::Vbe => &VBE,
             ContentType::Vcard => &VCARD,
+            ContentType::Vcdiff => &VCDIFF,
             ContentType::VcfGenomics => &VCF_GENOMICS,
             ContentType::Vcs => &VCS,
             ContentType::Vcxproj => &VCXPROJ,
@@ -7289,6 +7810,7 @@ impl ContentType {
             ContentType::Wmv => &WMV,
             ContentType::Woff => &WOFF,
             ContentType::Woff2 => &WOFF2,
+            ContentType::Wordpro => &WORDPRO,
             ContentType::Xar => &XAR,
             ContentType::Xcf => &XCF,
             ContentType::Xcoff => &XCOFF,

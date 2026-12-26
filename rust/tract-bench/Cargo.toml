@@ -29,10 +29,10 @@ convert = [
 anyhow = "1.0.104"
 flate2 = { version = "1.1.9", optional = true }
 magika-tract-runtime = { path = "../tract-runtime" }
-tract-core = { version = "=0.23.9", optional = true }
-tract-hir = { version = "=0.23.9", optional = true }
-tract-nnef = { version = "=0.23.9", optional = true }
-tract-onnx = { version = "=0.23.9", optional = true }
+tract-core = { version = "=0.23.11", optional = true }
+tract-hir = { version = "=0.23.11", optional = true }
+tract-nnef = { version = "=0.23.11", optional = true }
+tract-onnx = { version = "=0.23.11", optional = true }
 
 [profile.release]
 codegen-units = 1

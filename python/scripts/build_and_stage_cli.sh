@@ -40,11 +40,11 @@
 #      Run `./python/scripts/build_and_stage_cli.sh` (defaults to `--profile release`)
 #      before `uv build --wheel`.
 #
-#   3. macOS and Windows wheel builds (`python-build-test-and-release-package.yml`):
+#   3. macOS and Windows wheel builds (`python-build-and-test.yml`):
 #      Run `./python/scripts/build_and_stage_cli.sh <target-triple>` on the
 #      runner host immediately before `PyO3/maturin-action` packages the wheel.
 #
-#   4. Linux manylinux / musllinux wheel builds (`python-build-test-and-release-package.yml`):
+#   4. Linux manylinux / musllinux wheel builds (`python-build-and-test.yml`):
 #      Passed to `PyO3/maturin-action` via `before-script-linux` so the CLI is
 #      compiled *inside* the manylinux/musllinux Docker container against the
 #      exact same C library sysroot (`glibc` or `musl`) as the `_magika.abi3.so`
@@ -106,10 +106,10 @@ rm -f python/wheel_data/scripts/*
 
 if [ -n "$TARGET" ]; then
     echo "Building magika CLI (profile: $PROFILE) for target $TARGET..."
-    cargo build --profile "$PROFILE" --manifest-path rust/cli/Cargo.toml --target "$TARGET"
+    cargo build --locked --profile "$PROFILE" --manifest-path rust/cli/Cargo.toml --target "$TARGET"
 else
     echo "Building magika CLI (profile: $PROFILE) for default host target..."
-    cargo build --profile "$PROFILE" --manifest-path rust/cli/Cargo.toml
+    cargo build --locked --profile "$PROFILE" --manifest-path rust/cli/Cargo.toml
 fi
 
 # Cargo places `--profile dev` artifacts in `debug/` and all other profiles in `<profile>/`.

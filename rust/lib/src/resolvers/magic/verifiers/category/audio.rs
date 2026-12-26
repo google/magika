@@ -311,3 +311,33 @@ pub(crate) fn m3u(prefix: &[u8], size: u64) -> Option<Label> {
     );
     Some(Label::M3u)
 }
+
+/// 3GPP Adaptive Multi-Rate audio (`"#!AMR\n"`, `"#!AMR-WB\n"`, `"#!AMR_MC1.0\n"`, or
+/// `"#!AMR-WB_MC1.0\n"`) followed by binary frame data.
+pub(crate) fn amr(prefix: &[u8], size: u64) -> Option<Label> {
+    static AMR_NB_SUB: Subformat = Subformat::with_ids("AMR-NB", "fmt/356", None);
+    static AMR_WB_SUB: Subformat = Subformat::with_ids("AMR-WB", "fmt/954", None);
+    static AMR_NB_MC_SUB: Subformat = Subformat::new("AMR-NB (multi-channel)");
+    static AMR_WB_MC_SUB: Subformat = Subformat::new("AMR-WB (multi-channel)");
+    const AMR_NB: &[u8] = b"#!AMR\n"; // @0..6: AMR-NB single-channel header
+    const AMR_WB: &[u8] = b"#!AMR-WB\n"; // @0..9: AMR-WB single-channel header
+    const AMR_MC: &[u8] = b"#!AMR_MC1.0\n"; // @0..12: AMR-NB multi-channel header
+    const AMR_WB_MC: &[u8] = b"#!AMR-WB_MC1.0\n"; // @0..15: AMR-WB multi-channel header
+    const MIN_LEN: usize = 12;
+
+    require!(size >= MIN_LEN as u64, prefix.len() >= MIN_LEN);
+    let (hdr_len, sub) = if starts(prefix, AMR_NB) {
+        (AMR_NB.len(), &AMR_NB_SUB)
+    } else if starts(prefix, AMR_WB) {
+        (AMR_WB.len(), &AMR_WB_SUB)
+    } else if starts(prefix, AMR_MC) {
+        (AMR_MC.len(), &AMR_NB_MC_SUB)
+    } else if starts(prefix, AMR_WB_MC) {
+        (AMR_WB_MC.len(), &AMR_WB_MC_SUB)
+    } else {
+        return None;
+    };
+    let end = prefix.len().min(hdr_len + 32);
+    require!(end > hdr_len, has_non_ascii_text_byte(&prefix[hdr_len..end]));
+    with_subformat(Label::Amr, sub)
+}

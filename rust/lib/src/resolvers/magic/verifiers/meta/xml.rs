@@ -132,8 +132,12 @@ pub(crate) fn xml_or_html(prefix: &[u8], size: u64) -> Option<Label> {
     {
         return Some(Label::Appleplist);
     }
-    // 2. W3C Scalable Vector Graphics (`svg`)
-    if contains(prefix, SVG_OPEN_TAG) || contains(prefix, SVG_DOCTYPE) {
+    // 2. W3C Scalable Vector Graphics (`svg`), unless embedded in an HTML document
+    if let Some(pos) = find_pos(prefix, SVG_DOCTYPE).or_else(|| find_pos(prefix, SVG_OPEN_TAG))
+        && ![HTML_DOCTYPE_UPPER, HTML_DOCTYPE_LOWER, HTML_TAG_LOWER, HTML_TAG_UPPER]
+            .iter()
+            .any(|root| contains(&prefix[..pos], root))
+    {
         return Some(Label::Svg);
     }
     // 3. W3C Resource Description Framework (`rdf`)

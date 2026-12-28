@@ -255,6 +255,24 @@ mod tests {
     }
 
     #[test]
+    fn html_with_embedded_svg_is_html() {
+        for html in [
+            "<!doctype html>\n<html><body><svg></svg></body></html>",
+            "<!DOCTYPE html>\n<html><body><svg></svg></body></html>",
+            "<!-- page -->\n<!doctype html>\n<html lang='en'><body><svg></svg></body></html>",
+            "<?xml version='1.0'?>\n<html xmlns='http://www.w3.org/1999/xhtml'><svg/></html>",
+        ] {
+            assert_eq!(resolve_slice(html.as_bytes()), [ContentType::Html], "{html}");
+        }
+        for svg in [
+            "<svg><foreignObject><html xmlns='http://www.w3.org/1999/xhtml'/></foreignObject></svg>",
+            "<?xml version='1.0'?>\n<!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' ''>\n<svg></svg>",
+        ] {
+            assert_eq!(resolve_slice(svg.as_bytes()), [ContentType::Svg], "{svg}");
+        }
+    }
+
+    #[test]
     fn resolvers_identify_basic_corpus() {
         let root = std::path::Path::new("../../tests_data/basic");
         let mut dirs: Vec<_> = std::fs::read_dir(root)

@@ -4278,4 +4278,38 @@ mod tests {
         assert_eq!(resolve_with_path(&pe, "masqueraded.xml"), vec![ContentType::Pebin]);
         assert_eq!(resolve_with_path(&pe, "masqueraded.tga"), vec![ContentType::Pebin]);
     }
+
+    #[test]
+    fn resolvers_accept_hve_transaction_logs() {
+        let make_regf = |minor: u32, file_type: u32, log_sig: &[u8]| {
+            let mut buf = vec![0u8; 512 + log_sig.len()];
+            buf[0..4].copy_from_slice(b"regf");
+            buf[4..8].copy_from_slice(&179u32.to_le_bytes()); // dirty seq1 != seq2
+            buf[8..12].copy_from_slice(&178u32.to_le_bytes());
+            buf[20..24].copy_from_slice(&1u32.to_le_bytes());
+            buf[24..28].copy_from_slice(&minor.to_le_bytes());
+            buf[28..32].copy_from_slice(&file_type.to_le_bytes());
+            buf[32..36].copy_from_slice(&1u32.to_le_bytes());
+            buf[512..].copy_from_slice(log_sig);
+            buf
+        };
+
+        assert_eq!(
+            resolve_slice_with_metadata(&make_regf(5, 0, b"")),
+            (vec![ContentType::Hve], HashMap::new()),
+        );
+        for (minor, ft, sig) in
+            [(3, 1, &b"DIRT"[..]), (2, 2, b"DIRT"), (5, 6, b"HvLE"), (6, 6, b"")]
+        {
+            let (cts, meta) = resolve_slice_with_metadata(&make_regf(minor, ft, sig));
+            assert_eq!(cts, vec![ContentType::Hve]);
+            assert_eq!(
+                meta.get("subformat").map(String::as_str),
+                Some("Windows Registry transaction log"),
+            );
+        }
+        for ft in [3, 4, 5, 7, u32::MAX] {
+            assert!(resolve_slice(&make_regf(5, ft, b"HvLE")).is_empty());
+        }
+    }
 }

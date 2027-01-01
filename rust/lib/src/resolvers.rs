@@ -361,6 +361,55 @@ mod tests {
     }
 
     #[test]
+    fn resolvers_pdf_illustrator_mentions() {
+        let documents: &[&[u8]] = &[
+            b"%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n\
+              2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\n\
+              3 0 obj<</Title(Adobe Illustrator beginner course)>>endobj\n\
+              trailer<</Root 1 0 R/Info 3 0 R>>\n%%EOF\n",
+            b"%PDF-1.7\n1 0 obj<<>>stream\n\
+              BT (skilled in Adobe Illustrator and Excel) Tj ET\nendstream\nendobj\n",
+            b"%PDF-1.7\n1 0 obj<</Creator(Adobe Illustrator 30.0)>>endobj\n",
+            b"%PDF-1.7\n1 0 obj<</Title(The /Illustrator dictionary key)>>endobj\n",
+        ];
+        for document in documents {
+            // Exercise both the direct magic dispatch and the fallback header scan.
+            for prefix in [b"".as_slice(), b"\xEF\xBB\xBF", b"\n"] {
+                let bytes = [prefix, document].concat();
+                let (cts, meta) = resolve_slice_with_metadata(&bytes);
+                assert!(cts.is_empty(), "{bytes:?}");
+                assert!(meta.is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn resolvers_pdf_illustrator_private_data() {
+        for tag in [b"/AIPrivateData1".as_slice(), b"/AIMetaData"] {
+            let document = [
+                b"%PDF-1.7\n1 0 obj<</PieceInfo<</Illustrator<</Private<<".as_slice(),
+                tag,
+                b" 2 0 R>>>>>>>>endobj\n",
+            ]
+            .concat();
+            for prefix in [b"".as_slice(), b"\xEF\xBB\xBF", b"\n"] {
+                assert_eq!(resolve_slice(&[prefix, &document].concat()), vec![ContentType::Ai]);
+            }
+        }
+    }
+
+    #[test]
+    fn resolvers_pdf_illustrator_private_data_beyond_prefix() {
+        for hint in [b"Adobe Illustrator".as_slice(), b"/Illustrator "] {
+            let mut document = [b"%PDF-1.7\n".as_slice(), hint].concat();
+            document.resize(PREFIX_LIMIT, 0);
+            document.extend_from_slice(b"/AIPrivateData1 2 0 R");
+            // The prefix alone cannot distinguish an ordinary PDF from Illustrator artwork.
+            assert!(resolve_slice(&document).is_empty());
+        }
+    }
+
+    #[test]
     fn resolvers_fixtures_metadata_are_well_formed() {
         let root = std::path::Path::new("../../tests_data/resolvers/fixtures");
         let mut dirs: Vec<_> = std::fs::read_dir(root)

@@ -120,12 +120,13 @@ pub(crate) fn pdf_or_ai_at(prefix: &[u8], size: u64, offset: usize) -> Option<La
         };
     require!(valid_ver);
     let _ = get_slice(prefix, offset, prefix.len().min(offset + 64));
-    if contains(prefix, AI_PRIVATE_DATA)
-        || contains(prefix, AI_META_DATA)
-        || contains(prefix, AI_CREATOR_TAG)
-        || contains(prefix, AI_CREATOR_NAME)
-    {
+    if contains(prefix, AI_PRIVATE_DATA) || contains(prefix, AI_META_DATA) {
         return Some(Label::Ai);
+    }
+    // Illustrator mentions do not prove native editing data is present, but that data may
+    // also lie beyond the prefix. Leave ambiguous PDFs to the model instead of deciding.
+    if contains(prefix, AI_CREATOR_TAG) || contains(prefix, AI_CREATOR_NAME) {
+        return None;
     }
     with_subformat(Label::Pdf, sub)
 }
